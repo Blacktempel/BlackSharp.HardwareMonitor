@@ -37,8 +37,8 @@
     <PackageReference Include="BlackSharp.MVVM" Version="1.3.3" />
     <PackageReference Include="BlackSharp.Platform.Startup" Version="1.3.3" />
     <PackageReference Include="BlackSharp.UI.Avalonia" Version="1.3.3" />
-    <PackageReference Include="BlackSharp.UI.Avalonia.Markdown" Version="1.0.1" />
-    <PackageReference Include="BlackSharp.UI.Avalonia.TreeDataGrid" Version="1.2.9" />
+    <PackageReference Include="BlackSharp.UI.Avalonia.Markdown" Version="1.3.0" />
+    <PackageReference Include="BlackSharp.UI.Avalonia.TreeDataGrid" Version="1.3.0" />
     <PackageReference Include="ScottPlot.Avalonia" Version="5.1.59" />
     <PackageReference Include="TaskScheduler" Version="2.12.2" />
     <PackageReference Include="Xaml.Behaviors" Version="12.2.0" />
