@@ -1,0 +1,72 @@
+﻿{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Linux: Build Hardware Monitor",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/BlackSharp.HardwareMonitor/BlackSharp.HardwareMonitor.csproj",
+        "--configuration",
+        "Debug",
+        "--framework",
+        "net10.0",
+        "--runtime",
+        "linux-x64",
+        "--property:Platform=x64",
+        "--property:PlatformTarget=x64",
+        "--property:BuildLinuxNativeBackend=true"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Linux: Build service",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/BlackSharp.HardwareMonitor.Service/BlackSharp.HardwareMonitor.Service.csproj",
+        "--configuration",
+        "Debug",
+        "--framework",
+        "net10.0",
+        "--runtime",
+        "linux-x64",
+        "--property:Platform=x64",
+        "--property:PlatformTarget=x64",
+        "--property:BuildLinuxNativeBackend=true"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Linux: Prepare Hardware Monitor debugging",
+      "dependsOrder": "sequence",
+      "dependsOn": "Linux: Build Hardware Monitor",
+      "problemMatcher": []
+    },
+    {
+      "label": "Linux: Prepare VS debugger",
+      "type": "process",
+      "command": "/bin/bash",
+      "args": [
+        "-c",
+        "set -euo pipefail; target=\"$HOME/.cache/BlackSharp/vsdbg\"; if [[ -x \"$target/vsdbg\" ]]; then exit 0; fi; command -v curl >/dev/null 2>&1; mkdir -p \"$HOME/.cache/BlackSharp\"; installer=\"$(mktemp)\"; trap 'rm -f \"$installer\"' EXIT; curl --fail --silent --show-error --location https://aka.ms/getvsdbgsh --output \"$installer\"; /bin/bash \"$installer\" -v latest -l \"$target\"; test -x \"$target/vsdbg\""
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Linux: Prepare service debugging",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Linux: Build service",
+        "Linux: Prepare VS debugger"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

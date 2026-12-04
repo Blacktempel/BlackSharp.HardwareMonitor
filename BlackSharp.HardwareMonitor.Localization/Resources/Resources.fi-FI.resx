@@ -1,0 +1,1696 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ApplicationSubtitle" xml:space="preserve">
+    <value>Käytettävissä oleva laitteisto, reaaliaikaiset anturiarvot ja tuetut tuuletinohjaukset</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>MOSAIC</value>
+  </data>
+  <data name="ApplyButton" xml:space="preserve">
+    <value>Käytä</value>
+  </data>
+  <data name="ApplyManualFanDutyToolTip" xml:space="preserve">
+    <value>Käytä valittua tuulettimen manuaalista tehoa</value>
+  </data>
+  <data name="AutoButton" xml:space="preserve">
+    <value>Automaattinen</value>
+  </data>
+  <data name="AutomaticControlFailedFormat" xml:space="preserve">
+    <value>Automaattinen ohjaus epäonnistui: {0}</value>
+  </data>
+  <data name="AutomaticControlRestored" xml:space="preserve">
+    <value>Automaattinen ohjaus palautettiin</value>
+  </data>
+  <data name="AutomaticControlWriteFailed" xml:space="preserve">
+    <value>Automaattisen ohjauksen kirjoitus epäonnistui</value>
+  </data>
+  <data name="CheckForUpdatesHeader" xml:space="preserve">
+    <value>Tarkista päivitykset...</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Tarkistetaan päivityksiä...</value>
+  </data>
+  <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
+    <value>Salli epäluotettu varmenne</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
+    <value>Tunnus</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenRequired" xml:space="preserve">
+    <value>Yhteyden tunnus vaaditaan.</value>
+  </data>
+  <data name="ConnectionGenerateTokenHeader" xml:space="preserve">
+    <value>Luo</value>
+  </data>
+  <data name="ConnectionActionsHeader" xml:space="preserve">
+    <value>Yhteyden toiminnot</value>
+  </data>
+  <data name="ConnectionActionsToolTip" xml:space="preserve">
+    <value>Näyttää tämän yhteyden käytettävissä olevat toiminnot.</value>
+  </data>
+  <data name="ScrollTabsLeft" xml:space="preserve">
+    <value>Vieritä välilehtipalkkia vasemmalle</value>
+  </data>
+  <data name="ScrollTabsRight" xml:space="preserve">
+    <value>Vieritä välilehtipalkkia oikealle</value>
+  </data>
+  <data name="ConnectionHeader" xml:space="preserve">
+    <value>Yhteys</value>
+  </data>
+  <data name="ConnectionHideTokenHeader" xml:space="preserve">
+    <value>Piilota</value>
+  </data>
+  <data name="ConnectionHostHeader" xml:space="preserve">
+    <value>Isäntä</value>
+  </data>
+  <data name="ConnectionHostRequired" xml:space="preserve">
+    <value>Yhteyden isäntä vaaditaan.</value>
+  </data>
+  <data name="ConnectionPortHeader" xml:space="preserve">
+    <value>Portti</value>
+  </data>
+  <data name="ConnectionPortInvalid" xml:space="preserve">
+    <value>Yhteysportin on oltava 1–65535.</value>
+  </data>
+  <data name="ConnectionShowTokenHeader" xml:space="preserve">
+    <value>Näytä</value>
+  </data>
+  <data name="ConnectionUseTLSHeader" xml:space="preserve">
+    <value>Käytä TLS:ää</value>
+  </data>
+  <data name="CurrentDutyFormat" xml:space="preserve">
+    <value>Nykyinen teho: {0:0.#}%</value>
+  </data>
+  <data name="DarkThemeHeader" xml:space="preserve">
+    <value>Tumma</value>
+  </data>
+  <data name="DiscoveringHardware" xml:space="preserve">
+    <value>Etsitään laitteistoa...</value>
+  </data>
+  <data name="DriverStatusFormat" xml:space="preserve">
+    <value>Ohjain: {0}</value>
+  </data>
+  <data name="ExportACPITablesDescription" xml:space="preserve">
+    <value>Tallenna valitun järjestelmän ACPI-raakataulukot.</value>
+  </data>
+  <data name="ExportACPITablesOption" xml:space="preserve">
+    <value>ACPI-taulukot</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesDescription" xml:space="preserve">
+    <value>Sisällytä kaikki SMBIOS-taulukot luettavaan raporttiin.</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesOption" xml:space="preserve">
+    <value>Kaikki SMBIOS-taulukot raporttiin</value>
+  </data>
+  <data name="ExportHardwareDataDescription" xml:space="preserve">
+    <value>Tallenna nykyinen laitteistotilanne myöhempää tarkastelua varten.</value>
+  </data>
+  <data name="ExportHardwareDataOption" xml:space="preserve">
+    <value>Laitteistotiedot</value>
+  </data>
+  <data name="ExportNowHeader" xml:space="preserve">
+    <value>Vie</value>
+  </data>
+  <data name="ExportOptionsDescription" xml:space="preserve">
+    <value>Valitse, mitä tästä yhteydestä tallennetaan.</value>
+  </data>
+  <data name="ExportOptionsHeader" xml:space="preserve">
+    <value>Vientiasetukset</value>
+  </data>
+  <data name="ExportReportDescription" xml:space="preserve">
+    <value>Luettava laitteistoraportti sisältyy aina vientiin.</value>
+  </data>
+  <data name="ExportReportOption" xml:space="preserve">
+    <value>Laitteistoraportti (pakollinen)</value>
+  </data>
+  <data name="ExportScreenshotDescription" xml:space="preserve">
+    <value>Tallenna kuva nykyisestä anturipuusta.</value>
+  </data>
+  <data name="ExportScreenshotOption" xml:space="preserve">
+    <value>Anturien kuvakaappaus</value>
+  </data>
+  <data name="ExportSensorHistoryDescription" xml:space="preserve">
+    <value>Tallenna tämän MOSAIC-yhteyden keräämät viimeaikaiset anturiarvot erilliseen SQLite-tietokantaan (oletuksena 15 minuuttia). Palvelun pitkäaikainen tallennus säilyy omassa tietokannassaan.</value>
+  </data>
+  <data name="ExportSensorHistoryOption" xml:space="preserve">
+    <value>Vie viimeaikainen anturihistoria (SQLite)</value>
+  </data>
+  <data name="ExportFolderDialogTitle" xml:space="preserve">
+    <value>Valitse kohdekansio</value>
+  </data>
+  <data name="FanControlModeAutomatic" xml:space="preserve">
+    <value>Automaattinen</value>
+  </data>
+  <data name="FanControlModeCurve" xml:space="preserve">
+    <value>Käyrä</value>
+  </data>
+  <data name="FanControlModeManual" xml:space="preserve">
+    <value>Manuaalinen</value>
+  </data>
+  <data name="FanControlModeOff" xml:space="preserve">
+    <value>Pois käytöstä</value>
+  </data>
+  <data name="FanControlModeUnknown" xml:space="preserve">
+    <value>Tuntematon</value>
+  </data>
+  <data name="FanControlsGroupName" xml:space="preserve">
+    <value>Tuuletinohjaukset</value>
+  </data>
+  <data name="FontFamilyHeader" xml:space="preserve">
+    <value>Fonttiperhe</value>
+  </data>
+  <data name="FontSizeHeader" xml:space="preserve">
+    <value>Fonttikoko</value>
+  </data>
+  <data name="FontSizeInvalid" xml:space="preserve">
+    <value>Fonttikoon on oltava nollaa suurempi.</value>
+  </data>
+  <data name="HardwareDiscoveryFailedFormat" xml:space="preserve">
+    <value>Laitteiston tunnistus epäonnistui: {0}</value>
+  </data>
+  <data name="HardwareReportAndSensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Laitteistoraportin ja anturien näyttökuvan tallennus epäonnistui: {0}</value>
+  </data>
+  <data name="HardwareReportSaveFailedFormat" xml:space="preserve">
+    <value>Laitteistoraportin tallennus epäonnistui: {0}</value>
+  </data>
+  <data name="HardwareSelectionAuxiliaryControllersHeader" xml:space="preserve">
+    <value>Lisäohjaimet</value>
+  </data>
+  <data name="HardwareSelectionBatteryHeader" xml:space="preserve">
+    <value>Akku</value>
+  </data>
+  <data name="HardwareSelectionCoolerHeader" xml:space="preserve">
+    <value>Jäähdytin / AIO</value>
+  </data>
+  <data name="HardwareSelectionCPUHeader" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareSelectionDisplayHeader" xml:space="preserve">
+    <value>Näyttö</value>
+  </data>
+  <data name="HardwareSelectionEmbeddedControllerHeader" xml:space="preserve">
+    <value>Sulautettu ohjain</value>
+  </data>
+  <data name="HardwareSelectionGPUHeader" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="HardwareSelectionHeader" xml:space="preserve">
+    <value>Laitteisto</value>
+  </data>
+  <data name="HardwareSelectionMemoryHeader" xml:space="preserve">
+    <value>Muisti</value>
+  </data>
+  <data name="HardwareSelectionStorageHeader" xml:space="preserve">
+    <value>Tallennustila</value>
+  </data>
+  <data name="HardwareSelectionNetworkHeader" xml:space="preserve">
+    <value>Verkko</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersHeader" xml:space="preserve">
+    <value>Ohita piilotetut verkkosovittimet ja suodatinrajapinnat</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersHeader" xml:space="preserve">
+    <value>Ohita passiiviset verkkosovittimet</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersHeader" xml:space="preserve">
+    <value>Ohita virtuaaliset verkkosovittimet</value>
+  </data>
+  <data name="SettingsNetworkSensorsCategoryHeader" xml:space="preserve">
+    <value>Verkkosensorit</value>
+  </data>
+  <data name="HardwareSelectionPowerMonitorHeader" xml:space="preserve">
+    <value>Tehonvalvonta</value>
+  </data>
+  <data name="HardwareSelectionPSUHeader" xml:space="preserve">
+    <value>Virtalähde</value>
+  </data>
+  <data name="HardwareSelectionSMBIOSHeader" xml:space="preserve">
+    <value>SMBIOS</value>
+  </data>
+  <data name="HardwareSelectionSuperIOHeader" xml:space="preserve">
+    <value>Super I/O</value>
+  </data>
+  <data name="HardwareSensorColumnHeader" xml:space="preserve">
+    <value>Laitteisto / anturi</value>
+  </data>
+  <data name="InformationGroupName" xml:space="preserve">
+    <value>Yleiset tiedot</value>
+  </data>
+  <data name="InitializingHardwareMonitor" xml:space="preserve">
+    <value>Alustetaan MOSAIC...</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="LanguageRestartFailed" xml:space="preserve">
+    <value>Sovellusta ei voitu käynnistää uudelleen.</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>Myöhemmin</value>
+  </data>
+  <data name="LanguageRestartMessage" xml:space="preserve">
+    <value>Uusi kieli otetaan käyttöön sovelluksen uudelleenkäynnistyksen jälkeen. Käynnistetäänkö nyt uudelleen?</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Käynnistä uudelleen nyt</value>
+  </data>
+  <data name="RestartRequiredTitle" xml:space="preserve">
+    <value>Uudelleenkäynnistys vaaditaan</value>
+  </data>
+  <data name="LanguageToolTip" xml:space="preserve">
+    <value>Valitse sovelluksen kieli. Vain asennetut käännökset näytetään.</value>
+  </data>
+  <data name="LightThemeHeader" xml:space="preserve">
+    <value>Vaalea</value>
+  </data>
+  <data name="ManualControlFailedFormat" xml:space="preserve">
+    <value>Manuaalinen ohjaus epäonnistui: {0}</value>
+  </data>
+  <data name="ManualControlWriteFailed" xml:space="preserve">
+    <value>Manuaalisen ohjauksen kirjoitus epäonnistui</value>
+  </data>
+  <data name="ManualTargetFormat" xml:space="preserve">
+    <value>Manuaalinen tavoite: {0}%</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdHeader" xml:space="preserve">
+    <value>Peräkkäisten puuttuvien arvojen määrä ennen anturin poistamista</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdInvalid" xml:space="preserve">
+    <value>Puuttuvan anturin poistokynnyksen on oltava vähintään nolla.</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdToolTip" xml:space="preserve">
+    <value>Aseta arvoksi 0, jotta anturit säilytetään niiden ilmoitettua kelvollisen arvon.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdHeader" xml:space="preserve">
+    <value>Peräkkäisten puuttuvien arvojen määrä ennen anturin merkitsemistä vanhentuneeksi</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdInvalid" xml:space="preserve">
+    <value>Vanhentuneen anturin raja-arvon on oltava vähintään nolla.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdToolTip" xml:space="preserve">
+    <value>Aseta arvoksi 0, jos et halua merkitä arvoja vanhentuneiksi. Viimeisin kelvollinen arvo näkyy, kunnes anturi poistetaan.</value>
+  </data>
+  <data name="ModeFormat" xml:space="preserve">
+    <value>Tila: {0}</value>
+  </data>
+  <data name="NoHardwareItemsAvailable" xml:space="preserve">
+    <value>Laitteistokohteita ei ole käytettävissä.</value>
+  </data>
+  <data name="NoSensorValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>Päivitystä ei ole saatavilla.</value>
+  </data>
+  <data name="OptionsHeader" xml:space="preserve">
+    <value>Asetukset</value>
+  </data>
+  <data name="RestoreAutomaticFanControlToolTip" xml:space="preserve">
+    <value>Palauta tuuletin automaattiseen ohjaukseen</value>
+  </data>
+  <data name="SelectedFolderPathUnavailable" xml:space="preserve">
+    <value>Valittu kansio ei ole paikallinen kansio.</value>
+  </data>
+  <data name="SensorGroupCapacity" xml:space="preserve">
+    <value>Kapasiteetti</value>
+  </data>
+  <data name="SensorGroupClocks" xml:space="preserve">
+    <value>Kellotaajuudet</value>
+  </data>
+  <data name="SensorGroupCurrents" xml:space="preserve">
+    <value>Virrat</value>
+  </data>
+  <data name="SensorGroupData" xml:space="preserve">
+    <value>Tiedot</value>
+  </data>
+  <data name="SensorGroupEnergy" xml:space="preserve">
+    <value>Energia</value>
+  </data>
+  <data name="SensorGroupFans" xml:space="preserve">
+    <value>Tuulettimet</value>
+  </data>
+  <data name="SensorGroupFlow" xml:space="preserve">
+    <value>Virtaus</value>
+  </data>
+  <data name="SensorGroupHumidity" xml:space="preserve">
+    <value>Kosteus</value>
+  </data>
+  <data name="SensorGroupLevels" xml:space="preserve">
+    <value>Tasot</value>
+  </data>
+  <data name="SensorGroupLoad" xml:space="preserve">
+    <value>Kuormitus</value>
+  </data>
+  <data name="SensorGroupNoise" xml:space="preserve">
+    <value>Melu</value>
+  </data>
+  <data name="SensorGroupOther" xml:space="preserve">
+    <value>Muut anturit</value>
+  </data>
+  <data name="SensorGroupPower" xml:space="preserve">
+    <value>Teho</value>
+  </data>
+  <data name="SensorGroupPressure" xml:space="preserve">
+    <value>Paine</value>
+  </data>
+  <data name="SensorGroupTemperatures" xml:space="preserve">
+    <value>Lämpötilat</value>
+  </data>
+  <data name="SensorGroupThroughput" xml:space="preserve">
+    <value>Siirtonopeus</value>
+  </data>
+  <data name="SensorGroupTime" xml:space="preserve">
+    <value>Aika</value>
+  </data>
+  <data name="SensorGroupVoltages" xml:space="preserve">
+    <value>Jännitteet</value>
+  </data>
+  <data name="SensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Anturien näyttökuvan tallennus epäonnistui: {0}</value>
+  </data>
+  <data name="SensorScreenshotScopeAll" xml:space="preserve">
+    <value>Kaikki laitteistot, anturit, tiedot ja tuuletinohjaukset</value>
+  </data>
+  <data name="SensorScreenshotScopeWithoutSMBIOS" xml:space="preserve">
+    <value>Laitteistot, anturit, tiedot ja tuuletinohjaukset ilman SMBIOSia</value>
+  </data>
+  <data name="SensorScreenshotSubtitleFormat" xml:space="preserve">
+    <value>{0} – {1} rivi(ä) – {2:G}</value>
+  </data>
+  <data name="SensorUpdateFailedFormat" xml:space="preserve">
+    <value>Anturin päivitys epäonnistui: {0}</value>
+  </data>
+  <data name="SettingsAppearanceCategoryHeader" xml:space="preserve">
+    <value>Ulkoasu</value>
+  </data>
+  <data name="SettingsClientPreferencesCategoryHeader" xml:space="preserve">
+    <value>Asiakassovelluksen asetukset</value>
+  </data>
+  <data name="SettingsDiagnosticsCategoryHeader" xml:space="preserve">
+    <value>Diagnostiikka</value>
+  </data>
+  <data name="SettingsHardwareCategoriesHeader" xml:space="preserve">
+    <value>Laitteistoluokat</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>Asetuksia ei voitu tallentaa. Yritä uudelleen.</value>
+  </data>
+  <data name="SettingsApplied" xml:space="preserve">
+    <value>Asetukset otettiin käyttöön</value>
+  </data>
+  <data name="SettingsCloseHeader" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="SettingsFolderOpenFailed" xml:space="preserve">
+    <value>Asetuskansiota ei voitu avata.</value>
+  </data>
+  <data name="SettingsFolderOpenHeader" xml:space="preserve">
+    <value>Avaa datakansio</value>
+  </data>
+  <data name="SettingsFolderOpenToolTip" xml:space="preserve">
+    <value>Avaa HardwareMonitor-kansion, jossa ovat asetukset ja lokit.</value>
+  </data>
+  <data name="SettingsGeneralTabHeader" xml:space="preserve">
+    <value>Yleiset</value>
+  </data>
+  <data name="SettingsHeader" xml:space="preserve">
+    <value>Asetukset...</value>
+  </data>
+  <data name="SettingsRevertHeader" xml:space="preserve">
+    <value>Palauta</value>
+  </data>
+  <data name="SettingsReverted" xml:space="preserve">
+    <value>Asetukset palautettiin</value>
+  </data>
+  <data name="SettingsSaveHeader" xml:space="preserve">
+    <value>Tallenna</value>
+  </data>
+  <data name="SettingsSensorsCategoryHeader" xml:space="preserve">
+    <value>Anturit</value>
+  </data>
+  <data name="SettingsServerTabHeader" xml:space="preserve">
+    <value>Palvelin</value>
+  </data>
+  <data name="ToggleSettingsCategories" xml:space="preserve">
+    <value>Näytä tai piilota asetusluokat</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>MOSAIC-asetukset</value>
+  </data>
+  <data name="ShowHiddenSensorsHeader" xml:space="preserve">
+    <value>Näytä piilotetut anturit</value>
+  </data>
+  <data name="StatusDurationFormat" xml:space="preserve">
+    <value> – {0} ms</value>
+  </data>
+  <data name="StatusFormat" xml:space="preserve">
+    <value>{0} laitteistoa, {1} anturia – Päivitetty {2}{3}</value>
+  </data>
+  <data name="SystemThemeHeader" xml:space="preserve">
+    <value>Järjestelmä</value>
+  </data>
+  <data name="ThemeHeader" xml:space="preserve">
+    <value>Teema</value>
+  </data>
+  <data name="TypeDetailsColumnHeader" xml:space="preserve">
+    <value>Tyyppi / tiedot</value>
+  </data>
+  <data name="UpdateCheckFailedFormat" xml:space="preserve">
+    <value>Päivitysten tarkistus epäonnistui: {0}</value>
+  </data>
+  <data name="UpdateStarted" xml:space="preserve">
+    <value>Päivitys käynnistettiin. Sovellus suljetaan nyt.</value>
+  </data>
+  <data name="UpdaterCompleted" xml:space="preserve">
+    <value>Päivitys valmistui. Käynnistetään uudelleen...</value>
+  </data>
+  <data name="UpdaterDownloading" xml:space="preserve">
+    <value>Ladataan päivitystä...</value>
+  </data>
+  <data name="UpdaterFailedFormat" xml:space="preserve">
+    <value>Päivitys epäonnistui: {0}</value>
+  </data>
+  <data name="UpdaterManualStartWarningFormat" xml:space="preserve">
+    <value>Älä käynnistä päivitysohjelmaa manuaalisesti. Se päivittää komentoriviargumenteilla valitun sovellushakemiston. Nykyinen hakemisto: {0}</value>
+  </data>
+  <data name="UpdaterPreparing" xml:space="preserve">
+    <value>Valmistellaan päivitysohjelmaa...</value>
+  </data>
+  <data name="UpdaterStatus" xml:space="preserve">
+    <value>Valmistellaan päivitystä...</value>
+  </data>
+  <data name="UpdaterTitle" xml:space="preserve">
+    <value>MOSAIC-päivitysohjelma</value>
+  </data>
+  <data name="ValueControlColumnHeader" xml:space="preserve">
+    <value>Arvo / ohjaus</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalHeader" xml:space="preserve">
+    <value>SMART-päivitysväli (syklit)</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalInvalid" xml:space="preserve">
+    <value>SMART-päivitysvälin on oltava vähintään yksi sykli.</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
+    <value>Päivitä SMART-tiedot näin monen laitteistopäivityksen jälkeen. Arvo 1 päivittää tiedot jokaisella päivityksellä.</value>
+  </data>
+  <data name="HardwareStateGroupName" xml:space="preserve">
+    <value>Tila</value>
+  </data>
+  <data name="BusyMessage" xml:space="preserve">
+    <value>Toiminto on käynnissä. Odota...</value>
+  </data>
+  <data name="ConnectionNameHeader" xml:space="preserve">
+    <value>Järjestelmän nimi</value>
+  </data>
+  <data name="ConnectionNameRequired" xml:space="preserve">
+    <value>Järjestelmän nimi vaaditaan.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierHeader" xml:space="preserve">
+    <value>Passiivisten välilehtien päivitysvälin kerroin</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierInvalid" xml:space="preserve">
+    <value>Passiivisten välilehtien päivitysvälin kertoimen on oltava vähintään 1.</value>
+  </data>
+  <data name="PingCycleIntervalHeader" xml:space="preserve">
+    <value>Ping-väli (jaksot)</value>
+  </data>
+  <data name="PingCycleIntervalInvalid" xml:space="preserve">
+    <value>Ping-välin on oltava 1-1000 jaksoa.</value>
+  </data>
+  <data name="PingCycleIntervalToolTip" xml:space="preserve">
+    <value>Mittaa yhteyden viive tämän monen laitteistopäivitysjakson jälkeen. Arvo 1 lähettää pingin jokaisella päivityksellä.</value>
+  </data>
+  <data name="AccessRoleHeader" xml:space="preserve">
+    <value>Käyttöoikeusrooli</value>
+  </data>
+  <data name="ServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Palvelun päivitysväli (ms)</value>
+  </data>
+  <data name="ServiceUpdateIntervalInvalid" xml:space="preserve">
+    <value>Palvelun päivitysvälin on oltava 100-300000 millisekuntia.</value>
+  </data>
+  <data name="CloseConnectionConfirmationFormat" xml:space="preserve">
+    <value>Suljetaanko yhteys kohteeseen '{0}' ja poistetaanko sen välilehti?</value>
+  </data>
+  <data name="StatusPingFormat" xml:space="preserve">
+    <value> - Ping: {0} ms</value>
+  </data>
+  <data name="CredentialsHeader" xml:space="preserve">
+    <value>Kirjautumistiedot</value>
+  </data>
+  <data name="AddCredentialHeader" xml:space="preserve">
+    <value>Lisää kirjautumistieto</value>
+  </data>
+  <data name="RemoveCredentialHeader" xml:space="preserve">
+    <value>Poista</value>
+  </data>
+  <data name="CredentialNameHeader" xml:space="preserve">
+    <value>Nimi</value>
+  </data>
+  <data name="CredentialRoleHeader" xml:space="preserve">
+    <value>Rooli</value>
+  </data>
+  <data name="CredentialEnabledHeader" xml:space="preserve">
+    <value>Käytössä</value>
+  </data>
+  <data name="CredentialTokenHeader" xml:space="preserve">
+    <value>Uusi tunnus</value>
+  </data>
+  <data name="CredentialTokenNotice" xml:space="preserve">
+    <value>Uudet tunnukset näytetään vain tässä. Jätä tunnus tyhjäksi, jos haluat säilyttää olemassa olevan kirjautumistiedon muuttumattomana.</value>
+  </data>
+  <data name="LocalRoleHeader" xml:space="preserve">
+    <value>Paikallinen</value>
+  </data>
+  <data name="LocalConnectionProfileName" xml:space="preserve">
+    <value>Paikallinen</value>
+  </data>
+  <data name="AdministratorRoleHeader" xml:space="preserve">
+    <value>Järjestelmänvalvoja</value>
+  </data>
+  <data name="UserRoleHeader" xml:space="preserve">
+    <value>Käyttäjä</value>
+  </data>
+  <data name="CredentialConfigurationInvalid" xml:space="preserve">
+    <value>Kirjautumistietojen tunnukset ja nimet vaaditaan, ja tunnusten on oltava yksilöllisiä.</value>
+  </data>
+  <data name="CredentialTokenInvalid" xml:space="preserve">
+    <value>Uudet kirjautumistiedot vaativat vähintään 32 merkin pituisen tunnuksen.</value>
+  </data>
+  <data name="AddConnectionTitle" xml:space="preserve">
+    <value>Lisää yhteys</value>
+  </data>
+  <data name="EditConnectionTitle" xml:space="preserve">
+    <value>Muokkaa yhteyttä</value>
+  </data>
+  <data name="ConnectHeader" xml:space="preserve">
+    <value>Yhdistä</value>
+  </data>
+  <data name="CancelHeader" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="EditConnectionHeader" xml:space="preserve">
+    <value>Muokkaa yhteyttä</value>
+  </data>
+  <data name="RetryConnectionHeader" xml:space="preserve">
+    <value>Yritä yhteyttä uudelleen</value>
+  </data>
+  <data name="ConnectionSecurityHeader" xml:space="preserve">
+    <value>Suojaus</value>
+  </data>
+  <data name="ConnectionSecurityUnencrypted" xml:space="preserve">
+    <value>Salaamaton</value>
+  </data>
+  <data name="ConnectionSecurityTLS" xml:space="preserve">
+    <value>TLS ja varmenteen vahvistus</value>
+  </data>
+  <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
+    <value>TLS ilman luotetun varmenteen vahvistusta</value>
+  </data>
+  <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
+    <value>Palvelimen varmennetta ei vahvisteta. Käytä tätä asetusta vain luottamallasi palvelimella.</value>
+  </data>
+  <data name="ConnectionAdvancedHeader" xml:space="preserve">
+    <value>Lisäasetukset</value>
+  </data>
+  <data name="MaximumConnectionAttemptsHeader" xml:space="preserve">
+    <value>Peräkkäisten yhteysyritysten enimmäismäärä</value>
+  </data>
+  <data name="MaximumConnectionAttemptsInvalid" xml:space="preserve">
+    <value>Yhteysyritysten enimmäismäärän on oltava vähintään 1.</value>
+  </data>
+  <data name="TestConnectionHeader" xml:space="preserve">
+    <value>Testaa yhteys</value>
+  </data>
+  <data name="ConnectionTestInProgress" xml:space="preserve">
+    <value>Testataan yhteyttä...</value>
+  </data>
+  <data name="ConnectionTestSucceeded" xml:space="preserve">
+    <value>Yhteys onnistui.</value>
+  </data>
+  <data name="ConnectionTestFailedFormat" xml:space="preserve">
+    <value>Yhteys epäonnistui: {0}</value>
+  </data>
+  <data name="ConnectionAttemptStatusFormat" xml:space="preserve">
+    <value>Yhdistetään, yritys {0}/{1}...</value>
+  </data>
+  <data name="ConnectionAttemptFailedFormat" xml:space="preserve">
+    <value>Yhteysyritys {0}/{1} epäonnistui: {2}</value>
+  </data>
+  <data name="ConnectionAttemptsExhaustedFormat" xml:space="preserve">
+    <value>Yhteys epäonnistui {0} yrityksen jälkeen: {1}</value>
+  </data>
+  <data name="ConnectionUpdateIntervalHeader" xml:space="preserve">
+    <value>Asiakkaan päivitysväli (ms)</value>
+  </data>
+  <data name="ConnectionUpdateIntervalInvalid" xml:space="preserve">
+    <value>Asiakkaan päivitysvälin on oltava 100-3600000 millisekuntia.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Uudelleenhavaitsemisen väli (ms, 0 = automaattinen)</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Uudelleenhavaitsemisen välin on oltava automaattisessa tilassa 0 tai vähintään asiakkaan päivitysvälin pituinen.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Arvo 0 ottaa käyttöön automaattiset uudelleentunnistusvälit.</value>
+  </data>
+  <data name="AllowRemoteConnectionsHeader" xml:space="preserve">
+    <value>Salli etäyhteydet</value>
+  </data>
+  <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
+    <value>Pidä palvelu käynnissä omistavan sovelluksen sulkeuduttua</value>
+  </data>
+  <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
+    <value>Koskee paikallisen sovelluksen käynnistämiä palveluja. Palvelu on käynnistettävä uudelleen tämän asetuksen muuttamisen jälkeen.</value>
+  </data>
+  <data name="ServiceStartupPriorityHeader" xml:space="preserve">
+    <value>Palvelun automaattisen käynnistyksen prioriteetti</value>
+  </data>
+  <data name="ServiceStartupPriorityToolTip" xml:space="preserve">
+    <value>Määrittää palvelun suoritinprioriteetin, kun palvelu käynnistyy käyttöjärjestelmän mukana.</value>
+  </data>
+  <data name="ServiceStartupPriorityLow" xml:space="preserve">
+    <value>Matala</value>
+  </data>
+  <data name="ServiceStartupPriorityNormal" xml:space="preserve">
+    <value>Normaali</value>
+  </data>
+  <data name="ServiceStartupPriorityHigh" xml:space="preserve">
+    <value>Korkea</value>
+  </data>
+  <data name="StartWithOperatingSystemHeader" xml:space="preserve">
+    <value>Käynnistä palvelu käyttöjärjestelmän mukana</value>
+  </data>
+  <data name="StartWithOperatingSystemToolTip" xml:space="preserve">
+    <value>Rekisteröi järjestelmänlaajuisen automaattisen käynnistyksen. Palvelu käynnistyy ennen käyttäjän kirjautumista ja toimii tästä sovelluksesta riippumatta.</value>
+  </data>
+  <data name="ServerCertificatePathHeader" xml:space="preserve">
+    <value>Palvelinvarmenteen polku</value>
+  </data>
+  <data name="ServerCertificatePasswordHeader" xml:space="preserve">
+    <value>Palvelinvarmenteen salasana</value>
+  </data>
+  <data name="ServerCertificatePathRequired" xml:space="preserve">
+    <value>Palvelinvarmenteen polku vaaditaan, kun TLS on käytössä.</value>
+  </data>
+  <data name="ServerHostRequired" xml:space="preserve">
+    <value>Palvelimen kuunteluosoite vaaditaan.</value>
+  </data>
+  <data name="ServiceRestartRequiredNotice" xml:space="preserve">
+    <value>Kielen, kuunteluosoitteen, TLS:n ja omistajan sulkeutumisen muutokset tulevat voimaan palvelun uudelleenkäynnistyksen jälkeen.</value>
+  </data>
+  <data name="UpdateModeHeader" xml:space="preserve">
+    <value>Päivitysten siirtotila</value>
+  </data>
+  <data name="UpdateModeDeltaHeader" xml:space="preserve">
+    <value>Deltapäivitykset (suositeltu)</value>
+  </data>
+  <data name="UpdateModeFullSnapshotHeader" xml:space="preserve">
+    <value>Täydelliset tilannevedokset</value>
+  </data>
+  <data name="UpdateModeDeltaToolTip" xml:space="preserve">
+    <value>Siirtää mahdollisuuksien mukaan vain edellisen päivityksen jälkeiset muutokset, mikä vähentää verkkoliikennettä. Täydellinen tilannevedos lähetetään automaattisesti tarvittaessa.</value>
+  </data>
+  <data name="UpdateModeFullSnapshotToolTip" xml:space="preserve">
+    <value>Siirtää laitteiston ja antureiden koko tilan jokaisella päivityksellä. Tämä käyttää enemmän verkon kaistanleveyttä, mutta ei riipu aiemmista päivityksistä.</value>
+  </data>
+  <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
+    <value>Update hardware even when no clients are subscribed</value>
+  </data>
+  <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
+    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+  </data>
+  <data name="RemoteUpdateWindowTitle" xml:space="preserve">
+    <value>Remote service updates</value>
+  </data>
+  <data name="RemoteUpdateDescription" xml:space="preserve">
+    <value>Select the connected administrator services that should update themselves.</value>
+  </data>
+  <data name="SelectAllHeader" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="UpdateSelectedServicesHeader" xml:space="preserve">
+    <value>Update selected services</value>
+  </data>
+  <data name="CloseHeader" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
+    <value>Palvelun käyttöoikeudet</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change the service update interval</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change monitored hardware</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change service configuration</value>
+  </data>
+  <data name="AllowCredentialChangesHeader" xml:space="preserve">
+    <value>Allow administrators to change credentials</value>
+  </data>
+  <data name="AllowServiceRestartHeader" xml:space="preserve">
+    <value>Allow consumers to restart the service</value>
+  </data>
+  <data name="AllowServiceShutdownHeader" xml:space="preserve">
+    <value>Allow consumers to stop the service</value>
+  </data>
+  <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
+    <value>Allow administrators to update the application package</value>
+  </data>
+  <data name="ForceStorageWakeupHeader" xml:space="preserve">
+    <value>Wake storage devices for sensor updates</value>
+  </data>
+  <data name="ContinueHeader" xml:space="preserve">
+    <value>Jatka</value>
+  </data>
+  <data name="InitialConnectionMessage" xml:space="preserve">
+    <value>Valitse, miten MOSAIC muodostaa yhteyden ensimmäisellä käynnistyskerralla.</value>
+  </data>
+  <data name="InitialLocalConnectionDescription" xml:space="preserve">
+    <value>Valvo tätä tietokonetta ja käynnistä sen paikallinen palvelu tarvittaessa.</value>
+  </data>
+  <data name="InitialRemoteConnectionHeader" xml:space="preserve">
+    <value>Etäyhteys</value>
+  </data>
+  <data name="InitialRemoteConnectionDescription" xml:space="preserve">
+    <value>Yhdistä toisessa tietokoneessa olevaan MOSAIC-palveluun.</value>
+  </data>
+  <data name="NoConnectionsTitle" xml:space="preserve">
+    <value>Ei yhteyksiä</value>
+  </data>
+  <data name="NoConnectionsMessage" xml:space="preserve">
+    <value>Aloita valvonta lisäämällä paikallinen tai etäjärjestelmä.</value>
+  </data>
+  <data name="ImportedHardwareDataStatusFormat" xml:space="preserve">
+    <value>Tuodut laitteistotiedot (vain luku) – Tallennettu {0:G}</value>
+  </data>
+  <data name="TemperatureUnitHeader" xml:space="preserve">
+    <value>Lämpötilayksikkö</value>
+  </data>
+  <data name="TemperatureUnitCelsiusHeader" xml:space="preserve">
+    <value>Celsius (°C)</value>
+  </data>
+  <data name="TemperatureUnitFahrenheitHeader" xml:space="preserve">
+    <value>Fahrenheit (°F)</value>
+  </data>
+  <data name="TemperatureUnitKelvinHeader" xml:space="preserve">
+    <value>Kelvin (K)</value>
+  </data>
+  <data name="RemoteRepairAvailable" xml:space="preserve">
+    <value>Sovellus voidaan korjata nykyisellä paketilla.</value>
+  </data>
+  <data name="RemoteUpdateAvailableStatus" xml:space="preserve">
+    <value>Päivitys on saatavilla.</value>
+  </data>
+  <data name="RemoteUpdateCanceled" xml:space="preserve">
+    <value>Paikallinen käyttäjä peruutti päivityksen.</value>
+  </data>
+  <data name="RemoteUpdateCountdownFormat" xml:space="preserve">
+    <value>Järjestelmänvalvoja pyysi päivitystä. Se käynnistyy {0} sekunnin kuluttua.</value>
+  </data>
+  <data name="RemoteUpdateFailed" xml:space="preserve">
+    <value>Etäpäivitys epäonnistui.</value>
+  </data>
+  <data name="RemoteUpdateWaitingForService" xml:space="preserve">
+    <value>Odotetaan, että päivitetty palvelu on tavoitettavissa...</value>
+  </data>
+  <data name="RemoteUpdateWaitingForUser" xml:space="preserve">
+    <value>Odotetaan vahvistusta etäjärjestelmässä...</value>
+  </data>
+  <data name="UpdaterApplying" xml:space="preserve">
+    <value>Päivitystä otetaan käyttöön...</value>
+  </data>
+  <data name="UpdaterExtracting" xml:space="preserve">
+    <value>Päivityspakettia puretaan...</value>
+  </data>
+  <data name="UpdaterVerifying" xml:space="preserve">
+    <value>Päivityspakettia tarkistetaan...</value>
+  </data>
+  <data name="HardwareSelectionFirmwareHeader" xml:space="preserve">
+    <value>Laiteohjelmisto</value>
+  </data>
+  <data name="HardwareSelectionOtherHeader" xml:space="preserve">
+    <value>Muu</value>
+  </data>
+  <data name="HardwareCategoryPollingIntervalHeader" xml:space="preserve">
+    <value>Päivitysväli (ms)</value>
+  </data>
+  <data name="HardwareCategoryRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Uudelleenhavaitsemisen väli (ms)</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalsDescription" xml:space="preserve">
+    <value>Ota valvottavat laitteistoluokat käyttöön ja määritä niille halutessasi oma päivitysväli. Oletusasetusta käyttävät luokat noudattavat palvelun päivitysväliä.</value>
+  </data>
+  <data name="UseApplicationLanguage" xml:space="preserve">
+    <value>Käytä sovelluksen kieltä</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalHeader" xml:space="preserve">
+    <value>Käytä oletusta</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalInvalid" xml:space="preserve">
+    <value>Jokaisen mukautetun laitteiston päivitysvälin on oltava 100–300000 millisekuntia.</value>
+  </data>
+  <data name="ServiceControlHeader" xml:space="preserve">
+    <value>Palvelun hallinta</value>
+  </data>
+  <data name="RestartServiceHeader" xml:space="preserve">
+    <value>Käynnistä palvelu uudelleen</value>
+  </data>
+  <data name="ShutdownServiceHeader" xml:space="preserve">
+    <value>Pysäytä palvelu</value>
+  </data>
+  <data name="RestartServiceConfirmationFormat" xml:space="preserve">
+    <value>Haluatko varmasti käynnistää kohteen "{0}" valvontapalvelun uudelleen?</value>
+  </data>
+  <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
+    <value>Haluatko varmasti pysäyttää kohteen "{0}" valvontapalvelun? Automaattinen uudelleenyhdistäminen pysyy keskeytettynä, kunnes sitä yritetään uudelleen manuaalisesti.</value>
+  </data>
+  <data name="ServiceControlFailedFormat" xml:space="preserve">
+    <value>Palvelutoiminto epäonnistui: {0}</value>
+  </data>
+  <data name="ServiceRestartRequestedStatus" xml:space="preserve">
+    <value>Valvontapalvelun uudelleenkäynnistystä pyydettiin.</value>
+  </data>
+  <data name="ServiceShutdownStatus" xml:space="preserve">
+    <value>Valvontapalvelu pysäytettiin. Automaattinen uudelleenyhdistäminen on keskeytetty.</value>
+  </data>
+  <data name="DonationReminderTitle" xml:space="preserve">
+    <value>Tue MOSAICin kehitystä</value>
+  </data>
+  <data name="DonationReminderGreeting" xml:space="preserve">
+    <value>MOSAICia kehitetään itsenäisesti</value>
+  </data>
+  <data name="DonationReminderSubtitle" xml:space="preserve">
+    <value>Lyhyt viesti tekijältä Blacktempel (Florian)</value>
+  </data>
+  <data name="DonationReminderMessage" xml:space="preserve">
+    <value>Luotettava laitteiston valvonta edellyttää lukemattomien laitekohtaisten erityispiirteiden, protokollien yksityiskohtien ja pitkien testijaksojen huomioimista. MOSAICin pitäminen tarkkana uuden laitteiston ja käyttöjärjestelmäpäivitysten yhteydessä on jatkuvaa työtä.</value>
+  </data>
+  <data name="DonationReminderOptionalMessage" xml:space="preserve">
+    <value>Jos MOSAIC säästää aikaasi tai auttaa ymmärtämään järjestelmääsi, voit tukea tätä työtä GitHub Sponsorsin tai PayPalin kautta. Tuki on arvostettua ja aina vapaaehtoista.</value>
+  </data>
+  <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
+    <value>GitHub Sponsors</value>
+  </data>
+  <data name="DonationPayPalHeader" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="DonationRemindLaterHeader" xml:space="preserve">
+    <value>Muistuta myöhemmin</value>
+  </data>
+  <data name="DonationLinkOpenFailed" xml:space="preserve">
+    <value>Tukisivua ei voitu avata selaimessa.</value>
+  </data>
+  <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
+    <value>Jätä USB-tallennuslaitteet pois</value>
+  </data>
+  <data name="ExcludeUsbDevicesToolTip" xml:space="preserve">
+    <value>Ohittaa USB-tallennuslaitteiden tunnistuksen, päivityksen ja herättämisen. Windowsissa ohitetaan myös asemakirjainten ja vapaan tilan kartoitus sekä Storage Spaces -taltiokyselyt ja vaihtoehtoiset levyhaut epäsuoran USB-käytön välttämiseksi.</value>
+  </data>
+  <data name="IncludeStorageSpacesHeader" xml:space="preserve">
+    <value>Valvo Microsoft Storage Spaces -tallennustiloja</value>
+  </data>
+  <data name="IncludeStorageSpacesToolTip" xml:space="preserve">
+    <value>Näyttää Storage Spaces -varannot ja virtuaalilevyt Windowsissa. Ei testattu kaikilla Spaceport-ohjaimen versioilla.</value>
+  </data>
+  <data name="AddConnectionToolTip" xml:space="preserve">
+    <value>Avaa uuden paikallis- tai etäyhteys-välilehden.</value>
+  </data>
+  <data name="AllowApplicationUpdatesToolTip" xml:space="preserve">
+    <value>Sallii valtuutettujen asiakkaiden käynnistää sovelluspäivityksiä.</value>
+  </data>
+  <data name="AllowCredentialChangesToolTip" xml:space="preserve">
+    <value>Sallii valtuutettujen asiakkaiden lisätä, muuttaa tai poistaa palvelun tunnistetietoja.</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesToolTip" xml:space="preserve">
+    <value>Sallii valtuutettujen asiakkaiden muuttaa valvottavaa laitteistoa.</value>
+  </data>
+  <data name="AllowRemoteConnectionsToolTip" xml:space="preserve">
+    <value>Hyväksyy yhteydet muista tietokoneista tämän laitteen sijaan.</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesToolTip" xml:space="preserve">
+    <value>Sallii valtuutettujen asiakkaiden muuttaa palvelun asetuksia.</value>
+  </data>
+  <data name="AllowServiceRestartToolTip" xml:space="preserve">
+    <value>Sallii valtuutettujen asiakkaiden käynnistää tämän palvelun uudelleen.</value>
+  </data>
+  <data name="AllowServiceShutdownToolTip" xml:space="preserve">
+    <value>Sallii valtuutettujen asiakkaiden keskeyttää tämän palvelun.</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesToolTip" xml:space="preserve">
+    <value>Sallii valtuutettujen asiakkaiden muuttaa palvelun päivitysväliä.</value>
+  </data>
+  <data name="CloseConnectionToolTip" xml:space="preserve">
+    <value>Sulkee tämän yhteyden ja poistaa sen välilehden.</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
+    <value>Salainen tunnus, jota käytetään todentamiseen tässä palvelussa.</value>
+  </data>
+  <data name="ConnectionHostToolTip" xml:space="preserve">
+    <value>Palvelua suorittavan tietokoneen osoite tai isäntänimi.</value>
+  </data>
+  <data name="ConnectionNameToolTip" xml:space="preserve">
+    <value>Tälle yhteydelle näytetään nimi.</value>
+  </data>
+  <data name="ConnectionPortToolTip" xml:space="preserve">
+    <value>Verkkoportti, jota käytetään yhteyden muodostamiseen palveluun.</value>
+  </data>
+  <data name="ConnectionSecurityModeToolTip" xml:space="preserve">
+    <value>Ohjaa TLS-salausta ja palvelimen varmenteen vahvistusta.</value>
+  </data>
+  <data name="ConnectionUpdateIntervalToolTip" xml:space="preserve">
+    <value>Tämän yhteyden pyytämien päivitysten välinen aika millisekunteina.</value>
+  </data>
+  <data name="CredentialEnabledToolTip" xml:space="preserve">
+    <value>Antaa asiakkaiden todentaa näillä tunnistetiedoilla.</value>
+  </data>
+  <data name="CredentialIDToolTip" xml:space="preserve">
+    <value>Tämän valtuustiedon yksilöllinen tunniste.</value>
+  </data>
+  <data name="CredentialNameToolTip" xml:space="preserve">
+    <value>Kuvaava nimi tälle tunnistetiedolle.</value>
+  </data>
+  <data name="CredentialRoleToolTip" xml:space="preserve">
+    <value>Tätä valtuustietoa käyttäville asiakkaille myönnetyt käyttöoikeudet.</value>
+  </data>
+  <data name="CredentialTokenToolTip" xml:space="preserve">
+    <value>Salainen tunnus, jota asiakkaat käyttävät todentamiseen.</value>
+  </data>
+  <data name="EditConnectionToolTip" xml:space="preserve">
+    <value>Avaa tämän yhteyden profiilin ja asetukset.</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Jättää piilotetut verkkosovittimet ja suodatinrajapinnat valvonnan ulkopuolelle.</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Piilottaa tällä hetkellä passiiviset verkkosovittimet.</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Piilottaa virtuaaliset verkkosovittimet valvonnalta.</value>
+  </data>
+  <data name="FontFamilyToolTip" xml:space="preserve">
+    <value>Muuttaa koko sovelluksessa käytetyn fontin.</value>
+  </data>
+  <data name="FontSizeToolTip" xml:space="preserve">
+    <value>Muuttaa tekstin kokoa koko sovelluksessa.</value>
+  </data>
+  <data name="ForceStorageWakeupToolTip" xml:space="preserve">
+    <value>Herättää lepotilassa olevat asemat lukemaan anturitietoja ja voi keskeyttää virransäästön.</value>
+  </data>
+  <data name="HardwareCategoryEnabledToolTip" xml:space="preserve">
+    <value>Sisältää tämän laitteistoluokan valvontaan.</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalToolTip" xml:space="preserve">
+    <value>Tämän laitteistoluokan päivitysten välinen aika millisekunteina.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierToolTip" xml:space="preserve">
+    <value>Kertoo ei-aktiivisten välilehtien yhteyksien päivitysvälin tällä arvolla.</value>
+  </data>
+  <data name="ManualFanDutyToolTip" xml:space="preserve">
+    <value>Asettaa manuaalisen tuulettimen nopeuden prosentteina ennen sen käyttöä.</value>
+  </data>
+  <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
+    <value>Lopettaa yhteyden muodostamisen useiden epäonnistuneiden yhteysyritysten jälkeen.</value>
+  </data>
+  <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
+    <value>Salasana palvelun TLS-varmennetiedostolle.</value>
+  </data>
+  <data name="ServerCertificatePathToolTip" xml:space="preserve">
+    <value>Polku varmenteeseen, jota palvelu käyttää TLS:lle.</value>
+  </data>
+  <data name="ServerUseTLSToolTip" xml:space="preserve">
+    <value>Salaa etäyhteydet tähän palveluun TLS:llä.</value>
+  </data>
+  <data name="ServiceHostToolTip" xml:space="preserve">
+    <value>Verkko-osoite, jota palvelu kuuntelee.</value>
+  </data>
+  <data name="ServiceLanguageToolTip" xml:space="preserve">
+    <value>Palvelun käyttämä kieli viesteissä ja raporteissa.</value>
+  </data>
+  <data name="ServicePortToolTip" xml:space="preserve">
+    <value>Verkkoportti, jota palvelu kuuntelee.</value>
+  </data>
+  <data name="ServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Palvelun suorittamien laitteistopäivitysten välinen aika millisekunteina.</value>
+  </data>
+  <data name="ShowHiddenSensorsToolTip" xml:space="preserve">
+    <value>Näyttää anturit, jotka normaalisti olisivat piilossa.</value>
+  </data>
+  <data name="TemperatureUnitToolTip" xml:space="preserve">
+    <value>Yksikkö, jota käytetään lämpötila-arvojen näyttämiseen.</value>
+  </data>
+  <data name="ThemeToolTip" xml:space="preserve">
+    <value>Asettaa sovelluksen vaalean tai tumman ulkoasun.</value>
+  </data>
+  <data name="UpdateModeToolTip" xml:space="preserve">
+    <value>Valitsee tämän yhteyden deltapäivitykset tai täydelliset tilannevedokset.</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalToolTip" xml:space="preserve">
+    <value>Käyttää palvelun vakiopäivitysväliä tälle laitekategorialle.</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesHeader" xml:space="preserve">
+    <value>Lue näytön DDC/CI-arvot</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesToolTip" xml:space="preserve">
+    <value>Lukee ulkoisten näyttöjen kirkkauden ja virtatilan DDC/CI:n kautta. Oletusarvoisesti pois käytöstä, koska kysely voi herättää lepotilassa olevan näytön.</value>
+  </data>
+  <data name="HardwareSelectionUPSHeader" xml:space="preserve">
+    <value>UPS-laitteet</value>
+  </data>
+  <data name="HardwareSelectionChipsetHeader" xml:space="preserve">
+    <value>Piirisarja</value>
+  </data>
+  <data name="HardwareDisplayOrderHeader" xml:space="preserve">
+    <value>Laitteiston järjestys</value>
+  </data>
+  <data name="HardwareDisplayOrderDescription" xml:space="preserve">
+    <value>Vedä luokkia tai käytä nuolia muuttaaksesi niiden järjestystä tässä sovelluksessa. Palvelun asetukset eivät muutu.</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpToolTip" xml:space="preserve">
+    <value>Siirrä valittua luokkaa ylös</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownToolTip" xml:space="preserve">
+    <value>Siirrä valittua luokkaa alas</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersHeader" xml:space="preserve">
+    <value>Etsi muistimoduuleja tuntemattomista SMBus-ohjaimista</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersWarning" xml:space="preserve">
+    <value>Kokeellinen: muistin tunnistus voi käyttää vahvistamattomia SMBus-ohjaimia. SPD-luku ja myöhempi valvonta voivat muuttaa laiterekistereitä tai horjuttaa järjestelmän vakautta. Ota tämä käyttöön vain, jos hyväksyt riskin.</value>
+  </data>
+  <data name="UnknownSMBusDialogTitle" xml:space="preserve">
+    <value>Tuntematon SMBus-ohjain havaittu</value>
+  </data>
+  <data name="UnknownSMBusDialogMessage" xml:space="preserve">
+    <value>MOSAIC löysi PCI-SMBus-ohjaimia, joita ei ole vahvistetussa luettelossa:&#10;{0}&#10;&#10;Avataanko esitäytetty GitHub-ongelma? Kokeellinen muistintunnistus pysyy pois käytöstä, kunnes otat sen käyttöön muistiasetuksissa.</value>
+  </data>
+  <data name="UnknownSMBusDialogOpenIssue" xml:space="preserve">
+    <value>Avaa GitHub-ongelma</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyLink" xml:space="preserve">
+    <value>Kopioi ongelman linkki</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyFailed" xml:space="preserve">
+    <value>Ongelman linkkiä ei voitu kopioida leikepöydälle.</value>
+  </data>
+  <data name="UnknownSMBusDialogLater" xml:space="preserve">
+    <value>Ei nyt</value>
+  </data>
+  <data name="UnknownSMBusDialogLaunchFailed" xml:space="preserve">
+    <value>Selainta ei voitu avata. Avaa BlackSharp.Driverin ongelmasivu itse.</value>
+  </data>
+  <data name="LoggingLevelHeader" xml:space="preserve">
+    <value>Lokitaso</value>
+  </data>
+  <data name="LoggingLevelToolTip" xml:space="preserve">
+    <value>Määrittää erillisiin palvelu-, ohjain- ja laitteistolokeihin tallennettavan vähimmäisvakavuuden. Jäljitys sisältää eniten tietoja; Pois poistaa nämä lokit käytöstä.</value>
+  </data>
+  <data name="EnableIoctlLoggingHeader" xml:space="preserve">
+    <value>Kirjaa ohjaimen epäonnistuneet IOCTL-pyynnöt</value>
+  </data>
+  <data name="EnableIoctlLoggingToolTip" xml:space="preserve">
+    <value>Kirjaa jokaisen epäonnistuneen ohjaimen IOCTL-pyynnön erilliseen tiedostoon. Merkintöjä voi tulla paljon, eikä yleinen lokitaso vaikuta tähän; ota käyttöön vain vianmääritystä varten.</value>
+  </data>
+  <data name="LogLevelDisabled" xml:space="preserve">
+    <value>Pois</value>
+  </data>
+  <data name="LogLevelTrace" xml:space="preserve">
+    <value>Jäljitys</value>
+  </data>
+  <data name="LogLevelDebug" xml:space="preserve">
+    <value>Virheenjäljitys</value>
+  </data>
+  <data name="LogLevelInfo" xml:space="preserve">
+    <value>Tiedot</value>
+  </data>
+  <data name="LogLevelWarn" xml:space="preserve">
+    <value>Varoitus</value>
+  </data>
+  <data name="LogLevelError" xml:space="preserve">
+    <value>Virhe</value>
+  </data>
+  <data name="LogLevelFatal" xml:space="preserve">
+    <value>Kriittinen</value>
+  </data>
+  <data name="SensorHistoryHeader" xml:space="preserve">
+    <value>Anturihistoria</value>
+  </data>
+  <data name="SensorHistoryDurationHeader" xml:space="preserve">
+    <value>Anturihistoria (minuuttia)</value>
+  </data>
+  <data name="SensorHistoryDurationToolTip" xml:space="preserve">
+    <value>Säilytä reaaliaikaiset anturiarvot muistissa näin monta minuuttia. Ne poistetaan, kun yhteys suljetaan.</value>
+  </data>
+  <data name="SensorHistoryDurationInvalid" xml:space="preserve">
+    <value>Anturihistorian kesto on sallitun alueen ulkopuolella.</value>
+  </data>
+  <data name="ShowSensorHistoryToolTip" xml:space="preserve">
+    <value>Näytä anturihistoria</value>
+  </data>
+  <data name="SensorHistoryAutomaticOverviewButton" xml:space="preserve">
+    <value>Jatka automaattista yleisnäkymää</value>
+  </data>
+  <data name="StaleSensorValue" xml:space="preserve">
+    <value>Vanhentunut</value>
+  </data>
+  <data name="StaleSensorToolTipFormat" xml:space="preserve">
+    <value>Viimeisin kelvollinen lukema. Uutta arvoa ei ole saatu vähintään {0} päivityksen aikana.</value>
+  </data>
+  <data name="StartServiceHeader" xml:space="preserve">
+    <value>Käynnistä palvelu</value>
+  </data>
+  <data name="TrayServiceOnlineHeader" xml:space="preserve">
+    <value>Palvelu on käynnissä</value>
+  </data>
+  <data name="TrayServiceOfflineHeader" xml:space="preserve">
+    <value>Palvelu ei ole käytettävissä</value>
+  </data>
+  <data name="TraySettingsHeader" xml:space="preserve">
+    <value>Palvelun ilmaisinaluekuvake</value>
+  </data>
+  <data name="TraySettingsDescription" xml:space="preserve">
+    <value>Ilmaisinalueen kuvake käyttää MOSAICissa valittua kieltä.</value>
+  </data>
+  <data name="EnableTrayIconHeader" xml:space="preserve">
+    <value>Käytä ilmaisinaluekuvaketta</value>
+  </data>
+  <data name="EnableTrayIconToolTip" xml:space="preserve">
+    <value>Näytä palvelun kuvake tässä käyttäjäistunnossa. Poistaminen käytöstä poistaa myös kirjautumiskäynnistyksen.</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownHeader" xml:space="preserve">
+    <value>Sulje kuvake palvelun pysähtyessä</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownToolTip" xml:space="preserve">
+    <value>Sulje kuvake, kun siihen liittyvä palvelu pysähtyy normaalisti. Odottamaton yhteyskatko ei sulje kuvaketta.</value>
+  </data>
+  <data name="StartTrayAtLoginHeader" xml:space="preserve">
+    <value>Käynnistä kuvake kirjautuessa</value>
+  </data>
+  <data name="StartTrayAtLoginToolTip" xml:space="preserve">
+    <value>Käynnistä kuvake kirjautuessa, vaikka MOSAIC ja palvelu eivät olisi käynnissä.</value>
+  </data>
+  <data name="TrayStartupFailedFormat" xml:space="preserve">
+    <value>Kuvaketta ei voitu käynnistää tai rekisteröidä: {0}</value>
+  </data>
+  <data name="FullResetHeader" xml:space="preserve">
+    <value>Täysi nollaus</value>
+  </data>
+  <data name="FullResetConfirmation" xml:space="preserve">
+    <value>Kaikki paikallisesti tallennetut asetukset, yhteysprofiilit, palvelun asetukset ja lokit poistetaan pysyvästi. MOSAIC käynnistyy heti uudelleen. Haluatko jatkaa?</value>
+  </data>
+  <data name="FullResetFailed" xml:space="preserve">
+    <value>Täyttä nollausta ei voitu suorittaa loppuun.</value>
+  </data>
+  <data name="ApplicationDataHeader" xml:space="preserve">
+    <value>Sovelluksen tiedot</value>
+  </data>
+  <data name="ApplicationDataUnavailableMessage" xml:space="preserve">
+    <value>Sovellustiedot eivät ole käytettävissä</value>
+  </data>
+  <data name="SpecialEffectsCategoryHeader" xml:space="preserve">
+    <value>Erikoistehosteet</value>
+  </data>
+  <data name="SpecialEffectsDescription" xml:space="preserve">
+    <value>Valinnaiset koristeet näkyvät valittuina tapahtumina vaaleasta tai tummasta teemasta riippumatta.</value>
+  </data>
+  <data name="SpecialEffectsEnabledHeader" xml:space="preserve">
+    <value>Ota erikoistehosteet käyttöön</value>
+  </data>
+  <data name="SpecialEffectsEnabledToolTip" xml:space="preserve">
+    <value>Näytä kausikoristeet sovelluksessa.</value>
+  </data>
+  <data name="SpecialEffectsEventsHeader" xml:space="preserve">
+    <value>Tapahtumat</value>
+  </data>
+  <data name="SpecialEffectsEventToolTip" xml:space="preserve">
+    <value>Näytä tämä koriste automaattisesti sen ajankohtana.</value>
+  </data>
+  <data name="SpecialEffectsOverrideHeader" xml:space="preserve">
+    <value>Pysyvä koriste</value>
+  </data>
+  <data name="SpecialEffectsOverrideToolTip" xml:space="preserve">
+    <value>Pidä yksi koriste käytössä ympäri vuoden. Pääkytkin voi silti poistaa sen käytöstä.</value>
+  </data>
+  <data name="SpecialEffectsAutomatic" xml:space="preserve">
+    <value>Automaattinen (päivämäärän mukaan)</value>
+  </data>
+  <data name="SpecialEffectValentinesDay" xml:space="preserve">
+    <value>Ystävänpäivä</value>
+  </data>
+  <data name="SpecialEffectEaster" xml:space="preserve">
+    <value>Pääsiäinen</value>
+  </data>
+  <data name="SpecialEffectHalloween" xml:space="preserve">
+    <value>Halloween</value>
+  </data>
+  <data name="SpecialEffectChristmas" xml:space="preserve">
+    <value>Joulu</value>
+  </data>
+  <data name="SpecialEffectNewYearsEve" xml:space="preserve">
+    <value>Uudenvuodenaatto</value>
+  </data>
+  <data name="SpecialEffectNewYear" xml:space="preserve">
+    <value>Uusivuosi</value>
+  </data>
+  <data name="SpecialEffectsMotionHeader" xml:space="preserve">
+    <value>Animoi koristeet</value>
+  </data>
+  <data name="SpecialEffectsMotionToolTip" xml:space="preserve">
+    <value>Poista liike käytöstä mutta säilytä kausivärit ja -symbolit.</value>
+  </data>
+  <data name="RecordSensorHistoryHeader" xml:space="preserve">
+    <value>Tallenna anturihistoria</value>
+  </data>
+  <data name="RecordSensorHistoryToolTip" xml:space="preserve">
+    <value>Palvelu tallentaa anturilukemat myöhempää tarkastelua varten. Tallennus vie levytilaa.</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Noudata normaalia päivitysväliä</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Käyttää tallennuksessa palvelun määritettyä päivitysväliä.</value>
+  </data>
+  <data name="RecordingIntervalHeader" xml:space="preserve">
+    <value>Mukautettu tallennusväli (sekuntia)</value>
+  </data>
+  <data name="RecordingIntervalToolTip" xml:space="preserve">
+    <value>Kuinka usein palvelu tallentaa lukemat. Lyhyempi väli käyttää enemmän levytilaa.</value>
+  </data>
+  <data name="RecordingRetentionHeader" xml:space="preserve">
+    <value>Säilytä tallenteet (päivää)</value>
+  </data>
+  <data name="RecordingRetentionToolTip" xml:space="preserve">
+    <value>Poistaa tallennetut lukemat määritetyn päivien määrän jälkeen.</value>
+  </data>
+  <data name="SensorHistoryRecordingSettingsInvalid" xml:space="preserve">
+    <value>Valitse tallennusväliksi 0,1–3600 sekuntia ja säilytysajaksi 1–365 päivää.</value>
+  </data>
+  <data name="RecordedHistoryHeader" xml:space="preserve">
+    <value>Tallennettu historia</value>
+  </data>
+  <data name="RecordedHistoryToolTip" xml:space="preserve">
+    <value>Näyttää tallennetut anturiarvot valitulta ajanjaksolta.</value>
+  </data>
+  <data name="RecordedHistoryRangeToolTip" xml:space="preserve">
+    <value>Valitse, kuinka kaukaa tallennetut lukemat näytetään.</value>
+  </data>
+  <data name="HistoryRangeOneHour" xml:space="preserve">
+    <value>1 tunti</value>
+  </data>
+  <data name="HistoryRangeOneDay" xml:space="preserve">
+    <value>24 tuntia</value>
+  </data>
+  <data name="HistoryRangeOneWeek" xml:space="preserve">
+    <value>7 päivää</value>
+  </data>
+  <data name="HistoryRangeOneMonth" xml:space="preserve">
+    <value>30 päivää</value>
+  </data>
+  <data name="RecordedHistoryEmpty" xml:space="preserve">
+    <value>Tälle ajanjaksolle ei ole tallennettuja lukemia.</value>
+  </data>
+  <data name="RecordedHistoryLoadFailed" xml:space="preserve">
+    <value>Tallennettuja lukemia ei voitu ladata.</value>
+  </data>
+  <data name="SensorWarningsHeader" xml:space="preserve">
+    <value>Anturivaroitukset</value>
+  </data>
+  <data name="SensorWarningAboveHeader" xml:space="preserve">
+    <value>Yli</value>
+  </data>
+  <data name="SensorWarningBelowHeader" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="SensorWarningOpenToolTip" xml:space="preserve">
+    <value>Näytä ja muokkaa tämän anturin varoitussääntöjä.</value>
+  </data>
+  <data name="SensorWarningAddToolTip" xml:space="preserve">
+    <value>Luo varoitussääntö valitulle anturille.</value>
+  </data>
+  <data name="SensorWarningRemoveToolTip" xml:space="preserve">
+    <value>Poista tämä varoitussääntö.</value>
+  </data>
+  <data name="SensorWarningEnabledToolTip" xml:space="preserve">
+    <value>Vertaa uusia mittauksia tähän sääntöön.</value>
+  </data>
+  <data name="SensorWarningDirectionToolTip" xml:space="preserve">
+    <value>Valitse, laukaisevatko rajan ylittävät vai alittavat arvot varoituksen.</value>
+  </data>
+  <data name="SensorWarningThresholdToolTip" xml:space="preserve">
+    <value>Aseta raja anturin omassa yksikössä.</value>
+  </data>
+  <data name="ClearHardwareSearchToolTip" xml:space="preserve">
+    <value>Tyhjennä haku</value>
+  </data>
+  <data name="HardwareSearchNoResults" xml:space="preserve">
+    <value>Vastaavaa laitteistoa tai antureita ei löytynyt.</value>
+  </data>
+  <data name="HardwareSearchPlaceholder" xml:space="preserve">
+    <value>Hae laitteistoa ja antureita</value>
+  </data>
+  <data name="HardwareSearchSimilarMatch" xml:space="preserve">
+    <value>Samankaltainen osuma</value>
+  </data>
+  <data name="HardwareSearchToolTip" xml:space="preserve">
+    <value>Etsi laitteistoa ja antureita nykyiseltä välilehdeltä.</value>
+  </data>
+  <data name="SensorHistorySelectSensorsHeader" xml:space="preserve">
+    <value>Valitse anturit</value>
+  </data>
+  <data name="SensorHistoryFilterSensorsPlaceholder" xml:space="preserve">
+    <value>Suodata antureita</value>
+  </data>
+  <data name="DetectionStatusHeader" xml:space="preserve">
+    <value>Laitteiston tunnistus</value>
+  </data>
+  <data name="DetectionStatusToolTip" xml:space="preserve">
+    <value>Näytä tämän yhteyden laitteiston tunnistustulokset.</value>
+  </data>
+  <data name="DetectionNoData" xml:space="preserve">
+    <value>Tunnistus · Ei tietoja</value>
+  </data>
+  <data name="DetectionAllClear" xml:space="preserve">
+    <value>Tunnistus · OK</value>
+  </data>
+  <data name="DetectionWarningCount" xml:space="preserve">
+    <value>Tunnistus · {0} ongelmaa</value>
+  </data>
+  <data name="DetectionSkipped" xml:space="preserve">
+    <value>Ohitettu</value>
+  </data>
+  <data name="DetectionFailed" xml:space="preserve">
+    <value>Epäonnistui</value>
+  </data>
+  <data name="DetectionFoundCount" xml:space="preserve">
+    <value>{0} laitetta löytyi</value>
+  </data>
+  <data name="DetectionNoDevices" xml:space="preserve">
+    <value>Laitteita ei löytynyt</value>
+  </data>
+  <data name="DetectionPending" xml:space="preserve">
+    <value>Odottaa</value>
+  </data>
+  <data name="DetectionMainboardHeader" xml:space="preserve">
+    <value>Emolevy</value>
+  </data>
+  <data name="DetectionMemoryControllerHeader" xml:space="preserve">
+    <value>Muistiohjain</value>
+  </data>
+  <data name="DetectionNetworkThermalHeader" xml:space="preserve">
+    <value>Verkon lämpötila</value>
+  </data>
+  <data name="DetectionSystemMemoryHeader" xml:space="preserve">
+    <value>Järjestelmämuisti</value>
+  </data>
+  <data name="OnScreenDisplayHeader" xml:space="preserve">
+    <value>Näyttöpeite</value>
+  </data>
+  <data name="OnScreenDisplayPinSensor" xml:space="preserve">
+    <value>Näytä tämä anturi näyttöpeitteessä.</value>
+  </data>
+  <data name="OnScreenDisplayShow" xml:space="preserve">
+    <value>Näytä näyttöpeite</value>
+  </data>
+  <data name="OnScreenDisplayClickThrough" xml:space="preserve">
+    <value>Ohjaa hiiren napsautukset näyttöpeitteen läpi</value>
+  </data>
+  <data name="OnScreenDisplayUnavailable" xml:space="preserve">
+    <value>Ei käytettävissä</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensor" xml:space="preserve">
+    <value>Poista tämä anturi näyttöpeitteestä.</value>
+  </data>
+  <data name="OnScreenDisplayOpacity" xml:space="preserve">
+    <value>Peittävyys</value>
+  </data>
+  <data name="OnScreenDisplayFontScale" xml:space="preserve">
+    <value>OSD-tekstin skaalaus</value>
+  </data>
+  <data name="OnScreenDisplayHide" xml:space="preserve">
+    <value>Piilota näyttöpeite</value>
+  </data>
+  <data name="OnScreenDisplayOpacityToolTip" xml:space="preserve">
+    <value>Säädä näyttöpeitteen läpinäkyvyyttä.</value>
+  </data>
+  <data name="OnScreenDisplayFontScaleToolTip" xml:space="preserve">
+    <value>Säätää OSD-tekstin kokoa. Arvolla 1,00 tekstin koko on 12 px.</value>
+  </data>
+  <data name="OnScreenDisplayEmpty" xml:space="preserve">
+    <value>Kiinnitä anturi laiteluettelon +-painikkeella.</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
+    <value>Aina päällimmäisenä</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTopToolTip" xml:space="preserve">
+    <value>Näytä näyttö muiden ikkunoiden päällä.</value>
+  </data>
+  <data name="OnScreenDisplayClickThroughToolTip" xml:space="preserve">
+    <value>Päästä hiiren napsautukset näytön läpi.</value>
+  </data>
+  <data name="OnScreenDisplayWindowCategoryHeader" xml:space="preserve">
+    <value>Ikkuna</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBar" xml:space="preserve">
+    <value>Piilota otsikkopalkki</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBarToolTip" xml:space="preserve">
+    <value>Piilota asetukset- ja sulkemispainikkeet. Avaa valikko napsauttamalla näyttöä hiiren oikealla painikkeella.</value>
+  </data>
+  <data name="CloseConnectionHeader" xml:space="preserve">
+    <value>Sulje yhteys</value>
+  </data>
+  <data name="SensorActionsHeader" xml:space="preserve">
+    <value>Anturin toiminnot</value>
+  </data>
+  <data name="SensorStatusFavorite" xml:space="preserve">
+    <value>Suosikkianturi</value>
+  </data>
+  <data name="SensorStatusPinnedToOnScreenDisplay" xml:space="preserve">
+    <value>Kiinnitetty kuvaruutunäyttöön</value>
+  </data>
+  <data name="SensorStatusWarningConfigured" xml:space="preserve">
+    <value>Varoitussääntö määritetty</value>
+  </data>
+  <data name="SensorWarningEditHeader" xml:space="preserve">
+    <value>Muokkaa anturivaroituksia</value>
+  </data>
+  <data name="OnScreenDisplayWidth" xml:space="preserve">
+    <value>Leveys</value>
+  </data>
+  <data name="OnScreenDisplayWidthToolTip" xml:space="preserve">
+    <value>Säädä näyttöpeitteen leveyttä.</value>
+  </data>
+  <data name="ClearHardwareSearchHeader" xml:space="preserve">
+    <value>Tyhjennä laitteistohaku</value>
+  </data>
+  <data name="ShowSensorHistoryHeader" xml:space="preserve">
+    <value>Avaa anturihistoria</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpHeader" xml:space="preserve">
+    <value>Siirrä laitteistoluokkaa ylös</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownHeader" xml:space="preserve">
+    <value>Siirrä laitteistoluokkaa alas</value>
+  </data>
+  <data name="OnScreenDisplayPinSensorHeader" xml:space="preserve">
+    <value>Näytä tämä anturi näyttöpeitteessä</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensorHeader" xml:space="preserve">
+    <value>Poista tämä anturi näyttöpeitteestä</value>
+  </data>
+  <data name="SensorWarningAddHeader" xml:space="preserve">
+    <value>Luo varoitussääntö valitulle anturille</value>
+  </data>
+  <data name="SensorWarningRemoveHeader" xml:space="preserve">
+    <value>Poista tämä varoitussääntö</value>
+  </data>
+  <data name="HardwareSearchHeader" xml:space="preserve">
+    <value>Avaa laitteistohaku</value>
+  </data>
+  <data name="SensorWarningAboveStatus" xml:space="preserve">
+    <value>Varoitusrajan yläpuolella</value>
+  </data>
+  <data name="SensorWarningBelowStatus" xml:space="preserve">
+    <value>Varoitusrajan alapuolella</value>
+  </data>
+  <data name="AccessibilityConnectionConnected" xml:space="preserve">
+    <value>Yhteys muodostettu.</value>
+  </data>
+  <data name="AccessibilityConnectionDisconnected" xml:space="preserve">
+    <value>Yhteys katkesi.</value>
+  </data>
+  <data name="AccessibilityExportCompleted" xml:space="preserve">
+    <value>Vienti valmis.</value>
+  </data>
+  <data name="AccessibilitySensorWarningCleared" xml:space="preserve">
+    <value>Anturin varoitus poistui.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalsHeader" xml:space="preserve">
+    <value>Laitteiston säännöllinen uudelleentunnistus</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Aika tämän tarjoajan säännöllisten hakujen välillä. Oletusasetus käyttää yhteistä hakuväliä, jos se on asetettu, muuten tarjoajan omaa hakuväliä.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Anna tarjoajan uudelleentunnistusväliksi 100–86 400 000 ms.</value>
+  </data>
+  <data name="FavoriteSensorAdd" xml:space="preserve">
+    <value>Lisää suosikkeihin</value>
+  </data>
+  <data name="FavoriteSensorAlias" xml:space="preserve">
+    <value>Nimeä suosikki uudelleen</value>
+  </data>
+  <data name="FavoriteSensorDisconnected" xml:space="preserve">
+    <value>Ei yhteyttä</value>
+  </data>
+  <data name="FavoriteSensorRemove" xml:space="preserve">
+    <value>Poista suosikeista</value>
+  </data>
+  <data name="FavoriteSensorUnavailable" xml:space="preserve">
+    <value>Anturi ei ole käytettävissä</value>
+  </data>
+  <data name="FavoritesAllSystems" xml:space="preserve">
+    <value>Kaikki järjestelmät</value>
+  </data>
+  <data name="FavoritesEmpty" xml:space="preserve">
+    <value>Lisää antureita tähän merkitsemällä ne tähdellä laitepuussa.</value>
+  </data>
+  <data name="FavoritesHeader" xml:space="preserve">
+    <value>Suosikit</value>
+  </data>
+  <data name="FavoritesRecentHistory" xml:space="preserve">
+    <value>Viimeiset 5 minuuttia</value>
+  </data>
+  <data name="FavoritesValue" xml:space="preserve">
+    <value>Arvo</value>
+  </data>
+  <data name="DriveHealthGood" xml:space="preserve">
+    <value>Kunnossa</value>
+  </data>
+  <data name="DriveHealthCaution" xml:space="preserve">
+    <value>Huomio</value>
+  </data>
+  <data name="DriveHealthWarning" xml:space="preserve">
+    <value>Varoitus</value>
+  </data>
+  <data name="DriveHealthBad" xml:space="preserve">
+    <value>Kriittinen</value>
+  </data>
+  <data name="DriveHealthUnavailable" xml:space="preserve">
+    <value>SMART ei ole käytettävissä</value>
+  </data>
+  <data name="DriveHealthDetails" xml:space="preserve">
+    <value>SMART-tiedot</value>
+  </data>
+  <data name="SensorRecordingStart" xml:space="preserve">
+    <value>Aloita tallennus</value>
+  </data>
+  <data name="SensorRecordingStop" xml:space="preserve">
+    <value>Lopeta tallennus</value>
+  </data>
+  <data name="SensorRecordingActiveFormat" xml:space="preserve">
+    <value>Anturien tallennus · {0}</value>
+  </data>
+  <data name="SensorRecordingSaving" xml:space="preserve">
+    <value>Viimeistellään anturien tallennusta…</value>
+  </data>
+  <data name="SensorRecordingSavedFormat" xml:space="preserve">
+    <value>Anturien tallennus tallennettu: {0}</value>
+  </data>
+  <data name="SensorRecordingFailed" xml:space="preserve">
+    <value>Anturien tallennusta ei voitu tallentaa.</value>
+  </data>
+  <data name="SensorRecordingFolderTitle" xml:space="preserve">
+    <value>Valitse anturien tallennuskansio</value>
+  </data>
+  <data name="SensorRecordingToolTip" xml:space="preserve">
+    <value>Tallenna tämän yhteyden anturilukemat CSV- ja SQLite-muodossa.</value>
+  </data>
+  <data name="SensorRecordingTabIndicator" xml:space="preserve">
+    <value>Anturien tallennus käynnissä</value>
+  </data>
+  <data name="HotKeysHeader" xml:space="preserve">
+    <value>Pikanäppäimet</value>
+  </data>
+  <data name="HotKeysReadOnlyDescription" xml:space="preserve">
+    <value>Näitä pikanäppäimiä ei voi tällä hetkellä muuttaa.</value>
+  </data>
+  <data name="HotKeysTabsHeader" xml:space="preserve">
+    <value>Välilehdet</value>
+  </data>
+  <data name="HotKeysNextTab" xml:space="preserve">
+    <value>Seuraava välilehti</value>
+  </data>
+  <data name="HotKeysPreviousTab" xml:space="preserve">
+    <value>Edellinen välilehti</value>
+  </data>
+  <data name="HotKeysMoveTabLeft" xml:space="preserve">
+    <value>Siirrä yhteysvälilehti vasemmalle</value>
+  </data>
+  <data name="HotKeysMoveTabRight" xml:space="preserve">
+    <value>Siirrä yhteysvälilehti oikealle</value>
+  </data>
+  <data name="HotKeysCancelTabSwitch" xml:space="preserve">
+    <value>Peru välilehden vaihto</value>
+  </data>
+  <data name="HotKeysHardwareGridHeader" xml:space="preserve">
+    <value>Laitteistonäkymä</value>
+  </data>
+  <data name="HotKeysNavigateTree" xml:space="preserve">
+    <value>Laajenna, supista tai valitse ylätason rivi</value>
+  </data>
+  <data name="HotKeysSelectRow" xml:space="preserve">
+    <value>Valitse rivi</value>
+  </data>
+  <data name="HotKeysScrollGrid" xml:space="preserve">
+    <value>Vieritä ja säilytä nykyinen valinta.</value>
+  </data>
+  <data name="HotKeysSearchHeader" xml:space="preserve">
+    <value>Laitteistohaku</value>
+  </data>
+  <data name="HotKeysOpenFirstResult" xml:space="preserve">
+    <value>Avaa ensimmäinen tulos</value>
+  </data>
+  <data name="HotKeysFocusResults" xml:space="preserve">
+    <value>Siirry tuloksiin</value>
+  </data>
+  <data name="HotKeysFocusSearchField" xml:space="preserve">
+    <value>Palaa hakukenttään</value>
+  </data>
+  <data name="HotKeysNavigateResults" xml:space="preserve">
+    <value>Selaa tuloksia</value>
+  </data>
+  <data name="HotKeysZoomIn" xml:space="preserve">
+    <value>Lähennä</value>
+  </data>
+  <data name="HotKeysZoomOut" xml:space="preserve">
+    <value>Loitonna</value>
+  </data>
+  <data name="HotKeysDialogsHeader" xml:space="preserve">
+    <value>Valintaikkunat</value>
+  </data>
+  <data name="HotKeysDefaultAction" xml:space="preserve">
+    <value>Vahvista oletustoiminto</value>
+  </data>
+  <data name="HotKeysCloseOrCancel" xml:space="preserve">
+    <value>Sulje tai peruuta</value>
+  </data>
+  <data name="HotKeysCopyMessage" xml:space="preserve">
+    <value>Kopioi viesti</value>
+  </data>
+  <data name="DriveUsageDiscrepancy" xml:space="preserve">
+    <value>Poikkeama</value>
+  </data>
+  <data name="DriveAuthenticityWarning" xml:space="preserve">
+    <value>Epäilyttävä asema</value>
+  </data>
+</root>

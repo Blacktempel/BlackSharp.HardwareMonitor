@@ -1,0 +1,54 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                    xmlns:global="using:BlackSharp.HardwareMonitor.UI">
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <Grid Width="560"
+                  ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="16"
+                  RowSpacing="12">
+                <TextBlock Text="Settings controls"
+                           FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                           Theme="{DynamicResource SettingsHeaderTextBlockTheme}"/>
+                <Button Grid.Column="1"
+                        Content="Save settings"
+                        Theme="{DynamicResource SettingsButtonTheme}"/>
+                <TextBox Grid.Row="1"
+                         PlaceholderText="Connection name"
+                         Theme="{DynamicResource SettingsTextBoxTheme}"/>
+                <NumericUpDown Grid.Row="1"
+                               Grid.Column="1"
+                               Value="1000"/>
+                <CheckBox Grid.Row="2"
+                          Content="Enable monitoring"
+                          IsChecked="True"
+                          Theme="{DynamicResource SettingsCheckBoxTheme}"/>
+                <ComboBox Grid.Row="2"
+                          Grid.Column="1"
+                          SelectedIndex="0"
+                          Theme="{DynamicResource SettingsComboBoxTheme}">
+                    <ComboBoxItem Content="Automatic"/>
+                    <ComboBoxItem Content="Manual"/>
+                </ComboBox>
+            </Grid>
+        </Border>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://BlackSharp.HardwareMonitor.UI/Design/Button.axaml"/>
+        <ResourceInclude Source="avares://BlackSharp.HardwareMonitor.UI/Design/CheckBox.axaml"/>
+        <ResourceInclude Source="avares://BlackSharp.HardwareMonitor.UI/Design/ComboBox.axaml"/>
+        <ResourceInclude Source="avares://BlackSharp.HardwareMonitor.UI/Design/ListBox.axaml"/>
+        <ResourceInclude Source="avares://BlackSharp.HardwareMonitor.UI/Design/Menu.axaml"/>
+        <ResourceInclude Source="avares://BlackSharp.HardwareMonitor.UI/Design/NumericUpDown.axaml"/>
+        <ResourceInclude Source="avares://BlackSharp.HardwareMonitor.UI/Design/TabControl.axaml"/>
+        <ResourceInclude Source="avares://BlackSharp.HardwareMonitor.UI/Design/TextBlock.axaml"/>
+        <ResourceInclude Source="avares://BlackSharp.HardwareMonitor.UI/Design/TextBox.axaml"/>
+        <ResourceInclude Source="avares://BlackSharp.HardwareMonitor.UI/Design/TreeDataGrid.axaml"/>
+        <ResourceInclude Source="avares://BlackSharp.HardwareMonitor.UI/Design/TreeView.axaml"/>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

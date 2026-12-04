@@ -1,0 +1,405 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="HardwareStatusGoodBrush" Color="#176331"/>
+            <SolidColorBrush x:Key="HardwareStatusWarningBrush" Color="#805000"/>
+            <SolidColorBrush x:Key="DriveHealthBannerBackgroundBrush" Color="#26D19434"/>
+            <SolidColorBrush x:Key="HardwareStatusBadBrush" Color="#A52630"/>
+            <SolidColorBrush x:Key="HardwareStatusUnavailableBrush" Color="#585F69"/>
+            <SolidColorBrush x:Key="DriveUsageDiscrepancyBrush" Color="#24548D"/>
+            <SolidColorBrush x:Key="DriveUsageDiscrepancyBackgroundBrush" Color="#242468BB"/>
+            <SolidColorBrush x:Key="DriveAuthenticityBrush" Color="#912769"/>
+            <SolidColorBrush x:Key="DriveAuthenticityBackgroundBrush" Color="#20B74C8E"/>
+            <SolidColorBrush x:Key="FavoriteStarFillBrush" Color="#9B670C"/>
+            <SolidColorBrush x:Key="SensorActionInactiveBrush" Color="#656970"/>
+            <SolidColorBrush x:Key="SensorActionWarningConfiguredBrush" Color="#8E348C"/>
+            <SolidColorBrush x:Key="SensorActionWarningTriggeredBrush" Color="#AE2327"/>
+            <SolidColorBrush x:Key="SensorActionOnScreenDisplayBrush" Color="#185697"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="HardwareStatusGoodBrush" Color="#82D8A0"/>
+            <SolidColorBrush x:Key="HardwareStatusWarningBrush" Color="#F4BE63"/>
+            <SolidColorBrush x:Key="DriveHealthBannerBackgroundBrush" Color="#38C58424"/>
+            <SolidColorBrush x:Key="HardwareStatusBadBrush" Color="#FF9298"/>
+            <SolidColorBrush x:Key="HardwareStatusUnavailableBrush" Color="#B9BEC9"/>
+            <SolidColorBrush x:Key="DriveUsageDiscrepancyBrush" Color="#91C2FF"/>
+            <SolidColorBrush x:Key="DriveUsageDiscrepancyBackgroundBrush" Color="#325A9BEB"/>
+            <SolidColorBrush x:Key="DriveAuthenticityBrush" Color="#E992C5"/>
+            <SolidColorBrush x:Key="DriveAuthenticityBackgroundBrush" Color="#32DB64AC"/>
+            <SolidColorBrush x:Key="FavoriteStarFillBrush" Color="#F4BE63"/>
+            <SolidColorBrush x:Key="SensorActionInactiveBrush" Color="#9B9EA5"/>
+            <SolidColorBrush x:Key="SensorActionWarningConfiguredBrush" Color="#DD8AE3"/>
+            <SolidColorBrush x:Key="SensorActionWarningTriggeredBrush" Color="#FF999B"/>
+            <SolidColorBrush x:Key="SensorActionOnScreenDisplayBrush" Color="#9BC5FF"/>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <WrapPanel Width="720">
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource ImportedSessionIconImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Imported"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource EditSessionIconImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Edit"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource CloseSessionIconImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Close"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource ConnectionActionsIconImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Connection actions"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource RetryConnectionIconImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Retry connection"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource ExportConnectionIconImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Export connection"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource HardwareSearchIconImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Search"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource OperatingSystemIconImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="System"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource StaleSensorClockImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Stale"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource WarningBellNormalImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Warning"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource AboveSensorWarningArrowImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Above warning"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource BelowSensorWarningArrowImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Below warning"/>
+                </StackPanel>
+
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource RemoveSensorWarningIconImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Remove"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center" Source="{DynamicResource FavoriteStarOutlineImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Add favorite"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center" Source="{DynamicResource FavoriteStarFilledImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Remove favorite"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center" Source="{DynamicResource HardwareWorkspaceImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Hardware"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center" Source="{DynamicResource ConfirmIconImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Confirm"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource DriveHealthGoodImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Healthy"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource DriveHealthWarningImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Caution"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource DriveUsageDiscrepancyImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Discrepancy"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource DriveAuthenticityImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Suspect drive"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource DriveHealthBadImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Critical"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource DriveHealthUnavailableImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="SMART unavailable"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource BatteryChargeGoodImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Battery 75%"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource BatteryChargeWarningImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Battery 15%"/>
+                </StackPanel>
+                <StackPanel Width="100" Margin="2,8" Spacing="6">
+                    <Image Width="32" Height="32" HorizontalAlignment="Center"
+                           Source="{DynamicResource BatteryChargeBadImage}"/>
+                    <TextBlock HorizontalAlignment="Center" Text="Battery 5%"/>
+                </StackPanel>
+            </WrapPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <Geometry x:Key="ImportedSessionIconGeometry">M 1,0.75 L 5.75,0.75 L 8.25,3.25 L 8.25,10.25 L 1,10.25 Z M 5.75,0.75 L 5.75,3.25 L 8.25,3.25</Geometry>
+    <Geometry x:Key="EditSessionIconGeometry">M 2,8 L 2,10 L 4,10 L 10,4 L 8,2 Z M 7,3 L 9,5</Geometry>
+    <Geometry x:Key="CloseSessionIconGeometry">M 1,1 L 9,9 M 9,1 L 1,9</Geometry>
+    <Geometry x:Key="ConnectionActionsIconGeometry">M 2,3 H 14 M 2,8 H 14 M 2,13 H 14</Geometry>
+    <Geometry x:Key="RetryConnectionIconGeometry">M 13.5,5.5 A 6,6 0 1 0 13.5,10.5 M 13.5,1.5 V 5.5 H 9.5</Geometry>
+    <Geometry x:Key="ExportConnectionIconGeometry">M 2,10 V 14 H 14 V 10 M 8,11 V 2 M 4.5,5.5 L 8,2 L 11.5,5.5</Geometry>
+    <Geometry x:Key="HardwareSearchIconGeometry">M 6.5,1.5 A 5,5 0 1 1 6.49,1.5 M 10.2,10.2 L 14.5,14.5</Geometry>
+    <Geometry x:Key="OperatingSystemIconGeometry">M 1,2 L 15,2 L 15,11 L 1,11 Z M 5,14 L 11,14 M 8,11 L 8,14</Geometry>
+    <Geometry x:Key="StaleSensorClockGeometry">M 6,0.75 A 5.25,5.25 0 1 1 5.99,0.75 M 6,3.25 L 6,6 L 8,7.5</Geometry>
+    <Geometry x:Key="SensorWarningBellGeometry">M 8,1 C 5.7,1 4.5,2.8 4.5,5.5 L 4.5,9 L 3,11 L 13,11 L 11.5,9 L 11.5,5.5 C 11.5,2.8 10.3,1 8,1 Z M 6.5,13 C 6.8,14.3 9.2,14.3 9.5,13 Z</Geometry>
+    <Geometry x:Key="SensorActionWarningConfiguredGeometry">F0 M 6,0 L 12,6 L 6,12 L 0,6 Z M 6,2.8 L 9.2,6 L 6,9.2 L 2.8,6 Z</Geometry>
+    <Geometry x:Key="SensorActionWarningTriggeredGeometry">M 6,0 L 12,6 L 6,12 L 0,6 Z</Geometry>
+    <Geometry x:Key="SensorPinIconGeometry">M7,3H17V5H15V10L19,14V16H13V21L12,23L11,21V16H5V14L9,10V5H7Z</Geometry>
+    <Geometry x:Key="AboveSensorWarningArrowGeometry">M 8,1 L 14,8 L 10,8 L 10,15 L 6,15 L 6,8 L 2,8 Z</Geometry>
+    <Geometry x:Key="BelowSensorWarningArrowGeometry">M 6,1 L 10,1 L 10,8 L 14,8 L 8,15 L 2,8 L 6,8 Z</Geometry>
+    <Geometry x:Key="RemoveSensorWarningIconGeometry">M 3,4 L 13,4 M 6,4 L 6,2 L 10,2 L 10,4 M 5,5 L 5.5,13 L 10.5,13 L 11,5 M 7,7 L 7,11 M 9,7 L 9,11</Geometry>
+    <Geometry x:Key="FavoriteStarGeometry">M 12,2 L 15.1,8.3 L 22,9.3 L 17,14.2 L 18.2,21.1 L 12,17.9 L 5.8,21.1 L 7,14.2 L 2,9.3 L 8.9,8.3 Z</Geometry>
+    <Geometry x:Key="HardwareWorkspaceGeometry">M 2,6 L 8,2 L 14,6 L 8,10 Z M 2,9 L 8,13 L 14,9</Geometry>
+    <Geometry x:Key="ConfirmIconGeometry">M 2,8 L 6,12 L 14,4</Geometry>
+    <Geometry x:Key="DriveHealthGoodGeometry">F0 M8,0 A8,8 0 1 1 7.99,0 Z M8,1.5 A6.5,6.5 0 1 1 7.99,1.5 Z M3.9,8 L5,6.9 L7,8.9 L11,4.9 L12.1,6 L7,11.1 Z</Geometry>
+    <Geometry x:Key="DriveHealthWarningGeometry">F0 M8,0 L16,14 H0 Z M8,3 L2.6,12.5 H13.4 Z M7.25,5 H8.75 V8.75 H7.25 Z M7.25,10 H8.75 V11.5 H7.25 Z</Geometry>
+    <Geometry x:Key="DriveHealthBadGeometry">F0 M8,0 A8,8 0 1 1 7.99,0 Z M8,1.5 A6.5,6.5 0 1 1 7.99,1.5 Z M7.25,3.5 H8.75 V9 H7.25 Z M7.25,10.5 H8.75 V12 H7.25 Z</Geometry>
+    <Geometry x:Key="DriveHealthUnavailableGeometry">F0 M8,0 A8,8 0 1 1 7.99,0 Z M8,1.5 A6.5,6.5 0 1 1 7.99,1.5 Z M5,5.8 C5,2.5 11,2.5 11,5.6 C11,7.3 8.75,7.7 8.75,9 H7.25 C7.25,7 9.5,6.7 9.5,5.6 C9.5,4.3 6.5,4.3 6.5,5.8 Z M7.25,10.5 H8.75 V12 H7.25 Z</Geometry>
+
+    <RectangleGeometry x:Key="SensorActionDotBounds" Rect="0,0,12,12"/>
+    <EllipseGeometry x:Key="SensorActionInactiveDotGeometry" Rect="4,4,4,4"/>
+    <RectangleGeometry x:Key="SensorActionOnScreenDisplayGeometry" Rect="0,0,12,4" RadiusX="1.5" RadiusY="1.5"/>
+    <EllipseGeometry x:Key="SensorActionFavoriteGeometry" Rect="0,0,12,12"/>
+
+    <DrawingImage x:Key="FavoriteStarOutlineImage">
+        <GeometryDrawing Geometry="{StaticResource FavoriteStarGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1.7"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+    <DrawingImage x:Key="FavoriteStarFilledImage">
+        <GeometryDrawing Geometry="{StaticResource FavoriteStarGeometry}" Brush="{DynamicResource FavoriteStarFillBrush}"/>
+    </DrawingImage>
+
+    <SolidColorBrush x:Key="StaleSensorBrush" Color="#F59E0B"/>
+
+    <DrawingImage x:Key="ImportedSessionIconImage">
+        <GeometryDrawing Geometry="{StaticResource ImportedSessionIconGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="EditSessionIconImage">
+        <GeometryDrawing Geometry="{StaticResource EditSessionIconGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1.25"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="CloseSessionIconImage">
+        <GeometryDrawing Geometry="{StaticResource CloseSessionIconGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1.5"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="ConnectionActionsIconImage">
+        <GeometryDrawing Geometry="{StaticResource ConnectionActionsIconGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1.5" LineCap="Round"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="RetryConnectionIconImage">
+        <GeometryDrawing Geometry="{StaticResource RetryConnectionIconGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1.5" LineCap="Round"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="ExportConnectionIconImage">
+        <GeometryDrawing Geometry="{StaticResource ExportConnectionIconGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1.5" LineCap="Round"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="HardwareSearchIconImage">
+        <GeometryDrawing Geometry="{StaticResource HardwareSearchIconGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1.3"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="OperatingSystemIconImage">
+        <GeometryDrawing Geometry="{StaticResource OperatingSystemIconGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1.2"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="StaleSensorClockImage">
+        <GeometryDrawing Geometry="{StaticResource StaleSensorClockGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource StaleSensorBrush}" Thickness="1.2"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="SensorActionInactiveDotImage">
+        <DrawingGroup>
+            <GeometryDrawing Geometry="{StaticResource SensorActionDotBounds}" Brush="Transparent"/>
+            <GeometryDrawing Geometry="{StaticResource SensorActionInactiveDotGeometry}" Brush="{DynamicResource SensorActionInactiveBrush}"/>
+        </DrawingGroup>
+    </DrawingImage>
+
+    <DrawingImage x:Key="SensorActionWarningConfiguredImage">
+        <GeometryDrawing Geometry="{StaticResource SensorActionWarningConfiguredGeometry}" Brush="{DynamicResource SensorActionWarningConfiguredBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="SensorActionWarningTriggeredImage">
+        <GeometryDrawing Geometry="{StaticResource SensorActionWarningTriggeredGeometry}" Brush="{DynamicResource SensorActionWarningTriggeredBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="SensorActionOnScreenDisplayImage">
+        <GeometryDrawing Geometry="{StaticResource SensorActionOnScreenDisplayGeometry}" Brush="{DynamicResource SensorActionOnScreenDisplayBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="SensorActionFavoriteImage">
+        <GeometryDrawing Geometry="{StaticResource SensorActionFavoriteGeometry}" Brush="{DynamicResource FavoriteStarFillBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="SensorPinIconImage">
+        <GeometryDrawing Geometry="{StaticResource SensorPinIconGeometry}" Brush="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="WarningBellNormalImage">
+        <GeometryDrawing Geometry="{StaticResource SensorWarningBellGeometry}" Brush="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="AboveSensorWarningArrowImage">
+        <GeometryDrawing Geometry="{StaticResource AboveSensorWarningArrowGeometry}" Brush="{DynamicResource AboveSensorWarningBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="BelowSensorWarningArrowImage">
+        <GeometryDrawing Geometry="{StaticResource BelowSensorWarningArrowGeometry}" Brush="{DynamicResource BelowSensorWarningBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="RemoveSensorWarningIconImage">
+        <GeometryDrawing Geometry="{StaticResource RemoveSensorWarningIconGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="WarningBellAboveImage">
+        <GeometryDrawing Geometry="{StaticResource SensorWarningBellGeometry}" Brush="{DynamicResource AboveSensorWarningBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="WarningBellBelowImage">
+        <GeometryDrawing Geometry="{StaticResource SensorWarningBellGeometry}" Brush="{DynamicResource BelowSensorWarningBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="HardwareWorkspaceImage">
+        <GeometryDrawing Geometry="{StaticResource HardwareWorkspaceGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1.3"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="ConfirmIconImage">
+        <GeometryDrawing Geometry="{StaticResource ConfirmIconGeometry}">
+            <GeometryDrawing.Pen>
+                <Pen Brush="{DynamicResource SystemControlForegroundBaseHighBrush}" Thickness="1.6"/>
+            </GeometryDrawing.Pen>
+        </GeometryDrawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="DriveHealthGoodImage">
+        <GeometryDrawing Geometry="{StaticResource DriveHealthGoodGeometry}" Brush="{DynamicResource HardwareStatusGoodBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="DriveAuthenticityImage">
+        <GeometryDrawing Geometry="{StaticResource DriveHealthWarningGeometry}" Brush="{DynamicResource DriveAuthenticityBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="DriveUsageDiscrepancyImage">
+        <GeometryDrawing Geometry="{StaticResource DriveHealthWarningGeometry}" Brush="{DynamicResource DriveUsageDiscrepancyBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="DriveHealthWarningImage">
+        <GeometryDrawing Geometry="{StaticResource DriveHealthWarningGeometry}" Brush="{DynamicResource HardwareStatusWarningBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="DriveHealthBadImage">
+        <GeometryDrawing Geometry="{StaticResource DriveHealthBadGeometry}" Brush="{DynamicResource HardwareStatusBadBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="DriveHealthUnavailableImage">
+        <GeometryDrawing Geometry="{StaticResource DriveHealthUnavailableGeometry}" Brush="{DynamicResource HardwareStatusUnavailableBrush}"/>
+    </DrawingImage>
+    <DrawingImage x:Key="BatteryChargeGoodImage">
+        <GeometryDrawing Geometry="{DynamicResource BatteryHardwareIconGeometry}" Brush="{DynamicResource HardwareStatusGoodBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="BatteryChargeWarningImage">
+        <GeometryDrawing Geometry="{DynamicResource BatteryHardwareIconGeometry}" Brush="{DynamicResource HardwareStatusWarningBrush}"/>
+    </DrawingImage>
+
+    <DrawingImage x:Key="BatteryChargeBadImage">
+        <GeometryDrawing Geometry="{DynamicResource BatteryHardwareIconGeometry}" Brush="{DynamicResource HardwareStatusBadBrush}"/>
+    </DrawingImage>
+</ResourceDictionary>

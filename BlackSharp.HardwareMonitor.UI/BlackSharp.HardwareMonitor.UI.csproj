@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <Description>Avalonia hardware and sensor monitoring application.</Description>
+    <Copyright>Florian K.</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BlackSharp.HardwareMonitor.UI.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="..\Assets\BlackSharp.HardwareMonitor.png" Link="Assets\Brand\BlackSharp.HardwareMonitor.png" />
+    <AvaloniaResource Include="..\Assets\BlackSharp.HardwareMonitor.Light.png" Link="Assets\Brand\BlackSharp.HardwareMonitor.Light.png" />
+    <AvaloniaResource Include="..\Assets\Seasonal\AdventWreath.png" Link="Assets\Seasonal\AdventWreath.png" />
+    <AvaloniaResource Include="..\Assets\Seasonal\ChristmasScene.png" Link="Assets\Seasonal\ChristmasScene.png" />
+    <AvaloniaResource Include="..\Assets\Seasonal\ChristmasSleigh.png" Link="Assets\Seasonal\ChristmasSleigh.png" />
+    <AvaloniaResource Include="..\Assets\Seasonal\EasterRabbit.png" Link="Assets\Seasonal\EasterRabbit.png" />
+    <AvaloniaResource Include="..\Assets\Seasonal\EasterRabbitCrouched.png" Link="Assets\Seasonal\EasterRabbitCrouched.png" />
+    <AvaloniaResource Include="..\Assets\Seasonal\EasterScene.png" Link="Assets\Seasonal\EasterScene.png" />
+    <AvaloniaResource Include="..\Assets\Seasonal\HalloweenScene.png" Link="Assets\Seasonal\HalloweenScene.png" />
+    <AvaloniaResource Include="..\Assets\Seasonal\NewYearScene.png" Link="Assets\Seasonal\NewYearScene.png" />
+    <AvaloniaResource Include="..\Assets\Seasonal\NewYearsEveScene.png" Link="Assets\Seasonal\NewYearsEveScene.png" />
+    <AvaloniaResource Include="..\Assets\Seasonal\ValentinesScene.png" Link="Assets\Seasonal\ValentinesScene.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="BlackSharp.Core" Version="1.3.3" />
+    <PackageReference Include="BlackSharp.MVVM" Version="1.3.3" />
+    <PackageReference Include="BlackSharp.Platform.Startup" Version="1.3.3" />
+    <PackageReference Include="BlackSharp.UI.Avalonia" Version="1.3.3" />
+    <PackageReference Include="BlackSharp.UI.Avalonia.Markdown" Version="1.0.1" />
+    <PackageReference Include="BlackSharp.UI.Avalonia.TreeDataGrid" Version="1.2.9" />
+    <PackageReference Include="ScottPlot.Avalonia" Version="5.1.59" />
+    <PackageReference Include="TaskScheduler" Version="2.12.2" />
+    <PackageReference Include="Xaml.Behaviors" Version="12.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BlackSharp.HardwareMonitor.Contracts\BlackSharp.HardwareMonitor.Contracts.csproj" />
+    <ProjectReference Include="..\BlackSharp.HardwareMonitor.Localization\BlackSharp.HardwareMonitor.Localization.csproj" />
+    <ProjectReference Include="..\BlackSharp.HardwareMonitor.MVVM\BlackSharp.HardwareMonitor.MVVM.csproj" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.ApplicationUpdates" Version="1.0.0" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.ApplicationUpdates\BlackSharp.HardwareMonitoring.ApplicationUpdates.csproj')" />
+    <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.ApplicationUpdates\BlackSharp.HardwareMonitoring.ApplicationUpdates.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.ApplicationUpdates\BlackSharp.HardwareMonitoring.ApplicationUpdates.csproj')" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.Client" Version="1.0.0" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Client\BlackSharp.HardwareMonitoring.Client.csproj')" />
+    <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Client\BlackSharp.HardwareMonitoring.Client.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Client\BlackSharp.HardwareMonitoring.Client.csproj')" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.Contracts" Version="1.0.0" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj')" />
+    <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj')" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.DataAccess" Version="1.0.0" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.DataAccess\BlackSharp.HardwareMonitoring.DataAccess.csproj')" />
+    <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.DataAccess\BlackSharp.HardwareMonitoring.DataAccess.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.DataAccess\BlackSharp.HardwareMonitoring.DataAccess.csproj')" />
+  </ItemGroup>
+
+</Project>

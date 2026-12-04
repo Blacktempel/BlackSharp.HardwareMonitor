@@ -1,0 +1,1696 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ApplicationSubtitle" xml:space="preserve">
+    <value>Phần cứng có sẵn, giá trị cảm biến trực tiếp và điều khiển quạt được hỗ trợ</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>MOSAIC</value>
+  </data>
+  <data name="ApplyButton" xml:space="preserve">
+    <value>Áp dụng</value>
+  </data>
+  <data name="ApplyManualFanDutyToolTip" xml:space="preserve">
+    <value>Áp dụng chế độ quạt thủ công đã chọn</value>
+  </data>
+  <data name="AutoButton" xml:space="preserve">
+    <value>Tự động</value>
+  </data>
+  <data name="AutomaticControlFailedFormat" xml:space="preserve">
+    <value>Điều khiển tự động không thành công: {0}</value>
+  </data>
+  <data name="AutomaticControlRestored" xml:space="preserve">
+    <value>Điều khiển tự động được khôi phục</value>
+  </data>
+  <data name="AutomaticControlWriteFailed" xml:space="preserve">
+    <value>Ghi điều khiển tự động không thành công</value>
+  </data>
+  <data name="CheckForUpdatesHeader" xml:space="preserve">
+    <value>Kiểm tra các bản cập nhật...</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Đang kiểm tra cập nhật...</value>
+  </data>
+  <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
+    <value>Cho phép chứng chỉ không đáng tin cậy</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
+    <value>Mã thông báo</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenRequired" xml:space="preserve">
+    <value>Mã thông báo kết nối là bắt buộc.</value>
+  </data>
+  <data name="ConnectionGenerateTokenHeader" xml:space="preserve">
+    <value>Tạo</value>
+  </data>
+  <data name="ConnectionActionsHeader" xml:space="preserve">
+    <value>Thao tác kết nối</value>
+  </data>
+  <data name="ConnectionActionsToolTip" xml:space="preserve">
+    <value>Hiển thị các thao tác có thể thực hiện với kết nối này.</value>
+  </data>
+  <data name="ScrollTabsLeft" xml:space="preserve">
+    <value>Cuộn thanh thẻ sang trái</value>
+  </data>
+  <data name="ScrollTabsRight" xml:space="preserve">
+    <value>Cuộn thanh thẻ sang phải</value>
+  </data>
+  <data name="ConnectionHeader" xml:space="preserve">
+    <value>Kết nối</value>
+  </data>
+  <data name="ConnectionHideTokenHeader" xml:space="preserve">
+    <value>Ẩn</value>
+  </data>
+  <data name="ConnectionHostHeader" xml:space="preserve">
+    <value>Tên máy chủ</value>
+  </data>
+  <data name="ConnectionHostRequired" xml:space="preserve">
+    <value>Máy chủ kết nối là bắt buộc.</value>
+  </data>
+  <data name="ConnectionPortHeader" xml:space="preserve">
+    <value>Cổng</value>
+  </data>
+  <data name="ConnectionPortInvalid" xml:space="preserve">
+    <value>Cổng kết nối phải là 1-65535.</value>
+  </data>
+  <data name="ConnectionShowTokenHeader" xml:space="preserve">
+    <value>Hiển thị</value>
+  </data>
+  <data name="ConnectionUseTLSHeader" xml:space="preserve">
+    <value>Sử dụng TLS</value>
+  </data>
+  <data name="CurrentDutyFormat" xml:space="preserve">
+    <value>Nhiệm vụ hiện tại: {0:0.#}%</value>
+  </data>
+  <data name="DarkThemeHeader" xml:space="preserve">
+    <value>Tối</value>
+  </data>
+  <data name="DiscoveringHardware" xml:space="preserve">
+    <value>Khám phá phần cứng...</value>
+  </data>
+  <data name="DriverStatusFormat" xml:space="preserve">
+    <value>Trình điều khiển: {0}</value>
+  </data>
+  <data name="ExportACPITablesDescription" xml:space="preserve">
+    <value>Lưu các bảng ACPI thô từ hệ thống đã chọn.</value>
+  </data>
+  <data name="ExportACPITablesOption" xml:space="preserve">
+    <value>Bảng ACPI</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesDescription" xml:space="preserve">
+    <value>Bao gồm tất cả bảng SMBIOS trong báo cáo dễ đọc.</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesOption" xml:space="preserve">
+    <value>Tất cả bảng SMBIOS trong báo cáo</value>
+  </data>
+  <data name="ExportHardwareDataDescription" xml:space="preserve">
+    <value>Lưu trạng thái phần cứng hiện tại dưới dạng dữ liệu có thể tái sử dụng.</value>
+  </data>
+  <data name="ExportHardwareDataOption" xml:space="preserve">
+    <value>Dữ liệu phần cứng</value>
+  </data>
+  <data name="ExportNowHeader" xml:space="preserve">
+    <value>Xuất</value>
+  </data>
+  <data name="ExportOptionsDescription" xml:space="preserve">
+    <value>Chọn nội dung cần lưu từ kết nối này.</value>
+  </data>
+  <data name="ExportOptionsHeader" xml:space="preserve">
+    <value>Tùy chọn xuất</value>
+  </data>
+  <data name="ExportReportDescription" xml:space="preserve">
+    <value>Báo cáo phần cứng dễ đọc luôn được bao gồm.</value>
+  </data>
+  <data name="ExportReportOption" xml:space="preserve">
+    <value>Báo cáo phần cứng (bắt buộc)</value>
+  </data>
+  <data name="ExportScreenshotDescription" xml:space="preserve">
+    <value>Lưu hình ảnh cây cảm biến hiện tại.</value>
+  </data>
+  <data name="ExportScreenshotOption" xml:space="preserve">
+    <value>Ảnh chụp cảm biến</value>
+  </data>
+  <data name="ExportSensorHistoryDescription" xml:space="preserve">
+    <value>Lưu các giá trị cảm biến gần đây do kết nối MOSAIC này thu thập vào một cơ sở dữ liệu SQLite riêng (mặc định 15 phút). Bản ghi dài hạn của dịch vụ vẫn nằm trong cơ sở dữ liệu của dịch vụ.</value>
+  </data>
+  <data name="ExportSensorHistoryOption" xml:space="preserve">
+    <value>Xuất lịch sử cảm biến gần đây (SQLite)</value>
+  </data>
+  <data name="ExportFolderDialogTitle" xml:space="preserve">
+    <value>Chọn thư mục đầu ra</value>
+  </data>
+  <data name="FanControlModeAutomatic" xml:space="preserve">
+    <value>tự động</value>
+  </data>
+  <data name="FanControlModeCurve" xml:space="preserve">
+    <value>Đường cong</value>
+  </data>
+  <data name="FanControlModeManual" xml:space="preserve">
+    <value>Hướng dẫn sử dụng</value>
+  </data>
+  <data name="FanControlModeOff" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="FanControlModeUnknown" xml:space="preserve">
+    <value>Không xác định</value>
+  </data>
+  <data name="FanControlsGroupName" xml:space="preserve">
+    <value>Điều khiển quạt</value>
+  </data>
+  <data name="FontFamilyHeader" xml:space="preserve">
+    <value>Họ phông chữ</value>
+  </data>
+  <data name="FontSizeHeader" xml:space="preserve">
+    <value>Cỡ chữ</value>
+  </data>
+  <data name="FontSizeInvalid" xml:space="preserve">
+    <value>Cỡ chữ phải lớn hơn 0.</value>
+  </data>
+  <data name="HardwareDiscoveryFailedFormat" xml:space="preserve">
+    <value>Khám phá phần cứng không thành công: {0}</value>
+  </data>
+  <data name="HardwareReportAndSensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Báo cáo phần cứng và ảnh chụp màn hình cảm biến không lưu được: {0}</value>
+  </data>
+  <data name="HardwareReportSaveFailedFormat" xml:space="preserve">
+    <value>Lưu báo cáo phần cứng không thành công: {0}</value>
+  </data>
+  <data name="HardwareSelectionAuxiliaryControllersHeader" xml:space="preserve">
+    <value>Bộ điều khiển phụ trợ</value>
+  </data>
+  <data name="HardwareSelectionBatteryHeader" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="HardwareSelectionCoolerHeader" xml:space="preserve">
+    <value>Máy làm mát / AIO</value>
+  </data>
+  <data name="HardwareSelectionCPUHeader" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareSelectionDisplayHeader" xml:space="preserve">
+    <value>Màn hình</value>
+  </data>
+  <data name="HardwareSelectionEmbeddedControllerHeader" xml:space="preserve">
+    <value>Bộ điều khiển nhúng</value>
+  </data>
+  <data name="HardwareSelectionGPUHeader" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="HardwareSelectionHeader" xml:space="preserve">
+    <value>Phần cứng</value>
+  </data>
+  <data name="HardwareSelectionMemoryHeader" xml:space="preserve">
+    <value>Bộ nhớ</value>
+  </data>
+  <data name="HardwareSelectionStorageHeader" xml:space="preserve">
+    <value>Lưu trữ</value>
+  </data>
+  <data name="HardwareSelectionNetworkHeader" xml:space="preserve">
+    <value>Mạng</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersHeader" xml:space="preserve">
+    <value>Loại trừ bộ điều hợp mạng ẩn và giao diện bộ lọc</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersHeader" xml:space="preserve">
+    <value>Loại trừ các bộ điều hợp mạng không hoạt động</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersHeader" xml:space="preserve">
+    <value>Loại trừ bộ điều hợp mạng ảo</value>
+  </data>
+  <data name="HardwareSelectionPowerMonitorHeader" xml:space="preserve">
+    <value>Màn hình nguồn</value>
+  </data>
+  <data name="HardwareSelectionPSUHeader" xml:space="preserve">
+    <value>PSU</value>
+  </data>
+  <data name="HardwareSelectionSMBIOSHeader" xml:space="preserve">
+    <value>SMBIOS</value>
+  </data>
+  <data name="HardwareSelectionSuperIOHeader" xml:space="preserve">
+    <value>Siêu I/O</value>
+  </data>
+  <data name="HardwareSensorColumnHeader" xml:space="preserve">
+    <value>Phần cứng/Cảm biến</value>
+  </data>
+  <data name="InformationGroupName" xml:space="preserve">
+    <value>Thông tin</value>
+  </data>
+  <data name="InitializingHardwareMonitor" xml:space="preserve">
+    <value>Đang khởi chạy MOSAIC...</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="LanguageRestartFailed" xml:space="preserve">
+    <value>Ứng dụng không thể khởi động lại được.</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>sau này</value>
+  </data>
+  <data name="LanguageRestartMessage" xml:space="preserve">
+    <value>Ngôn ngữ mới sẽ được áp dụng sau khi ứng dụng khởi động lại. Khởi động lại bây giờ?</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Khởi động lại ngay bây giờ</value>
+  </data>
+  <data name="RestartRequiredTitle" xml:space="preserve">
+    <value>Yêu cầu khởi động lại</value>
+  </data>
+  <data name="LanguageToolTip" xml:space="preserve">
+    <value>Chọn ngôn ngữ ứng dụng. Chỉ các bản dịch đã cài đặt mới được hiển thị.</value>
+  </data>
+  <data name="LightThemeHeader" xml:space="preserve">
+    <value>Ánh sáng</value>
+  </data>
+  <data name="ManualControlFailedFormat" xml:space="preserve">
+    <value>Điều khiển thủ công không thành công: {0}</value>
+  </data>
+  <data name="ManualControlWriteFailed" xml:space="preserve">
+    <value>Ghi điều khiển thủ công không thành công</value>
+  </data>
+  <data name="ManualTargetFormat" xml:space="preserve">
+    <value>Mục tiêu thủ công: {0}%</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdHeader" xml:space="preserve">
+    <value>Các giá trị bị thiếu liên tiếp trước khi tháo cảm biến</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdInvalid" xml:space="preserve">
+    <value>Ngưỡng loại bỏ cảm biến bị thiếu phải bằng 0 hoặc lớn hơn.</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdToolTip" xml:space="preserve">
+    <value>Đặt thành 0 để giữ lại cảm biến sau khi chúng báo cáo giá trị hợp lệ.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdHeader" xml:space="preserve">
+    <value>Số giá trị bị thiếu liên tiếp trước khi đánh dấu cảm biến là cũ</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdInvalid" xml:space="preserve">
+    <value>Ngưỡng đánh dấu cảm biến là cũ phải từ 0 trở lên.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdToolTip" xml:space="preserve">
+    <value>Đặt thành 0 để tắt đánh dấu giá trị cũ. Giá trị hợp lệ gần nhất vẫn hiển thị cho đến khi cảm biến bị xóa.</value>
+  </data>
+  <data name="ModeFormat" xml:space="preserve">
+    <value>Chế độ: {0}</value>
+  </data>
+  <data name="NoHardwareItemsAvailable" xml:space="preserve">
+    <value>Không có mặt hàng phần cứng có sẵn.</value>
+  </data>
+  <data name="NoSensorValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>Không có bản cập nhật nào.</value>
+  </data>
+  <data name="OptionsHeader" xml:space="preserve">
+    <value>Tùy chọn</value>
+  </data>
+  <data name="RestoreAutomaticFanControlToolTip" xml:space="preserve">
+    <value>Đặt lại quạt về chế độ điều khiển tự động</value>
+  </data>
+  <data name="SelectedFolderPathUnavailable" xml:space="preserve">
+    <value>Thư mục đã chọn không phải là thư mục cục bộ.</value>
+  </data>
+  <data name="SensorGroupCapacity" xml:space="preserve">
+    <value>công suất</value>
+  </data>
+  <data name="SensorGroupClocks" xml:space="preserve">
+    <value>Đồng hồ</value>
+  </data>
+  <data name="SensorGroupCurrents" xml:space="preserve">
+    <value>Dòng điện</value>
+  </data>
+  <data name="SensorGroupData" xml:space="preserve">
+    <value>dữ liệu</value>
+  </data>
+  <data name="SensorGroupEnergy" xml:space="preserve">
+    <value>năng lượng</value>
+  </data>
+  <data name="SensorGroupFans" xml:space="preserve">
+    <value>người hâm mộ</value>
+  </data>
+  <data name="SensorGroupFlow" xml:space="preserve">
+    <value>Dòng chảy</value>
+  </data>
+  <data name="SensorGroupHumidity" xml:space="preserve">
+    <value>Độ ẩm</value>
+  </data>
+  <data name="SensorGroupLevels" xml:space="preserve">
+    <value>Cấp độ</value>
+  </data>
+  <data name="SensorGroupLoad" xml:space="preserve">
+    <value>Tải</value>
+  </data>
+  <data name="SensorGroupNoise" xml:space="preserve">
+    <value>Tiếng ồn</value>
+  </data>
+  <data name="SensorGroupOther" xml:space="preserve">
+    <value>Cảm biến khác</value>
+  </data>
+  <data name="SensorGroupPower" xml:space="preserve">
+    <value>Quyền lực</value>
+  </data>
+  <data name="SensorGroupPressure" xml:space="preserve">
+    <value>Áp lực</value>
+  </data>
+  <data name="SensorGroupTemperatures" xml:space="preserve">
+    <value>Nhiệt độ</value>
+  </data>
+  <data name="SensorGroupThroughput" xml:space="preserve">
+    <value>Thông lượng</value>
+  </data>
+  <data name="SensorGroupTime" xml:space="preserve">
+    <value>thời gian</value>
+  </data>
+  <data name="SensorGroupVoltages" xml:space="preserve">
+    <value>Điện áp</value>
+  </data>
+  <data name="SensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Lưu ảnh chụp màn hình cảm biến không thành công: {0}</value>
+  </data>
+  <data name="SensorScreenshotScopeAll" xml:space="preserve">
+    <value>Tất cả phần cứng, cảm biến, thông tin và điều khiển quạt</value>
+  </data>
+  <data name="SensorScreenshotScopeWithoutSMBIOS" xml:space="preserve">
+    <value>Phần cứng, cảm biến, thông tin và điều khiển quạt không có SMBIOS</value>
+  </data>
+  <data name="SensorScreenshotSubtitleFormat" xml:space="preserve">
+    <value>{0} - {1} hàng - {2:G}</value>
+  </data>
+  <data name="SensorUpdateFailedFormat" xml:space="preserve">
+    <value>Cập nhật cảm biến không thành công: {0}</value>
+  </data>
+  <data name="SettingsAppearanceCategoryHeader" xml:space="preserve">
+    <value>Ngoại hình</value>
+  </data>
+  <data name="SettingsClientPreferencesCategoryHeader" xml:space="preserve">
+    <value>Tùy chọn máy khách</value>
+  </data>
+  <data name="SettingsDiagnosticsCategoryHeader" xml:space="preserve">
+    <value>Chẩn đoán</value>
+  </data>
+  <data name="SettingsHardwareCategoriesHeader" xml:space="preserve">
+    <value>Danh mục phần cứng</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>Không thể lưu cài đặt. Hãy thử lại.</value>
+  </data>
+  <data name="SettingsApplied" xml:space="preserve">
+    <value>Đã áp dụng cài đặt</value>
+  </data>
+  <data name="SettingsCloseHeader" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="SettingsFolderOpenFailed" xml:space="preserve">
+    <value>Không thể mở thư mục cài đặt.</value>
+  </data>
+  <data name="SettingsFolderOpenHeader" xml:space="preserve">
+    <value>Mở thư mục dữ liệu</value>
+  </data>
+  <data name="SettingsFolderOpenToolTip" xml:space="preserve">
+    <value>Mở thư mục HardwareMonitor chứa cài đặt và nhật ký.</value>
+  </data>
+  <data name="SettingsGeneralTabHeader" xml:space="preserve">
+    <value>chung</value>
+  </data>
+  <data name="SettingsHeader" xml:space="preserve">
+    <value>Cài đặt...</value>
+  </data>
+  <data name="SettingsNetworkSensorsCategoryHeader" xml:space="preserve">
+    <value>Cảm biến mạng</value>
+  </data>
+  <data name="SettingsRevertHeader" xml:space="preserve">
+    <value>Hoàn nguyên</value>
+  </data>
+  <data name="SettingsReverted" xml:space="preserve">
+    <value>Đã hoàn nguyên cài đặt</value>
+  </data>
+  <data name="SettingsSaveHeader" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="SettingsSensorsCategoryHeader" xml:space="preserve">
+    <value>Cảm biến</value>
+  </data>
+  <data name="SettingsServerTabHeader" xml:space="preserve">
+    <value>Máy chủ</value>
+  </data>
+  <data name="ToggleSettingsCategories" xml:space="preserve">
+    <value>Hiện hoặc ẩn các danh mục cài đặt</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Cài đặt MOSAIC</value>
+  </data>
+  <data name="ShowHiddenSensorsHeader" xml:space="preserve">
+    <value>Hiển thị cảm biến ẩn</value>
+  </data>
+  <data name="StatusDurationFormat" xml:space="preserve">
+    <value>- {0} ms</value>
+  </data>
+  <data name="StatusFormat" xml:space="preserve">
+    <value>{0} thiết bị phần cứng, {1} cảm biến - Đã cập nhật {2}{3}</value>
+  </data>
+  <data name="SystemThemeHeader" xml:space="preserve">
+    <value>Hệ thống</value>
+  </data>
+  <data name="ThemeHeader" xml:space="preserve">
+    <value>chủ đề</value>
+  </data>
+  <data name="TypeDetailsColumnHeader" xml:space="preserve">
+    <value>Loại/Chi tiết</value>
+  </data>
+  <data name="UpdateCheckFailedFormat" xml:space="preserve">
+    <value>Kiểm tra cập nhật không thành công: {0}</value>
+  </data>
+  <data name="UpdateStarted" xml:space="preserve">
+    <value>Đã bắt đầu cập nhật. Ứng dụng sẽ đóng ngay bây giờ.</value>
+  </data>
+  <data name="UpdaterCompleted" xml:space="preserve">
+    <value>Cập nhật hoàn tất. Đang khởi động lại...</value>
+  </data>
+  <data name="UpdaterDownloading" xml:space="preserve">
+    <value>Đang tải xuống bản cập nhật...</value>
+  </data>
+  <data name="UpdaterFailedFormat" xml:space="preserve">
+    <value>Cập nhật không thành công: {0}</value>
+  </data>
+  <data name="UpdaterManualStartWarningFormat" xml:space="preserve">
+    <value>Vui lòng không khởi động trình cập nhật theo cách thủ công. Nó cập nhật thư mục ứng dụng được chọn bởi các đối số dòng lệnh của nó. Thư mục hiện tại: {0}</value>
+  </data>
+  <data name="UpdaterPreparing" xml:space="preserve">
+    <value>Đang chuẩn bị trình cập nhật...</value>
+  </data>
+  <data name="UpdaterStatus" xml:space="preserve">
+    <value>Đang chuẩn bị bản cập nhật...</value>
+  </data>
+  <data name="UpdaterTitle" xml:space="preserve">
+    <value>Trình cập nhật MOSAIC</value>
+  </data>
+  <data name="ValueControlColumnHeader" xml:space="preserve">
+    <value>Giá trị / Kiểm soát</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalHeader" xml:space="preserve">
+    <value>Khoảng thời gian cập nhật SMART (chu kỳ)</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalInvalid" xml:space="preserve">
+    <value>Khoảng thời gian cập nhật SMART phải có ít nhất một chu kỳ.</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
+    <value>Làm mới dữ liệu SMART sau nhiều lần cập nhật phần cứng. Giá trị 1 sẽ làm mới nó trên mỗi bản cập nhật.</value>
+  </data>
+  <data name="HardwareStateGroupName" xml:space="preserve">
+    <value>tiểu bang</value>
+  </data>
+  <data name="BusyMessage" xml:space="preserve">
+    <value>Thao tác đang được thực hiện. Vui lòng chờ...</value>
+  </data>
+  <data name="ConnectionNameHeader" xml:space="preserve">
+    <value>Tên hệ thống</value>
+  </data>
+  <data name="ConnectionNameRequired" xml:space="preserve">
+    <value>Cần có tên hệ thống.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierHeader" xml:space="preserve">
+    <value>Hệ số khoảng thời gian cập nhật tab không hoạt động</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierInvalid" xml:space="preserve">
+    <value>Hệ số khoảng thời gian cập nhật tab không hoạt động phải ít nhất là 1.</value>
+  </data>
+  <data name="PingCycleIntervalHeader" xml:space="preserve">
+    <value>Khoảng thời gian Ping (chu kỳ)</value>
+  </data>
+  <data name="PingCycleIntervalInvalid" xml:space="preserve">
+    <value>Khoảng thời gian Ping phải từ 1 đến 1000 chu kỳ.</value>
+  </data>
+  <data name="PingCycleIntervalToolTip" xml:space="preserve">
+    <value>Đo độ trễ kết nối sau số chu kỳ cập nhật phần cứng này. Giá trị 1 sẽ gửi Ping ở mỗi lần cập nhật.</value>
+  </data>
+  <data name="AccessRoleHeader" xml:space="preserve">
+    <value>Vai trò truy cập</value>
+  </data>
+  <data name="ServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Khoảng thời gian cập nhật dịch vụ (ms)</value>
+  </data>
+  <data name="ServiceUpdateIntervalInvalid" xml:space="preserve">
+    <value>Khoảng thời gian cập nhật dịch vụ phải từ 100 đến 300000 mili giây.</value>
+  </data>
+  <data name="CloseConnectionConfirmationFormat" xml:space="preserve">
+    <value>Đóng kết nối tới '{0}' và xóa tab của kết nối?</value>
+  </data>
+  <data name="StatusPingFormat" xml:space="preserve">
+    <value> - Ping: {0} ms</value>
+  </data>
+  <data name="CredentialsHeader" xml:space="preserve">
+    <value>Thông tin xác thực</value>
+  </data>
+  <data name="AddCredentialHeader" xml:space="preserve">
+    <value>Thêm thông tin xác thực</value>
+  </data>
+  <data name="RemoveCredentialHeader" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="CredentialNameHeader" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="CredentialRoleHeader" xml:space="preserve">
+    <value>Vai trò</value>
+  </data>
+  <data name="CredentialEnabledHeader" xml:space="preserve">
+    <value>Đã bật</value>
+  </data>
+  <data name="CredentialTokenHeader" xml:space="preserve">
+    <value>Token mới</value>
+  </data>
+  <data name="CredentialTokenNotice" xml:space="preserve">
+    <value>Token mới chỉ được hiển thị tại đây. Để trống token để giữ nguyên thông tin xác thực hiện có.</value>
+  </data>
+  <data name="LocalRoleHeader" xml:space="preserve">
+    <value>Cục bộ</value>
+  </data>
+  <data name="LocalConnectionProfileName" xml:space="preserve">
+    <value>Cục bộ</value>
+  </data>
+  <data name="AdministratorRoleHeader" xml:space="preserve">
+    <value>Quản trị viên</value>
+  </data>
+  <data name="UserRoleHeader" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="CredentialConfigurationInvalid" xml:space="preserve">
+    <value>ID và tên thông tin xác thực là bắt buộc, đồng thời ID phải là duy nhất.</value>
+  </data>
+  <data name="CredentialTokenInvalid" xml:space="preserve">
+    <value>Thông tin xác thực mới yêu cầu token có ít nhất 32 ký tự.</value>
+  </data>
+  <data name="AddConnectionTitle" xml:space="preserve">
+    <value>Thêm kết nối</value>
+  </data>
+  <data name="EditConnectionTitle" xml:space="preserve">
+    <value>Chỉnh sửa kết nối</value>
+  </data>
+  <data name="ConnectHeader" xml:space="preserve">
+    <value>Kết nối</value>
+  </data>
+  <data name="CancelHeader" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="EditConnectionHeader" xml:space="preserve">
+    <value>Chỉnh sửa kết nối</value>
+  </data>
+  <data name="RetryConnectionHeader" xml:space="preserve">
+    <value>Thử kết nối lại</value>
+  </data>
+  <data name="ConnectionSecurityHeader" xml:space="preserve">
+    <value>Bảo mật</value>
+  </data>
+  <data name="ConnectionSecurityUnencrypted" xml:space="preserve">
+    <value>Không mã hóa</value>
+  </data>
+  <data name="ConnectionSecurityTLS" xml:space="preserve">
+    <value>TLS có xác thực chứng chỉ</value>
+  </data>
+  <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
+    <value>TLS không xác thực chứng chỉ tin cậy</value>
+  </data>
+  <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
+    <value>Chứng chỉ máy chủ sẽ không được xác thực. Chỉ dùng tùy chọn này cho máy chủ mà bạn tin cậy.</value>
+  </data>
+  <data name="ConnectionAdvancedHeader" xml:space="preserve">
+    <value>Nâng cao</value>
+  </data>
+  <data name="MaximumConnectionAttemptsHeader" xml:space="preserve">
+    <value>Số lần thử kết nối liên tiếp tối đa</value>
+  </data>
+  <data name="MaximumConnectionAttemptsInvalid" xml:space="preserve">
+    <value>Số lần thử kết nối tối đa phải ít nhất là 1.</value>
+  </data>
+  <data name="TestConnectionHeader" xml:space="preserve">
+    <value>Kiểm tra kết nối</value>
+  </data>
+  <data name="ConnectionTestInProgress" xml:space="preserve">
+    <value>Đang kiểm tra kết nối...</value>
+  </data>
+  <data name="ConnectionTestSucceeded" xml:space="preserve">
+    <value>Kết nối thành công.</value>
+  </data>
+  <data name="ConnectionTestFailedFormat" xml:space="preserve">
+    <value>Kết nối thất bại: {0}</value>
+  </data>
+  <data name="ConnectionAttemptStatusFormat" xml:space="preserve">
+    <value>Đang kết nối, lần thử {0}/{1}...</value>
+  </data>
+  <data name="ConnectionAttemptFailedFormat" xml:space="preserve">
+    <value>Lần thử kết nối {0}/{1} thất bại: {2}</value>
+  </data>
+  <data name="ConnectionAttemptsExhaustedFormat" xml:space="preserve">
+    <value>Kết nối thất bại sau {0} lần thử: {1}</value>
+  </data>
+  <data name="ConnectionUpdateIntervalHeader" xml:space="preserve">
+    <value>Khoảng thời gian cập nhật máy khách (ms)</value>
+  </data>
+  <data name="ConnectionUpdateIntervalInvalid" xml:space="preserve">
+    <value>Khoảng thời gian cập nhật máy khách phải từ 100 đến 3600000 mili giây.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Khoảng thời gian phát hiện lại (ms, 0 = tự động)</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Khoảng thời gian phát hiện lại phải là 0 cho chế độ tự động hoặc ít nhất bằng khoảng thời gian cập nhật máy khách.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Dùng 0 để đặt khoảng thời gian phát hiện lại tự động.</value>
+  </data>
+  <data name="AllowRemoteConnectionsHeader" xml:space="preserve">
+    <value>Cho phép kết nối từ xa</value>
+  </data>
+  <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
+    <value>Tiếp tục chạy dịch vụ sau khi ứng dụng sở hữu thoát</value>
+  </data>
+  <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
+    <value>Áp dụng cho các dịch vụ do ứng dụng cục bộ khởi động. Cần khởi động lại dịch vụ sau khi thay đổi cài đặt này.</value>
+  </data>
+  <data name="ServiceStartupPriorityHeader" xml:space="preserve">
+    <value>Mức ưu tiên khi tự động khởi động dịch vụ</value>
+  </data>
+  <data name="ServiceStartupPriorityToolTip" xml:space="preserve">
+    <value>Đặt mức ưu tiên CPU cho dịch vụ khởi động cùng hệ điều hành.</value>
+  </data>
+  <data name="ServiceStartupPriorityLow" xml:space="preserve">
+    <value>Thấp</value>
+  </data>
+  <data name="ServiceStartupPriorityNormal" xml:space="preserve">
+    <value>Bình thường</value>
+  </data>
+  <data name="ServiceStartupPriorityHigh" xml:space="preserve">
+    <value>Cao</value>
+  </data>
+  <data name="StartWithOperatingSystemHeader" xml:space="preserve">
+    <value>Khởi động dịch vụ cùng hệ điều hành</value>
+  </data>
+  <data name="StartWithOperatingSystemToolTip" xml:space="preserve">
+    <value>Đăng ký mục khởi động tự động trên toàn hệ thống. Dịch vụ khởi động trước khi người dùng đăng nhập và tiếp tục chạy độc lập với ứng dụng này.</value>
+  </data>
+  <data name="ServerCertificatePathHeader" xml:space="preserve">
+    <value>Đường dẫn chứng chỉ máy chủ</value>
+  </data>
+  <data name="ServerCertificatePasswordHeader" xml:space="preserve">
+    <value>Mật khẩu chứng chỉ máy chủ</value>
+  </data>
+  <data name="ServerCertificatePathRequired" xml:space="preserve">
+    <value>Cần có đường dẫn chứng chỉ máy chủ khi TLS được bật.</value>
+  </data>
+  <data name="ServerHostRequired" xml:space="preserve">
+    <value>Cần có máy chủ lắng nghe của dịch vụ.</value>
+  </data>
+  <data name="ServiceRestartRequiredNotice" xml:space="preserve">
+    <value>Các thay đổi về ngôn ngữ, trình lắng nghe, TLS và hành vi khi ứng dụng sở hữu thoát sẽ có hiệu lực sau khi khởi động lại dịch vụ.</value>
+  </data>
+  <data name="UpdateModeHeader" xml:space="preserve">
+    <value>Chế độ truyền bản cập nhật</value>
+  </data>
+  <data name="UpdateModeDeltaHeader" xml:space="preserve">
+    <value>Bản cập nhật delta (được khuyến nghị)</value>
+  </data>
+  <data name="UpdateModeFullSnapshotHeader" xml:space="preserve">
+    <value>Ảnh chụp đầy đủ</value>
+  </data>
+  <data name="UpdateModeDeltaToolTip" xml:space="preserve">
+    <value>Khi có thể, chỉ truyền các thay đổi kể từ lần cập nhật trước để giảm lưu lượng mạng. Ảnh chụp đầy đủ sẽ tự động được gửi khi cần.</value>
+  </data>
+  <data name="UpdateModeFullSnapshotToolTip" xml:space="preserve">
+    <value>Truyền toàn bộ trạng thái phần cứng và cảm biến trong mỗi lần cập nhật. Chế độ này sử dụng nhiều băng thông mạng hơn nhưng không phụ thuộc vào các lần cập nhật trước.</value>
+  </data>
+  <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
+    <value>Update hardware even when no clients are subscribed</value>
+  </data>
+  <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
+    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+  </data>
+  <data name="RemoteUpdateWindowTitle" xml:space="preserve">
+    <value>Remote service updates</value>
+  </data>
+  <data name="RemoteUpdateDescription" xml:space="preserve">
+    <value>Select the connected administrator services that should update themselves.</value>
+  </data>
+  <data name="SelectAllHeader" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="UpdateSelectedServicesHeader" xml:space="preserve">
+    <value>Update selected services</value>
+  </data>
+  <data name="CloseHeader" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
+    <value>Quyền dịch vụ</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change the service update interval</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change monitored hardware</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change service configuration</value>
+  </data>
+  <data name="AllowCredentialChangesHeader" xml:space="preserve">
+    <value>Allow administrators to change credentials</value>
+  </data>
+  <data name="AllowServiceRestartHeader" xml:space="preserve">
+    <value>Allow consumers to restart the service</value>
+  </data>
+  <data name="AllowServiceShutdownHeader" xml:space="preserve">
+    <value>Allow consumers to stop the service</value>
+  </data>
+  <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
+    <value>Allow administrators to update the application package</value>
+  </data>
+  <data name="ForceStorageWakeupHeader" xml:space="preserve">
+    <value>Wake storage devices for sensor updates</value>
+  </data>
+  <data name="ContinueHeader" xml:space="preserve">
+    <value>Tiếp tục</value>
+  </data>
+  <data name="InitialConnectionMessage" xml:space="preserve">
+    <value>Chọn cách MOSAIC kết nối trong lần khởi động đầu tiên.</value>
+  </data>
+  <data name="InitialLocalConnectionDescription" xml:space="preserve">
+    <value>Giám sát máy tính này và khởi động dịch vụ cục bộ khi cần.</value>
+  </data>
+  <data name="InitialRemoteConnectionHeader" xml:space="preserve">
+    <value>Từ xa</value>
+  </data>
+  <data name="InitialRemoteConnectionDescription" xml:space="preserve">
+    <value>Kết nối với dịch vụ MOSAIC trên máy tính khác.</value>
+  </data>
+  <data name="NoConnectionsTitle" xml:space="preserve">
+    <value>Không có kết nối</value>
+  </data>
+  <data name="NoConnectionsMessage" xml:space="preserve">
+    <value>Thêm hệ thống cục bộ hoặc từ xa để bắt đầu giám sát.</value>
+  </data>
+  <data name="ImportedHardwareDataStatusFormat" xml:space="preserve">
+    <value>Dữ liệu phần cứng đã nhập (chỉ đọc) - Được ghi lại lúc {0:G}</value>
+  </data>
+  <data name="TemperatureUnitHeader" xml:space="preserve">
+    <value>Đơn vị nhiệt độ</value>
+  </data>
+  <data name="TemperatureUnitCelsiusHeader" xml:space="preserve">
+    <value>Độ C (°C)</value>
+  </data>
+  <data name="TemperatureUnitFahrenheitHeader" xml:space="preserve">
+    <value>Độ F (°F)</value>
+  </data>
+  <data name="TemperatureUnitKelvinHeader" xml:space="preserve">
+    <value>Kelvin (K)</value>
+  </data>
+  <data name="RemoteRepairAvailable" xml:space="preserve">
+    <value>Có thể sửa chữa ứng dụng bằng gói hiện tại.</value>
+  </data>
+  <data name="RemoteUpdateAvailableStatus" xml:space="preserve">
+    <value>Có bản cập nhật.</value>
+  </data>
+  <data name="RemoteUpdateCanceled" xml:space="preserve">
+    <value>Bản cập nhật đã bị người dùng cục bộ hủy.</value>
+  </data>
+  <data name="RemoteUpdateCountdownFormat" xml:space="preserve">
+    <value>Quản trị viên đã yêu cầu cập nhật. Quá trình sẽ bắt đầu sau {0} giây.</value>
+  </data>
+  <data name="RemoteUpdateFailed" xml:space="preserve">
+    <value>Cập nhật từ xa không thành công.</value>
+  </data>
+  <data name="RemoteUpdateWaitingForService" xml:space="preserve">
+    <value>Đang chờ dịch vụ đã cập nhật có thể truy cập...</value>
+  </data>
+  <data name="RemoteUpdateWaitingForUser" xml:space="preserve">
+    <value>Đang chờ xác nhận trên hệ thống từ xa...</value>
+  </data>
+  <data name="UpdaterApplying" xml:space="preserve">
+    <value>Đang áp dụng bản cập nhật...</value>
+  </data>
+  <data name="UpdaterExtracting" xml:space="preserve">
+    <value>Đang giải nén gói cập nhật...</value>
+  </data>
+  <data name="UpdaterVerifying" xml:space="preserve">
+    <value>Đang xác minh gói cập nhật...</value>
+  </data>
+  <data name="HardwareSelectionFirmwareHeader" xml:space="preserve">
+    <value>Phần sụn</value>
+  </data>
+  <data name="HardwareSelectionOtherHeader" xml:space="preserve">
+    <value>Khác</value>
+  </data>
+  <data name="HardwareCategoryPollingIntervalHeader" xml:space="preserve">
+    <value>Khoảng thời gian cập nhật (ms)</value>
+  </data>
+  <data name="HardwareCategoryRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Khoảng thời gian phát hiện lại (ms)</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalsDescription" xml:space="preserve">
+    <value>Bật các danh mục phần cứng bạn muốn theo dõi và tùy ý đặt khoảng thời gian cập nhật riêng. Các danh mục dùng mặc định sẽ tuân theo khoảng thời gian cập nhật của dịch vụ.</value>
+  </data>
+  <data name="UseApplicationLanguage" xml:space="preserve">
+    <value>Dùng ngôn ngữ của ứng dụng</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalHeader" xml:space="preserve">
+    <value>Dùng mặc định</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalInvalid" xml:space="preserve">
+    <value>Mỗi khoảng thời gian cập nhật phần cứng tùy chỉnh phải từ 100 đến 300000 mili giây.</value>
+  </data>
+  <data name="ServiceControlHeader" xml:space="preserve">
+    <value>Điều khiển dịch vụ</value>
+  </data>
+  <data name="RestartServiceHeader" xml:space="preserve">
+    <value>Khởi động lại dịch vụ</value>
+  </data>
+  <data name="ShutdownServiceHeader" xml:space="preserve">
+    <value>Dừng dịch vụ</value>
+  </data>
+  <data name="RestartServiceConfirmationFormat" xml:space="preserve">
+    <value>Bạn có thực sự muốn khởi động lại dịch vụ giám sát cho "{0}" không?</value>
+  </data>
+  <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
+    <value>Bạn có thực sự muốn dừng dịch vụ giám sát cho "{0}" không? Tự động kết nối lại sẽ tiếp tục tạm dừng cho đến khi được thử lại theo cách thủ công.</value>
+  </data>
+  <data name="ServiceControlFailedFormat" xml:space="preserve">
+    <value>Thao tác dịch vụ không thành công: {0}</value>
+  </data>
+  <data name="ServiceRestartRequestedStatus" xml:space="preserve">
+    <value>Đã yêu cầu khởi động lại dịch vụ giám sát.</value>
+  </data>
+  <data name="ServiceShutdownStatus" xml:space="preserve">
+    <value>Dịch vụ giám sát đã dừng. Tự động kết nối lại đang tạm dừng.</value>
+  </data>
+  <data name="DonationReminderTitle" xml:space="preserve">
+    <value>Hỗ trợ phát triển MOSAIC</value>
+  </data>
+  <data name="DonationReminderGreeting" xml:space="preserve">
+    <value>MOSAIC được phát triển độc lập</value>
+  </data>
+  <data name="DonationReminderSubtitle" xml:space="preserve">
+    <value>Lời nhắn ngắn từ Blacktempel (Florian)</value>
+  </data>
+  <data name="DonationReminderMessage" xml:space="preserve">
+    <value>Việc giám sát phần cứng đáng tin cậy phụ thuộc vào vô số đặc điểm riêng của thiết bị, chi tiết giao thức và những đợt kiểm thử kéo dài. Duy trì độ chính xác của MOSAIC với phần cứng mới và các bản cập nhật hệ điều hành là công việc liên tục.</value>
+  </data>
+  <data name="DonationReminderOptionalMessage" xml:space="preserve">
+    <value>Nếu MOSAIC giúp bạn tiết kiệm thời gian hoặc hiểu rõ hệ thống hơn, bạn có thể hỗ trợ công việc này qua GitHub Sponsors hoặc PayPal. Mọi sự hỗ trợ đều đáng quý và luôn hoàn toàn tự nguyện.</value>
+  </data>
+  <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
+    <value>GitHub Sponsors</value>
+  </data>
+  <data name="DonationPayPalHeader" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="DonationRemindLaterHeader" xml:space="preserve">
+    <value>Nhắc lại sau</value>
+  </data>
+  <data name="DonationLinkOpenFailed" xml:space="preserve">
+    <value>Không thể mở trang hỗ trợ trong trình duyệt.</value>
+  </data>
+  <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
+    <value>Loại trừ thiết bị lưu trữ USB</value>
+  </data>
+  <data name="ExcludeUsbDevicesToolTip" xml:space="preserve">
+    <value>Bỏ qua việc phát hiện, cập nhật và đánh thức thiết bị lưu trữ USB. Trên Windows, cũng bỏ qua việc ánh xạ ký tự ổ đĩa và dung lượng trống, truy vấn ổ đĩa Storage Spaces và quét dự phòng để tránh truy cập USB gián tiếp.</value>
+  </data>
+  <data name="IncludeStorageSpacesHeader" xml:space="preserve">
+    <value>Theo dõi Microsoft Storage Spaces</value>
+  </data>
+  <data name="IncludeStorageSpacesToolTip" xml:space="preserve">
+    <value>Hiển thị nhóm lưu trữ và đĩa ảo Storage Spaces trên Windows. Chưa được kiểm thử với mọi phiên bản trình điều khiển Spaceport.</value>
+  </data>
+  <data name="AddConnectionToolTip" xml:space="preserve">
+    <value>Mở tab kết nối cục bộ hoặc từ xa mới.</value>
+  </data>
+  <data name="AllowApplicationUpdatesToolTip" xml:space="preserve">
+    <value>Cho phép khách hàng được ủy quyền kích hoạt cập nhật ứng dụng.</value>
+  </data>
+  <data name="AllowCredentialChangesToolTip" xml:space="preserve">
+    <value>Cho phép khách hàng được ủy quyền thêm, thay đổi hoặc xóa thông tin xác thực dịch vụ.</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesToolTip" xml:space="preserve">
+    <value>Cho phép khách hàng được ủy quyền thay đổi phần cứng nào được giám sát.</value>
+  </data>
+  <data name="AllowRemoteConnectionsToolTip" xml:space="preserve">
+    <value>Chấp nhận kết nối từ các máy tính khác thay vì chỉ thiết bị này.</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesToolTip" xml:space="preserve">
+    <value>Cho phép khách hàng được ủy quyền thay đổi cấu hình dịch vụ.</value>
+  </data>
+  <data name="AllowServiceRestartToolTip" xml:space="preserve">
+    <value>Cho phép khách hàng được ủy quyền khởi động lại dịch vụ này.</value>
+  </data>
+  <data name="AllowServiceShutdownToolTip" xml:space="preserve">
+    <value>Cho phép khách hàng được ủy quyền dừng dịch vụ này.</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesToolTip" xml:space="preserve">
+    <value>Cho phép khách hàng được ủy quyền thay đổi khoảng thời gian cập nhật dịch vụ.</value>
+  </data>
+  <data name="CloseConnectionToolTip" xml:space="preserve">
+    <value>Đóng kết nối này và xóa tab của nó.</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
+    <value>Mã thông báo bí mật được sử dụng để xác thực với dịch vụ này.</value>
+  </data>
+  <data name="ConnectionHostToolTip" xml:space="preserve">
+    <value>Địa chỉ hoặc tên máy chủ của máy tính đang chạy dịch vụ.</value>
+  </data>
+  <data name="ConnectionNameToolTip" xml:space="preserve">
+    <value>Tên hiển thị cho kết nối này.</value>
+  </data>
+  <data name="ConnectionPortToolTip" xml:space="preserve">
+    <value>Cổng mạng dùng để kết nối với dịch vụ.</value>
+  </data>
+  <data name="ConnectionSecurityModeToolTip" xml:space="preserve">
+    <value>Kiểm soát mã hóa TLS và xác thực chứng chỉ máy chủ.</value>
+  </data>
+  <data name="ConnectionUpdateIntervalToolTip" xml:space="preserve">
+    <value>Thời gian giữa các lần cập nhật được yêu cầu bởi kết nối này, tính bằng mili giây.</value>
+  </data>
+  <data name="CredentialEnabledToolTip" xml:space="preserve">
+    <value>Cho phép khách hàng xác thực bằng thông tin xác thực này.</value>
+  </data>
+  <data name="CredentialIDToolTip" xml:space="preserve">
+    <value>Mã định danh duy nhất cho thông tin xác thực này.</value>
+  </data>
+  <data name="CredentialNameToolTip" xml:space="preserve">
+    <value>Tên mô tả cho thông tin xác thực này.</value>
+  </data>
+  <data name="CredentialRoleToolTip" xml:space="preserve">
+    <value>Quyền được cấp cho khách hàng sử dụng thông tin xác thực này.</value>
+  </data>
+  <data name="CredentialTokenToolTip" xml:space="preserve">
+    <value>Mã thông báo bí mật được khách hàng sử dụng để xác thực.</value>
+  </data>
+  <data name="EditConnectionToolTip" xml:space="preserve">
+    <value>Mở hồ sơ và cài đặt cho kết nối này.</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Loại trừ bộ điều hợp mạng ẩn và giao diện bộ lọc khỏi giám sát.</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Ẩn các bộ điều hợp mạng hiện không hoạt động.</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Ẩn bộ điều hợp mạng ảo khỏi giám sát.</value>
+  </data>
+  <data name="FontFamilyToolTip" xml:space="preserve">
+    <value>Thay đổi phông chữ được sử dụng trong toàn bộ ứng dụng.</value>
+  </data>
+  <data name="FontSizeToolTip" xml:space="preserve">
+    <value>Thay đổi kích thước văn bản trong toàn bộ ứng dụng.</value>
+  </data>
+  <data name="ForceStorageWakeupToolTip" xml:space="preserve">
+    <value>Đánh thức các ổ đĩa đang ngủ để đọc dữ liệu cảm biến và có thể làm gián đoạn quá trình tiết kiệm điện.</value>
+  </data>
+  <data name="HardwareCategoryEnabledToolTip" xml:space="preserve">
+    <value>Bao gồm danh mục phần cứng này trong giám sát.</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalToolTip" xml:space="preserve">
+    <value>Thời gian giữa các lần cập nhật cho danh mục phần cứng này, tính bằng mili giây.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierToolTip" xml:space="preserve">
+    <value>Nhân khoảng thời gian cập nhật cho các kết nối trong tab không hoạt động với giá trị này.</value>
+  </data>
+  <data name="ManualFanDutyToolTip" xml:space="preserve">
+    <value>Đặt tốc độ quạt thủ công theo phần trăm trước khi áp dụng.</value>
+  </data>
+  <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
+    <value>Dừng kết nối lại sau nhiều lần thử kết nối không thành công.</value>
+  </data>
+  <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
+    <value>Mật khẩu cho tệp chứng chỉ TLS của dịch vụ.</value>
+  </data>
+  <data name="ServerCertificatePathToolTip" xml:space="preserve">
+    <value>Đường dẫn đến chứng chỉ được dịch vụ sử dụng cho TLS.</value>
+  </data>
+  <data name="ServerUseTLSToolTip" xml:space="preserve">
+    <value>Mã hóa các kết nối từ xa tới dịch vụ này bằng TLS.</value>
+  </data>
+  <data name="ServiceHostToolTip" xml:space="preserve">
+    <value>Địa chỉ mạng nơi dịch vụ lắng nghe.</value>
+  </data>
+  <data name="ServiceLanguageToolTip" xml:space="preserve">
+    <value>Ngôn ngữ được dịch vụ sử dụng cho tin nhắn và báo cáo.</value>
+  </data>
+  <data name="ServicePortToolTip" xml:space="preserve">
+    <value>Cổng mạng nơi dịch vụ lắng nghe.</value>
+  </data>
+  <data name="ServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Thời gian giữa các lần làm mới phần cứng do dịch vụ thực hiện, tính bằng mili giây.</value>
+  </data>
+  <data name="ShowHiddenSensorsToolTip" xml:space="preserve">
+    <value>Hiển thị các cảm biến thường được ẩn.</value>
+  </data>
+  <data name="TemperatureUnitToolTip" xml:space="preserve">
+    <value>Đơn vị dùng để hiển thị giá trị nhiệt độ.</value>
+  </data>
+  <data name="ThemeToolTip" xml:space="preserve">
+    <value>Đặt giao diện sáng hoặc tối của ứng dụng.</value>
+  </data>
+  <data name="UpdateModeToolTip" xml:space="preserve">
+    <value>Chọn cập nhật delta hoặc ảnh chụp nhanh hoàn chỉnh cho kết nối này.</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalToolTip" xml:space="preserve">
+    <value>Sử dụng khoảng thời gian cập nhật tiêu chuẩn của dịch vụ cho danh mục phần cứng này.</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesHeader" xml:space="preserve">
+    <value>Đọc giá trị DDC/CI của màn hình</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesToolTip" xml:space="preserve">
+    <value>Đọc độ sáng và chế độ nguồn của màn hình ngoài qua DDC/CI. Mặc định tắt vì truy vấn có thể đánh thức màn hình đang ngủ.</value>
+  </data>
+  <data name="HardwareSelectionUPSHeader" xml:space="preserve">
+    <value>Bộ lưu điện</value>
+  </data>
+  <data name="HardwareSelectionChipsetHeader" xml:space="preserve">
+    <value>Bộ vi mạch</value>
+  </data>
+  <data name="HardwareDisplayOrderHeader" xml:space="preserve">
+    <value>Thứ tự phần cứng</value>
+  </data>
+  <data name="HardwareDisplayOrderDescription" xml:space="preserve">
+    <value>Kéo các danh mục hoặc dùng mũi tên để thay đổi thứ tự trong ứng dụng này. Cài đặt dịch vụ không thay đổi.</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpToolTip" xml:space="preserve">
+    <value>Di chuyển danh mục đã chọn lên</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownToolTip" xml:space="preserve">
+    <value>Di chuyển danh mục đã chọn xuống</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersHeader" xml:space="preserve">
+    <value>Kiểm tra bộ điều khiển SMBus chưa biết để tìm mô-đun bộ nhớ</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersWarning" xml:space="preserve">
+    <value>Thử nghiệm: quá trình phát hiện bộ nhớ có thể truy cập bộ điều khiển SMBus chưa được xác minh. Việc đọc SPD và giám sát sau đó có thể thay đổi thanh ghi thiết bị hoặc làm hệ thống mất ổn định. Chỉ bật nếu bạn chấp nhận rủi ro.</value>
+  </data>
+  <data name="UnknownSMBusDialogTitle" xml:space="preserve">
+    <value>Đã phát hiện bộ điều khiển SMBus chưa biết</value>
+  </data>
+  <data name="UnknownSMBusDialogMessage" xml:space="preserve">
+    <value>MOSAIC tìm thấy các bộ điều khiển PCI SMBus không có trong danh sách đã xác minh:&#10;{0}&#10;&#10;Mở vấn đề GitHub đã điền sẵn? Việc dò bộ nhớ thử nghiệm vẫn tắt cho đến khi bạn bật trong cài đặt bộ nhớ.</value>
+  </data>
+  <data name="UnknownSMBusDialogOpenIssue" xml:space="preserve">
+    <value>Mở vấn đề GitHub</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyLink" xml:space="preserve">
+    <value>Sao chép liên kết vấn đề</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyFailed" xml:space="preserve">
+    <value>Không thể sao chép liên kết vấn đề vào bộ nhớ tạm.</value>
+  </data>
+  <data name="UnknownSMBusDialogLater" xml:space="preserve">
+    <value>Để sau</value>
+  </data>
+  <data name="UnknownSMBusDialogLaunchFailed" xml:space="preserve">
+    <value>Không thể mở trình duyệt. Hãy mở trang vấn đề BlackSharp.Driver theo cách thủ công.</value>
+  </data>
+  <data name="LoggingLevelHeader" xml:space="preserve">
+    <value>Mức ghi nhật ký</value>
+  </data>
+  <data name="LoggingLevelToolTip" xml:space="preserve">
+    <value>Đặt mức độ nghiêm trọng tối thiểu được ghi vào nhật ký riêng cho dịch vụ, trình điều khiển và phần cứng. Theo dõi ghi chi tiết nhất; Tắt sẽ vô hiệu hóa các nhật ký này.</value>
+  </data>
+  <data name="EnableIoctlLoggingHeader" xml:space="preserve">
+    <value>Ghi nhật ký IOCTL trình điều khiển bị lỗi</value>
+  </data>
+  <data name="EnableIoctlLoggingToolTip" xml:space="preserve">
+    <value>Ghi mọi yêu cầu IOCTL trình điều khiển bị lỗi vào tệp riêng. Có thể tạo rất nhiều mục và không phụ thuộc vào mức nhật ký chung; chỉ bật khi chẩn đoán.</value>
+  </data>
+  <data name="LogLevelDisabled" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="LogLevelTrace" xml:space="preserve">
+    <value>Theo dõi</value>
+  </data>
+  <data name="LogLevelDebug" xml:space="preserve">
+    <value>Gỡ lỗi</value>
+  </data>
+  <data name="LogLevelInfo" xml:space="preserve">
+    <value>Thông tin</value>
+  </data>
+  <data name="LogLevelWarn" xml:space="preserve">
+    <value>Cảnh báo</value>
+  </data>
+  <data name="LogLevelError" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
+  <data name="LogLevelFatal" xml:space="preserve">
+    <value>Nghiêm trọng</value>
+  </data>
+  <data name="SensorHistoryHeader" xml:space="preserve">
+    <value>Lịch sử cảm biến</value>
+  </data>
+  <data name="SensorHistoryDurationHeader" xml:space="preserve">
+    <value>Lịch sử cảm biến (phút)</value>
+  </data>
+  <data name="SensorHistoryDurationToolTip" xml:space="preserve">
+    <value>Lưu giá trị cảm biến trực tiếp trong bộ nhớ trong số phút này. Dữ liệu sẽ bị xóa khi đóng kết nối.</value>
+  </data>
+  <data name="SensorHistoryDurationInvalid" xml:space="preserve">
+    <value>Thời lượng lịch sử cảm biến nằm ngoài phạm vi cho phép.</value>
+  </data>
+  <data name="ShowSensorHistoryToolTip" xml:space="preserve">
+    <value>Hiển thị lịch sử cảm biến</value>
+  </data>
+  <data name="SensorHistoryAutomaticOverviewButton" xml:space="preserve">
+    <value>Tiếp tục chế độ tổng quan tự động</value>
+  </data>
+  <data name="StaleSensorValue" xml:space="preserve">
+    <value>Đã cũ</value>
+  </data>
+  <data name="StaleSensorToolTipFormat" xml:space="preserve">
+    <value>Giá trị hợp lệ gần nhất. Không có giá trị mới trong ít nhất {0} lần cập nhật.</value>
+  </data>
+  <data name="StartServiceHeader" xml:space="preserve">
+    <value>Khởi động dịch vụ</value>
+  </data>
+  <data name="TrayServiceOnlineHeader" xml:space="preserve">
+    <value>Dịch vụ đang chạy</value>
+  </data>
+  <data name="TrayServiceOfflineHeader" xml:space="preserve">
+    <value>Không thể kết nối dịch vụ</value>
+  </data>
+  <data name="TraySettingsHeader" xml:space="preserve">
+    <value>Biểu tượng dịch vụ</value>
+  </data>
+  <data name="TraySettingsDescription" xml:space="preserve">
+    <value>Biểu tượng khay dùng ngôn ngữ được chọn trong MOSAIC.</value>
+  </data>
+  <data name="EnableTrayIconHeader" xml:space="preserve">
+    <value>Dùng biểu tượng khay hệ thống</value>
+  </data>
+  <data name="EnableTrayIconToolTip" xml:space="preserve">
+    <value>Hiện biểu tượng dịch vụ trong phiên người dùng này. Tắt tùy chọn cũng xóa khởi động lúc đăng nhập.</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownHeader" xml:space="preserve">
+    <value>Đóng biểu tượng khi dịch vụ dừng</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownToolTip" xml:space="preserve">
+    <value>Đóng biểu tượng khi dịch vụ liên quan dừng bình thường. Biểu tượng vẫn mở nếu kết nối bị gián đoạn ngoài dự kiến.</value>
+  </data>
+  <data name="StartTrayAtLoginHeader" xml:space="preserve">
+    <value>Khởi động biểu tượng khi đăng nhập</value>
+  </data>
+  <data name="StartTrayAtLoginToolTip" xml:space="preserve">
+    <value>Khởi động biểu tượng khi người dùng này đăng nhập, ngay cả khi MOSAIC và dịch vụ chưa chạy.</value>
+  </data>
+  <data name="TrayStartupFailedFormat" xml:space="preserve">
+    <value>Không thể khởi động hoặc đăng ký biểu tượng: {0}</value>
+  </data>
+  <data name="FullResetHeader" xml:space="preserve">
+    <value>Đặt lại hoàn toàn</value>
+  </data>
+  <data name="FullResetConfirmation" xml:space="preserve">
+    <value>Tất cả cài đặt, hồ sơ kết nối, cài đặt dịch vụ và nhật ký được lưu cục bộ sẽ bị xóa vĩnh viễn. MOSAIC sẽ khởi động lại ngay lập tức. Bạn có muốn tiếp tục không?</value>
+  </data>
+  <data name="FullResetFailed" xml:space="preserve">
+    <value>Không thể hoàn tất việc đặt lại hoàn toàn.</value>
+  </data>
+  <data name="ApplicationDataHeader" xml:space="preserve">
+    <value>Dữ liệu ứng dụng</value>
+  </data>
+  <data name="ApplicationDataUnavailableMessage" xml:space="preserve">
+    <value>Dữ liệu ứng dụng không khả dụng</value>
+  </data>
+  <data name="SpecialEffectsCategoryHeader" xml:space="preserve">
+    <value>Hiệu ứng đặc biệt</value>
+  </data>
+  <data name="SpecialEffectsDescription" xml:space="preserve">
+    <value>Trang trí tùy chọn xuất hiện trong các sự kiện đã chọn, độc lập với giao diện sáng hoặc tối.</value>
+  </data>
+  <data name="SpecialEffectsEnabledHeader" xml:space="preserve">
+    <value>Bật hiệu ứng đặc biệt</value>
+  </data>
+  <data name="SpecialEffectsEnabledToolTip" xml:space="preserve">
+    <value>Hiển thị trang trí theo mùa trong ứng dụng.</value>
+  </data>
+  <data name="SpecialEffectsEventsHeader" xml:space="preserve">
+    <value>Sự kiện</value>
+  </data>
+  <data name="SpecialEffectsEventToolTip" xml:space="preserve">
+    <value>Tự động hiển thị trang trí này trong khoảng thời gian đã định.</value>
+  </data>
+  <data name="SpecialEffectsOverrideHeader" xml:space="preserve">
+    <value>Trang trí cố định</value>
+  </data>
+  <data name="SpecialEffectsOverrideToolTip" xml:space="preserve">
+    <value>Giữ một kiểu trang trí suốt năm. Công tắc chính vẫn có thể tắt nó.</value>
+  </data>
+  <data name="SpecialEffectsAutomatic" xml:space="preserve">
+    <value>Tự động (theo ngày)</value>
+  </data>
+  <data name="SpecialEffectValentinesDay" xml:space="preserve">
+    <value>Lễ Tình nhân</value>
+  </data>
+  <data name="SpecialEffectEaster" xml:space="preserve">
+    <value>Lễ Phục sinh</value>
+  </data>
+  <data name="SpecialEffectHalloween" xml:space="preserve">
+    <value>Halloween</value>
+  </data>
+  <data name="SpecialEffectChristmas" xml:space="preserve">
+    <value>Giáng sinh</value>
+  </data>
+  <data name="SpecialEffectNewYearsEve" xml:space="preserve">
+    <value>Đêm Giao thừa</value>
+  </data>
+  <data name="SpecialEffectNewYear" xml:space="preserve">
+    <value>Năm mới</value>
+  </data>
+  <data name="SpecialEffectsMotionHeader" xml:space="preserve">
+    <value>Tạo hiệu ứng chuyển động</value>
+  </data>
+  <data name="SpecialEffectsMotionToolTip" xml:space="preserve">
+    <value>Tắt chuyển động nhưng vẫn giữ màu sắc và biểu tượng theo mùa.</value>
+  </data>
+  <data name="RecordSensorHistoryHeader" xml:space="preserve">
+    <value>Ghi lịch sử cảm biến</value>
+  </data>
+  <data name="RecordSensorHistoryToolTip" xml:space="preserve">
+    <value>Dịch vụ lưu số đo cảm biến để xem lại sau. Việc ghi dùng dung lượng ổ đĩa.</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Theo khoảng cập nhật thông thường</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Sử dụng khoảng cập nhật đã cấu hình của dịch vụ để ghi dữ liệu.</value>
+  </data>
+  <data name="RecordingIntervalHeader" xml:space="preserve">
+    <value>Khoảng ghi tùy chỉnh (giây)</value>
+  </data>
+  <data name="RecordingIntervalToolTip" xml:space="preserve">
+    <value>Tần suất dịch vụ lưu số đo. Khoảng ngắn hơn dùng nhiều dung lượng ổ đĩa hơn.</value>
+  </data>
+  <data name="RecordingRetentionHeader" xml:space="preserve">
+    <value>Giữ bản ghi (ngày)</value>
+  </data>
+  <data name="RecordingRetentionToolTip" xml:space="preserve">
+    <value>Xóa số đo đã lưu sau số ngày này.</value>
+  </data>
+  <data name="SensorHistoryRecordingSettingsInvalid" xml:space="preserve">
+    <value>Chọn khoảng từ 0,1 đến 3600 giây và thời gian lưu từ 1 đến 365 ngày.</value>
+  </data>
+  <data name="RecordedHistoryHeader" xml:space="preserve">
+    <value>Lịch sử đã ghi</value>
+  </data>
+  <data name="RecordedHistoryToolTip" xml:space="preserve">
+    <value>Hiển thị các giá trị cảm biến đã ghi trong khoảng thời gian đã chọn.</value>
+  </data>
+  <data name="RecordedHistoryRangeToolTip" xml:space="preserve">
+    <value>Chọn khoảng thời gian lùi về trước để hiển thị số đo đã lưu.</value>
+  </data>
+  <data name="HistoryRangeOneHour" xml:space="preserve">
+    <value>1 giờ</value>
+  </data>
+  <data name="HistoryRangeOneDay" xml:space="preserve">
+    <value>24 giờ</value>
+  </data>
+  <data name="HistoryRangeOneWeek" xml:space="preserve">
+    <value>7 ngày</value>
+  </data>
+  <data name="HistoryRangeOneMonth" xml:space="preserve">
+    <value>30 ngày</value>
+  </data>
+  <data name="RecordedHistoryEmpty" xml:space="preserve">
+    <value>Không có số đo đã lưu cho khoảng thời gian này.</value>
+  </data>
+  <data name="RecordedHistoryLoadFailed" xml:space="preserve">
+    <value>Không thể tải số đo đã lưu.</value>
+  </data>
+  <data name="SensorWarningsHeader" xml:space="preserve">
+    <value>Cảnh báo cảm biến</value>
+  </data>
+  <data name="SensorWarningAboveHeader" xml:space="preserve">
+    <value>Trên</value>
+  </data>
+  <data name="SensorWarningBelowHeader" xml:space="preserve">
+    <value>Dưới</value>
+  </data>
+  <data name="SensorWarningOpenToolTip" xml:space="preserve">
+    <value>Xem và chỉnh sửa quy tắc cảnh báo cho cảm biến này.</value>
+  </data>
+  <data name="SensorWarningAddToolTip" xml:space="preserve">
+    <value>Tạo quy tắc cảnh báo cho cảm biến đã chọn.</value>
+  </data>
+  <data name="SensorWarningRemoveToolTip" xml:space="preserve">
+    <value>Xóa quy tắc cảnh báo này.</value>
+  </data>
+  <data name="SensorWarningEnabledToolTip" xml:space="preserve">
+    <value>So sánh số đo mới với quy tắc này.</value>
+  </data>
+  <data name="SensorWarningDirectionToolTip" xml:space="preserve">
+    <value>Chọn cảnh báo khi giá trị cao hơn hoặc thấp hơn giới hạn.</value>
+  </data>
+  <data name="SensorWarningThresholdToolTip" xml:space="preserve">
+    <value>Đặt giới hạn theo đơn vị gốc của cảm biến.</value>
+  </data>
+  <data name="ClearHardwareSearchToolTip" xml:space="preserve">
+    <value>Xóa tìm kiếm</value>
+  </data>
+  <data name="HardwareSearchNoResults" xml:space="preserve">
+    <value>Không tìm thấy phần cứng hoặc cảm biến phù hợp.</value>
+  </data>
+  <data name="HardwareSearchPlaceholder" xml:space="preserve">
+    <value>Tìm phần cứng và cảm biến</value>
+  </data>
+  <data name="HardwareSearchSimilarMatch" xml:space="preserve">
+    <value>Kết quả tương tự</value>
+  </data>
+  <data name="HardwareSearchToolTip" xml:space="preserve">
+    <value>Tìm phần cứng và cảm biến trong tab hiện tại.</value>
+  </data>
+  <data name="SensorHistorySelectSensorsHeader" xml:space="preserve">
+    <value>Chọn cảm biến</value>
+  </data>
+  <data name="SensorHistoryFilterSensorsPlaceholder" xml:space="preserve">
+    <value>Lọc cảm biến</value>
+  </data>
+  <data name="DetectionStatusHeader" xml:space="preserve">
+    <value>Phát hiện phần cứng</value>
+  </data>
+  <data name="DetectionStatusToolTip" xml:space="preserve">
+    <value>Hiển thị kết quả phát hiện phần cứng của kết nối này.</value>
+  </data>
+  <data name="DetectionNoData" xml:space="preserve">
+    <value>Phát hiện · Không có dữ liệu</value>
+  </data>
+  <data name="DetectionAllClear" xml:space="preserve">
+    <value>Phát hiện · OK</value>
+  </data>
+  <data name="DetectionWarningCount" xml:space="preserve">
+    <value>Phát hiện · {0} vấn đề</value>
+  </data>
+  <data name="DetectionSkipped" xml:space="preserve">
+    <value>Đã bỏ qua</value>
+  </data>
+  <data name="DetectionFailed" xml:space="preserve">
+    <value>Thất bại</value>
+  </data>
+  <data name="DetectionFoundCount" xml:space="preserve">
+    <value>Tìm thấy {0} thiết bị</value>
+  </data>
+  <data name="DetectionNoDevices" xml:space="preserve">
+    <value>Không tìm thấy thiết bị</value>
+  </data>
+  <data name="DetectionPending" xml:space="preserve">
+    <value>Đang chờ</value>
+  </data>
+  <data name="DetectionMainboardHeader" xml:space="preserve">
+    <value>Bo mạch chủ</value>
+  </data>
+  <data name="DetectionMemoryControllerHeader" xml:space="preserve">
+    <value>Bộ điều khiển bộ nhớ</value>
+  </data>
+  <data name="DetectionNetworkThermalHeader" xml:space="preserve">
+    <value>Nhiệt độ mạng</value>
+  </data>
+  <data name="DetectionSystemMemoryHeader" xml:space="preserve">
+    <value>Bộ nhớ hệ thống</value>
+  </data>
+  <data name="OnScreenDisplayHeader" xml:space="preserve">
+    <value>Hiển thị trên màn hình</value>
+  </data>
+  <data name="OnScreenDisplayPinSensor" xml:space="preserve">
+    <value>Hiển thị cảm biến này trên màn hình.</value>
+  </data>
+  <data name="OnScreenDisplayShow" xml:space="preserve">
+    <value>Bật hiển thị trên màn hình</value>
+  </data>
+  <data name="OnScreenDisplayClickThrough" xml:space="preserve">
+    <value>Cho phép nhấp chuột xuyên qua lớp hiển thị</value>
+  </data>
+  <data name="OnScreenDisplayUnavailable" xml:space="preserve">
+    <value>Không khả dụng</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensor" xml:space="preserve">
+    <value>Xóa cảm biến này khỏi lớp hiển thị.</value>
+  </data>
+  <data name="OnScreenDisplayOpacity" xml:space="preserve">
+    <value>Độ mờ</value>
+  </data>
+  <data name="OnScreenDisplayFontScale" xml:space="preserve">
+    <value>Tỷ lệ chữ OSD</value>
+  </data>
+  <data name="OnScreenDisplayHide" xml:space="preserve">
+    <value>Ẩn hiển thị trên màn hình</value>
+  </data>
+  <data name="OnScreenDisplayOpacityToolTip" xml:space="preserve">
+    <value>Điều chỉnh độ trong suốt của lớp hiển thị.</value>
+  </data>
+  <data name="OnScreenDisplayFontScaleToolTip" xml:space="preserve">
+    <value>Điều chỉnh cỡ chữ OSD. Ở mức 1,00, cỡ chữ là 12 px.</value>
+  </data>
+  <data name="OnScreenDisplayEmpty" xml:space="preserve">
+    <value>Ghim cảm biến bằng nút + trong danh sách phần cứng.</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
+    <value>Luôn ở trên cùng</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTopToolTip" xml:space="preserve">
+    <value>Hiển thị bảng thông tin phía trên các cửa sổ khác.</value>
+  </data>
+  <data name="OnScreenDisplayClickThroughToolTip" xml:space="preserve">
+    <value>Cho phép nhấp chuột xuyên qua bảng thông tin.</value>
+  </data>
+  <data name="OnScreenDisplayWindowCategoryHeader" xml:space="preserve">
+    <value>Cửa sổ</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBar" xml:space="preserve">
+    <value>Ẩn thanh tiêu đề</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBarToolTip" xml:space="preserve">
+    <value>Ẩn nút cài đặt và đóng. Nhấp chuột phải vào bảng hiển thị để mở menu.</value>
+  </data>
+  <data name="CloseConnectionHeader" xml:space="preserve">
+    <value>Đóng kết nối</value>
+  </data>
+  <data name="SensorActionsHeader" xml:space="preserve">
+    <value>Thao tác với cảm biến</value>
+  </data>
+  <data name="SensorStatusFavorite" xml:space="preserve">
+    <value>Cảm biến yêu thích</value>
+  </data>
+  <data name="SensorStatusPinnedToOnScreenDisplay" xml:space="preserve">
+    <value>Đã ghim vào lớp hiển thị trên màn hình</value>
+  </data>
+  <data name="SensorStatusWarningConfigured" xml:space="preserve">
+    <value>Đã thiết lập quy tắc cảnh báo</value>
+  </data>
+  <data name="SensorWarningEditHeader" xml:space="preserve">
+    <value>Chỉnh sửa cảnh báo cảm biến</value>
+  </data>
+  <data name="OnScreenDisplayWidth" xml:space="preserve">
+    <value>Chiều rộng</value>
+  </data>
+  <data name="OnScreenDisplayWidthToolTip" xml:space="preserve">
+    <value>Điều chỉnh chiều rộng của lớp hiển thị.</value>
+  </data>
+  <data name="ClearHardwareSearchHeader" xml:space="preserve">
+    <value>Xóa tìm kiếm phần cứng</value>
+  </data>
+  <data name="ShowSensorHistoryHeader" xml:space="preserve">
+    <value>Mở lịch sử cảm biến</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpHeader" xml:space="preserve">
+    <value>Di chuyển danh mục phần cứng lên</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownHeader" xml:space="preserve">
+    <value>Di chuyển danh mục phần cứng xuống</value>
+  </data>
+  <data name="OnScreenDisplayPinSensorHeader" xml:space="preserve">
+    <value>Hiển thị cảm biến này trên màn hình</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensorHeader" xml:space="preserve">
+    <value>Xóa cảm biến này khỏi lớp hiển thị</value>
+  </data>
+  <data name="SensorWarningAddHeader" xml:space="preserve">
+    <value>Tạo quy tắc cảnh báo cho cảm biến đã chọn</value>
+  </data>
+  <data name="SensorWarningRemoveHeader" xml:space="preserve">
+    <value>Xóa quy tắc cảnh báo này</value>
+  </data>
+  <data name="HardwareSearchHeader" xml:space="preserve">
+    <value>Mở tìm kiếm phần cứng</value>
+  </data>
+  <data name="SensorWarningAboveStatus" xml:space="preserve">
+    <value>Trên ngưỡng cảnh báo</value>
+  </data>
+  <data name="SensorWarningBelowStatus" xml:space="preserve">
+    <value>Dưới ngưỡng cảnh báo</value>
+  </data>
+  <data name="AccessibilityConnectionConnected" xml:space="preserve">
+    <value>Đã kết nối.</value>
+  </data>
+  <data name="AccessibilityConnectionDisconnected" xml:space="preserve">
+    <value>Kết nối bị gián đoạn.</value>
+  </data>
+  <data name="AccessibilityExportCompleted" xml:space="preserve">
+    <value>Xuất dữ liệu hoàn tất.</value>
+  </data>
+  <data name="AccessibilitySensorWarningCleared" xml:space="preserve">
+    <value>Cảnh báo cảm biến đã được gỡ bỏ.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalsHeader" xml:space="preserve">
+    <value>Phát hiện lại phần cứng định kỳ</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Thời gian giữa các lần quét định kỳ của nhà cung cấp này. Thiết lập mặc định dùng khoảng thời gian chung nếu đã đặt, nếu không sẽ dùng khoảng thời gian riêng của nhà cung cấp.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Nhập khoảng thời gian phát hiện lại từ 100 đến 86.400.000 ms.</value>
+  </data>
+  <data name="FavoriteSensorAdd" xml:space="preserve">
+    <value>Thêm vào mục yêu thích</value>
+  </data>
+  <data name="FavoriteSensorAlias" xml:space="preserve">
+    <value>Đổi tên mục yêu thích</value>
+  </data>
+  <data name="FavoriteSensorDisconnected" xml:space="preserve">
+    <value>Chưa kết nối</value>
+  </data>
+  <data name="FavoriteSensorRemove" xml:space="preserve">
+    <value>Xóa khỏi mục yêu thích</value>
+  </data>
+  <data name="FavoriteSensorUnavailable" xml:space="preserve">
+    <value>Cảm biến không khả dụng</value>
+  </data>
+  <data name="FavoritesAllSystems" xml:space="preserve">
+    <value>Tất cả hệ thống</value>
+  </data>
+  <data name="FavoritesEmpty" xml:space="preserve">
+    <value>Đánh dấu sao cho cảm biến trong cây phần cứng để thêm vào đây.</value>
+  </data>
+  <data name="FavoritesHeader" xml:space="preserve">
+    <value>Yêu thích</value>
+  </data>
+  <data name="FavoritesRecentHistory" xml:space="preserve">
+    <value>5 phút gần nhất</value>
+  </data>
+  <data name="FavoritesValue" xml:space="preserve">
+    <value>Giá trị</value>
+  </data>
+  <data name="DriveHealthGood" xml:space="preserve">
+    <value>Hoạt động tốt</value>
+  </data>
+  <data name="DriveHealthCaution" xml:space="preserve">
+    <value>Cần theo dõi</value>
+  </data>
+  <data name="DriveHealthWarning" xml:space="preserve">
+    <value>Cảnh báo</value>
+  </data>
+  <data name="DriveHealthBad" xml:space="preserve">
+    <value>Nghiêm trọng</value>
+  </data>
+  <data name="DriveHealthUnavailable" xml:space="preserve">
+    <value>Không có dữ liệu SMART</value>
+  </data>
+  <data name="DriveHealthDetails" xml:space="preserve">
+    <value>Chi tiết SMART</value>
+  </data>
+  <data name="SensorRecordingStart" xml:space="preserve">
+    <value>Bắt đầu ghi</value>
+  </data>
+  <data name="SensorRecordingStop" xml:space="preserve">
+    <value>Dừng ghi</value>
+  </data>
+  <data name="SensorRecordingActiveFormat" xml:space="preserve">
+    <value>Đang ghi dữ liệu cảm biến · {0}</value>
+  </data>
+  <data name="SensorRecordingSaving" xml:space="preserve">
+    <value>Đang hoàn tất bản ghi cảm biến…</value>
+  </data>
+  <data name="SensorRecordingSavedFormat" xml:space="preserve">
+    <value>Đã lưu bản ghi cảm biến: {0}</value>
+  </data>
+  <data name="SensorRecordingFailed" xml:space="preserve">
+    <value>Không lưu được bản ghi cảm biến.</value>
+  </data>
+  <data name="SensorRecordingFolderTitle" xml:space="preserve">
+    <value>Chọn thư mục lưu bản ghi cảm biến</value>
+  </data>
+  <data name="SensorRecordingToolTip" xml:space="preserve">
+    <value>Ghi dữ liệu cảm biến của kết nối này vào CSV và SQLite.</value>
+  </data>
+  <data name="SensorRecordingTabIndicator" xml:space="preserve">
+    <value>Đang ghi dữ liệu cảm biến</value>
+  </data>
+  <data name="HotKeysHeader" xml:space="preserve">
+    <value>Phím tắt</value>
+  </data>
+  <data name="HotKeysReadOnlyDescription" xml:space="preserve">
+    <value>Hiện chưa thể thay đổi các phím tắt này.</value>
+  </data>
+  <data name="HotKeysTabsHeader" xml:space="preserve">
+    <value>Thẻ</value>
+  </data>
+  <data name="HotKeysNextTab" xml:space="preserve">
+    <value>Thẻ tiếp theo</value>
+  </data>
+  <data name="HotKeysPreviousTab" xml:space="preserve">
+    <value>Thẻ trước</value>
+  </data>
+  <data name="HotKeysMoveTabLeft" xml:space="preserve">
+    <value>Di chuyển thẻ kết nối sang trái</value>
+  </data>
+  <data name="HotKeysMoveTabRight" xml:space="preserve">
+    <value>Di chuyển thẻ kết nối sang phải</value>
+  </data>
+  <data name="HotKeysCancelTabSwitch" xml:space="preserve">
+    <value>Hủy chuyển thẻ</value>
+  </data>
+  <data name="HotKeysHardwareGridHeader" xml:space="preserve">
+    <value>Bảng phần cứng</value>
+  </data>
+  <data name="HotKeysNavigateTree" xml:space="preserve">
+    <value>Mở rộng, thu gọn hoặc chọn hàng cha</value>
+  </data>
+  <data name="HotKeysSelectRow" xml:space="preserve">
+    <value>Chọn một hàng</value>
+  </data>
+  <data name="HotKeysScrollGrid" xml:space="preserve">
+    <value>Cuộn và giữ nguyên lựa chọn hiện tại.</value>
+  </data>
+  <data name="HotKeysSearchHeader" xml:space="preserve">
+    <value>Tìm kiếm phần cứng</value>
+  </data>
+  <data name="HotKeysOpenFirstResult" xml:space="preserve">
+    <value>Mở kết quả đầu tiên</value>
+  </data>
+  <data name="HotKeysFocusResults" xml:space="preserve">
+    <value>Chuyển tiêu điểm đến kết quả</value>
+  </data>
+  <data name="HotKeysFocusSearchField" xml:space="preserve">
+    <value>Quay lại ô tìm kiếm</value>
+  </data>
+  <data name="HotKeysNavigateResults" xml:space="preserve">
+    <value>Duyệt các kết quả</value>
+  </data>
+  <data name="HotKeysZoomIn" xml:space="preserve">
+    <value>Phóng to</value>
+  </data>
+  <data name="HotKeysZoomOut" xml:space="preserve">
+    <value>Thu nhỏ</value>
+  </data>
+  <data name="HotKeysDialogsHeader" xml:space="preserve">
+    <value>Hộp thoại</value>
+  </data>
+  <data name="HotKeysDefaultAction" xml:space="preserve">
+    <value>Xác nhận thao tác mặc định</value>
+  </data>
+  <data name="HotKeysCloseOrCancel" xml:space="preserve">
+    <value>Đóng hoặc hủy</value>
+  </data>
+  <data name="HotKeysCopyMessage" xml:space="preserve">
+    <value>Sao chép thông báo</value>
+  </data>
+  <data name="DriveUsageDiscrepancy" xml:space="preserve">
+    <value>Chênh lệch</value>
+  </data>
+  <data name="DriveAuthenticityWarning" xml:space="preserve">
+    <value>Ổ đĩa đáng ngờ</value>
+  </data>
+</root>

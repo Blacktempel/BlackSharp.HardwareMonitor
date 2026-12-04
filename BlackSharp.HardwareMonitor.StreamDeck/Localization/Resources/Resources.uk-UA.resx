@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>Підключення</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>Немає даних</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>Не в мережі</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>Акцент</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>Тло</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>Кольори</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>Критично</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>Знаків після коми</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>Відображення</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>Основний графік</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>Діапазон графіка</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>Історія (секунди)</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>Інвертувати пороги</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>Макет</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>Немає доступних датчиків</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>Профіль</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>Пошук</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>Датчик</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>Показувати обладнання</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>Показувати піктограму</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>Показувати датчик</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>Показувати одиницю</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>Схожі результати</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>Пороги</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>Залиште порожнім, щоб зберегти токен</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>Значення + графік</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>Лише значення</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>Попередження</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>Мінімум</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>Максимум</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>Підключено</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>Помилка</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>встановлює звичайний колір акценту на кнопці Stream Deck.</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Встановлює колір тла кнопки Stream Deck.</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>Встановлює колір, який використовується при досягненні критичного порогу.</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>Використовує критичні кольори на кнопці Stream Deck, коли досягнуто цього порогу.</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>Встановлює знаки після коми; -1 автоматично вибирає точність.</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>Встановлює вершину діапазону графіка; порожній використовує автоматичне масштабування.</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>Встановлює нижню частину діапазону графіка; порожній використовує автоматичне масштабування.</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>встановлює, скільки секунд значень буде показано на графіку.</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>розглядає значення на рівні або нижче порогу як попередження замість значень, що перевищують його.</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>Змінює мову цього інспектора власності.</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>змінює спосіб розташування значення та графіка на кнопці Stream Deck.</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>Вибирає з’єднання, яке надає дані для цієї кнопки Stream Deck.</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>фільтрує доступні датчики за обладнанням або назвою датчика.</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>Вибирає датчик, який відображається на цій клавіші Stream Deck.</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Показує назву обладнання на кнопці Stream Deck.</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>показує піктограму обладнання на кнопці Stream Deck.</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Показує назву датчика на кнопці Stream Deck.</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>Показує одиницю датчика поруч із його значенням.</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>Встановлює колір тексту на кнопці Stream Deck.</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>Шифрує підключення до цієї служби за допомогою TLS.</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>встановлює колір, який використовується при досягненні порогового значення попередження.</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>Використовує кольори попередження на кнопці Stream Deck, коли досягнуто цього порогу.</value>
+  </data>
+</root>

@@ -1,0 +1,116 @@
+﻿name: Build Stream Deck plugin
+
+on:
+  workflow_call:
+    inputs:
+      run_tests:
+        description: Run plugin unit tests
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+  BlackSharpUseLocalProjects: 'false'
+
+jobs:
+  windows:
+    name: Build, test and package Windows x64 plugin
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Cache NuGet packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-streamdeck-${{ hashFiles('**/*.csproj', '**/*.props', '**/*.targets', '**/packages.config') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-streamdeck-
+            ${{ runner.os }}-nuget-
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+
+      - name: Locate npm cache
+        id: npm-cache
+        shell: pwsh
+        run: |
+          $cachePath = (npm.cmd config get cache).Trim()
+          if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($cachePath)) {
+            throw 'The npm cache directory could not be determined.'
+          }
+
+          "path=$cachePath" >> $env:GITHUB_OUTPUT
+
+      - name: Cache Stream Deck CLI downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.npm-cache.outputs.path }}
+          key: ${{ runner.os }}-npm-elgato-cli-1.10.1-node24
+
+      - name: Install Stream Deck CLI
+        shell: pwsh
+        run: |
+          npm.cmd install --global @elgato/cli@1.10.1
+          if ($LASTEXITCODE -ne 0) {
+            throw 'The Stream Deck CLI installation failed.'
+          }
+
+      - name: Test plugin
+        if: ${{ inputs.run_tests }}
+        shell: pwsh
+        run: |
+          $testProject = '.\UnitTests\BlackSharp.HardwareMonitor.StreamDeck.Tests\BlackSharp.HardwareMonitor.StreamDeck.Tests.csproj'
+          dotnet test $testProject `
+            --configuration Release `
+            --framework net10.0 `
+            --property:Platform=x64 `
+            --property:PlatformTarget=x64 `
+            --property:GeneratePackageOnBuild=false `
+            --property:ContinuousIntegrationBuild=true `
+            -- RunConfiguration.TreatNoTestsAsError=true
+          if ($LASTEXITCODE -ne 0) {
+            throw 'The Stream Deck tests failed.'
+          }
+
+      - name: Build and package plugin
+        shell: pwsh
+        run: |
+          & .\BlackSharp.HardwareMonitor.StreamDeck\Scripts\Build-Plugin.ps1 `
+            -Configuration Release `
+            -Pack
+
+          $packages = @(
+            Get-ChildItem `
+              -LiteralPath .\BlackSharp.HardwareMonitor.StreamDeck\bin\Artifacts `
+              -Filter '*.streamDeckPlugin' `
+              -File
+          )
+          if ($packages.Count -ne 1) {
+            throw "Expected exactly one Stream Deck installer, found $($packages.Count)."
+          }
+
+          $artifactDirectory = Join-Path $env:RUNNER_TEMP 'streamdeck-release'
+          New-Item -ItemType Directory -Path $artifactDirectory -Force | Out-Null
+          Copy-Item -LiteralPath $packages[0].FullName -Destination (Join-Path $artifactDirectory 'com.blacksharp.hardwaremonitor.streamDeckPlugin')
+
+      - name: Upload Stream Deck installer
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          path: ${{ runner.temp }}/streamdeck-release/com.blacksharp.hardwaremonitor.streamDeckPlugin
+          if-no-files-found: error
+          retention-days: 30
+          archive: false

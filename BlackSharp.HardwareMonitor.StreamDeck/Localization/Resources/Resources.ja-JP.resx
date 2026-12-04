@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>接続中</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>データなし</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>オフライン</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>アクセント</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>色</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>重大</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>小数点以下</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>グラフ重視</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>グラフ範囲</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>履歴（秒）</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>しきい値を反転</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>レイアウト</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>利用可能なセンサーがありません</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>プロファイル</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>センサー</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>ハードウェア名を表示</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>アイコンを表示</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>センサー名を表示</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>単位を表示</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>類似する結果</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>しきい値</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>保存済みトークンを維持するには空欄にします</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>値 + グラフ</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>値のみ</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>最小</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>最大</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>接続済み</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>ストリームデッキボタンの通常のアクセントカラーを設定します。</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Stream Deck ボタンの背景色を設定します。</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>クリティカルしきい値に達したときに使用される色を設定します。</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>このしきい値に達すると、Stream Deck ボタンに重大状態の色を使用します。</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>小数点以下の桁数を設定します。 -1 は精度を自動的に選択します。</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>グラフ範囲の上限を設定します。 empty は自動スケーリングを使用します。</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>グラフ範囲の下限を設定します。 empty は自動スケーリングを使用します。</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>グラフに値を何秒間表示するかを設定します。</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>しきい値を超える値ではなく、しきい値以下の値を警告として扱います。</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>このプロパティ インスペクターの言語を変更します。</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>ストリームデッキボタン上の値とグラフの配置方法を変更します。</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>この Stream Deck ボタンにデータを供給する接続を選択します。</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>使用可能なセンサーをハードウェアまたはセンサー名でフィルターします。</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>このストリームデッキキーに表示されるセンサーを選択します。</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Stream Deck ボタンにハードウェア名を表示します。</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>Stream Deck ボタンにハードウェア アイコンを表示します。</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Stream Deck ボタンにセンサー名を表示します。</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>値の横にセンサーの単位を表示します。</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>ストリームデッキボタンのテキストの色を設定します。</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>このサービスへの接続を TLS で暗号化します。</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>警告しきい値に達したときに使用される色を設定します。</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>このしきい値に達すると、ストリーム デッキ ボタンに警告色が使用されます。</value>
+  </data>
+</root>

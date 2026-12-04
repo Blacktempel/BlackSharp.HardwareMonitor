@@ -1,0 +1,11 @@
+﻿{
+  "Name": "BlackSharp Sensors",
+  "Description": "在 Stream Deck 按鍵與旋鈕上顯示本機及遠端監控服務的即時感測器讀數。",
+  "Category": "硬體感測器",
+  "Actions": {
+    "com.blacksharp.hardwaremonitor.sensor": {
+      "Name": "感測器",
+      "Tooltip": "顯示硬體感測器的即時讀數。"
+    }
+  }
+}

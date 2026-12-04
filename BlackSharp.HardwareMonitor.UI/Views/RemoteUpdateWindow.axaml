@@ -1,0 +1,95 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="BlackSharp.HardwareMonitor.UI.Views.RemoteUpdateWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+        xmlns:global="using:BlackSharp.HardwareMonitor.UI"
+        xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
+        xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
+        xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
+        x:DataType="vm:RemoteUpdateWindowViewModel"
+        Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.RemoteUpdateWindow}"
+        Title="{x:Static language:Resources.RemoteUpdateWindowTitle}"
+        Width="560"
+        Height="460"
+        MinWidth="460"
+        MinHeight="340"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="24" RowDefinitions="Auto,Auto,*,Auto">
+        <TextBlock FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.8, Source={x:Static global:Global.FontManager}}"
+                   FontWeight="SemiBold"
+                   Text="{x:Static language:Resources.RemoteUpdateWindowTitle}"/>
+        <TextBlock Grid.Row="1"
+                   Margin="0,8,0,16"
+                   Opacity="0.72"
+                   Text="{x:Static language:Resources.RemoteUpdateDescription}"
+                   TextWrapping="Wrap"/>
+
+        <Border Grid.Row="2"
+                Padding="12"
+                BorderBrush="{DynamicResource ThemeBorderLowBrush}"
+                BorderThickness="1"
+                CornerRadius="4">
+            <ScrollViewer>
+                <StackPanel Spacing="10">
+                    <!-- Select All -->
+                    <CheckBox Content="{x:Static language:Resources.SelectAllHeader}"
+                              FontWeight="SemiBold"
+                              ToolTip.Tip="{x:Static language:Resources.RemoteUpdateDescription}"
+                              IsChecked="{Binding AllSelected, Mode=TwoWay}"/>
+
+                    <Separator/>
+
+                    <!-- Remote Update Targets -->
+                    <ItemsControl ItemsSource="{Binding Targets}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:RemoteUpdateTargetViewModel">
+                                <Grid Margin="0,4" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+                                    <CheckBox Grid.RowSpan="3"
+                                              Margin="0,0,10,0"
+                                              IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                              ToolTip.Tip="{x:Static language:Resources.RemoteUpdateDescription}"
+                                              IsEnabled="{Binding IsEligible}"/>
+                                    <TextBlock Grid.Column="1"
+                                               FontWeight="SemiBold"
+                                               Text="{Binding DisplayName}"/>
+                                    <TextBlock Grid.Row="1"
+                                               Grid.Column="1"
+                                               Opacity="0.65"
+                                               Text="{Binding ConnectionSummary}"/>
+                                    <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,6,0,0">
+                                        <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap"/>
+                                        <ProgressBar Height="{data:ScaledControlSize 3}"
+                                                     Margin="0,4,0,0"
+                                                     Maximum="100"
+                                                     Minimum="0"
+                                                     Value="{Binding ProgressPercent}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="3"
+                    Margin="0,20,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal"
+                    Spacing="8">
+            <Button Command="{Binding CancelCommand}"
+                    Content="{x:Static language:Resources.CancelHeader}"
+                    IsVisible="{Binding !IsCompleted}"/>
+            <Button Command="{Binding StartCommand}"
+                    Content="{x:Static language:Resources.UpdateSelectedServicesHeader}"
+                    IsVisible="{Binding !IsCompleted}"/>
+            <Button Command="{Binding CloseCommand}"
+                    Content="{x:Static language:Resources.CloseHeader}"
+                    IsVisible="{Binding IsCompleted}"/>
+        </StackPanel>
+    </Grid>
+</Window>

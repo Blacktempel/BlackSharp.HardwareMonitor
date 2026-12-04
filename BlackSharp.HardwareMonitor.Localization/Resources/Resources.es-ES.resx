@@ -1,0 +1,1696 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ApplicationSubtitle" xml:space="preserve">
+    <value>Hardware disponible, valores de sensores en tiempo real y controles de ventiladores compatibles</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>MOSAIC</value>
+  </data>
+  <data name="ApplyButton" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
+  <data name="ApplyManualFanDutyToolTip" xml:space="preserve">
+    <value>Aplicar la potencia manual seleccionada al ventilador</value>
+  </data>
+  <data name="AutoButton" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="AutomaticControlFailedFormat" xml:space="preserve">
+    <value>Error en el control automático: {0}</value>
+  </data>
+  <data name="AutomaticControlRestored" xml:space="preserve">
+    <value>Control automático restaurado</value>
+  </data>
+  <data name="AutomaticControlWriteFailed" xml:space="preserve">
+    <value>Error al escribir el control automático</value>
+  </data>
+  <data name="CheckForUpdatesHeader" xml:space="preserve">
+    <value>Buscar actualizaciones...</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Buscando actualizaciones...</value>
+  </data>
+  <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
+    <value>Permitir certificado que no es de confianza</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenRequired" xml:space="preserve">
+    <value>Se requiere el token de conexión.</value>
+  </data>
+  <data name="ConnectionGenerateTokenHeader" xml:space="preserve">
+    <value>Generar</value>
+  </data>
+  <data name="ConnectionActionsHeader" xml:space="preserve">
+    <value>Acciones de conexión</value>
+  </data>
+  <data name="ConnectionActionsToolTip" xml:space="preserve">
+    <value>Muestra las acciones disponibles para esta conexión.</value>
+  </data>
+  <data name="ScrollTabsLeft" xml:space="preserve">
+    <value>Desplazar la barra de pestañas a la izquierda</value>
+  </data>
+  <data name="ScrollTabsRight" xml:space="preserve">
+    <value>Desplazar la barra de pestañas a la derecha</value>
+  </data>
+  <data name="ConnectionHeader" xml:space="preserve">
+    <value>Conexión</value>
+  </data>
+  <data name="ConnectionHideTokenHeader" xml:space="preserve">
+    <value>Ocultar</value>
+  </data>
+  <data name="ConnectionHostHeader" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="ConnectionHostRequired" xml:space="preserve">
+    <value>Se requiere el host de conexión.</value>
+  </data>
+  <data name="ConnectionPortHeader" xml:space="preserve">
+    <value>Puerto</value>
+  </data>
+  <data name="ConnectionPortInvalid" xml:space="preserve">
+    <value>El puerto de conexión debe estar entre 1 y 65535.</value>
+  </data>
+  <data name="ConnectionShowTokenHeader" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="ConnectionUseTLSHeader" xml:space="preserve">
+    <value>Usar TLS</value>
+  </data>
+  <data name="CurrentDutyFormat" xml:space="preserve">
+    <value>Potencia actual: {0:0.#}%</value>
+  </data>
+  <data name="DarkThemeHeader" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="DiscoveringHardware" xml:space="preserve">
+    <value>Detectando hardware...</value>
+  </data>
+  <data name="DriverStatusFormat" xml:space="preserve">
+    <value>Controlador: {0}</value>
+  </data>
+  <data name="ExportACPITablesDescription" xml:space="preserve">
+    <value>Guarda las tablas ACPI sin procesar del sistema seleccionado.</value>
+  </data>
+  <data name="ExportACPITablesOption" xml:space="preserve">
+    <value>Tablas ACPI</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesDescription" xml:space="preserve">
+    <value>Incluye todas las tablas SMBIOS en el informe legible.</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesOption" xml:space="preserve">
+    <value>Todas las tablas SMBIOS en el informe</value>
+  </data>
+  <data name="ExportHardwareDataDescription" xml:space="preserve">
+    <value>Guarda el estado actual del hardware como datos reutilizables.</value>
+  </data>
+  <data name="ExportHardwareDataOption" xml:space="preserve">
+    <value>Datos de hardware</value>
+  </data>
+  <data name="ExportNowHeader" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="ExportOptionsDescription" xml:space="preserve">
+    <value>Elige qué guardar de esta conexión.</value>
+  </data>
+  <data name="ExportOptionsHeader" xml:space="preserve">
+    <value>Opciones de exportación</value>
+  </data>
+  <data name="ExportReportDescription" xml:space="preserve">
+    <value>El informe de hardware legible siempre se incluye.</value>
+  </data>
+  <data name="ExportReportOption" xml:space="preserve">
+    <value>Informe de hardware (obligatorio)</value>
+  </data>
+  <data name="ExportScreenshotDescription" xml:space="preserve">
+    <value>Guarda una imagen del árbol de sensores actual.</value>
+  </data>
+  <data name="ExportScreenshotOption" xml:space="preserve">
+    <value>Captura de sensores</value>
+  </data>
+  <data name="ExportSensorHistoryDescription" xml:space="preserve">
+    <value>Guarda las lecturas recientes recopiladas por esta conexión de MOSAIC en una base de datos SQLite independiente (15 minutos de forma predeterminada). El registro a largo plazo del servicio permanece en su propia base de datos.</value>
+  </data>
+  <data name="ExportSensorHistoryOption" xml:space="preserve">
+    <value>Exportar historial reciente de sensores (SQLite)</value>
+  </data>
+  <data name="ExportFolderDialogTitle" xml:space="preserve">
+    <value>Seleccionar carpeta de destino</value>
+  </data>
+  <data name="FanControlModeAutomatic" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="FanControlModeCurve" xml:space="preserve">
+    <value>Curva</value>
+  </data>
+  <data name="FanControlModeManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="FanControlModeOff" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="FanControlModeUnknown" xml:space="preserve">
+    <value>Desconocido</value>
+  </data>
+  <data name="FanControlsGroupName" xml:space="preserve">
+    <value>Controles de ventiladores</value>
+  </data>
+  <data name="FontFamilyHeader" xml:space="preserve">
+    <value>Familia de fuentes</value>
+  </data>
+  <data name="FontSizeHeader" xml:space="preserve">
+    <value>Tamaño de fuente</value>
+  </data>
+  <data name="FontSizeInvalid" xml:space="preserve">
+    <value>El tamaño de fuente debe ser mayor que cero.</value>
+  </data>
+  <data name="HardwareDiscoveryFailedFormat" xml:space="preserve">
+    <value>Error al detectar el hardware: {0}</value>
+  </data>
+  <data name="HardwareReportAndSensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Error al guardar el informe de hardware y la captura de sensores: {0}</value>
+  </data>
+  <data name="HardwareReportSaveFailedFormat" xml:space="preserve">
+    <value>Error al guardar el informe de hardware: {0}</value>
+  </data>
+  <data name="HardwareSelectionAuxiliaryControllersHeader" xml:space="preserve">
+    <value>Controladores auxiliares</value>
+  </data>
+  <data name="HardwareSelectionBatteryHeader" xml:space="preserve">
+    <value>Batería</value>
+  </data>
+  <data name="HardwareSelectionCoolerHeader" xml:space="preserve">
+    <value>Refrigeración / AIO</value>
+  </data>
+  <data name="HardwareSelectionCPUHeader" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareSelectionDisplayHeader" xml:space="preserve">
+    <value>Pantalla</value>
+  </data>
+  <data name="HardwareSelectionEmbeddedControllerHeader" xml:space="preserve">
+    <value>Controlador integrado</value>
+  </data>
+  <data name="HardwareSelectionGPUHeader" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="HardwareSelectionHeader" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="HardwareSelectionMemoryHeader" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="HardwareSelectionStorageHeader" xml:space="preserve">
+    <value>Almacenamiento</value>
+  </data>
+  <data name="HardwareSelectionNetworkHeader" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersHeader" xml:space="preserve">
+    <value>Excluir adaptadores de red ocultos e interfaces de filtro</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersHeader" xml:space="preserve">
+    <value>Excluir adaptadores de red inactivos</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersHeader" xml:space="preserve">
+    <value>Excluir adaptadores de red virtuales</value>
+  </data>
+  <data name="SettingsNetworkSensorsCategoryHeader" xml:space="preserve">
+    <value>Sensores de red</value>
+  </data>
+  <data name="HardwareSelectionPowerMonitorHeader" xml:space="preserve">
+    <value>Monitor de alimentación</value>
+  </data>
+  <data name="HardwareSelectionPSUHeader" xml:space="preserve">
+    <value>Fuente de alimentación</value>
+  </data>
+  <data name="HardwareSelectionSMBIOSHeader" xml:space="preserve">
+    <value>SMBIOS</value>
+  </data>
+  <data name="HardwareSelectionSuperIOHeader" xml:space="preserve">
+    <value>Super E/S</value>
+  </data>
+  <data name="HardwareSensorColumnHeader" xml:space="preserve">
+    <value>Hardware / sensor</value>
+  </data>
+  <data name="InformationGroupName" xml:space="preserve">
+    <value>Información</value>
+  </data>
+  <data name="InitializingHardwareMonitor" xml:space="preserve">
+    <value>Inicializando MOSAIC...</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="LanguageRestartFailed" xml:space="preserve">
+    <value>No se pudo reiniciar la aplicación.</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
+  <data name="LanguageRestartMessage" xml:space="preserve">
+    <value>El nuevo idioma se aplicará después de reiniciar la aplicación. ¿Reiniciar ahora?</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Reiniciar ahora</value>
+  </data>
+  <data name="RestartRequiredTitle" xml:space="preserve">
+    <value>Es necesario reiniciar</value>
+  </data>
+  <data name="LanguageToolTip" xml:space="preserve">
+    <value>Selecciona el idioma de la aplicación. Solo se muestran las traducciones instaladas.</value>
+  </data>
+  <data name="LightThemeHeader" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="ManualControlFailedFormat" xml:space="preserve">
+    <value>Error en el control manual: {0}</value>
+  </data>
+  <data name="ManualControlWriteFailed" xml:space="preserve">
+    <value>Error al escribir el control manual</value>
+  </data>
+  <data name="ManualTargetFormat" xml:space="preserve">
+    <value>Objetivo manual: {0}%</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdHeader" xml:space="preserve">
+    <value>Valores ausentes consecutivos antes de eliminar un sensor</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdInvalid" xml:space="preserve">
+    <value>El umbral de eliminación de sensores ausentes debe ser cero o mayor.</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdToolTip" xml:space="preserve">
+    <value>Establécelo en 0 para conservar los sensores después de que hayan informado un valor válido.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdHeader" xml:space="preserve">
+    <value>Valores ausentes consecutivos antes de marcar un sensor como obsoleto</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdInvalid" xml:space="preserve">
+    <value>El umbral para marcar un sensor como obsoleto debe ser cero o mayor.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdToolTip" xml:space="preserve">
+    <value>Establécelo en 0 para desactivar la marca de valores obsoletos. El último valor válido seguirá visible hasta que se elimine el sensor.</value>
+  </data>
+  <data name="ModeFormat" xml:space="preserve">
+    <value>Modo: {0}</value>
+  </data>
+  <data name="NoHardwareItemsAvailable" xml:space="preserve">
+    <value>No hay elementos de hardware disponibles.</value>
+  </data>
+  <data name="NoSensorValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>No hay actualizaciones disponibles.</value>
+  </data>
+  <data name="OptionsHeader" xml:space="preserve">
+    <value>Opciones</value>
+  </data>
+  <data name="RestoreAutomaticFanControlToolTip" xml:space="preserve">
+    <value>Restablecer el ventilador al control automático</value>
+  </data>
+  <data name="SelectedFolderPathUnavailable" xml:space="preserve">
+    <value>La carpeta seleccionada no es una carpeta local.</value>
+  </data>
+  <data name="SensorGroupCapacity" xml:space="preserve">
+    <value>Capacidad</value>
+  </data>
+  <data name="SensorGroupClocks" xml:space="preserve">
+    <value>Frecuencias</value>
+  </data>
+  <data name="SensorGroupCurrents" xml:space="preserve">
+    <value>Corrientes</value>
+  </data>
+  <data name="SensorGroupData" xml:space="preserve">
+    <value>Datos</value>
+  </data>
+  <data name="SensorGroupEnergy" xml:space="preserve">
+    <value>Energía</value>
+  </data>
+  <data name="SensorGroupFans" xml:space="preserve">
+    <value>Ventiladores</value>
+  </data>
+  <data name="SensorGroupFlow" xml:space="preserve">
+    <value>Flujo</value>
+  </data>
+  <data name="SensorGroupHumidity" xml:space="preserve">
+    <value>Humedad</value>
+  </data>
+  <data name="SensorGroupLevels" xml:space="preserve">
+    <value>Niveles</value>
+  </data>
+  <data name="SensorGroupLoad" xml:space="preserve">
+    <value>Carga</value>
+  </data>
+  <data name="SensorGroupNoise" xml:space="preserve">
+    <value>Ruido</value>
+  </data>
+  <data name="SensorGroupOther" xml:space="preserve">
+    <value>Otros sensores</value>
+  </data>
+  <data name="SensorGroupPower" xml:space="preserve">
+    <value>Potencia</value>
+  </data>
+  <data name="SensorGroupPressure" xml:space="preserve">
+    <value>Presión</value>
+  </data>
+  <data name="SensorGroupTemperatures" xml:space="preserve">
+    <value>Temperaturas</value>
+  </data>
+  <data name="SensorGroupThroughput" xml:space="preserve">
+    <value>Rendimiento</value>
+  </data>
+  <data name="SensorGroupTime" xml:space="preserve">
+    <value>Tiempo</value>
+  </data>
+  <data name="SensorGroupVoltages" xml:space="preserve">
+    <value>Voltajes</value>
+  </data>
+  <data name="SensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Error al guardar la captura de sensores: {0}</value>
+  </data>
+  <data name="SensorScreenshotScopeAll" xml:space="preserve">
+    <value>Todo el hardware, los sensores, la información y los controles de ventiladores</value>
+  </data>
+  <data name="SensorScreenshotScopeWithoutSMBIOS" xml:space="preserve">
+    <value>Hardware, sensores, información y controles de ventiladores sin SMBIOS</value>
+  </data>
+  <data name="SensorScreenshotSubtitleFormat" xml:space="preserve">
+    <value>{0} – {1} fila(s) – {2:G}</value>
+  </data>
+  <data name="SensorUpdateFailedFormat" xml:space="preserve">
+    <value>Error al actualizar el sensor: {0}</value>
+  </data>
+  <data name="SettingsAppearanceCategoryHeader" xml:space="preserve">
+    <value>Apariencia</value>
+  </data>
+  <data name="SettingsClientPreferencesCategoryHeader" xml:space="preserve">
+    <value>Preferencias del cliente</value>
+  </data>
+  <data name="SettingsDiagnosticsCategoryHeader" xml:space="preserve">
+    <value>Diagnóstico</value>
+  </data>
+  <data name="SettingsHardwareCategoriesHeader" xml:space="preserve">
+    <value>Categorías de hardware</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>No se pudo guardar la configuración. Inténtalo de nuevo.</value>
+  </data>
+  <data name="SettingsApplied" xml:space="preserve">
+    <value>Configuración aplicada</value>
+  </data>
+  <data name="SettingsCloseHeader" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="SettingsFolderOpenFailed" xml:space="preserve">
+    <value>No se pudo abrir la carpeta de configuración.</value>
+  </data>
+  <data name="SettingsFolderOpenHeader" xml:space="preserve">
+    <value>Abrir carpeta de datos</value>
+  </data>
+  <data name="SettingsFolderOpenToolTip" xml:space="preserve">
+    <value>Abre la carpeta HardwareMonitor con la configuración y los registros.</value>
+  </data>
+  <data name="SettingsGeneralTabHeader" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="SettingsHeader" xml:space="preserve">
+    <value>Configuración...</value>
+  </data>
+  <data name="SettingsRevertHeader" xml:space="preserve">
+    <value>Revertir</value>
+  </data>
+  <data name="SettingsReverted" xml:space="preserve">
+    <value>Configuración revertida</value>
+  </data>
+  <data name="SettingsSaveHeader" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="SettingsSensorsCategoryHeader" xml:space="preserve">
+    <value>Sensores</value>
+  </data>
+  <data name="SettingsServerTabHeader" xml:space="preserve">
+    <value>Servidor</value>
+  </data>
+  <data name="ToggleSettingsCategories" xml:space="preserve">
+    <value>Mostrar u ocultar las categorías de configuración</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Configuración de MOSAIC</value>
+  </data>
+  <data name="ShowHiddenSensorsHeader" xml:space="preserve">
+    <value>Mostrar sensores ocultos</value>
+  </data>
+  <data name="StatusDurationFormat" xml:space="preserve">
+    <value> – {0} ms</value>
+  </data>
+  <data name="StatusFormat" xml:space="preserve">
+    <value>{0} dispositivo(s) de hardware, {1} sensor(es) – Actualizado {2}{3}</value>
+  </data>
+  <data name="SystemThemeHeader" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="ThemeHeader" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="TypeDetailsColumnHeader" xml:space="preserve">
+    <value>Tipo / detalles</value>
+  </data>
+  <data name="UpdateCheckFailedFormat" xml:space="preserve">
+    <value>Error al buscar actualizaciones: {0}</value>
+  </data>
+  <data name="UpdateStarted" xml:space="preserve">
+    <value>Actualización iniciada. La aplicación se cerrará ahora.</value>
+  </data>
+  <data name="UpdaterCompleted" xml:space="preserve">
+    <value>Actualización completada. Reiniciando...</value>
+  </data>
+  <data name="UpdaterDownloading" xml:space="preserve">
+    <value>Descargando actualización...</value>
+  </data>
+  <data name="UpdaterFailedFormat" xml:space="preserve">
+    <value>Error en la actualización: {0}</value>
+  </data>
+  <data name="UpdaterManualStartWarningFormat" xml:space="preserve">
+    <value>No inicies manualmente el actualizador. Este actualiza el directorio de la aplicación seleccionado mediante sus argumentos de línea de comandos. Directorio actual: {0}</value>
+  </data>
+  <data name="UpdaterPreparing" xml:space="preserve">
+    <value>Preparando el actualizador...</value>
+  </data>
+  <data name="UpdaterStatus" xml:space="preserve">
+    <value>Preparando la actualización...</value>
+  </data>
+  <data name="UpdaterTitle" xml:space="preserve">
+    <value>Actualizador de MOSAIC</value>
+  </data>
+  <data name="ValueControlColumnHeader" xml:space="preserve">
+    <value>Valor / control</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalHeader" xml:space="preserve">
+    <value>Intervalo de actualización SMART (ciclos)</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalInvalid" xml:space="preserve">
+    <value>El intervalo de actualización SMART debe ser de al menos un ciclo.</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
+    <value>Actualiza los datos SMART después de este número de actualizaciones de hardware. El valor 1 los actualiza en cada actualización.</value>
+  </data>
+  <data name="HardwareStateGroupName" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="BusyMessage" xml:space="preserve">
+    <value>La operación está en curso. Espera...</value>
+  </data>
+  <data name="ConnectionNameHeader" xml:space="preserve">
+    <value>Nombre del sistema</value>
+  </data>
+  <data name="ConnectionNameRequired" xml:space="preserve">
+    <value>Se requiere un nombre del sistema.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierHeader" xml:space="preserve">
+    <value>Multiplicador del intervalo de actualización de pestañas inactivas</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierInvalid" xml:space="preserve">
+    <value>El multiplicador del intervalo de actualización de pestañas inactivas debe ser al menos 1.</value>
+  </data>
+  <data name="PingCycleIntervalHeader" xml:space="preserve">
+    <value>Intervalo de ping (ciclos)</value>
+  </data>
+  <data name="PingCycleIntervalInvalid" xml:space="preserve">
+    <value>El intervalo de ping debe estar entre 1 y 1000 ciclos.</value>
+  </data>
+  <data name="PingCycleIntervalToolTip" xml:space="preserve">
+    <value>Mide la latencia de la conexión después de este número de ciclos de actualización del hardware. El valor 1 envía un ping en cada actualización.</value>
+  </data>
+  <data name="AccessRoleHeader" xml:space="preserve">
+    <value>Rol de acceso</value>
+  </data>
+  <data name="ServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Intervalo de actualización del servicio (ms)</value>
+  </data>
+  <data name="ServiceUpdateIntervalInvalid" xml:space="preserve">
+    <value>El intervalo de actualización del servicio debe estar entre 100 y 300000 milisegundos.</value>
+  </data>
+  <data name="CloseConnectionConfirmationFormat" xml:space="preserve">
+    <value>¿Cerrar la conexión con '{0}' y eliminar su pestaña?</value>
+  </data>
+  <data name="StatusPingFormat" xml:space="preserve">
+    <value> - Ping: {0} ms</value>
+  </data>
+  <data name="CredentialsHeader" xml:space="preserve">
+    <value>Credenciales</value>
+  </data>
+  <data name="AddCredentialHeader" xml:space="preserve">
+    <value>Añadir credencial</value>
+  </data>
+  <data name="RemoveCredentialHeader" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="CredentialNameHeader" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="CredentialRoleHeader" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="CredentialEnabledHeader" xml:space="preserve">
+    <value>Habilitada</value>
+  </data>
+  <data name="CredentialTokenHeader" xml:space="preserve">
+    <value>Token nuevo</value>
+  </data>
+  <data name="CredentialTokenNotice" xml:space="preserve">
+    <value>Los tokens nuevos solo se muestran aquí. Deja el token vacío para mantener una credencial existente sin cambios.</value>
+  </data>
+  <data name="LocalRoleHeader" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="LocalConnectionProfileName" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="AdministratorRoleHeader" xml:space="preserve">
+    <value>Administrador</value>
+  </data>
+  <data name="UserRoleHeader" xml:space="preserve">
+    <value>Usuario</value>
+  </data>
+  <data name="CredentialConfigurationInvalid" xml:space="preserve">
+    <value>Los ID y los nombres de las credenciales son obligatorios y los ID deben ser únicos.</value>
+  </data>
+  <data name="CredentialTokenInvalid" xml:space="preserve">
+    <value>Las credenciales nuevas requieren un token de al menos 32 caracteres.</value>
+  </data>
+  <data name="AddConnectionTitle" xml:space="preserve">
+    <value>Añadir conexión</value>
+  </data>
+  <data name="EditConnectionTitle" xml:space="preserve">
+    <value>Editar conexión</value>
+  </data>
+  <data name="ConnectHeader" xml:space="preserve">
+    <value>Conectar</value>
+  </data>
+  <data name="CancelHeader" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="EditConnectionHeader" xml:space="preserve">
+    <value>Editar conexión</value>
+  </data>
+  <data name="RetryConnectionHeader" xml:space="preserve">
+    <value>Reintentar conexión</value>
+  </data>
+  <data name="ConnectionSecurityHeader" xml:space="preserve">
+    <value>Seguridad</value>
+  </data>
+  <data name="ConnectionSecurityUnencrypted" xml:space="preserve">
+    <value>Sin cifrar</value>
+  </data>
+  <data name="ConnectionSecurityTLS" xml:space="preserve">
+    <value>TLS con validación de certificado</value>
+  </data>
+  <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
+    <value>TLS sin validación de certificado de confianza</value>
+  </data>
+  <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
+    <value>El certificado del servidor no se validará. Use esta opción solo con un servidor de confianza.</value>
+  </data>
+  <data name="ConnectionAdvancedHeader" xml:space="preserve">
+    <value>Avanzado</value>
+  </data>
+  <data name="MaximumConnectionAttemptsHeader" xml:space="preserve">
+    <value>Máximo de intentos de conexión consecutivos</value>
+  </data>
+  <data name="MaximumConnectionAttemptsInvalid" xml:space="preserve">
+    <value>El máximo de intentos de conexión debe ser al menos 1.</value>
+  </data>
+  <data name="TestConnectionHeader" xml:space="preserve">
+    <value>Probar conexión</value>
+  </data>
+  <data name="ConnectionTestInProgress" xml:space="preserve">
+    <value>Probando conexión...</value>
+  </data>
+  <data name="ConnectionTestSucceeded" xml:space="preserve">
+    <value>Conexión correcta.</value>
+  </data>
+  <data name="ConnectionTestFailedFormat" xml:space="preserve">
+    <value>Error de conexión: {0}</value>
+  </data>
+  <data name="ConnectionAttemptStatusFormat" xml:space="preserve">
+    <value>Conectando, intento {0} de {1}...</value>
+  </data>
+  <data name="ConnectionAttemptFailedFormat" xml:space="preserve">
+    <value>El intento de conexión {0} de {1} falló: {2}</value>
+  </data>
+  <data name="ConnectionAttemptsExhaustedFormat" xml:space="preserve">
+    <value>La conexión falló después de {0} intentos: {1}</value>
+  </data>
+  <data name="ConnectionUpdateIntervalHeader" xml:space="preserve">
+    <value>Intervalo de actualización del cliente (ms)</value>
+  </data>
+  <data name="ConnectionUpdateIntervalInvalid" xml:space="preserve">
+    <value>El intervalo de actualización del cliente debe estar entre 100 y 3600000 milisegundos.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Intervalo de redetección (ms, 0 = automático)</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>El intervalo de redetección debe ser 0 para el modo automático o al menos igual al intervalo de actualización del cliente.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Usa 0 para aplicar los intervalos automáticos de redetección.</value>
+  </data>
+  <data name="AllowRemoteConnectionsHeader" xml:space="preserve">
+    <value>Permitir conexiones remotas</value>
+  </data>
+  <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
+    <value>Mantener el servicio en ejecución después de que finalice la aplicación propietaria</value>
+  </data>
+  <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
+    <value>Se aplica a servicios iniciados por la aplicación local. Es necesario reiniciar el servicio después de cambiar esta opción.</value>
+  </data>
+  <data name="ServiceStartupPriorityHeader" xml:space="preserve">
+    <value>Prioridad de inicio automático del servicio</value>
+  </data>
+  <data name="ServiceStartupPriorityToolTip" xml:space="preserve">
+    <value>Establece la prioridad de CPU del servicio cuando se inicia con el sistema operativo.</value>
+  </data>
+  <data name="ServiceStartupPriorityLow" xml:space="preserve">
+    <value>Baja</value>
+  </data>
+  <data name="ServiceStartupPriorityNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="ServiceStartupPriorityHigh" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="StartWithOperatingSystemHeader" xml:space="preserve">
+    <value>Iniciar el servicio con el sistema operativo</value>
+  </data>
+  <data name="StartWithOperatingSystemToolTip" xml:space="preserve">
+    <value>Registra un inicio automático para todo el sistema. El servicio se inicia antes de que el usuario inicie sesión y continúa ejecutándose independientemente de esta aplicación.</value>
+  </data>
+  <data name="ServerCertificatePathHeader" xml:space="preserve">
+    <value>Ruta del certificado del servidor</value>
+  </data>
+  <data name="ServerCertificatePasswordHeader" xml:space="preserve">
+    <value>Contraseña del certificado del servidor</value>
+  </data>
+  <data name="ServerCertificatePathRequired" xml:space="preserve">
+    <value>Se requiere una ruta de certificado del servidor cuando TLS está habilitado.</value>
+  </data>
+  <data name="ServerHostRequired" xml:space="preserve">
+    <value>Se requiere un host de escucha del servidor.</value>
+  </data>
+  <data name="ServiceRestartRequiredNotice" xml:space="preserve">
+    <value>Los cambios de idioma, escucha, TLS y salida del propietario se aplican después de reiniciar el servicio.</value>
+  </data>
+  <data name="UpdateModeHeader" xml:space="preserve">
+    <value>Modo de transmisión de actualizaciones</value>
+  </data>
+  <data name="UpdateModeDeltaHeader" xml:space="preserve">
+    <value>Actualizaciones delta (recomendadas)</value>
+  </data>
+  <data name="UpdateModeFullSnapshotHeader" xml:space="preserve">
+    <value>Instantáneas completas</value>
+  </data>
+  <data name="UpdateModeDeltaToolTip" xml:space="preserve">
+    <value>Transfiere solo los cambios desde la actualización anterior siempre que sea posible, lo que reduce el tráfico de red. Cuando sea necesario, se enviará automáticamente una instantánea completa.</value>
+  </data>
+  <data name="UpdateModeFullSnapshotToolTip" xml:space="preserve">
+    <value>Transfiere el estado completo del hardware y los sensores con cada actualización. Utiliza más ancho de banda de red, pero no depende de actualizaciones anteriores.</value>
+  </data>
+  <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
+    <value>Update hardware even when no clients are subscribed</value>
+  </data>
+  <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
+    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+  </data>
+  <data name="RemoteUpdateWindowTitle" xml:space="preserve">
+    <value>Remote service updates</value>
+  </data>
+  <data name="RemoteUpdateDescription" xml:space="preserve">
+    <value>Select the connected administrator services that should update themselves.</value>
+  </data>
+  <data name="SelectAllHeader" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="UpdateSelectedServicesHeader" xml:space="preserve">
+    <value>Update selected services</value>
+  </data>
+  <data name="CloseHeader" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
+    <value>Permisos del servicio</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change the service update interval</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change monitored hardware</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change service configuration</value>
+  </data>
+  <data name="AllowCredentialChangesHeader" xml:space="preserve">
+    <value>Allow administrators to change credentials</value>
+  </data>
+  <data name="AllowServiceRestartHeader" xml:space="preserve">
+    <value>Allow consumers to restart the service</value>
+  </data>
+  <data name="AllowServiceShutdownHeader" xml:space="preserve">
+    <value>Allow consumers to stop the service</value>
+  </data>
+  <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
+    <value>Allow administrators to update the application package</value>
+  </data>
+  <data name="ForceStorageWakeupHeader" xml:space="preserve">
+    <value>Wake storage devices for sensor updates</value>
+  </data>
+  <data name="ContinueHeader" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="InitialConnectionMessage" xml:space="preserve">
+    <value>Elige cómo debe conectarse MOSAIC en el primer inicio.</value>
+  </data>
+  <data name="InitialLocalConnectionDescription" xml:space="preserve">
+    <value>Supervisa este equipo e inicia su servicio local cuando sea necesario.</value>
+  </data>
+  <data name="InitialRemoteConnectionHeader" xml:space="preserve">
+    <value>Remoto</value>
+  </data>
+  <data name="InitialRemoteConnectionDescription" xml:space="preserve">
+    <value>Conéctate a un servicio de MOSAIC en otro equipo.</value>
+  </data>
+  <data name="NoConnectionsTitle" xml:space="preserve">
+    <value>Sin conexiones</value>
+  </data>
+  <data name="NoConnectionsMessage" xml:space="preserve">
+    <value>Añade un sistema local o remoto para comenzar la supervisión.</value>
+  </data>
+  <data name="ImportedHardwareDataStatusFormat" xml:space="preserve">
+    <value>Datos de hardware importados (solo lectura) — Capturados el {0:G}</value>
+  </data>
+  <data name="TemperatureUnitHeader" xml:space="preserve">
+    <value>Unidad de temperatura</value>
+  </data>
+  <data name="TemperatureUnitCelsiusHeader" xml:space="preserve">
+    <value>Celsius (°C)</value>
+  </data>
+  <data name="TemperatureUnitFahrenheitHeader" xml:space="preserve">
+    <value>Fahrenheit (°F)</value>
+  </data>
+  <data name="TemperatureUnitKelvinHeader" xml:space="preserve">
+    <value>Kelvin (K)</value>
+  </data>
+  <data name="RemoteRepairAvailable" xml:space="preserve">
+    <value>La aplicación se puede reparar con el paquete actual.</value>
+  </data>
+  <data name="RemoteUpdateAvailableStatus" xml:space="preserve">
+    <value>Hay una actualización disponible.</value>
+  </data>
+  <data name="RemoteUpdateCanceled" xml:space="preserve">
+    <value>Un usuario local canceló la actualización.</value>
+  </data>
+  <data name="RemoteUpdateCountdownFormat" xml:space="preserve">
+    <value>Un administrador solicitó una actualización. Comenzará en {0} segundos.</value>
+  </data>
+  <data name="RemoteUpdateFailed" xml:space="preserve">
+    <value>La actualización remota falló.</value>
+  </data>
+  <data name="RemoteUpdateWaitingForService" xml:space="preserve">
+    <value>Esperando a que el servicio actualizado esté accesible...</value>
+  </data>
+  <data name="RemoteUpdateWaitingForUser" xml:space="preserve">
+    <value>Esperando confirmación en el sistema remoto...</value>
+  </data>
+  <data name="UpdaterApplying" xml:space="preserve">
+    <value>Aplicando actualización...</value>
+  </data>
+  <data name="UpdaterExtracting" xml:space="preserve">
+    <value>Extrayendo el paquete de actualización...</value>
+  </data>
+  <data name="UpdaterVerifying" xml:space="preserve">
+    <value>Verificando el paquete de actualización...</value>
+  </data>
+  <data name="HardwareSelectionFirmwareHeader" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="HardwareSelectionOtherHeader" xml:space="preserve">
+    <value>Otro</value>
+  </data>
+  <data name="HardwareCategoryPollingIntervalHeader" xml:space="preserve">
+    <value>Intervalo de actualización (ms)</value>
+  </data>
+  <data name="HardwareCategoryRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Intervalo de redetección (ms)</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalsDescription" xml:space="preserve">
+    <value>Activa las categorías de hardware que quieras supervisar y asígnales opcionalmente un intervalo de actualización propio. Las categorías con el valor predeterminado siguen el intervalo de actualización del servicio.</value>
+  </data>
+  <data name="UseApplicationLanguage" xml:space="preserve">
+    <value>Usar el idioma de la aplicación</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalHeader" xml:space="preserve">
+    <value>Usar predeterminado</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalInvalid" xml:space="preserve">
+    <value>Cada intervalo personalizado de actualización del hardware debe estar entre 100 y 300000 milisegundos.</value>
+  </data>
+  <data name="ServiceControlHeader" xml:space="preserve">
+    <value>Control del servicio</value>
+  </data>
+  <data name="RestartServiceHeader" xml:space="preserve">
+    <value>Reiniciar servicio</value>
+  </data>
+  <data name="ShutdownServiceHeader" xml:space="preserve">
+    <value>Detener servicio</value>
+  </data>
+  <data name="RestartServiceConfirmationFormat" xml:space="preserve">
+    <value>¿Realmente desea reiniciar el servicio de supervisión para "{0}"?</value>
+  </data>
+  <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
+    <value>¿Realmente desea detener el servicio de supervisión para "{0}"? La reconexión automática permanecerá en pausa hasta que se vuelva a intentar manualmente.</value>
+  </data>
+  <data name="ServiceControlFailedFormat" xml:space="preserve">
+    <value>La acción del servicio ha fallado: {0}</value>
+  </data>
+  <data name="ServiceRestartRequestedStatus" xml:space="preserve">
+    <value>Se ha solicitado el reinicio del servicio de supervisión.</value>
+  </data>
+  <data name="ServiceShutdownStatus" xml:space="preserve">
+    <value>El servicio de supervisión se ha detenido. La reconexión automática está en pausa.</value>
+  </data>
+  <data name="DonationReminderTitle" xml:space="preserve">
+    <value>Apoya el desarrollo de MOSAIC</value>
+  </data>
+  <data name="DonationReminderGreeting" xml:space="preserve">
+    <value>MOSAIC se desarrolla de forma independiente</value>
+  </data>
+  <data name="DonationReminderSubtitle" xml:space="preserve">
+    <value>Un breve mensaje de Blacktempel (Florian)</value>
+  </data>
+  <data name="DonationReminderMessage" xml:space="preserve">
+    <value>Una supervisión de hardware fiable depende de innumerables particularidades de los dispositivos, detalles de protocolos y largas sesiones de prueba. Mantener la precisión de MOSAIC con hardware nuevo y actualizaciones del sistema operativo es un trabajo continuo.</value>
+  </data>
+  <data name="DonationReminderOptionalMessage" xml:space="preserve">
+    <value>Si MOSAIC te ahorra tiempo o te ayuda a comprender tu sistema, puedes apoyar este trabajo mediante GitHub Sponsors o PayPal. Toda ayuda se agradece y siempre es opcional.</value>
+  </data>
+  <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
+    <value>GitHub Sponsors</value>
+  </data>
+  <data name="DonationPayPalHeader" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="DonationRemindLaterHeader" xml:space="preserve">
+    <value>Recordármelo más tarde</value>
+  </data>
+  <data name="DonationLinkOpenFailed" xml:space="preserve">
+    <value>No se pudo abrir la página de donaciones en el navegador.</value>
+  </data>
+  <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
+    <value>Excluir dispositivos de almacenamiento USB</value>
+  </data>
+  <data name="ExcludeUsbDevicesToolTip" xml:space="preserve">
+    <value>Excluye los dispositivos de almacenamiento USB de la detección, actualización y reactivación. En Windows también se omiten la asignación de letras de unidad y espacio libre, las consultas de volúmenes de Storage Spaces y los análisis alternativos para evitar el acceso indirecto por USB.</value>
+  </data>
+  <data name="IncludeStorageSpacesHeader" xml:space="preserve">
+    <value>Supervisar Microsoft Storage Spaces</value>
+  </data>
+  <data name="IncludeStorageSpacesToolTip" xml:space="preserve">
+    <value>Muestra grupos y discos virtuales de Storage Spaces en Windows. No se ha probado con todas las versiones del controlador Spaceport.</value>
+  </data>
+  <data name="AddConnectionToolTip" xml:space="preserve">
+    <value>Abre una nueva pestaña de conexión local o remota.</value>
+  </data>
+  <data name="AllowApplicationUpdatesToolTip" xml:space="preserve">
+    <value>Permite a los clientes autorizados activar las actualizaciones de la aplicación.</value>
+  </data>
+  <data name="AllowCredentialChangesToolTip" xml:space="preserve">
+    <value>Permite a los clientes autorizados añadir, cambiar o eliminar credenciales de servicio.</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesToolTip" xml:space="preserve">
+    <value>Permite a los clientes autorizados cambiar qué hardware se supervisa.</value>
+  </data>
+  <data name="AllowRemoteConnectionsToolTip" xml:space="preserve">
+    <value>Acepta conexiones desde otros equipos en lugar de solo este dispositivo.</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesToolTip" xml:space="preserve">
+    <value>Permite a los clientes autorizados cambiar la configuración del servicio.</value>
+  </data>
+  <data name="AllowServiceRestartToolTip" xml:space="preserve">
+    <value>Permite a los clientes autorizados reiniciar este servicio.</value>
+  </data>
+  <data name="AllowServiceShutdownToolTip" xml:space="preserve">
+    <value>Permite a los clientes autorizados detener este servicio.</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesToolTip" xml:space="preserve">
+    <value>Permite a los clientes autorizados cambiar el intervalo de actualización del servicio.</value>
+  </data>
+  <data name="CloseConnectionToolTip" xml:space="preserve">
+    <value>Cierra esta conexión y elimina su pestaña.</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
+    <value>Token secreto utilizado para autenticarse con este servicio.</value>
+  </data>
+  <data name="ConnectionHostToolTip" xml:space="preserve">
+    <value>Dirección o nombre de host del equipo que ejecuta el servicio.</value>
+  </data>
+  <data name="ConnectionNameToolTip" xml:space="preserve">
+    <value>Nombre mostrado para esta conexión.</value>
+  </data>
+  <data name="ConnectionPortToolTip" xml:space="preserve">
+    <value>Puerto de red utilizado para conectarse al servicio.</value>
+  </data>
+  <data name="ConnectionSecurityModeToolTip" xml:space="preserve">
+    <value>Controla el cifrado TLS y la validación del certificado del servidor.</value>
+  </data>
+  <data name="ConnectionUpdateIntervalToolTip" xml:space="preserve">
+    <value>Tiempo entre actualizaciones solicitadas por esta conexión, en milisegundos.</value>
+  </data>
+  <data name="CredentialEnabledToolTip" xml:space="preserve">
+    <value>Permite a los clientes autenticarse con esta credencial.</value>
+  </data>
+  <data name="CredentialIDToolTip" xml:space="preserve">
+    <value>Identificador único para esta credencial.</value>
+  </data>
+  <data name="CredentialNameToolTip" xml:space="preserve">
+    <value>Nombre descriptivo de esta credencial.</value>
+  </data>
+  <data name="CredentialRoleToolTip" xml:space="preserve">
+    <value>Permisos otorgados a los clientes que utilizan esta credencial.</value>
+  </data>
+  <data name="CredentialTokenToolTip" xml:space="preserve">
+    <value>Token secreto utilizado por los clientes para autenticarse.</value>
+  </data>
+  <data name="EditConnectionToolTip" xml:space="preserve">
+    <value>Abre el perfil y la configuración de esta conexión.</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Excluye los adaptadores de red ocultos y las interfaces de filtro de la supervisión.</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Oculta los adaptadores de red que están actualmente inactivos.</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Oculta los adaptadores de red virtuales de la supervisión.</value>
+  </data>
+  <data name="FontFamilyToolTip" xml:space="preserve">
+    <value>Cambia la fuente utilizada en toda la aplicación.</value>
+  </data>
+  <data name="FontSizeToolTip" xml:space="preserve">
+    <value>Cambia el tamaño del texto en toda la aplicación.</value>
+  </data>
+  <data name="ForceStorageWakeupToolTip" xml:space="preserve">
+    <value>activa las unidades de sueño para leer los datos del sensor y puede interrumpir el ahorro de energía.</value>
+  </data>
+  <data name="HardwareCategoryEnabledToolTip" xml:space="preserve">
+    <value>Incluye esta categoría de hardware en la supervisión.</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalToolTip" xml:space="preserve">
+    <value>Tiempo entre actualizaciones para esta categoría de hardware, en milisegundos.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierToolTip" xml:space="preserve">
+    <value>Multiplica el intervalo de actualización para conexiones en pestañas inactivas por este valor.</value>
+  </data>
+  <data name="ManualFanDutyToolTip" xml:space="preserve">
+    <value>Establece la velocidad manual del ventilador como un porcentaje antes de aplicarla.</value>
+  </data>
+  <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
+    <value>Deja de volver a conectarse después de tantos intentos fallidos de conexión.</value>
+  </data>
+  <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
+    <value>Contraseña para el archivo de certificado TLS del servicio.</value>
+  </data>
+  <data name="ServerCertificatePathToolTip" xml:space="preserve">
+    <value>Ruta al certificado utilizado por el servicio para TLS.</value>
+  </data>
+  <data name="ServerUseTLSToolTip" xml:space="preserve">
+    <value>Cifra las conexiones remotas a este servicio con TLS.</value>
+  </data>
+  <data name="ServiceHostToolTip" xml:space="preserve">
+    <value>Dirección de red en la que escucha el servicio.</value>
+  </data>
+  <data name="ServiceLanguageToolTip" xml:space="preserve">
+    <value>Idioma utilizado por el servicio para mensajes e informes.</value>
+  </data>
+  <data name="ServicePortToolTip" xml:space="preserve">
+    <value>Puerto de red en el que escucha el servicio.</value>
+  </data>
+  <data name="ServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Tiempo entre las actualizaciones de hardware realizadas por el servicio, en milisegundos.</value>
+  </data>
+  <data name="ShowHiddenSensorsToolTip" xml:space="preserve">
+    <value>Muestra sensores que normalmente estarían ocultos.</value>
+  </data>
+  <data name="TemperatureUnitToolTip" xml:space="preserve">
+    <value>Unidad utilizada para mostrar los valores de temperatura.</value>
+  </data>
+  <data name="ThemeToolTip" xml:space="preserve">
+    <value>Establece el aspecto claro u oscuro de la aplicación.</value>
+  </data>
+  <data name="UpdateModeToolTip" xml:space="preserve">
+    <value>Selecciona actualizaciones delta o instantáneas completas para esta conexión.</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalToolTip" xml:space="preserve">
+    <value>Utiliza el intervalo de actualización estándar del servicio para esta categoría de hardware.</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesHeader" xml:space="preserve">
+    <value>Leer valores DDC/CI del monitor</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesToolTip" xml:space="preserve">
+    <value>Lee el brillo y el modo de energía de monitores externos mediante DDC/CI. Desactivado de forma predeterminada porque una consulta puede activar un monitor en reposo.</value>
+  </data>
+  <data name="HardwareSelectionUPSHeader" xml:space="preserve">
+    <value>Sistemas de alimentación ininterrumpida</value>
+  </data>
+  <data name="HardwareSelectionChipsetHeader" xml:space="preserve">
+    <value>Conjunto de chips</value>
+  </data>
+  <data name="HardwareDisplayOrderHeader" xml:space="preserve">
+    <value>Orden del hardware</value>
+  </data>
+  <data name="HardwareDisplayOrderDescription" xml:space="preserve">
+    <value>Arrastra las categorías o usa las flechas para cambiar su orden en esta aplicación. La configuración del servicio no cambia.</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpToolTip" xml:space="preserve">
+    <value>Mover la categoría seleccionada hacia arriba</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownToolTip" xml:space="preserve">
+    <value>Mover la categoría seleccionada hacia abajo</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersHeader" xml:space="preserve">
+    <value>Buscar módulos de memoria en controladores SMBus desconocidos</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersWarning" xml:space="preserve">
+    <value>Experimental: la detección de memoria puede acceder a controladores SMBus no verificados. La lectura de SPD y la supervisión posterior pueden modificar registros del dispositivo o desestabilizar el sistema. Activa esta opción solo si aceptas el riesgo.</value>
+  </data>
+  <data name="UnknownSMBusDialogTitle" xml:space="preserve">
+    <value>Se detectó un controlador SMBus desconocido</value>
+  </data>
+  <data name="UnknownSMBusDialogMessage" xml:space="preserve">
+    <value>MOSAIC encontró controladores SMBus PCI que no están en la lista verificada:&#10;{0}&#10;&#10;¿Abrir una incidencia de GitHub rellenada? La detección experimental de memoria seguirá desactivada hasta que la actives en los ajustes de memoria.</value>
+  </data>
+  <data name="UnknownSMBusDialogOpenIssue" xml:space="preserve">
+    <value>Abrir incidencia en GitHub</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyLink" xml:space="preserve">
+    <value>Copiar enlace de la incidencia</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyFailed" xml:space="preserve">
+    <value>No se pudo copiar el enlace de la incidencia al portapapeles.</value>
+  </data>
+  <data name="UnknownSMBusDialogLater" xml:space="preserve">
+    <value>Ahora no</value>
+  </data>
+  <data name="UnknownSMBusDialogLaunchFailed" xml:space="preserve">
+    <value>No se pudo abrir el navegador. Abre manualmente la página de incidencias de BlackSharp.Driver.</value>
+  </data>
+  <data name="LoggingLevelHeader" xml:space="preserve">
+    <value>Nivel de registro</value>
+  </data>
+  <data name="LoggingLevelToolTip" xml:space="preserve">
+    <value>Establece la gravedad mínima que se guarda en los registros separados del servicio, el controlador y el hardware. Seguimiento muestra el máximo detalle; Desactivado deshabilita estos registros.</value>
+  </data>
+  <data name="EnableIoctlLoggingHeader" xml:space="preserve">
+    <value>Registrar los IOCTL fallidos del controlador</value>
+  </data>
+  <data name="EnableIoctlLoggingToolTip" xml:space="preserve">
+    <value>Escribe cada solicitud IOCTL fallida del controlador en un archivo independiente. Puede generar muchas entradas y no depende del nivel de registro general; actívalo solo para diagnósticos.</value>
+  </data>
+  <data name="LogLevelDisabled" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="LogLevelTrace" xml:space="preserve">
+    <value>Seguimiento</value>
+  </data>
+  <data name="LogLevelDebug" xml:space="preserve">
+    <value>Depuración</value>
+  </data>
+  <data name="LogLevelInfo" xml:space="preserve">
+    <value>Información</value>
+  </data>
+  <data name="LogLevelWarn" xml:space="preserve">
+    <value>Advertencia</value>
+  </data>
+  <data name="LogLevelError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="LogLevelFatal" xml:space="preserve">
+    <value>Crítico</value>
+  </data>
+  <data name="SensorHistoryHeader" xml:space="preserve">
+    <value>Historial del sensor</value>
+  </data>
+  <data name="SensorHistoryDurationHeader" xml:space="preserve">
+    <value>Historial del sensor (minutos)</value>
+  </data>
+  <data name="SensorHistoryDurationToolTip" xml:space="preserve">
+    <value>Conserva los valores de los sensores en directo en la memoria durante estos minutos. Se descartan al cerrar la conexión.</value>
+  </data>
+  <data name="SensorHistoryDurationInvalid" xml:space="preserve">
+    <value>La duración del historial del sensor está fuera del intervalo permitido.</value>
+  </data>
+  <data name="ShowSensorHistoryToolTip" xml:space="preserve">
+    <value>Mostrar historial del sensor</value>
+  </data>
+  <data name="SensorHistoryAutomaticOverviewButton" xml:space="preserve">
+    <value>Reanudar vista general automática</value>
+  </data>
+  <data name="StaleSensorValue" xml:space="preserve">
+    <value>Obsoleto</value>
+  </data>
+  <data name="StaleSensorToolTipFormat" xml:space="preserve">
+    <value>Última lectura válida. No se ha recibido ningún valor nuevo durante al menos {0} actualizaciones.</value>
+  </data>
+  <data name="StartServiceHeader" xml:space="preserve">
+    <value>Iniciar servicio</value>
+  </data>
+  <data name="TrayServiceOnlineHeader" xml:space="preserve">
+    <value>Servicio en ejecución</value>
+  </data>
+  <data name="TrayServiceOfflineHeader" xml:space="preserve">
+    <value>Servicio no disponible</value>
+  </data>
+  <data name="TraySettingsHeader" xml:space="preserve">
+    <value>Icono del servicio</value>
+  </data>
+  <data name="TraySettingsDescription" xml:space="preserve">
+    <value>El icono usa el idioma seleccionado en MOSAIC.</value>
+  </data>
+  <data name="EnableTrayIconHeader" xml:space="preserve">
+    <value>Usar icono de la bandeja</value>
+  </data>
+  <data name="EnableTrayIconToolTip" xml:space="preserve">
+    <value>Muestra el icono del servicio en tu sesión. Al desactivarlo también se elimina su inicio de sesión.</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownHeader" xml:space="preserve">
+    <value>Cerrar el icono al detenerse el servicio</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownToolTip" xml:space="preserve">
+    <value>Cierra el icono cuando su servicio se detenga normalmente. Permanecerá abierto si la conexión se interrumpe inesperadamente.</value>
+  </data>
+  <data name="StartTrayAtLoginHeader" xml:space="preserve">
+    <value>Iniciar icono al entrar</value>
+  </data>
+  <data name="StartTrayAtLoginToolTip" xml:space="preserve">
+    <value>Inicia el icono al entrar en tu sesión, aunque MOSAIC y el servicio no estén en ejecución.</value>
+  </data>
+  <data name="TrayStartupFailedFormat" xml:space="preserve">
+    <value>No se pudo iniciar o registrar el icono: {0}</value>
+  </data>
+  <data name="FullResetHeader" xml:space="preserve">
+    <value>Restablecimiento completo</value>
+  </data>
+  <data name="FullResetConfirmation" xml:space="preserve">
+    <value>Se eliminarán permanentemente todos los ajustes, perfiles de conexión, ajustes del servicio y registros guardados localmente. MOSAIC se reiniciará de inmediato. ¿Quieres continuar?</value>
+  </data>
+  <data name="FullResetFailed" xml:space="preserve">
+    <value>No se pudo completar el restablecimiento completo.</value>
+  </data>
+  <data name="ApplicationDataHeader" xml:space="preserve">
+    <value>Datos de la aplicación</value>
+  </data>
+  <data name="ApplicationDataUnavailableMessage" xml:space="preserve">
+    <value>Datos de la aplicación no disponibles</value>
+  </data>
+  <data name="SpecialEffectsCategoryHeader" xml:space="preserve">
+    <value>Efectos especiales</value>
+  </data>
+  <data name="SpecialEffectsDescription" xml:space="preserve">
+    <value>Las decoraciones opcionales aparecen en eventos seleccionados, independientemente del tema claro u oscuro.</value>
+  </data>
+  <data name="SpecialEffectsEnabledHeader" xml:space="preserve">
+    <value>Activar efectos especiales</value>
+  </data>
+  <data name="SpecialEffectsEnabledToolTip" xml:space="preserve">
+    <value>Mostrar decoraciones de temporada en el cliente.</value>
+  </data>
+  <data name="SpecialEffectsEventsHeader" xml:space="preserve">
+    <value>Eventos</value>
+  </data>
+  <data name="SpecialEffectsEventToolTip" xml:space="preserve">
+    <value>Mostrar esta decoración automáticamente durante sus fechas programadas.</value>
+  </data>
+  <data name="SpecialEffectsOverrideHeader" xml:space="preserve">
+    <value>Decoración permanente</value>
+  </data>
+  <data name="SpecialEffectsOverrideToolTip" xml:space="preserve">
+    <value>Mantener una decoración activa todo el año. El interruptor principal aún puede desactivarla.</value>
+  </data>
+  <data name="SpecialEffectsAutomatic" xml:space="preserve">
+    <value>Automático (según la fecha)</value>
+  </data>
+  <data name="SpecialEffectValentinesDay" xml:space="preserve">
+    <value>Día de San Valentín</value>
+  </data>
+  <data name="SpecialEffectEaster" xml:space="preserve">
+    <value>Pascua</value>
+  </data>
+  <data name="SpecialEffectHalloween" xml:space="preserve">
+    <value>Halloween</value>
+  </data>
+  <data name="SpecialEffectChristmas" xml:space="preserve">
+    <value>Navidad</value>
+  </data>
+  <data name="SpecialEffectNewYearsEve" xml:space="preserve">
+    <value>Nochevieja</value>
+  </data>
+  <data name="SpecialEffectNewYear" xml:space="preserve">
+    <value>Año Nuevo</value>
+  </data>
+  <data name="SpecialEffectsMotionHeader" xml:space="preserve">
+    <value>Animar decoraciones</value>
+  </data>
+  <data name="SpecialEffectsMotionToolTip" xml:space="preserve">
+    <value>Desactivar el movimiento sin ocultar los colores ni los símbolos de temporada.</value>
+  </data>
+  <data name="RecordSensorHistoryHeader" xml:space="preserve">
+    <value>Registrar historial de sensores</value>
+  </data>
+  <data name="RecordSensorHistoryToolTip" xml:space="preserve">
+    <value>El servicio guarda las lecturas de los sensores para consultarlas más tarde. La grabación ocupa espacio en disco.</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Seguir el intervalo normal de actualización</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Usa el intervalo de actualización configurado del servicio para grabar las lecturas.</value>
+  </data>
+  <data name="RecordingIntervalHeader" xml:space="preserve">
+    <value>Intervalo de registro personalizado (segundos)</value>
+  </data>
+  <data name="RecordingIntervalToolTip" xml:space="preserve">
+    <value>Frecuencia con la que el servicio guarda lecturas. Los intervalos más cortos ocupan más espacio.</value>
+  </data>
+  <data name="RecordingRetentionHeader" xml:space="preserve">
+    <value>Conservar registros (días)</value>
+  </data>
+  <data name="RecordingRetentionToolTip" xml:space="preserve">
+    <value>Elimina las lecturas guardadas después de este número de días.</value>
+  </data>
+  <data name="SensorHistoryRecordingSettingsInvalid" xml:space="preserve">
+    <value>Elige un intervalo de 0,1 a 3600 segundos y una retención de 1 a 365 días.</value>
+  </data>
+  <data name="RecordedHistoryHeader" xml:space="preserve">
+    <value>Historial registrado</value>
+  </data>
+  <data name="RecordedHistoryToolTip" xml:space="preserve">
+    <value>Muestra los valores de los sensores registrados durante el período seleccionado.</value>
+  </data>
+  <data name="RecordedHistoryRangeToolTip" xml:space="preserve">
+    <value>Elige cuánto tiempo atrás mostrar las lecturas guardadas.</value>
+  </data>
+  <data name="HistoryRangeOneHour" xml:space="preserve">
+    <value>1 hora</value>
+  </data>
+  <data name="HistoryRangeOneDay" xml:space="preserve">
+    <value>24 horas</value>
+  </data>
+  <data name="HistoryRangeOneWeek" xml:space="preserve">
+    <value>7 días</value>
+  </data>
+  <data name="HistoryRangeOneMonth" xml:space="preserve">
+    <value>30 días</value>
+  </data>
+  <data name="RecordedHistoryEmpty" xml:space="preserve">
+    <value>No hay lecturas guardadas para este período.</value>
+  </data>
+  <data name="RecordedHistoryLoadFailed" xml:space="preserve">
+    <value>No se pudieron cargar las lecturas guardadas.</value>
+  </data>
+  <data name="SensorWarningsHeader" xml:space="preserve">
+    <value>Alertas de sensores</value>
+  </data>
+  <data name="SensorWarningAboveHeader" xml:space="preserve">
+    <value>Por encima de</value>
+  </data>
+  <data name="SensorWarningBelowHeader" xml:space="preserve">
+    <value>Por debajo de</value>
+  </data>
+  <data name="SensorWarningOpenToolTip" xml:space="preserve">
+    <value>Ver y editar las reglas de alerta de este sensor.</value>
+  </data>
+  <data name="SensorWarningAddToolTip" xml:space="preserve">
+    <value>Crea una regla de alerta para el sensor seleccionado.</value>
+  </data>
+  <data name="SensorWarningRemoveToolTip" xml:space="preserve">
+    <value>Quita esta regla de alerta.</value>
+  </data>
+  <data name="SensorWarningEnabledToolTip" xml:space="preserve">
+    <value>Comprueba las nuevas lecturas con esta regla.</value>
+  </data>
+  <data name="SensorWarningDirectionToolTip" xml:space="preserve">
+    <value>Elige si los valores superiores o inferiores al límite activan una alerta.</value>
+  </data>
+  <data name="SensorWarningThresholdToolTip" xml:space="preserve">
+    <value>Define el límite en la unidad del sensor.</value>
+  </data>
+  <data name="ClearHardwareSearchToolTip" xml:space="preserve">
+    <value>Borrar búsqueda</value>
+  </data>
+  <data name="HardwareSearchNoResults" xml:space="preserve">
+    <value>No se encontraron dispositivos ni sensores coincidentes.</value>
+  </data>
+  <data name="HardwareSearchPlaceholder" xml:space="preserve">
+    <value>Buscar hardware y sensores</value>
+  </data>
+  <data name="HardwareSearchSimilarMatch" xml:space="preserve">
+    <value>Coincidencia similar</value>
+  </data>
+  <data name="HardwareSearchToolTip" xml:space="preserve">
+    <value>Buscar hardware y sensores en la pestaña actual.</value>
+  </data>
+  <data name="SensorHistorySelectSensorsHeader" xml:space="preserve">
+    <value>Seleccionar sensores</value>
+  </data>
+  <data name="SensorHistoryFilterSensorsPlaceholder" xml:space="preserve">
+    <value>Filtrar sensores</value>
+  </data>
+  <data name="DetectionStatusHeader" xml:space="preserve">
+    <value>Detección de hardware</value>
+  </data>
+  <data name="DetectionStatusToolTip" xml:space="preserve">
+    <value>Mostrar los resultados de detección de esta conexión.</value>
+  </data>
+  <data name="DetectionNoData" xml:space="preserve">
+    <value>Detección · Sin datos</value>
+  </data>
+  <data name="DetectionAllClear" xml:space="preserve">
+    <value>Detección · OK</value>
+  </data>
+  <data name="DetectionWarningCount" xml:space="preserve">
+    <value>Detección · {0} problemas</value>
+  </data>
+  <data name="DetectionSkipped" xml:space="preserve">
+    <value>Omitido</value>
+  </data>
+  <data name="DetectionFailed" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="DetectionFoundCount" xml:space="preserve">
+    <value>{0} dispositivos encontrados</value>
+  </data>
+  <data name="DetectionNoDevices" xml:space="preserve">
+    <value>No se encontraron dispositivos</value>
+  </data>
+  <data name="DetectionPending" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
+  <data name="DetectionMainboardHeader" xml:space="preserve">
+    <value>Placa base</value>
+  </data>
+  <data name="DetectionMemoryControllerHeader" xml:space="preserve">
+    <value>Controlador de memoria</value>
+  </data>
+  <data name="DetectionNetworkThermalHeader" xml:space="preserve">
+    <value>Temperatura de red</value>
+  </data>
+  <data name="DetectionSystemMemoryHeader" xml:space="preserve">
+    <value>Memoria del sistema</value>
+  </data>
+  <data name="OnScreenDisplayHeader" xml:space="preserve">
+    <value>Visualización en pantalla</value>
+  </data>
+  <data name="OnScreenDisplayPinSensor" xml:space="preserve">
+    <value>Mostrar este sensor en la visualización en pantalla.</value>
+  </data>
+  <data name="OnScreenDisplayShow" xml:space="preserve">
+    <value>Mostrar visualización en pantalla</value>
+  </data>
+  <data name="OnScreenDisplayClickThrough" xml:space="preserve">
+    <value>Permitir que los clics atraviesen la visualización en pantalla</value>
+  </data>
+  <data name="OnScreenDisplayUnavailable" xml:space="preserve">
+    <value>No disponible</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensor" xml:space="preserve">
+    <value>Quitar este sensor de la visualización en pantalla.</value>
+  </data>
+  <data name="OnScreenDisplayOpacity" xml:space="preserve">
+    <value>Opacidad</value>
+  </data>
+  <data name="OnScreenDisplayFontScale" xml:space="preserve">
+    <value>Escala del texto del OSD</value>
+  </data>
+  <data name="OnScreenDisplayHide" xml:space="preserve">
+    <value>Ocultar visualización en pantalla</value>
+  </data>
+  <data name="OnScreenDisplayOpacityToolTip" xml:space="preserve">
+    <value>Ajusta la transparencia de la visualización en pantalla.</value>
+  </data>
+  <data name="OnScreenDisplayFontScaleToolTip" xml:space="preserve">
+    <value>Ajusta el tamaño del texto del OSD. Con 1,00, el texto mide 12 px.</value>
+  </data>
+  <data name="OnScreenDisplayEmpty" xml:space="preserve">
+    <value>Fija un sensor con el botón + de la lista de hardware.</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
+    <value>Siempre visible</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTopToolTip" xml:space="preserve">
+    <value>Mostrar la pantalla superpuesta sobre otras ventanas.</value>
+  </data>
+  <data name="OnScreenDisplayClickThroughToolTip" xml:space="preserve">
+    <value>Permitir que los clics atraviesen la pantalla superpuesta.</value>
+  </data>
+  <data name="OnScreenDisplayWindowCategoryHeader" xml:space="preserve">
+    <value>Ventana</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBar" xml:space="preserve">
+    <value>Ocultar barra de título</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBarToolTip" xml:space="preserve">
+    <value>Oculta los botones de ajustes y cierre. Haz clic derecho en la pantalla para abrir el menú.</value>
+  </data>
+  <data name="CloseConnectionHeader" xml:space="preserve">
+    <value>Cerrar conexión</value>
+  </data>
+  <data name="SensorActionsHeader" xml:space="preserve">
+    <value>Acciones del sensor</value>
+  </data>
+  <data name="SensorStatusFavorite" xml:space="preserve">
+    <value>Sensor favorito</value>
+  </data>
+  <data name="SensorStatusPinnedToOnScreenDisplay" xml:space="preserve">
+    <value>Fijado en la superposición en pantalla</value>
+  </data>
+  <data name="SensorStatusWarningConfigured" xml:space="preserve">
+    <value>Regla de alerta configurada</value>
+  </data>
+  <data name="SensorWarningEditHeader" xml:space="preserve">
+    <value>Editar alertas del sensor</value>
+  </data>
+  <data name="OnScreenDisplayWidth" xml:space="preserve">
+    <value>Anchura</value>
+  </data>
+  <data name="OnScreenDisplayWidthToolTip" xml:space="preserve">
+    <value>Ajusta la anchura de la visualización en pantalla.</value>
+  </data>
+  <data name="ClearHardwareSearchHeader" xml:space="preserve">
+    <value>Borrar búsqueda de hardware</value>
+  </data>
+  <data name="ShowSensorHistoryHeader" xml:space="preserve">
+    <value>Abrir historial del sensor</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpHeader" xml:space="preserve">
+    <value>Subir categoría de hardware</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownHeader" xml:space="preserve">
+    <value>Bajar categoría de hardware</value>
+  </data>
+  <data name="OnScreenDisplayPinSensorHeader" xml:space="preserve">
+    <value>Mostrar este sensor en la visualización en pantalla</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensorHeader" xml:space="preserve">
+    <value>Quitar este sensor de la visualización en pantalla</value>
+  </data>
+  <data name="SensorWarningAddHeader" xml:space="preserve">
+    <value>Crea una regla de alerta para el sensor seleccionado</value>
+  </data>
+  <data name="SensorWarningRemoveHeader" xml:space="preserve">
+    <value>Quita esta regla de alerta</value>
+  </data>
+  <data name="HardwareSearchHeader" xml:space="preserve">
+    <value>Abrir búsqueda de hardware</value>
+  </data>
+  <data name="SensorWarningAboveStatus" xml:space="preserve">
+    <value>Por encima del límite de alerta</value>
+  </data>
+  <data name="SensorWarningBelowStatus" xml:space="preserve">
+    <value>Por debajo del límite de alerta</value>
+  </data>
+  <data name="AccessibilityConnectionConnected" xml:space="preserve">
+    <value>Conexión establecida.</value>
+  </data>
+  <data name="AccessibilityConnectionDisconnected" xml:space="preserve">
+    <value>Conexión interrumpida.</value>
+  </data>
+  <data name="AccessibilityExportCompleted" xml:space="preserve">
+    <value>Exportación completada.</value>
+  </data>
+  <data name="AccessibilitySensorWarningCleared" xml:space="preserve">
+    <value>Alerta del sensor desactivada.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalsHeader" xml:space="preserve">
+    <value>Redetección periódica de hardware</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Tiempo entre las búsquedas periódicas de este proveedor. El valor predeterminado usa el intervalo general si está configurado o el propio del proveedor en caso contrario.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Introduce un intervalo de redetección del proveedor entre 100 y 86.400.000 ms.</value>
+  </data>
+  <data name="FavoriteSensorAdd" xml:space="preserve">
+    <value>Añadir a favoritos</value>
+  </data>
+  <data name="FavoriteSensorAlias" xml:space="preserve">
+    <value>Cambiar el nombre del favorito</value>
+  </data>
+  <data name="FavoriteSensorDisconnected" xml:space="preserve">
+    <value>Sin conexión</value>
+  </data>
+  <data name="FavoriteSensorRemove" xml:space="preserve">
+    <value>Quitar de favoritos</value>
+  </data>
+  <data name="FavoriteSensorUnavailable" xml:space="preserve">
+    <value>Sensor no disponible</value>
+  </data>
+  <data name="FavoritesAllSystems" xml:space="preserve">
+    <value>Todos los sistemas</value>
+  </data>
+  <data name="FavoritesEmpty" xml:space="preserve">
+    <value>Marca los sensores con la estrella en el árbol de hardware para añadirlos aquí.</value>
+  </data>
+  <data name="FavoritesHeader" xml:space="preserve">
+    <value>Favoritos</value>
+  </data>
+  <data name="FavoritesRecentHistory" xml:space="preserve">
+    <value>Últimos 5 minutos</value>
+  </data>
+  <data name="FavoritesValue" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="DriveHealthGood" xml:space="preserve">
+    <value>En buen estado</value>
+  </data>
+  <data name="DriveHealthCaution" xml:space="preserve">
+    <value>Precaución</value>
+  </data>
+  <data name="DriveHealthWarning" xml:space="preserve">
+    <value>Advertencia</value>
+  </data>
+  <data name="DriveHealthBad" xml:space="preserve">
+    <value>Crítico</value>
+  </data>
+  <data name="DriveHealthUnavailable" xml:space="preserve">
+    <value>SMART no disponible</value>
+  </data>
+  <data name="DriveHealthDetails" xml:space="preserve">
+    <value>Detalles de SMART</value>
+  </data>
+  <data name="SensorRecordingStart" xml:space="preserve">
+    <value>Iniciar grabación</value>
+  </data>
+  <data name="SensorRecordingStop" xml:space="preserve">
+    <value>Detener grabación</value>
+  </data>
+  <data name="SensorRecordingActiveFormat" xml:space="preserve">
+    <value>Grabando sensores · {0}</value>
+  </data>
+  <data name="SensorRecordingSaving" xml:space="preserve">
+    <value>Finalizando la grabación de sensores…</value>
+  </data>
+  <data name="SensorRecordingSavedFormat" xml:space="preserve">
+    <value>Grabación de sensores guardada: {0}</value>
+  </data>
+  <data name="SensorRecordingFailed" xml:space="preserve">
+    <value>No se pudo guardar la grabación de sensores.</value>
+  </data>
+  <data name="SensorRecordingFolderTitle" xml:space="preserve">
+    <value>Elige una carpeta para la grabación de sensores</value>
+  </data>
+  <data name="SensorRecordingToolTip" xml:space="preserve">
+    <value>Graba los valores de los sensores de esta conexión en CSV y SQLite.</value>
+  </data>
+  <data name="SensorRecordingTabIndicator" xml:space="preserve">
+    <value>Grabación de sensores activa</value>
+  </data>
+  <data name="HotKeysHeader" xml:space="preserve">
+    <value>Atajos de teclado</value>
+  </data>
+  <data name="HotKeysReadOnlyDescription" xml:space="preserve">
+    <value>Por ahora no se pueden modificar estos atajos.</value>
+  </data>
+  <data name="HotKeysTabsHeader" xml:space="preserve">
+    <value>Pestañas</value>
+  </data>
+  <data name="HotKeysNextTab" xml:space="preserve">
+    <value>Pestaña siguiente</value>
+  </data>
+  <data name="HotKeysPreviousTab" xml:space="preserve">
+    <value>Pestaña anterior</value>
+  </data>
+  <data name="HotKeysMoveTabLeft" xml:space="preserve">
+    <value>Mover la pestaña de conexión a la izquierda</value>
+  </data>
+  <data name="HotKeysMoveTabRight" xml:space="preserve">
+    <value>Mover la pestaña de conexión a la derecha</value>
+  </data>
+  <data name="HotKeysCancelTabSwitch" xml:space="preserve">
+    <value>Cancelar el cambio de pestaña</value>
+  </data>
+  <data name="HotKeysHardwareGridHeader" xml:space="preserve">
+    <value>Tabla de hardware</value>
+  </data>
+  <data name="HotKeysNavigateTree" xml:space="preserve">
+    <value>Expandir, contraer o seleccionar la fila superior</value>
+  </data>
+  <data name="HotKeysSelectRow" xml:space="preserve">
+    <value>Seleccionar una fila</value>
+  </data>
+  <data name="HotKeysScrollGrid" xml:space="preserve">
+    <value>Desplazarse y mantener la selección actual.</value>
+  </data>
+  <data name="HotKeysSearchHeader" xml:space="preserve">
+    <value>Búsqueda de hardware</value>
+  </data>
+  <data name="HotKeysOpenFirstResult" xml:space="preserve">
+    <value>Abrir el primer resultado</value>
+  </data>
+  <data name="HotKeysFocusResults" xml:space="preserve">
+    <value>Enfocar los resultados</value>
+  </data>
+  <data name="HotKeysFocusSearchField" xml:space="preserve">
+    <value>Volver al campo de búsqueda</value>
+  </data>
+  <data name="HotKeysNavigateResults" xml:space="preserve">
+    <value>Recorrer los resultados</value>
+  </data>
+  <data name="HotKeysZoomIn" xml:space="preserve">
+    <value>Acercar</value>
+  </data>
+  <data name="HotKeysZoomOut" xml:space="preserve">
+    <value>Alejar</value>
+  </data>
+  <data name="HotKeysDialogsHeader" xml:space="preserve">
+    <value>Cuadros de diálogo</value>
+  </data>
+  <data name="HotKeysDefaultAction" xml:space="preserve">
+    <value>Confirmar la acción predeterminada</value>
+  </data>
+  <data name="HotKeysCloseOrCancel" xml:space="preserve">
+    <value>Cerrar o cancelar</value>
+  </data>
+  <data name="HotKeysCopyMessage" xml:space="preserve">
+    <value>Copiar el mensaje</value>
+  </data>
+  <data name="DriveUsageDiscrepancy" xml:space="preserve">
+    <value>Discrepancia</value>
+  </data>
+  <data name="DriveAuthenticityWarning" xml:space="preserve">
+    <value>Unidad sospechosa</value>
+  </data>
+</root>

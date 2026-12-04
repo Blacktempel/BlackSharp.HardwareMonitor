@@ -1,0 +1,33 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <ListBox Width="260"
+                     SelectedIndex="1"
+                     Theme="{DynamicResource SettingsListBoxTheme}">
+                <ListBoxItem Content="General"
+                             Theme="{DynamicResource SettingsCategoryListItemTheme}"/>
+                <ListBoxItem Content="Appearance"
+                             Theme="{DynamicResource SettingsCategoryListItemTheme}"/>
+                <ListBoxItem Content="Connections"
+                             Theme="{DynamicResource SettingsCategoryListItemTheme}"/>
+            </ListBox>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="SettingsCategoryListItemTheme"
+                  TargetType="ListBoxItem"
+                  BasedOn="{StaticResource {x:Type ListBoxItem}}">
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 10,6}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="SettingsListBoxTheme"
+                  TargetType="ListBox"
+                  BasedOn="{StaticResource {x:Type ListBox}}">
+    </ControlTheme>
+
+</ResourceDictionary>

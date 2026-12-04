@@ -1,0 +1,40 @@
+﻿<Project>
+
+  <!-- Keep the managed assembly identity unchanged and rename only the native apphost copied to the build output. -->
+  <Target
+    Name="SetMosaicBuildAppHostName"
+    AfterTargets="_ComputeNETCoreBuildOutputFiles"
+    BeforeTargets="AssignTargetPaths"
+    Condition="'$(MosaicExecutableBaseName)' != '' and '$(AppHostIntermediatePath)' != ''">
+    <ItemGroup>
+      <None Update="$(AppHostIntermediatePath)">
+        <Link>$(MosaicExecutableBaseName)$(_NativeExecutableExtension)</Link>
+      </None>
+    </ItemGroup>
+  </Target>
+
+  <!-- Rename the apphost copied by a standard publish. -->
+  <Target
+    Name="SetMosaicPublishedAppHostName"
+    AfterTargets="GetCopyToPublishDirectoryItems"
+    BeforeTargets="_ComputeCopyToPublishDirectoryItems"
+    Condition="'$(MosaicExecutableBaseName)' != '' and '$(PublishSingleFile)' != 'true'">
+    <ItemGroup>
+      <_SourceItemsToCopyToPublishDirectoryAlways Update="$(AppHostIntermediatePath);$(AppHostForPublishIntermediatePath);$(SingleFileHostIntermediatePath)">
+        <TargetPath>$(MosaicExecutableBaseName)$(_NativeExecutableExtension)</TargetPath>
+      </_SourceItemsToCopyToPublishDirectoryAlways>
+      <_SourceItemsToCopyToPublishDirectory Update="$(AppHostIntermediatePath);$(AppHostForPublishIntermediatePath);$(SingleFileHostIntermediatePath)">
+        <TargetPath>$(MosaicExecutableBaseName)$(_NativeExecutableExtension)</TargetPath>
+      </_SourceItemsToCopyToPublishDirectory>
+      <_SourceItemsToCopyToPublishDirectoryIfDifferent Update="$(AppHostIntermediatePath);$(AppHostForPublishIntermediatePath);$(SingleFileHostIntermediatePath)">
+        <TargetPath>$(MosaicExecutableBaseName)$(_NativeExecutableExtension)</TargetPath>
+      </_SourceItemsToCopyToPublishDirectoryIfDifferent>
+    </ItemGroup>
+  </Target>
+
+  <PropertyGroup Condition="'$(MosaicExecutableBaseName)' != '' and '$(UseAppHost)' == 'true'">
+    <MosaicExecutableExtension Condition="$([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('win'))">.exe</MosaicExecutableExtension>
+    <RunCommand>$(TargetDir)$(MosaicExecutableBaseName)$(MosaicExecutableExtension)</RunCommand>
+  </PropertyGroup>
+
+</Project>

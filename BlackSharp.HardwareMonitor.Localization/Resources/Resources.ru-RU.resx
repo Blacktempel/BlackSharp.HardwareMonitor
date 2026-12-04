@@ -1,0 +1,1696 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ApplicationSubtitle" xml:space="preserve">
+    <value>Доступное оборудование, текущие показания датчиков и поддерживаемое управление вентиляторами</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>MOSAIC</value>
+  </data>
+  <data name="ApplyButton" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="ApplyManualFanDutyToolTip" xml:space="preserve">
+    <value>Применить выбранную мощность вентилятора вручную</value>
+  </data>
+  <data name="AutoButton" xml:space="preserve">
+    <value>Авто</value>
+  </data>
+  <data name="AutomaticControlFailedFormat" xml:space="preserve">
+    <value>Сбой автоматического управления: {0}</value>
+  </data>
+  <data name="AutomaticControlRestored" xml:space="preserve">
+    <value>Автоматическое управление восстановлено</value>
+  </data>
+  <data name="AutomaticControlWriteFailed" xml:space="preserve">
+    <value>Не удалось записать параметры автоматического управления</value>
+  </data>
+  <data name="CheckForUpdatesHeader" xml:space="preserve">
+    <value>Проверить наличие обновлений...</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Проверка наличия обновлений...</value>
+  </data>
+  <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
+    <value>Разрешить недоверенный сертификат</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
+    <value>Токен</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenRequired" xml:space="preserve">
+    <value>Требуется токен подключения.</value>
+  </data>
+  <data name="ConnectionGenerateTokenHeader" xml:space="preserve">
+    <value>Создать</value>
+  </data>
+  <data name="ConnectionActionsHeader" xml:space="preserve">
+    <value>Действия с подключением</value>
+  </data>
+  <data name="ConnectionActionsToolTip" xml:space="preserve">
+    <value>Показывает доступные действия для этого подключения.</value>
+  </data>
+  <data name="ScrollTabsLeft" xml:space="preserve">
+    <value>Прокрутить панель вкладок влево</value>
+  </data>
+  <data name="ScrollTabsRight" xml:space="preserve">
+    <value>Прокрутить панель вкладок вправо</value>
+  </data>
+  <data name="ConnectionHeader" xml:space="preserve">
+    <value>Подключение</value>
+  </data>
+  <data name="ConnectionHideTokenHeader" xml:space="preserve">
+    <value>Скрыть</value>
+  </data>
+  <data name="ConnectionHostHeader" xml:space="preserve">
+    <value>Хост</value>
+  </data>
+  <data name="ConnectionHostRequired" xml:space="preserve">
+    <value>Требуется хост подключения.</value>
+  </data>
+  <data name="ConnectionPortHeader" xml:space="preserve">
+    <value>Порт</value>
+  </data>
+  <data name="ConnectionPortInvalid" xml:space="preserve">
+    <value>Порт подключения должен быть в диапазоне 1–65535.</value>
+  </data>
+  <data name="ConnectionShowTokenHeader" xml:space="preserve">
+    <value>Показать</value>
+  </data>
+  <data name="ConnectionUseTLSHeader" xml:space="preserve">
+    <value>Использовать TLS</value>
+  </data>
+  <data name="CurrentDutyFormat" xml:space="preserve">
+    <value>Текущая мощность: {0:0.#}%</value>
+  </data>
+  <data name="DarkThemeHeader" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="DiscoveringHardware" xml:space="preserve">
+    <value>Обнаружение оборудования...</value>
+  </data>
+  <data name="DriverStatusFormat" xml:space="preserve">
+    <value>Драйвер: {0}</value>
+  </data>
+  <data name="ExportACPITablesDescription" xml:space="preserve">
+    <value>Сохранить необработанные таблицы ACPI выбранной системы.</value>
+  </data>
+  <data name="ExportACPITablesOption" xml:space="preserve">
+    <value>Таблицы ACPI</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesDescription" xml:space="preserve">
+    <value>Включить все таблицы SMBIOS в читаемый отчёт.</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesOption" xml:space="preserve">
+    <value>Все таблицы SMBIOS в отчёте</value>
+  </data>
+  <data name="ExportHardwareDataDescription" xml:space="preserve">
+    <value>Сохранить текущее состояние оборудования в виде данных для повторного использования.</value>
+  </data>
+  <data name="ExportHardwareDataOption" xml:space="preserve">
+    <value>Данные оборудования</value>
+  </data>
+  <data name="ExportNowHeader" xml:space="preserve">
+    <value>Экспортировать</value>
+  </data>
+  <data name="ExportOptionsDescription" xml:space="preserve">
+    <value>Выбери, что сохранить из этого подключения.</value>
+  </data>
+  <data name="ExportOptionsHeader" xml:space="preserve">
+    <value>Параметры экспорта</value>
+  </data>
+  <data name="ExportReportDescription" xml:space="preserve">
+    <value>Читаемый отчёт об оборудовании включается всегда.</value>
+  </data>
+  <data name="ExportReportOption" xml:space="preserve">
+    <value>Отчёт об оборудовании (обязательно)</value>
+  </data>
+  <data name="ExportScreenshotDescription" xml:space="preserve">
+    <value>Сохранить изображение текущего дерева датчиков.</value>
+  </data>
+  <data name="ExportScreenshotOption" xml:space="preserve">
+    <value>Снимок датчиков</value>
+  </data>
+  <data name="ExportSensorHistoryDescription" xml:space="preserve">
+    <value>Сохрани последние показания датчиков, собранные этим подключением MOSAIC, в отдельной базе данных SQLite (по умолчанию за 15 минут). Долговременная запись службы остаётся в её собственной базе данных.</value>
+  </data>
+  <data name="ExportSensorHistoryOption" xml:space="preserve">
+    <value>Экспортировать недавнюю историю датчиков (SQLite)</value>
+  </data>
+  <data name="ExportFolderDialogTitle" xml:space="preserve">
+    <value>Выбрать папку назначения</value>
+  </data>
+  <data name="FanControlModeAutomatic" xml:space="preserve">
+    <value>Автоматически</value>
+  </data>
+  <data name="FanControlModeCurve" xml:space="preserve">
+    <value>Кривая</value>
+  </data>
+  <data name="FanControlModeManual" xml:space="preserve">
+    <value>Вручную</value>
+  </data>
+  <data name="FanControlModeOff" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="FanControlModeUnknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="FanControlsGroupName" xml:space="preserve">
+    <value>Управление вентиляторами</value>
+  </data>
+  <data name="FontFamilyHeader" xml:space="preserve">
+    <value>Семейство шрифтов</value>
+  </data>
+  <data name="FontSizeHeader" xml:space="preserve">
+    <value>Размер шрифта</value>
+  </data>
+  <data name="FontSizeInvalid" xml:space="preserve">
+    <value>Размер шрифта должен быть больше нуля.</value>
+  </data>
+  <data name="HardwareDiscoveryFailedFormat" xml:space="preserve">
+    <value>Не удалось обнаружить оборудование: {0}</value>
+  </data>
+  <data name="HardwareReportAndSensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Не удалось сохранить отчёт об оборудовании и снимок датчиков: {0}</value>
+  </data>
+  <data name="HardwareReportSaveFailedFormat" xml:space="preserve">
+    <value>Не удалось сохранить отчёт об оборудовании: {0}</value>
+  </data>
+  <data name="HardwareSelectionAuxiliaryControllersHeader" xml:space="preserve">
+    <value>Вспомогательные контроллеры</value>
+  </data>
+  <data name="HardwareSelectionBatteryHeader" xml:space="preserve">
+    <value>Батарея</value>
+  </data>
+  <data name="HardwareSelectionCoolerHeader" xml:space="preserve">
+    <value>Охладитель / СЖО</value>
+  </data>
+  <data name="HardwareSelectionCPUHeader" xml:space="preserve">
+    <value>ЦП</value>
+  </data>
+  <data name="HardwareSelectionDisplayHeader" xml:space="preserve">
+    <value>Дисплей</value>
+  </data>
+  <data name="HardwareSelectionEmbeddedControllerHeader" xml:space="preserve">
+    <value>Встроенный контроллер</value>
+  </data>
+  <data name="HardwareSelectionGPUHeader" xml:space="preserve">
+    <value>ГП</value>
+  </data>
+  <data name="HardwareSelectionHeader" xml:space="preserve">
+    <value>Оборудование</value>
+  </data>
+  <data name="HardwareSelectionMemoryHeader" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="HardwareSelectionStorageHeader" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="HardwareSelectionNetworkHeader" xml:space="preserve">
+    <value>Сеть</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersHeader" xml:space="preserve">
+    <value>Исключить скрытые сетевые адаптеры и интерфейсы фильтрации</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersHeader" xml:space="preserve">
+    <value>Исключить неактивные сетевые адаптеры</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersHeader" xml:space="preserve">
+    <value>Исключить виртуальные сетевые адаптеры</value>
+  </data>
+  <data name="SettingsNetworkSensorsCategoryHeader" xml:space="preserve">
+    <value>Сетевые датчики</value>
+  </data>
+  <data name="HardwareSelectionPowerMonitorHeader" xml:space="preserve">
+    <value>Монитор питания</value>
+  </data>
+  <data name="HardwareSelectionPSUHeader" xml:space="preserve">
+    <value>Блок питания</value>
+  </data>
+  <data name="HardwareSelectionSMBIOSHeader" xml:space="preserve">
+    <value>SMBIOS</value>
+  </data>
+  <data name="HardwareSelectionSuperIOHeader" xml:space="preserve">
+    <value>Super I/O</value>
+  </data>
+  <data name="HardwareSensorColumnHeader" xml:space="preserve">
+    <value>Оборудование / датчик</value>
+  </data>
+  <data name="InformationGroupName" xml:space="preserve">
+    <value>Информация</value>
+  </data>
+  <data name="InitializingHardwareMonitor" xml:space="preserve">
+    <value>Инициализация MOSAIC...</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="LanguageRestartFailed" xml:space="preserve">
+    <value>Не удалось перезапустить приложение.</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="LanguageRestartMessage" xml:space="preserve">
+    <value>Новый язык будет применён после перезапуска приложения. Перезапустить сейчас?</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Перезапустить сейчас</value>
+  </data>
+  <data name="RestartRequiredTitle" xml:space="preserve">
+    <value>Требуется перезапуск</value>
+  </data>
+  <data name="LanguageToolTip" xml:space="preserve">
+    <value>Выбери язык приложения. Отображаются только установленные переводы.</value>
+  </data>
+  <data name="LightThemeHeader" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="ManualControlFailedFormat" xml:space="preserve">
+    <value>Сбой ручного управления: {0}</value>
+  </data>
+  <data name="ManualControlWriteFailed" xml:space="preserve">
+    <value>Не удалось записать параметры ручного управления</value>
+  </data>
+  <data name="ManualTargetFormat" xml:space="preserve">
+    <value>Заданное вручную значение: {0}%</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdHeader" xml:space="preserve">
+    <value>Число последовательных отсутствующих значений перед удалением датчика</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdInvalid" xml:space="preserve">
+    <value>Порог удаления отсутствующего датчика должен быть не меньше нуля.</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdToolTip" xml:space="preserve">
+    <value>Установи 0, чтобы сохранять датчики после получения допустимого значения.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdHeader" xml:space="preserve">
+    <value>Число последовательных отсутствующих значений перед пометкой датчика как устаревшего</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdInvalid" xml:space="preserve">
+    <value>Порог пометки датчика как устаревшего должен быть не меньше нуля.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdToolTip" xml:space="preserve">
+    <value>Установи 0, чтобы отключить пометку устаревших значений. Последнее допустимое значение будет видно до удаления датчика.</value>
+  </data>
+  <data name="ModeFormat" xml:space="preserve">
+    <value>Режим: {0}</value>
+  </data>
+  <data name="NoHardwareItemsAvailable" xml:space="preserve">
+    <value>Нет доступных элементов оборудования.</value>
+  </data>
+  <data name="NoSensorValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>Нет доступных обновлений.</value>
+  </data>
+  <data name="OptionsHeader" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="RestoreAutomaticFanControlToolTip" xml:space="preserve">
+    <value>Вернуть вентилятор к автоматическому управлению</value>
+  </data>
+  <data name="SelectedFolderPathUnavailable" xml:space="preserve">
+    <value>Выбранная папка не является локальной.</value>
+  </data>
+  <data name="SensorGroupCapacity" xml:space="preserve">
+    <value>Ёмкость</value>
+  </data>
+  <data name="SensorGroupClocks" xml:space="preserve">
+    <value>Частоты</value>
+  </data>
+  <data name="SensorGroupCurrents" xml:space="preserve">
+    <value>Сила тока</value>
+  </data>
+  <data name="SensorGroupData" xml:space="preserve">
+    <value>Данные</value>
+  </data>
+  <data name="SensorGroupEnergy" xml:space="preserve">
+    <value>Энергия</value>
+  </data>
+  <data name="SensorGroupFans" xml:space="preserve">
+    <value>Вентиляторы</value>
+  </data>
+  <data name="SensorGroupFlow" xml:space="preserve">
+    <value>Расход</value>
+  </data>
+  <data name="SensorGroupHumidity" xml:space="preserve">
+    <value>Влажность</value>
+  </data>
+  <data name="SensorGroupLevels" xml:space="preserve">
+    <value>Уровни</value>
+  </data>
+  <data name="SensorGroupLoad" xml:space="preserve">
+    <value>Нагрузка</value>
+  </data>
+  <data name="SensorGroupNoise" xml:space="preserve">
+    <value>Шум</value>
+  </data>
+  <data name="SensorGroupOther" xml:space="preserve">
+    <value>Другие датчики</value>
+  </data>
+  <data name="SensorGroupPower" xml:space="preserve">
+    <value>Мощность</value>
+  </data>
+  <data name="SensorGroupPressure" xml:space="preserve">
+    <value>Давление</value>
+  </data>
+  <data name="SensorGroupTemperatures" xml:space="preserve">
+    <value>Температуры</value>
+  </data>
+  <data name="SensorGroupThroughput" xml:space="preserve">
+    <value>Пропускная способность</value>
+  </data>
+  <data name="SensorGroupTime" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="SensorGroupVoltages" xml:space="preserve">
+    <value>Напряжения</value>
+  </data>
+  <data name="SensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Не удалось сохранить снимок датчиков: {0}</value>
+  </data>
+  <data name="SensorScreenshotScopeAll" xml:space="preserve">
+    <value>Всё оборудование, датчики, информация и управление вентиляторами</value>
+  </data>
+  <data name="SensorScreenshotScopeWithoutSMBIOS" xml:space="preserve">
+    <value>Оборудование, датчики, информация и управление вентиляторами без SMBIOS</value>
+  </data>
+  <data name="SensorScreenshotSubtitleFormat" xml:space="preserve">
+    <value>{0} — строк: {1} — {2:G}</value>
+  </data>
+  <data name="SensorUpdateFailedFormat" xml:space="preserve">
+    <value>Не удалось обновить датчик: {0}</value>
+  </data>
+  <data name="SettingsAppearanceCategoryHeader" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="SettingsClientPreferencesCategoryHeader" xml:space="preserve">
+    <value>Настройки клиента</value>
+  </data>
+  <data name="SettingsDiagnosticsCategoryHeader" xml:space="preserve">
+    <value>Диагностика</value>
+  </data>
+  <data name="SettingsHardwareCategoriesHeader" xml:space="preserve">
+    <value>Категории оборудования</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить настройки. Попробуй ещё раз.</value>
+  </data>
+  <data name="SettingsApplied" xml:space="preserve">
+    <value>Настройки применены</value>
+  </data>
+  <data name="SettingsCloseHeader" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="SettingsFolderOpenFailed" xml:space="preserve">
+    <value>Не удалось открыть папку настроек.</value>
+  </data>
+  <data name="SettingsFolderOpenHeader" xml:space="preserve">
+    <value>Открыть папку данных</value>
+  </data>
+  <data name="SettingsFolderOpenToolTip" xml:space="preserve">
+    <value>Открывает папку HardwareMonitor с настройками и журналами.</value>
+  </data>
+  <data name="SettingsGeneralTabHeader" xml:space="preserve">
+    <value>Общие</value>
+  </data>
+  <data name="SettingsHeader" xml:space="preserve">
+    <value>Настройки...</value>
+  </data>
+  <data name="SettingsRevertHeader" xml:space="preserve">
+    <value>Отменить изменения</value>
+  </data>
+  <data name="SettingsReverted" xml:space="preserve">
+    <value>Изменения настроек отменены</value>
+  </data>
+  <data name="SettingsSaveHeader" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="SettingsSensorsCategoryHeader" xml:space="preserve">
+    <value>Датчики</value>
+  </data>
+  <data name="SettingsServerTabHeader" xml:space="preserve">
+    <value>Сервер</value>
+  </data>
+  <data name="ToggleSettingsCategories" xml:space="preserve">
+    <value>Показать или скрыть категории настроек</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Настройки MOSAIC</value>
+  </data>
+  <data name="ShowHiddenSensorsHeader" xml:space="preserve">
+    <value>Показать скрытые датчики</value>
+  </data>
+  <data name="StatusDurationFormat" xml:space="preserve">
+    <value> — {0} мс</value>
+  </data>
+  <data name="StatusFormat" xml:space="preserve">
+    <value>Устройств: {0}, датчиков: {1} — обновлено {2}{3}</value>
+  </data>
+  <data name="SystemThemeHeader" xml:space="preserve">
+    <value>Системная</value>
+  </data>
+  <data name="ThemeHeader" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="TypeDetailsColumnHeader" xml:space="preserve">
+    <value>Тип / сведения</value>
+  </data>
+  <data name="UpdateCheckFailedFormat" xml:space="preserve">
+    <value>Не удалось проверить наличие обновлений: {0}</value>
+  </data>
+  <data name="UpdateStarted" xml:space="preserve">
+    <value>Обновление запущено. Приложение будет закрыто.</value>
+  </data>
+  <data name="UpdaterCompleted" xml:space="preserve">
+    <value>Обновление завершено. Перезапуск...</value>
+  </data>
+  <data name="UpdaterDownloading" xml:space="preserve">
+    <value>Загрузка обновления...</value>
+  </data>
+  <data name="UpdaterFailedFormat" xml:space="preserve">
+    <value>Не удалось выполнить обновление: {0}</value>
+  </data>
+  <data name="UpdaterManualStartWarningFormat" xml:space="preserve">
+    <value>Не запускай программу обновления вручную. Она обновляет каталог приложения, выбранный аргументами командной строки. Текущий каталог: {0}</value>
+  </data>
+  <data name="UpdaterPreparing" xml:space="preserve">
+    <value>Подготовка программы обновления...</value>
+  </data>
+  <data name="UpdaterStatus" xml:space="preserve">
+    <value>Подготовка обновления...</value>
+  </data>
+  <data name="UpdaterTitle" xml:space="preserve">
+    <value>Программа обновления MOSAIC</value>
+  </data>
+  <data name="ValueControlColumnHeader" xml:space="preserve">
+    <value>Значение / управление</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalHeader" xml:space="preserve">
+    <value>Интервал обновления SMART (циклы)</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalInvalid" xml:space="preserve">
+    <value>Интервал обновления SMART должен составлять не менее одного цикла.</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
+    <value>Обновлять данные SMART после указанного числа обновлений оборудования. Значение 1 обновляет их при каждом обновлении.</value>
+  </data>
+  <data name="HardwareStateGroupName" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="BusyMessage" xml:space="preserve">
+    <value>Выполняется операция. Пожалуйста, подожди...</value>
+  </data>
+  <data name="ConnectionNameHeader" xml:space="preserve">
+    <value>Имя системы</value>
+  </data>
+  <data name="ConnectionNameRequired" xml:space="preserve">
+    <value>Требуется имя системы.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierHeader" xml:space="preserve">
+    <value>Множитель интервала обновления неактивных вкладок</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierInvalid" xml:space="preserve">
+    <value>Множитель интервала обновления неактивных вкладок должен быть не меньше 1.</value>
+  </data>
+  <data name="PingCycleIntervalHeader" xml:space="preserve">
+    <value>Интервал проверки связи (циклы)</value>
+  </data>
+  <data name="PingCycleIntervalInvalid" xml:space="preserve">
+    <value>Интервал проверки связи должен составлять от 1 до 1000 циклов.</value>
+  </data>
+  <data name="PingCycleIntervalToolTip" xml:space="preserve">
+    <value>Измерять задержку соединения через указанное число циклов обновления оборудования. Значение 1 выполняет проверку связи при каждом обновлении.</value>
+  </data>
+  <data name="AccessRoleHeader" xml:space="preserve">
+    <value>Роль доступа</value>
+  </data>
+  <data name="ServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Интервал обновления службы (мс)</value>
+  </data>
+  <data name="ServiceUpdateIntervalInvalid" xml:space="preserve">
+    <value>Интервал обновления службы должен составлять от 100 до 300000 миллисекунд.</value>
+  </data>
+  <data name="CloseConnectionConfirmationFormat" xml:space="preserve">
+    <value>Закрыть соединение с '{0}' и удалить его вкладку?</value>
+  </data>
+  <data name="StatusPingFormat" xml:space="preserve">
+    <value> - Пинг: {0} мс</value>
+  </data>
+  <data name="CredentialsHeader" xml:space="preserve">
+    <value>Учетные данные</value>
+  </data>
+  <data name="AddCredentialHeader" xml:space="preserve">
+    <value>Добавить учетные данные</value>
+  </data>
+  <data name="RemoveCredentialHeader" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="CredentialNameHeader" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="CredentialRoleHeader" xml:space="preserve">
+    <value>Роль</value>
+  </data>
+  <data name="CredentialEnabledHeader" xml:space="preserve">
+    <value>Включено</value>
+  </data>
+  <data name="CredentialTokenHeader" xml:space="preserve">
+    <value>Новый токен</value>
+  </data>
+  <data name="CredentialTokenNotice" xml:space="preserve">
+    <value>Новые токены отображаются только здесь. Оставь поле токена пустым, чтобы не изменять существующие учетные данные.</value>
+  </data>
+  <data name="LocalRoleHeader" xml:space="preserve">
+    <value>Локальная</value>
+  </data>
+  <data name="LocalConnectionProfileName" xml:space="preserve">
+    <value>Локальный</value>
+  </data>
+  <data name="AdministratorRoleHeader" xml:space="preserve">
+    <value>Администратор</value>
+  </data>
+  <data name="UserRoleHeader" xml:space="preserve">
+    <value>Пользователь</value>
+  </data>
+  <data name="CredentialConfigurationInvalid" xml:space="preserve">
+    <value>Идентификаторы и имена учетных данных обязательны, а идентификаторы должны быть уникальными.</value>
+  </data>
+  <data name="CredentialTokenInvalid" xml:space="preserve">
+    <value>Для новых учетных данных требуется токен длиной не менее 32 символов.</value>
+  </data>
+  <data name="AddConnectionTitle" xml:space="preserve">
+    <value>Добавить подключение</value>
+  </data>
+  <data name="EditConnectionTitle" xml:space="preserve">
+    <value>Изменить подключение</value>
+  </data>
+  <data name="ConnectHeader" xml:space="preserve">
+    <value>Подключиться</value>
+  </data>
+  <data name="CancelHeader" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="EditConnectionHeader" xml:space="preserve">
+    <value>Изменить подключение</value>
+  </data>
+  <data name="RetryConnectionHeader" xml:space="preserve">
+    <value>Повторить подключение</value>
+  </data>
+  <data name="ConnectionSecurityHeader" xml:space="preserve">
+    <value>Безопасность</value>
+  </data>
+  <data name="ConnectionSecurityUnencrypted" xml:space="preserve">
+    <value>Без шифрования</value>
+  </data>
+  <data name="ConnectionSecurityTLS" xml:space="preserve">
+    <value>TLS с проверкой сертификата</value>
+  </data>
+  <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
+    <value>TLS без проверки доверенного сертификата</value>
+  </data>
+  <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
+    <value>Сертификат сервера не будет проверяться. Используй этот вариант только для доверенного сервера.</value>
+  </data>
+  <data name="ConnectionAdvancedHeader" xml:space="preserve">
+    <value>Дополнительно</value>
+  </data>
+  <data name="MaximumConnectionAttemptsHeader" xml:space="preserve">
+    <value>Максимальное число последовательных попыток подключения</value>
+  </data>
+  <data name="MaximumConnectionAttemptsInvalid" xml:space="preserve">
+    <value>Максимальное число попыток подключения должно быть не меньше 1.</value>
+  </data>
+  <data name="TestConnectionHeader" xml:space="preserve">
+    <value>Проверить подключение</value>
+  </data>
+  <data name="ConnectionTestInProgress" xml:space="preserve">
+    <value>Проверка подключения...</value>
+  </data>
+  <data name="ConnectionTestSucceeded" xml:space="preserve">
+    <value>Подключение выполнено.</value>
+  </data>
+  <data name="ConnectionTestFailedFormat" xml:space="preserve">
+    <value>Не удалось подключиться: {0}</value>
+  </data>
+  <data name="ConnectionAttemptStatusFormat" xml:space="preserve">
+    <value>Подключение, попытка {0} из {1}...</value>
+  </data>
+  <data name="ConnectionAttemptFailedFormat" xml:space="preserve">
+    <value>Попытка подключения {0} из {1} завершилась ошибкой: {2}</value>
+  </data>
+  <data name="ConnectionAttemptsExhaustedFormat" xml:space="preserve">
+    <value>Не удалось подключиться после {0} попыток: {1}</value>
+  </data>
+  <data name="ConnectionUpdateIntervalHeader" xml:space="preserve">
+    <value>Интервал обновления клиента (мс)</value>
+  </data>
+  <data name="ConnectionUpdateIntervalInvalid" xml:space="preserve">
+    <value>Интервал обновления клиента должен составлять от 100 до 3600000 миллисекунд.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Интервал повторного обнаружения (мс, 0 = автоматически)</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Интервал повторного обнаружения должен быть равен 0 для автоматического режима или быть не меньше интервала обновления клиента.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Укажи 0, чтобы использовать автоматические интервалы повторного обнаружения.</value>
+  </data>
+  <data name="AllowRemoteConnectionsHeader" xml:space="preserve">
+    <value>Разрешить удаленные подключения</value>
+  </data>
+  <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
+    <value>Продолжать работу службы после завершения приложения-владельца</value>
+  </data>
+  <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
+    <value>Применяется к службам, запущенным локальным приложением. После изменения этого параметра требуется перезапуск службы.</value>
+  </data>
+  <data name="ServiceStartupPriorityHeader" xml:space="preserve">
+    <value>Приоритет службы при автозапуске</value>
+  </data>
+  <data name="ServiceStartupPriorityToolTip" xml:space="preserve">
+    <value>Задаёт приоритет доступа службы к процессору при запуске вместе с операционной системой.</value>
+  </data>
+  <data name="ServiceStartupPriorityLow" xml:space="preserve">
+    <value>Низкий</value>
+  </data>
+  <data name="ServiceStartupPriorityNormal" xml:space="preserve">
+    <value>Обычный</value>
+  </data>
+  <data name="ServiceStartupPriorityHigh" xml:space="preserve">
+    <value>Высокий</value>
+  </data>
+  <data name="StartWithOperatingSystemHeader" xml:space="preserve">
+    <value>Запускать службу вместе с операционной системой</value>
+  </data>
+  <data name="StartWithOperatingSystemToolTip" xml:space="preserve">
+    <value>Регистрирует общесистемный автозапуск. Служба запускается до входа пользователя и продолжает работать независимо от этого приложения.</value>
+  </data>
+  <data name="ServerCertificatePathHeader" xml:space="preserve">
+    <value>Путь к сертификату сервера</value>
+  </data>
+  <data name="ServerCertificatePasswordHeader" xml:space="preserve">
+    <value>Пароль сертификата сервера</value>
+  </data>
+  <data name="ServerCertificatePathRequired" xml:space="preserve">
+    <value>При включенном TLS требуется путь к сертификату сервера.</value>
+  </data>
+  <data name="ServerHostRequired" xml:space="preserve">
+    <value>Требуется узел прослушивания сервера.</value>
+  </data>
+  <data name="ServiceRestartRequiredNotice" xml:space="preserve">
+    <value>Изменения языка, прослушивания, TLS и поведения при завершении владельца вступают в силу после перезапуска службы.</value>
+  </data>
+  <data name="UpdateModeHeader" xml:space="preserve">
+    <value>Режим передачи обновлений</value>
+  </data>
+  <data name="UpdateModeDeltaHeader" xml:space="preserve">
+    <value>Дельта-обновления (рекомендуется)</value>
+  </data>
+  <data name="UpdateModeFullSnapshotHeader" xml:space="preserve">
+    <value>Полные снимки</value>
+  </data>
+  <data name="UpdateModeDeltaToolTip" xml:space="preserve">
+    <value>По возможности передаёт только изменения с момента предыдущего обновления, уменьшая сетевой трафик. При необходимости полный снимок отправляется автоматически.</value>
+  </data>
+  <data name="UpdateModeFullSnapshotToolTip" xml:space="preserve">
+    <value>При каждом обновлении передаёт полное состояние оборудования и датчиков. Использует больше пропускной способности сети, но не зависит от предыдущих обновлений.</value>
+  </data>
+  <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
+    <value>Update hardware even when no clients are subscribed</value>
+  </data>
+  <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
+    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+  </data>
+  <data name="RemoteUpdateWindowTitle" xml:space="preserve">
+    <value>Remote service updates</value>
+  </data>
+  <data name="RemoteUpdateDescription" xml:space="preserve">
+    <value>Select the connected administrator services that should update themselves.</value>
+  </data>
+  <data name="SelectAllHeader" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="UpdateSelectedServicesHeader" xml:space="preserve">
+    <value>Update selected services</value>
+  </data>
+  <data name="CloseHeader" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
+    <value>Разрешения службы</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change the service update interval</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change monitored hardware</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change service configuration</value>
+  </data>
+  <data name="AllowCredentialChangesHeader" xml:space="preserve">
+    <value>Allow administrators to change credentials</value>
+  </data>
+  <data name="AllowServiceRestartHeader" xml:space="preserve">
+    <value>Allow consumers to restart the service</value>
+  </data>
+  <data name="AllowServiceShutdownHeader" xml:space="preserve">
+    <value>Allow consumers to stop the service</value>
+  </data>
+  <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
+    <value>Allow administrators to update the application package</value>
+  </data>
+  <data name="ForceStorageWakeupHeader" xml:space="preserve">
+    <value>Wake storage devices for sensor updates</value>
+  </data>
+  <data name="ContinueHeader" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
+  <data name="InitialConnectionMessage" xml:space="preserve">
+    <value>Выбери способ подключения MOSAIC при первом запуске.</value>
+  </data>
+  <data name="InitialLocalConnectionDescription" xml:space="preserve">
+    <value>Контролировать этот компьютер и при необходимости запускать локальную службу.</value>
+  </data>
+  <data name="InitialRemoteConnectionHeader" xml:space="preserve">
+    <value>Удалённо</value>
+  </data>
+  <data name="InitialRemoteConnectionDescription" xml:space="preserve">
+    <value>Подключиться к службе MOSAIC на другом компьютере.</value>
+  </data>
+  <data name="NoConnectionsTitle" xml:space="preserve">
+    <value>Нет подключений</value>
+  </data>
+  <data name="NoConnectionsMessage" xml:space="preserve">
+    <value>Добавь локальную или удалённую систему, чтобы начать мониторинг.</value>
+  </data>
+  <data name="ImportedHardwareDataStatusFormat" xml:space="preserve">
+    <value>Импортированные данные оборудования (только чтение) — Получено {0:G}</value>
+  </data>
+  <data name="TemperatureUnitHeader" xml:space="preserve">
+    <value>Единица температуры</value>
+  </data>
+  <data name="TemperatureUnitCelsiusHeader" xml:space="preserve">
+    <value>Цельсий (°C)</value>
+  </data>
+  <data name="TemperatureUnitFahrenheitHeader" xml:space="preserve">
+    <value>Фаренгейт (°F)</value>
+  </data>
+  <data name="TemperatureUnitKelvinHeader" xml:space="preserve">
+    <value>Кельвин (K)</value>
+  </data>
+  <data name="RemoteRepairAvailable" xml:space="preserve">
+    <value>Приложение можно восстановить с помощью текущего пакета.</value>
+  </data>
+  <data name="RemoteUpdateAvailableStatus" xml:space="preserve">
+    <value>Доступно обновление.</value>
+  </data>
+  <data name="RemoteUpdateCanceled" xml:space="preserve">
+    <value>Обновление отменено локальным пользователем.</value>
+  </data>
+  <data name="RemoteUpdateCountdownFormat" xml:space="preserve">
+    <value>Администратор запросил обновление. Оно начнётся через {0} секунд.</value>
+  </data>
+  <data name="RemoteUpdateFailed" xml:space="preserve">
+    <value>Не удалось выполнить удалённое обновление.</value>
+  </data>
+  <data name="RemoteUpdateWaitingForService" xml:space="preserve">
+    <value>Ожидание доступности обновлённой службы...</value>
+  </data>
+  <data name="RemoteUpdateWaitingForUser" xml:space="preserve">
+    <value>Ожидание подтверждения на удалённой системе...</value>
+  </data>
+  <data name="UpdaterApplying" xml:space="preserve">
+    <value>Применение обновления...</value>
+  </data>
+  <data name="UpdaterExtracting" xml:space="preserve">
+    <value>Распаковка пакета обновления...</value>
+  </data>
+  <data name="UpdaterVerifying" xml:space="preserve">
+    <value>Проверка пакета обновления...</value>
+  </data>
+  <data name="HardwareSelectionFirmwareHeader" xml:space="preserve">
+    <value>Микропрограмма</value>
+  </data>
+  <data name="HardwareSelectionOtherHeader" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="HardwareCategoryPollingIntervalHeader" xml:space="preserve">
+    <value>Интервал обновления (мс)</value>
+  </data>
+  <data name="HardwareCategoryRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Интервал повторного обнаружения (мс)</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalsDescription" xml:space="preserve">
+    <value>Включи категории оборудования, которые хочешь отслеживать, и при необходимости задай для них отдельный интервал обновления. Категории со значением по умолчанию используют интервал обновления службы.</value>
+  </data>
+  <data name="UseApplicationLanguage" xml:space="preserve">
+    <value>Использовать язык приложения</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalHeader" xml:space="preserve">
+    <value>Использовать по умолчанию</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalInvalid" xml:space="preserve">
+    <value>Каждый пользовательский интервал обновления оборудования должен быть от 100 до 300000 миллисекунд.</value>
+  </data>
+  <data name="ServiceControlHeader" xml:space="preserve">
+    <value>Управление службой</value>
+  </data>
+  <data name="RestartServiceHeader" xml:space="preserve">
+    <value>Перезапустить службу</value>
+  </data>
+  <data name="ShutdownServiceHeader" xml:space="preserve">
+    <value>Остановить службу</value>
+  </data>
+  <data name="RestartServiceConfirmationFormat" xml:space="preserve">
+    <value>Действительно перезапустить службу мониторинга для "{0}"?</value>
+  </data>
+  <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
+    <value>Действительно остановить службу мониторинга для "{0}"? Автоматическое повторное подключение останется приостановленным до ручного запуска новой попытки.</value>
+  </data>
+  <data name="ServiceControlFailedFormat" xml:space="preserve">
+    <value>Не удалось выполнить действие со службой: {0}</value>
+  </data>
+  <data name="ServiceRestartRequestedStatus" xml:space="preserve">
+    <value>Запрошен перезапуск службы мониторинга.</value>
+  </data>
+  <data name="ServiceShutdownStatus" xml:space="preserve">
+    <value>Служба мониторинга остановлена. Автоматическое повторное подключение приостановлено.</value>
+  </data>
+  <data name="DonationReminderTitle" xml:space="preserve">
+    <value>Поддержать разработку MOSAIC</value>
+  </data>
+  <data name="DonationReminderGreeting" xml:space="preserve">
+    <value>MOSAIC разрабатывается независимо</value>
+  </data>
+  <data name="DonationReminderSubtitle" xml:space="preserve">
+    <value>Короткое сообщение от Blacktempel (Florian)</value>
+  </data>
+  <data name="DonationReminderMessage" xml:space="preserve">
+    <value>Надёжный мониторинг оборудования требует учёта бесчисленных особенностей устройств, деталей протоколов и длительного тестирования. Поддержание точности MOSAIC для нового оборудования и обновлений операционной системы — постоянная работа.</value>
+  </data>
+  <data name="DonationReminderOptionalMessage" xml:space="preserve">
+    <value>Если MOSAIC экономит ваше время или помогает лучше понимать систему, вы можете поддержать эту работу через GitHub Sponsors или PayPal. Любая поддержка ценна и всегда остаётся добровольной.</value>
+  </data>
+  <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
+    <value>GitHub Sponsors</value>
+  </data>
+  <data name="DonationPayPalHeader" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="DonationRemindLaterHeader" xml:space="preserve">
+    <value>Напомнить позже</value>
+  </data>
+  <data name="DonationLinkOpenFailed" xml:space="preserve">
+    <value>Не удалось открыть страницу поддержки в браузере.</value>
+  </data>
+  <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
+    <value>Исключить USB-накопители</value>
+  </data>
+  <data name="ExcludeUsbDevicesToolTip" xml:space="preserve">
+    <value>Исключает USB-накопители из обнаружения, обновления и пробуждения. В Windows также пропускаются сопоставление букв дисков и свободного места, запросы томов Storage Spaces и резервное сканирование, чтобы избежать косвенного доступа по USB.</value>
+  </data>
+  <data name="IncludeStorageSpacesHeader" xml:space="preserve">
+    <value>Отслеживать Microsoft Storage Spaces</value>
+  </data>
+  <data name="IncludeStorageSpacesToolTip" xml:space="preserve">
+    <value>Показывает пулы и виртуальные диски Storage Spaces в Windows. Проверено не со всеми версиями драйвера Spaceport.</value>
+  </data>
+  <data name="AddConnectionToolTip" xml:space="preserve">
+    <value>открывает новую вкладку локального или удаленного подключения.</value>
+  </data>
+  <data name="AllowApplicationUpdatesToolTip" xml:space="preserve">
+    <value>позволяет авторизованным клиентам запускать обновления приложений.</value>
+  </data>
+  <data name="AllowCredentialChangesToolTip" xml:space="preserve">
+    <value>позволяет авторизованным клиентам добавлять, изменять или удалять учетные данные службы.</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesToolTip" xml:space="preserve">
+    <value>позволяет авторизованным клиентам изменять контролируемое оборудование.</value>
+  </data>
+  <data name="AllowRemoteConnectionsToolTip" xml:space="preserve">
+    <value>принимает подключения от других компьютеров, а не только от этого устройства.</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesToolTip" xml:space="preserve">
+    <value>позволяет авторизованным клиентам изменять конфигурацию службы.</value>
+  </data>
+  <data name="AllowServiceRestartToolTip" xml:space="preserve">
+    <value>позволяет авторизованным клиентам перезапускать эту службу.</value>
+  </data>
+  <data name="AllowServiceShutdownToolTip" xml:space="preserve">
+    <value>позволяет авторизованным клиентам останавливать эту службу.</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesToolTip" xml:space="preserve">
+    <value>позволяет авторизованным клиентам изменять интервал обновления службы.</value>
+  </data>
+  <data name="CloseConnectionToolTip" xml:space="preserve">
+    <value>Закрывает это соединение и удаляет его вкладку.</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
+    <value>секретный токен, используемый для аутентификации в этой службе.</value>
+  </data>
+  <data name="ConnectionHostToolTip" xml:space="preserve">
+    <value>Адрес или имя хоста компьютера, на котором запущена служба.</value>
+  </data>
+  <data name="ConnectionNameToolTip" xml:space="preserve">
+    <value>Имя, отображаемое для этого соединения.</value>
+  </data>
+  <data name="ConnectionPortToolTip" xml:space="preserve">
+    <value>Сетевой порт, используемый для подключения к службе.</value>
+  </data>
+  <data name="ConnectionSecurityModeToolTip" xml:space="preserve">
+    <value>управляет шифрованием TLS и проверкой сертификата сервера.</value>
+  </data>
+  <data name="ConnectionUpdateIntervalToolTip" xml:space="preserve">
+    <value>время между обновлениями, запрошенными этим соединением, в миллисекундах.</value>
+  </data>
+  <data name="CredentialEnabledToolTip" xml:space="preserve">
+    <value>позволяет клиентам проходить аутентификацию с использованием этих учетных данных.</value>
+  </data>
+  <data name="CredentialIDToolTip" xml:space="preserve">
+    <value>Уникальный идентификатор этих учетных данных.</value>
+  </data>
+  <data name="CredentialNameToolTip" xml:space="preserve">
+    <value>Описательное имя для этих учетных данных.</value>
+  </data>
+  <data name="CredentialRoleToolTip" xml:space="preserve">
+    <value>Разрешения, предоставленные клиентам, использующим эти учетные данные.</value>
+  </data>
+  <data name="CredentialTokenToolTip" xml:space="preserve">
+    <value>Секретный токен, используемый клиентами для аутентификации.</value>
+  </data>
+  <data name="EditConnectionToolTip" xml:space="preserve">
+    <value>Открывает профиль и настройки для этого подключения.</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Исключает скрытые сетевые адаптеры и интерфейсы фильтрации из мониторинга.</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Скрывает сетевые адаптеры, которые в данный момент неактивны.</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Скрывает виртуальные сетевые адаптеры от мониторинга.</value>
+  </data>
+  <data name="FontFamilyToolTip" xml:space="preserve">
+    <value>Изменяет шрифт, используемый во всем приложении.</value>
+  </data>
+  <data name="FontSizeToolTip" xml:space="preserve">
+    <value>Изменяет размер текста во всем приложении.</value>
+  </data>
+  <data name="ForceStorageWakeupToolTip" xml:space="preserve">
+    <value>пробуждает спящие диски для чтения данных датчиков и может прервать энергосбережение.</value>
+  </data>
+  <data name="HardwareCategoryEnabledToolTip" xml:space="preserve">
+    <value>Включает эту категорию оборудования в мониторинг.</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalToolTip" xml:space="preserve">
+    <value>Время между обновлениями для этой категории оборудования в миллисекундах.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierToolTip" xml:space="preserve">
+    <value>Умножает интервал обновления для подключений на неактивных вкладках на это значение.</value>
+  </data>
+  <data name="ManualFanDutyToolTip" xml:space="preserve">
+    <value>Устанавливает скорость вращения вентилятора вручную в процентах перед ее применением.</value>
+  </data>
+  <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
+    <value>останавливает повторное подключение после такого количества неудачных попыток подключения.</value>
+  </data>
+  <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
+    <value>Пароль для файла сертификата TLS службы.</value>
+  </data>
+  <data name="ServerCertificatePathToolTip" xml:space="preserve">
+    <value>Путь к сертификату, используемому службой для TLS.</value>
+  </data>
+  <data name="ServerUseTLSToolTip" xml:space="preserve">
+    <value>шифрует удаленные подключения к этой службе с помощью TLS.</value>
+  </data>
+  <data name="ServiceHostToolTip" xml:space="preserve">
+    <value>Сетевой адрес, который прослушивает служба.</value>
+  </data>
+  <data name="ServiceLanguageToolTip" xml:space="preserve">
+    <value>Язык, используемый службой для сообщений и отчетов.</value>
+  </data>
+  <data name="ServicePortToolTip" xml:space="preserve">
+    <value>Сетевой порт, который прослушивает служба.</value>
+  </data>
+  <data name="ServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>время между обновлениями оборудования, выполняемыми службой, в миллисекундах.</value>
+  </data>
+  <data name="ShowHiddenSensorsToolTip" xml:space="preserve">
+    <value>Отображает датчики, которые обычно скрыты.</value>
+  </data>
+  <data name="TemperatureUnitToolTip" xml:space="preserve">
+    <value>Единица измерения температуры.</value>
+  </data>
+  <data name="ThemeToolTip" xml:space="preserve">
+    <value>устанавливает светлый или темный вид приложения.</value>
+  </data>
+  <data name="UpdateModeToolTip" xml:space="preserve">
+    <value>выбирает разностные обновления или полные снимки для этого соединения.</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalToolTip" xml:space="preserve">
+    <value>используется стандартный интервал обновления службы для этой категории оборудования.</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesHeader" xml:space="preserve">
+    <value>Читать значения DDC/CI монитора</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesToolTip" xml:space="preserve">
+    <value>Считывает яркость и режим питания внешних мониторов через DDC/CI. По умолчанию отключено: запрос может вывести монитор из режима сна.</value>
+  </data>
+  <data name="HardwareSelectionUPSHeader" xml:space="preserve">
+    <value>Источники бесперебойного питания</value>
+  </data>
+  <data name="HardwareSelectionChipsetHeader" xml:space="preserve">
+    <value>Чипсет</value>
+  </data>
+  <data name="HardwareDisplayOrderHeader" xml:space="preserve">
+    <value>Порядок оборудования</value>
+  </data>
+  <data name="HardwareDisplayOrderDescription" xml:space="preserve">
+    <value>Перетащи категории или используй стрелки, чтобы изменить их порядок в приложении. Настройки службы не изменятся.</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpToolTip" xml:space="preserve">
+    <value>Переместить выбранную категорию вверх</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownToolTip" xml:space="preserve">
+    <value>Переместить выбранную категорию вниз</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersHeader" xml:space="preserve">
+    <value>Проверять неизвестные контроллеры SMBus на наличие модулей памяти</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersWarning" xml:space="preserve">
+    <value>Экспериментальная функция: обнаружение памяти может обращаться к непроверенным контроллерам SMBus. Чтение SPD и дальнейший мониторинг могут изменить регистры устройств или нарушить стабильность системы. Включай эту опцию, только если принимаешь риск.</value>
+  </data>
+  <data name="UnknownSMBusDialogTitle" xml:space="preserve">
+    <value>Обнаружен неизвестный контроллер SMBus</value>
+  </data>
+  <data name="UnknownSMBusDialogMessage" xml:space="preserve">
+    <value>MOSAIC обнаружил контроллеры PCI SMBus, которых нет в проверенном списке:&#10;{0}&#10;&#10;Открыть предварительно заполненное обращение GitHub? Экспериментальная проверка памяти останется выключенной, пока ты не включишь её в настройках памяти.</value>
+  </data>
+  <data name="UnknownSMBusDialogOpenIssue" xml:space="preserve">
+    <value>Открыть обращение GitHub</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyLink" xml:space="preserve">
+    <value>Скопировать ссылку на обращение</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyFailed" xml:space="preserve">
+    <value>Не удалось скопировать ссылку на обращение в буфер обмена.</value>
+  </data>
+  <data name="UnknownSMBusDialogLater" xml:space="preserve">
+    <value>Не сейчас</value>
+  </data>
+  <data name="UnknownSMBusDialogLaunchFailed" xml:space="preserve">
+    <value>Не удалось открыть браузер. Открой страницу обращений BlackSharp.Driver вручную.</value>
+  </data>
+  <data name="LoggingLevelHeader" xml:space="preserve">
+    <value>Уровень журнала</value>
+  </data>
+  <data name="LoggingLevelToolTip" xml:space="preserve">
+    <value>Задаёт минимальную важность сообщений в отдельных журналах службы, драйвера и оборудования. Трассировка сохраняет больше всего сведений; Выключено отключает эти журналы.</value>
+  </data>
+  <data name="EnableIoctlLoggingHeader" xml:space="preserve">
+    <value>Записывать сбои IOCTL драйвера</value>
+  </data>
+  <data name="EnableIoctlLoggingToolTip" xml:space="preserve">
+    <value>Записывает каждый неудачный запрос IOCTL драйвера в отдельный файл. Записей может быть много; настройка не зависит от общего уровня журналирования. Включай только для диагностики.</value>
+  </data>
+  <data name="LogLevelDisabled" xml:space="preserve">
+    <value>Выключено</value>
+  </data>
+  <data name="LogLevelTrace" xml:space="preserve">
+    <value>Трассировка</value>
+  </data>
+  <data name="LogLevelDebug" xml:space="preserve">
+    <value>Отладка</value>
+  </data>
+  <data name="LogLevelInfo" xml:space="preserve">
+    <value>Информация</value>
+  </data>
+  <data name="LogLevelWarn" xml:space="preserve">
+    <value>Предупреждение</value>
+  </data>
+  <data name="LogLevelError" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="LogLevelFatal" xml:space="preserve">
+    <value>Критическая ошибка</value>
+  </data>
+  <data name="SensorHistoryHeader" xml:space="preserve">
+    <value>История датчика</value>
+  </data>
+  <data name="SensorHistoryDurationHeader" xml:space="preserve">
+    <value>История датчика (минуты)</value>
+  </data>
+  <data name="SensorHistoryDurationToolTip" xml:space="preserve">
+    <value>Храни текущие значения датчиков в памяти указанное число минут. При закрытии подключения они удаляются.</value>
+  </data>
+  <data name="SensorHistoryDurationInvalid" xml:space="preserve">
+    <value>Длительность истории датчика вне допустимого диапазона.</value>
+  </data>
+  <data name="ShowSensorHistoryToolTip" xml:space="preserve">
+    <value>Показать историю датчика</value>
+  </data>
+  <data name="SensorHistoryAutomaticOverviewButton" xml:space="preserve">
+    <value>Возобновить автоматический обзор</value>
+  </data>
+  <data name="StaleSensorValue" xml:space="preserve">
+    <value>Устарело</value>
+  </data>
+  <data name="StaleSensorToolTipFormat" xml:space="preserve">
+    <value>Последнее корректное значение. Новое значение не поступало как минимум {0} обновлений.</value>
+  </data>
+  <data name="StartServiceHeader" xml:space="preserve">
+    <value>Запустить службу</value>
+  </data>
+  <data name="TrayServiceOnlineHeader" xml:space="preserve">
+    <value>Служба работает</value>
+  </data>
+  <data name="TrayServiceOfflineHeader" xml:space="preserve">
+    <value>Служба недоступна</value>
+  </data>
+  <data name="TraySettingsHeader" xml:space="preserve">
+    <value>Значок службы</value>
+  </data>
+  <data name="TraySettingsDescription" xml:space="preserve">
+    <value>Значок использует язык, выбранный в MOSAIC.</value>
+  </data>
+  <data name="EnableTrayIconHeader" xml:space="preserve">
+    <value>Использовать значок в области уведомлений</value>
+  </data>
+  <data name="EnableTrayIconToolTip" xml:space="preserve">
+    <value>Показывать значок службы в сеансе этого пользователя. Отключение также убирает запуск при входе.</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownHeader" xml:space="preserve">
+    <value>Закрывать значок при остановке службы</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownToolTip" xml:space="preserve">
+    <value>Закрывает значок при штатной остановке связанной службы. При неожиданном разрыве соединения значок остаётся открытым.</value>
+  </data>
+  <data name="StartTrayAtLoginHeader" xml:space="preserve">
+    <value>Запускать значок при входе</value>
+  </data>
+  <data name="StartTrayAtLoginToolTip" xml:space="preserve">
+    <value>Запускать значок при входе этого пользователя, даже если MOSAIC и служба не работают.</value>
+  </data>
+  <data name="TrayStartupFailedFormat" xml:space="preserve">
+    <value>Не удалось запустить или зарегистрировать значок: {0}</value>
+  </data>
+  <data name="FullResetHeader" xml:space="preserve">
+    <value>Полный сброс</value>
+  </data>
+  <data name="FullResetConfirmation" xml:space="preserve">
+    <value>Все локально сохранённые настройки, профили подключений, настройки службы и журналы будут безвозвратно удалены. MOSAIC немедленно перезапустится. Продолжить?</value>
+  </data>
+  <data name="FullResetFailed" xml:space="preserve">
+    <value>Не удалось завершить полный сброс.</value>
+  </data>
+  <data name="ApplicationDataHeader" xml:space="preserve">
+    <value>Данные приложения</value>
+  </data>
+  <data name="ApplicationDataUnavailableMessage" xml:space="preserve">
+    <value>Данные приложения недоступны</value>
+  </data>
+  <data name="SpecialEffectsCategoryHeader" xml:space="preserve">
+    <value>Специальные эффекты</value>
+  </data>
+  <data name="SpecialEffectsDescription" xml:space="preserve">
+    <value>Необязательные украшения появляются во время выбранных событий независимо от светлой или тёмной темы.</value>
+  </data>
+  <data name="SpecialEffectsEnabledHeader" xml:space="preserve">
+    <value>Включить специальные эффекты</value>
+  </data>
+  <data name="SpecialEffectsEnabledToolTip" xml:space="preserve">
+    <value>Показывать сезонные украшения в приложении.</value>
+  </data>
+  <data name="SpecialEffectsEventsHeader" xml:space="preserve">
+    <value>События</value>
+  </data>
+  <data name="SpecialEffectsEventToolTip" xml:space="preserve">
+    <value>Автоматически показывать это украшение в запланированные даты.</value>
+  </data>
+  <data name="SpecialEffectsOverrideHeader" xml:space="preserve">
+    <value>Постоянное украшение</value>
+  </data>
+  <data name="SpecialEffectsOverrideToolTip" xml:space="preserve">
+    <value>Оставлять выбранное украшение на весь год. Главный переключатель по-прежнему может его отключить.</value>
+  </data>
+  <data name="SpecialEffectsAutomatic" xml:space="preserve">
+    <value>Автоматически (по дате)</value>
+  </data>
+  <data name="SpecialEffectValentinesDay" xml:space="preserve">
+    <value>День святого Валентина</value>
+  </data>
+  <data name="SpecialEffectEaster" xml:space="preserve">
+    <value>Пасха</value>
+  </data>
+  <data name="SpecialEffectHalloween" xml:space="preserve">
+    <value>Хэллоуин</value>
+  </data>
+  <data name="SpecialEffectChristmas" xml:space="preserve">
+    <value>Рождество</value>
+  </data>
+  <data name="SpecialEffectNewYearsEve" xml:space="preserve">
+    <value>Канун Нового года</value>
+  </data>
+  <data name="SpecialEffectNewYear" xml:space="preserve">
+    <value>Новый год</value>
+  </data>
+  <data name="SpecialEffectsMotionHeader" xml:space="preserve">
+    <value>Анимировать украшения</value>
+  </data>
+  <data name="SpecialEffectsMotionToolTip" xml:space="preserve">
+    <value>Отключить движение, сохранив сезонные цвета и символы.</value>
+  </data>
+  <data name="RecordSensorHistoryHeader" xml:space="preserve">
+    <value>Записывать историю датчиков</value>
+  </data>
+  <data name="RecordSensorHistoryToolTip" xml:space="preserve">
+    <value>Служба сохраняет показания датчиков для последующего просмотра. Запись занимает место на диске.</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Следовать обычному интервалу обновления</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Использует заданный интервал обновления службы для записи.</value>
+  </data>
+  <data name="RecordingIntervalHeader" xml:space="preserve">
+    <value>Собственный интервал записи (секунды)</value>
+  </data>
+  <data name="RecordingIntervalToolTip" xml:space="preserve">
+    <value>Как часто служба сохраняет показания. Более короткий интервал требует больше места.</value>
+  </data>
+  <data name="RecordingRetentionHeader" xml:space="preserve">
+    <value>Хранить записи (дни)</value>
+  </data>
+  <data name="RecordingRetentionToolTip" xml:space="preserve">
+    <value>Удаляет сохранённые показания через указанное число дней.</value>
+  </data>
+  <data name="SensorHistoryRecordingSettingsInvalid" xml:space="preserve">
+    <value>Укажи интервал от 0,1 до 3600 секунд и срок хранения от 1 до 365 дней.</value>
+  </data>
+  <data name="RecordedHistoryHeader" xml:space="preserve">
+    <value>Записанная история</value>
+  </data>
+  <data name="RecordedHistoryToolTip" xml:space="preserve">
+    <value>Показывает записанные значения датчиков за выбранный период.</value>
+  </data>
+  <data name="RecordedHistoryRangeToolTip" xml:space="preserve">
+    <value>Выбери, за какой период показывать сохранённые показания.</value>
+  </data>
+  <data name="HistoryRangeOneHour" xml:space="preserve">
+    <value>1 час</value>
+  </data>
+  <data name="HistoryRangeOneDay" xml:space="preserve">
+    <value>24 часа</value>
+  </data>
+  <data name="HistoryRangeOneWeek" xml:space="preserve">
+    <value>7 дней</value>
+  </data>
+  <data name="HistoryRangeOneMonth" xml:space="preserve">
+    <value>30 дней</value>
+  </data>
+  <data name="RecordedHistoryEmpty" xml:space="preserve">
+    <value>За этот период нет сохранённых показаний.</value>
+  </data>
+  <data name="RecordedHistoryLoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить сохранённые показания.</value>
+  </data>
+  <data name="SensorWarningsHeader" xml:space="preserve">
+    <value>Предупреждения датчиков</value>
+  </data>
+  <data name="SensorWarningAboveHeader" xml:space="preserve">
+    <value>Выше</value>
+  </data>
+  <data name="SensorWarningBelowHeader" xml:space="preserve">
+    <value>Ниже</value>
+  </data>
+  <data name="SensorWarningOpenToolTip" xml:space="preserve">
+    <value>Просмотреть и изменить правила предупреждений для этого датчика.</value>
+  </data>
+  <data name="SensorWarningAddToolTip" xml:space="preserve">
+    <value>Создай правило предупреждения для выбранного датчика.</value>
+  </data>
+  <data name="SensorWarningRemoveToolTip" xml:space="preserve">
+    <value>Удали это правило предупреждения.</value>
+  </data>
+  <data name="SensorWarningEnabledToolTip" xml:space="preserve">
+    <value>Сравнивай новые показания с этим правилом.</value>
+  </data>
+  <data name="SensorWarningDirectionToolTip" xml:space="preserve">
+    <value>Выбери, какие значения вызывают предупреждение: выше или ниже порога.</value>
+  </data>
+  <data name="SensorWarningThresholdToolTip" xml:space="preserve">
+    <value>Задай порог в единицах датчика.</value>
+  </data>
+  <data name="ClearHardwareSearchToolTip" xml:space="preserve">
+    <value>Очистить поиск</value>
+  </data>
+  <data name="HardwareSearchNoResults" xml:space="preserve">
+    <value>Подходящее оборудование или датчики не найдены.</value>
+  </data>
+  <data name="HardwareSearchPlaceholder" xml:space="preserve">
+    <value>Поиск оборудования и датчиков</value>
+  </data>
+  <data name="HardwareSearchSimilarMatch" xml:space="preserve">
+    <value>Похожий результат</value>
+  </data>
+  <data name="HardwareSearchToolTip" xml:space="preserve">
+    <value>Найти оборудование и датчики на текущей вкладке.</value>
+  </data>
+  <data name="SensorHistorySelectSensorsHeader" xml:space="preserve">
+    <value>Выбрать датчики</value>
+  </data>
+  <data name="SensorHistoryFilterSensorsPlaceholder" xml:space="preserve">
+    <value>Фильтровать датчики</value>
+  </data>
+  <data name="DetectionStatusHeader" xml:space="preserve">
+    <value>Обнаружение оборудования</value>
+  </data>
+  <data name="DetectionStatusToolTip" xml:space="preserve">
+    <value>Показать результаты обнаружения для этого подключения.</value>
+  </data>
+  <data name="DetectionNoData" xml:space="preserve">
+    <value>Обнаружение · Нет данных</value>
+  </data>
+  <data name="DetectionAllClear" xml:space="preserve">
+    <value>Обнаружение · OK</value>
+  </data>
+  <data name="DetectionWarningCount" xml:space="preserve">
+    <value>Обнаружение · Проблем: {0}</value>
+  </data>
+  <data name="DetectionSkipped" xml:space="preserve">
+    <value>Пропущено</value>
+  </data>
+  <data name="DetectionFailed" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="DetectionFoundCount" xml:space="preserve">
+    <value>Найдено устройств: {0}</value>
+  </data>
+  <data name="DetectionNoDevices" xml:space="preserve">
+    <value>Устройства не найдены</value>
+  </data>
+  <data name="DetectionPending" xml:space="preserve">
+    <value>Ожидание</value>
+  </data>
+  <data name="DetectionMainboardHeader" xml:space="preserve">
+    <value>Материнская плата</value>
+  </data>
+  <data name="DetectionMemoryControllerHeader" xml:space="preserve">
+    <value>Контроллер памяти</value>
+  </data>
+  <data name="DetectionNetworkThermalHeader" xml:space="preserve">
+    <value>Температура сети</value>
+  </data>
+  <data name="DetectionSystemMemoryHeader" xml:space="preserve">
+    <value>Системная память</value>
+  </data>
+  <data name="OnScreenDisplayHeader" xml:space="preserve">
+    <value>Экранный индикатор</value>
+  </data>
+  <data name="OnScreenDisplayPinSensor" xml:space="preserve">
+    <value>Показать этот датчик на экранном индикаторе.</value>
+  </data>
+  <data name="OnScreenDisplayShow" xml:space="preserve">
+    <value>Показать экранный индикатор</value>
+  </data>
+  <data name="OnScreenDisplayClickThrough" xml:space="preserve">
+    <value>Пропускать щелчки мыши сквозь экранный индикатор</value>
+  </data>
+  <data name="OnScreenDisplayUnavailable" xml:space="preserve">
+    <value>Недоступно</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensor" xml:space="preserve">
+    <value>Удалить этот датчик с экранного индикатора.</value>
+  </data>
+  <data name="OnScreenDisplayOpacity" xml:space="preserve">
+    <value>Непрозрачность</value>
+  </data>
+  <data name="OnScreenDisplayFontScale" xml:space="preserve">
+    <value>Масштаб текста OSD</value>
+  </data>
+  <data name="OnScreenDisplayHide" xml:space="preserve">
+    <value>Скрыть экранный индикатор</value>
+  </data>
+  <data name="OnScreenDisplayOpacityToolTip" xml:space="preserve">
+    <value>Настроить прозрачность экранного индикатора.</value>
+  </data>
+  <data name="OnScreenDisplayFontScaleToolTip" xml:space="preserve">
+    <value>Настраивает размер текста OSD. При 1,00 размер текста составляет 12 px.</value>
+  </data>
+  <data name="OnScreenDisplayEmpty" xml:space="preserve">
+    <value>Закрепите датчик кнопкой + в списке оборудования.</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
+    <value>Поверх всех окон</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTopToolTip" xml:space="preserve">
+    <value>Показывать экранную панель поверх других окон.</value>
+  </data>
+  <data name="OnScreenDisplayClickThroughToolTip" xml:space="preserve">
+    <value>Пропускать щелчки мыши сквозь экранную панель.</value>
+  </data>
+  <data name="OnScreenDisplayWindowCategoryHeader" xml:space="preserve">
+    <value>Окно</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBar" xml:space="preserve">
+    <value>Скрыть строку заголовка</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBarToolTip" xml:space="preserve">
+    <value>Скрыть кнопки настроек и закрытия. Щёлкни правой кнопкой мыши по панели, чтобы открыть меню.</value>
+  </data>
+  <data name="CloseConnectionHeader" xml:space="preserve">
+    <value>Закрыть подключение</value>
+  </data>
+  <data name="SensorActionsHeader" xml:space="preserve">
+    <value>Действия с датчиком</value>
+  </data>
+  <data name="SensorStatusFavorite" xml:space="preserve">
+    <value>Избранный датчик</value>
+  </data>
+  <data name="SensorStatusPinnedToOnScreenDisplay" xml:space="preserve">
+    <value>Закреплён в экранном оверлее</value>
+  </data>
+  <data name="SensorStatusWarningConfigured" xml:space="preserve">
+    <value>Правило предупреждения настроено</value>
+  </data>
+  <data name="SensorWarningEditHeader" xml:space="preserve">
+    <value>Изменить предупреждения датчика</value>
+  </data>
+  <data name="OnScreenDisplayWidth" xml:space="preserve">
+    <value>Ширина</value>
+  </data>
+  <data name="OnScreenDisplayWidthToolTip" xml:space="preserve">
+    <value>Настрой ширину экранного индикатора.</value>
+  </data>
+  <data name="ClearHardwareSearchHeader" xml:space="preserve">
+    <value>Очистить поиск оборудования</value>
+  </data>
+  <data name="ShowSensorHistoryHeader" xml:space="preserve">
+    <value>Открыть историю датчика</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpHeader" xml:space="preserve">
+    <value>Переместить категорию оборудования вверх</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownHeader" xml:space="preserve">
+    <value>Переместить категорию оборудования вниз</value>
+  </data>
+  <data name="OnScreenDisplayPinSensorHeader" xml:space="preserve">
+    <value>Показать этот датчик на экранном индикаторе</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensorHeader" xml:space="preserve">
+    <value>Удалить этот датчик с экранного индикатора</value>
+  </data>
+  <data name="SensorWarningAddHeader" xml:space="preserve">
+    <value>Создай правило предупреждения для выбранного датчика</value>
+  </data>
+  <data name="SensorWarningRemoveHeader" xml:space="preserve">
+    <value>Удали это правило предупреждения</value>
+  </data>
+  <data name="HardwareSearchHeader" xml:space="preserve">
+    <value>Открыть поиск оборудования</value>
+  </data>
+  <data name="SensorWarningAboveStatus" xml:space="preserve">
+    <value>Выше порога предупреждения</value>
+  </data>
+  <data name="SensorWarningBelowStatus" xml:space="preserve">
+    <value>Ниже порога предупреждения</value>
+  </data>
+  <data name="AccessibilityConnectionConnected" xml:space="preserve">
+    <value>Соединение установлено.</value>
+  </data>
+  <data name="AccessibilityConnectionDisconnected" xml:space="preserve">
+    <value>Соединение прервано.</value>
+  </data>
+  <data name="AccessibilityExportCompleted" xml:space="preserve">
+    <value>Экспорт завершён.</value>
+  </data>
+  <data name="AccessibilitySensorWarningCleared" xml:space="preserve">
+    <value>Предупреждение датчика снято.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalsHeader" xml:space="preserve">
+    <value>Периодическое повторное обнаружение оборудования</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Время между периодическими проверками этого поставщика. По умолчанию используется общий интервал, если он задан. В противном случае используется интервал поставщика.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Введи интервал повторного обнаружения от 100 до 86 400 000 мс.</value>
+  </data>
+  <data name="FavoriteSensorAdd" xml:space="preserve">
+    <value>Добавить в избранное</value>
+  </data>
+  <data name="FavoriteSensorAlias" xml:space="preserve">
+    <value>Переименовать избранный датчик</value>
+  </data>
+  <data name="FavoriteSensorDisconnected" xml:space="preserve">
+    <value>Нет подключения</value>
+  </data>
+  <data name="FavoriteSensorRemove" xml:space="preserve">
+    <value>Удалить из избранного</value>
+  </data>
+  <data name="FavoriteSensorUnavailable" xml:space="preserve">
+    <value>Датчик недоступен</value>
+  </data>
+  <data name="FavoritesAllSystems" xml:space="preserve">
+    <value>Все системы</value>
+  </data>
+  <data name="FavoritesEmpty" xml:space="preserve">
+    <value>Отметь датчики звёздочкой в дереве оборудования, чтобы добавить их сюда.</value>
+  </data>
+  <data name="FavoritesHeader" xml:space="preserve">
+    <value>Избранное</value>
+  </data>
+  <data name="FavoritesRecentHistory" xml:space="preserve">
+    <value>Последние 5 минут</value>
+  </data>
+  <data name="FavoritesValue" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="DriveHealthGood" xml:space="preserve">
+    <value>Исправен</value>
+  </data>
+  <data name="DriveHealthCaution" xml:space="preserve">
+    <value>Требует наблюдения</value>
+  </data>
+  <data name="DriveHealthWarning" xml:space="preserve">
+    <value>Предупреждение</value>
+  </data>
+  <data name="DriveHealthBad" xml:space="preserve">
+    <value>Критическое состояние</value>
+  </data>
+  <data name="DriveHealthUnavailable" xml:space="preserve">
+    <value>SMART недоступен</value>
+  </data>
+  <data name="DriveHealthDetails" xml:space="preserve">
+    <value>Сведения SMART</value>
+  </data>
+  <data name="SensorRecordingStart" xml:space="preserve">
+    <value>Начать запись</value>
+  </data>
+  <data name="SensorRecordingStop" xml:space="preserve">
+    <value>Остановить запись</value>
+  </data>
+  <data name="SensorRecordingActiveFormat" xml:space="preserve">
+    <value>Запись показаний · {0}</value>
+  </data>
+  <data name="SensorRecordingSaving" xml:space="preserve">
+    <value>Завершается запись показаний…</value>
+  </data>
+  <data name="SensorRecordingSavedFormat" xml:space="preserve">
+    <value>Запись показаний сохранена: {0}</value>
+  </data>
+  <data name="SensorRecordingFailed" xml:space="preserve">
+    <value>Не удалось сохранить запись показаний.</value>
+  </data>
+  <data name="SensorRecordingFolderTitle" xml:space="preserve">
+    <value>Выбери папку для записи показаний</value>
+  </data>
+  <data name="SensorRecordingToolTip" xml:space="preserve">
+    <value>Записывает показания датчиков этого подключения в CSV и SQLite.</value>
+  </data>
+  <data name="SensorRecordingTabIndicator" xml:space="preserve">
+    <value>Идёт запись показаний</value>
+  </data>
+  <data name="HotKeysHeader" xml:space="preserve">
+    <value>Сочетания клавиш</value>
+  </data>
+  <data name="HotKeysReadOnlyDescription" xml:space="preserve">
+    <value>Пока эти сочетания клавиш нельзя изменить.</value>
+  </data>
+  <data name="HotKeysTabsHeader" xml:space="preserve">
+    <value>Вкладки</value>
+  </data>
+  <data name="HotKeysNextTab" xml:space="preserve">
+    <value>Следующая вкладка</value>
+  </data>
+  <data name="HotKeysPreviousTab" xml:space="preserve">
+    <value>Предыдущая вкладка</value>
+  </data>
+  <data name="HotKeysMoveTabLeft" xml:space="preserve">
+    <value>Переместить вкладку подключения влево</value>
+  </data>
+  <data name="HotKeysMoveTabRight" xml:space="preserve">
+    <value>Переместить вкладку подключения вправо</value>
+  </data>
+  <data name="HotKeysCancelTabSwitch" xml:space="preserve">
+    <value>Отменить переключение вкладок</value>
+  </data>
+  <data name="HotKeysHardwareGridHeader" xml:space="preserve">
+    <value>Таблица оборудования</value>
+  </data>
+  <data name="HotKeysNavigateTree" xml:space="preserve">
+    <value>Развернуть, свернуть или выбрать родительскую строку</value>
+  </data>
+  <data name="HotKeysSelectRow" xml:space="preserve">
+    <value>Выбрать строку</value>
+  </data>
+  <data name="HotKeysScrollGrid" xml:space="preserve">
+    <value>Прокрутить и сохранить текущий выбор.</value>
+  </data>
+  <data name="HotKeysSearchHeader" xml:space="preserve">
+    <value>Поиск оборудования</value>
+  </data>
+  <data name="HotKeysOpenFirstResult" xml:space="preserve">
+    <value>Открыть первый результат</value>
+  </data>
+  <data name="HotKeysFocusResults" xml:space="preserve">
+    <value>Перейти к результатам</value>
+  </data>
+  <data name="HotKeysFocusSearchField" xml:space="preserve">
+    <value>Вернуться в поле поиска</value>
+  </data>
+  <data name="HotKeysNavigateResults" xml:space="preserve">
+    <value>Перемещаться по результатам</value>
+  </data>
+  <data name="HotKeysZoomIn" xml:space="preserve">
+    <value>Увеличить масштаб</value>
+  </data>
+  <data name="HotKeysZoomOut" xml:space="preserve">
+    <value>Уменьшить масштаб</value>
+  </data>
+  <data name="HotKeysDialogsHeader" xml:space="preserve">
+    <value>Диалоговые окна</value>
+  </data>
+  <data name="HotKeysDefaultAction" xml:space="preserve">
+    <value>Подтвердить действие по умолчанию</value>
+  </data>
+  <data name="HotKeysCloseOrCancel" xml:space="preserve">
+    <value>Закрыть или отменить</value>
+  </data>
+  <data name="HotKeysCopyMessage" xml:space="preserve">
+    <value>Скопировать сообщение</value>
+  </data>
+  <data name="DriveUsageDiscrepancy" xml:space="preserve">
+    <value>Расхождение</value>
+  </data>
+  <data name="DriveAuthenticityWarning" xml:space="preserve">
+    <value>Подозрительный диск</value>
+  </data>
+</root>

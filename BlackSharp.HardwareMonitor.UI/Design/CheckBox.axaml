@@ -1,0 +1,24 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Width="280" Spacing="10">
+                <CheckBox Content="Monitor hidden sensors"
+                          IsChecked="True"
+                          Theme="{DynamicResource SettingsCheckBoxTheme}"/>
+                <CheckBox Content="Start with operating system"
+                          Theme="{DynamicResource SettingsCheckBoxTheme}"/>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="SettingsCheckBoxTheme"
+                  TargetType="CheckBox"
+                  BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </ControlTheme>
+
+</ResourceDictionary>

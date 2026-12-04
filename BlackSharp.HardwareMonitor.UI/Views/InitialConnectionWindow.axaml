@@ -1,0 +1,108 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ui:HardwareMonitorWindow x:Class="BlackSharp.HardwareMonitor.UI.Views.InitialConnectionWindow"
+                          xmlns="https://github.com/avaloniaui"
+                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                          xmlns:global="using:BlackSharp.HardwareMonitor.UI"
+                          xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
+                          xmlns:ui="using:BlackSharp.HardwareMonitor.UI.Controls"
+                          xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
+                          x:DataType="vm:InitialConnectionWindowViewModel"
+                          Title="{x:Static language:Resources.ApplicationTitle}"
+                          Width="540"
+                          SizeToContent="Height"
+                          CanResize="False"
+                          ShowInTaskbar="False"
+                          WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="24"
+          RowDefinitions="Auto,Auto,Auto">
+        <!-- Header -->
+        <Border Padding="20,16"
+                BorderBrush="{DynamicResource ThemeBorderLowBrush}"
+                BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="Auto,*">
+                <Image Width="48"
+                       Height="48"
+                       Margin="0,0,14,0"
+                       VerticalAlignment="Center"
+                       Source="{DynamicResource HardwareMonitorBrandLogo}"
+                       Stretch="Uniform"/>
+                <StackPanel Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                    <TextBlock FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.67, Source={x:Static global:Global.FontManager}}"
+                               FontWeight="SemiBold"
+                               Text="{x:Static language:Resources.ApplicationTitle}"/>
+                    <TextBlock MaxWidth="490"
+                               Opacity="0.72"
+                               Text="{x:Static language:Resources.InitialConnectionMessage}"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="1"
+                    Margin="0,22,0,0"
+                    Spacing="10">
+            <!-- Local Connection Option -->
+            <Border Padding="16,13"
+                    Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                    BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6">
+                <RadioButton GroupName="InitialConnectionMode"
+                             ToolTip.Tip="{x:Static language:Resources.InitialLocalConnectionDescription}"
+                             IsChecked="{Binding IsLocalSelected, Mode=TwoWay}">
+                    <StackPanel Margin="8,0,0,0"
+                                Spacing="3">
+                        <TextBlock FontWeight="SemiBold"
+                                   Text="{x:Static language:Resources.LocalRoleHeader}"/>
+                        <TextBlock MaxWidth="430"
+                                   Opacity="0.68"
+                                   Text="{x:Static language:Resources.InitialLocalConnectionDescription}"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </RadioButton>
+            </Border>
+
+            <!-- Remote Connection Option -->
+            <Border Padding="16,13"
+                    Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                    BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6">
+                <RadioButton GroupName="InitialConnectionMode"
+                             ToolTip.Tip="{x:Static language:Resources.InitialRemoteConnectionDescription}"
+                             IsChecked="{Binding IsRemoteSelected, Mode=TwoWay}">
+                    <StackPanel Margin="8,0,0,0"
+                                Spacing="3">
+                        <TextBlock FontWeight="SemiBold"
+                                   Text="{x:Static language:Resources.InitialRemoteConnectionHeader}"/>
+                        <TextBlock MaxWidth="430"
+                                   Opacity="0.68"
+                                   Text="{x:Static language:Resources.InitialRemoteConnectionDescription}"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </RadioButton>
+            </Border>
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2"
+                    Margin="0,24,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal"
+                    Spacing="10">
+            <Button MinWidth="110"
+                    Command="{Binding ContinueCommand}"
+                    Content="{x:Static language:Resources.ContinueHeader}"
+                    IsDefault="True"/>
+            <Button MinWidth="100"
+                    Command="{Binding CancelCommand}"
+                    Content="{x:Static language:Resources.CancelHeader}"/>
+        </StackPanel>
+    </Grid>
+
+</ui:HardwareMonitorWindow>

@@ -1,0 +1,1696 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ApplicationSubtitle" xml:space="preserve">
+    <value>Tilgængelig hardware, aktuelle sensorværdier og understøttede blæserstyringer</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>MOSAIC</value>
+  </data>
+  <data name="ApplyButton" xml:space="preserve">
+    <value>Anvend</value>
+  </data>
+  <data name="ApplyManualFanDutyToolTip" xml:space="preserve">
+    <value>Anvend den valgte manuelle blæsereffekt</value>
+  </data>
+  <data name="AutoButton" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="AutomaticControlFailedFormat" xml:space="preserve">
+    <value>Automatisk styring mislykkedes: {0}</value>
+  </data>
+  <data name="AutomaticControlRestored" xml:space="preserve">
+    <value>Automatisk styring blev gendannet</value>
+  </data>
+  <data name="AutomaticControlWriteFailed" xml:space="preserve">
+    <value>Skrivning af automatisk styring mislykkedes</value>
+  </data>
+  <data name="CheckForUpdatesHeader" xml:space="preserve">
+    <value>Søg efter opdateringer...</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Søger efter opdateringer...</value>
+  </data>
+  <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
+    <value>Tillad certifikat, der ikke er tillid til</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenRequired" xml:space="preserve">
+    <value>Forbindelsestoken er påkrævet.</value>
+  </data>
+  <data name="ConnectionGenerateTokenHeader" xml:space="preserve">
+    <value>Generér</value>
+  </data>
+  <data name="ConnectionActionsHeader" xml:space="preserve">
+    <value>Forbindelseshandlinger</value>
+  </data>
+  <data name="ConnectionActionsToolTip" xml:space="preserve">
+    <value>Viser de tilgængelige handlinger for denne forbindelse.</value>
+  </data>
+  <data name="ScrollTabsLeft" xml:space="preserve">
+    <value>Rul fanelinjen til venstre</value>
+  </data>
+  <data name="ScrollTabsRight" xml:space="preserve">
+    <value>Rul fanelinjen til højre</value>
+  </data>
+  <data name="ConnectionHeader" xml:space="preserve">
+    <value>Forbindelse</value>
+  </data>
+  <data name="ConnectionHideTokenHeader" xml:space="preserve">
+    <value>Skjul</value>
+  </data>
+  <data name="ConnectionHostHeader" xml:space="preserve">
+    <value>Vært</value>
+  </data>
+  <data name="ConnectionHostRequired" xml:space="preserve">
+    <value>Forbindelsesvært er påkrævet.</value>
+  </data>
+  <data name="ConnectionPortHeader" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="ConnectionPortInvalid" xml:space="preserve">
+    <value>Forbindelsesporten skal være 1-65535.</value>
+  </data>
+  <data name="ConnectionShowTokenHeader" xml:space="preserve">
+    <value>Vis</value>
+  </data>
+  <data name="ConnectionUseTLSHeader" xml:space="preserve">
+    <value>Brug TLS</value>
+  </data>
+  <data name="CurrentDutyFormat" xml:space="preserve">
+    <value>Aktuel effekt: {0:0.#}%</value>
+  </data>
+  <data name="DarkThemeHeader" xml:space="preserve">
+    <value>Mørk</value>
+  </data>
+  <data name="DiscoveringHardware" xml:space="preserve">
+    <value>Finder hardware...</value>
+  </data>
+  <data name="DriverStatusFormat" xml:space="preserve">
+    <value>Driver: {0}</value>
+  </data>
+  <data name="ExportACPITablesDescription" xml:space="preserve">
+    <value>Gem de rå ACPI-tabeller fra det valgte system.</value>
+  </data>
+  <data name="ExportACPITablesOption" xml:space="preserve">
+    <value>ACPI-tabeller</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesDescription" xml:space="preserve">
+    <value>Medtag et komplet udtræk af SMBIOS-tabellerne i den læsbare rapport.</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesOption" xml:space="preserve">
+    <value>Alle SMBIOS-tabeller i rapporten</value>
+  </data>
+  <data name="ExportHardwareDataDescription" xml:space="preserve">
+    <value>Gem det aktuelle hardwareøjebliksbillede som genanvendelige data.</value>
+  </data>
+  <data name="ExportHardwareDataOption" xml:space="preserve">
+    <value>Hardwaredata</value>
+  </data>
+  <data name="ExportNowHeader" xml:space="preserve">
+    <value>Eksportér</value>
+  </data>
+  <data name="ExportOptionsDescription" xml:space="preserve">
+    <value>Vælg, hvad der skal gemmes fra denne forbindelse.</value>
+  </data>
+  <data name="ExportOptionsHeader" xml:space="preserve">
+    <value>Eksportindstillinger</value>
+  </data>
+  <data name="ExportReportDescription" xml:space="preserve">
+    <value>Den læsbare hardwarerapport er altid med.</value>
+  </data>
+  <data name="ExportReportOption" xml:space="preserve">
+    <value>Hardwarerapport (påkrævet)</value>
+  </data>
+  <data name="ExportScreenshotDescription" xml:space="preserve">
+    <value>Gem et billede af det aktuelle sensortræ.</value>
+  </data>
+  <data name="ExportScreenshotOption" xml:space="preserve">
+    <value>Sensorskærmbillede</value>
+  </data>
+  <data name="ExportSensorHistoryDescription" xml:space="preserve">
+    <value>Gem de seneste sensorværdier, som denne MOSAIC-forbindelse har indsamlet, i en separat SQLite-database (som standard 15 minutter). Tjenestens langtidsregistrering forbliver i dens egen database.</value>
+  </data>
+  <data name="ExportSensorHistoryOption" xml:space="preserve">
+    <value>Eksportér seneste sensorhistorik (SQLite)</value>
+  </data>
+  <data name="ExportFolderDialogTitle" xml:space="preserve">
+    <value>Vælg outputmappe</value>
+  </data>
+  <data name="FanControlModeAutomatic" xml:space="preserve">
+    <value>Automatisk</value>
+  </data>
+  <data name="FanControlModeCurve" xml:space="preserve">
+    <value>Kurve</value>
+  </data>
+  <data name="FanControlModeManual" xml:space="preserve">
+    <value>Manuel</value>
+  </data>
+  <data name="FanControlModeOff" xml:space="preserve">
+    <value>Fra</value>
+  </data>
+  <data name="FanControlModeUnknown" xml:space="preserve">
+    <value>Ukendt</value>
+  </data>
+  <data name="FanControlsGroupName" xml:space="preserve">
+    <value>Blæserstyring</value>
+  </data>
+  <data name="FontFamilyHeader" xml:space="preserve">
+    <value>Skrifttypefamilie</value>
+  </data>
+  <data name="FontSizeHeader" xml:space="preserve">
+    <value>Skriftstørrelse</value>
+  </data>
+  <data name="FontSizeInvalid" xml:space="preserve">
+    <value>Skriftstørrelsen skal være større end nul.</value>
+  </data>
+  <data name="HardwareDiscoveryFailedFormat" xml:space="preserve">
+    <value>Registrering af hardware mislykkedes: {0}</value>
+  </data>
+  <data name="HardwareReportAndSensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Lagring af hardwarerapport og sensorskærmbillede mislykkedes: {0}</value>
+  </data>
+  <data name="HardwareReportSaveFailedFormat" xml:space="preserve">
+    <value>Lagring af hardwarerapport mislykkedes: {0}</value>
+  </data>
+  <data name="HardwareSelectionAuxiliaryControllersHeader" xml:space="preserve">
+    <value>Hjælpecontrollere</value>
+  </data>
+  <data name="HardwareSelectionBatteryHeader" xml:space="preserve">
+    <value>Batteri</value>
+  </data>
+  <data name="HardwareSelectionCoolerHeader" xml:space="preserve">
+    <value>Køler / AIO</value>
+  </data>
+  <data name="HardwareSelectionCPUHeader" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareSelectionDisplayHeader" xml:space="preserve">
+    <value>Skærm</value>
+  </data>
+  <data name="HardwareSelectionEmbeddedControllerHeader" xml:space="preserve">
+    <value>Integreret controller</value>
+  </data>
+  <data name="HardwareSelectionGPUHeader" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="HardwareSelectionHeader" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="HardwareSelectionMemoryHeader" xml:space="preserve">
+    <value>Hukommelse</value>
+  </data>
+  <data name="HardwareSelectionStorageHeader" xml:space="preserve">
+    <value>Lager</value>
+  </data>
+  <data name="HardwareSelectionNetworkHeader" xml:space="preserve">
+    <value>Netværk</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersHeader" xml:space="preserve">
+    <value>Udelad skjulte netværkskort og filtergrænseflader</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersHeader" xml:space="preserve">
+    <value>Udelad inaktive netværkskort</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersHeader" xml:space="preserve">
+    <value>Udelad virtuelle netværkskort</value>
+  </data>
+  <data name="SettingsNetworkSensorsCategoryHeader" xml:space="preserve">
+    <value>Netværkssensorer</value>
+  </data>
+  <data name="HardwareSelectionPowerMonitorHeader" xml:space="preserve">
+    <value>Strømmonitor</value>
+  </data>
+  <data name="HardwareSelectionPSUHeader" xml:space="preserve">
+    <value>Strømforsyning</value>
+  </data>
+  <data name="HardwareSelectionSMBIOSHeader" xml:space="preserve">
+    <value>SMBIOS</value>
+  </data>
+  <data name="HardwareSelectionSuperIOHeader" xml:space="preserve">
+    <value>Super I/O</value>
+  </data>
+  <data name="HardwareSensorColumnHeader" xml:space="preserve">
+    <value>Hardware / sensor</value>
+  </data>
+  <data name="InformationGroupName" xml:space="preserve">
+    <value>Oplysninger</value>
+  </data>
+  <data name="InitializingHardwareMonitor" xml:space="preserve">
+    <value>Initialiserer MOSAIC...</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Sprog</value>
+  </data>
+  <data name="LanguageRestartFailed" xml:space="preserve">
+    <value>Programmet kunne ikke genstartes.</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>Senere</value>
+  </data>
+  <data name="LanguageRestartMessage" xml:space="preserve">
+    <value>Det nye sprog anvendes, når programmet genstartes. Genstart nu?</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Genstart nu</value>
+  </data>
+  <data name="RestartRequiredTitle" xml:space="preserve">
+    <value>Genstart påkrævet</value>
+  </data>
+  <data name="LanguageToolTip" xml:space="preserve">
+    <value>Vælg programsprog. Kun installerede oversættelser vises.</value>
+  </data>
+  <data name="LightThemeHeader" xml:space="preserve">
+    <value>Lys</value>
+  </data>
+  <data name="ManualControlFailedFormat" xml:space="preserve">
+    <value>Manuel styring mislykkedes: {0}</value>
+  </data>
+  <data name="ManualControlWriteFailed" xml:space="preserve">
+    <value>Skrivning af manuel styring mislykkedes</value>
+  </data>
+  <data name="ManualTargetFormat" xml:space="preserve">
+    <value>Manuelt mål: {0}%</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdHeader" xml:space="preserve">
+    <value>Antal manglende værdier i træk før en sensor fjernes</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdInvalid" xml:space="preserve">
+    <value>Grænsen for fjernelse af manglende sensorer skal være nul eller større.</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdToolTip" xml:space="preserve">
+    <value>Indstil til 0 for at beholde sensorer, når de har rapporteret en gyldig værdi.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdHeader" xml:space="preserve">
+    <value>Antal manglende værdier i træk før en sensor markeres som forældet</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdInvalid" xml:space="preserve">
+    <value>Grænsen for forældede sensorværdier skal være nul eller højere.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdToolTip" xml:space="preserve">
+    <value>Indstil til 0 for at slå markering af forældede værdier fra. Den seneste gyldige værdi vises, indtil sensoren fjernes.</value>
+  </data>
+  <data name="ModeFormat" xml:space="preserve">
+    <value>Tilstand: {0}</value>
+  </data>
+  <data name="NoHardwareItemsAvailable" xml:space="preserve">
+    <value>Ingen hardwareelementer er tilgængelige.</value>
+  </data>
+  <data name="NoSensorValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>Ingen opdatering er tilgængelig.</value>
+  </data>
+  <data name="OptionsHeader" xml:space="preserve">
+    <value>Indstillinger</value>
+  </data>
+  <data name="RestoreAutomaticFanControlToolTip" xml:space="preserve">
+    <value>Nulstil blæseren til automatisk styring</value>
+  </data>
+  <data name="SelectedFolderPathUnavailable" xml:space="preserve">
+    <value>Den valgte mappe er ikke en lokal mappe.</value>
+  </data>
+  <data name="SensorGroupCapacity" xml:space="preserve">
+    <value>Kapacitet</value>
+  </data>
+  <data name="SensorGroupClocks" xml:space="preserve">
+    <value>Urfrekvenser</value>
+  </data>
+  <data name="SensorGroupCurrents" xml:space="preserve">
+    <value>Strømstyrker</value>
+  </data>
+  <data name="SensorGroupData" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="SensorGroupEnergy" xml:space="preserve">
+    <value>Energi</value>
+  </data>
+  <data name="SensorGroupFans" xml:space="preserve">
+    <value>Blæsere</value>
+  </data>
+  <data name="SensorGroupFlow" xml:space="preserve">
+    <value>Flow</value>
+  </data>
+  <data name="SensorGroupHumidity" xml:space="preserve">
+    <value>Luftfugtighed</value>
+  </data>
+  <data name="SensorGroupLevels" xml:space="preserve">
+    <value>Niveauer</value>
+  </data>
+  <data name="SensorGroupLoad" xml:space="preserve">
+    <value>Belastning</value>
+  </data>
+  <data name="SensorGroupNoise" xml:space="preserve">
+    <value>Støj</value>
+  </data>
+  <data name="SensorGroupOther" xml:space="preserve">
+    <value>Andre sensorer</value>
+  </data>
+  <data name="SensorGroupPower" xml:space="preserve">
+    <value>Effekt</value>
+  </data>
+  <data name="SensorGroupPressure" xml:space="preserve">
+    <value>Tryk</value>
+  </data>
+  <data name="SensorGroupTemperatures" xml:space="preserve">
+    <value>Temperaturer</value>
+  </data>
+  <data name="SensorGroupThroughput" xml:space="preserve">
+    <value>Gennemløb</value>
+  </data>
+  <data name="SensorGroupTime" xml:space="preserve">
+    <value>Tid</value>
+  </data>
+  <data name="SensorGroupVoltages" xml:space="preserve">
+    <value>Spændinger</value>
+  </data>
+  <data name="SensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Lagring af sensorskærmbillede mislykkedes: {0}</value>
+  </data>
+  <data name="SensorScreenshotScopeAll" xml:space="preserve">
+    <value>Al hardware, sensorer, oplysninger og blæserstyringer</value>
+  </data>
+  <data name="SensorScreenshotScopeWithoutSMBIOS" xml:space="preserve">
+    <value>Hardware, sensorer, oplysninger og blæserstyringer uden SMBIOS</value>
+  </data>
+  <data name="SensorScreenshotSubtitleFormat" xml:space="preserve">
+    <value>{0} – {1} række(r) – {2:G}</value>
+  </data>
+  <data name="SensorUpdateFailedFormat" xml:space="preserve">
+    <value>Opdatering af sensor mislykkedes: {0}</value>
+  </data>
+  <data name="SettingsAppearanceCategoryHeader" xml:space="preserve">
+    <value>Udseende</value>
+  </data>
+  <data name="SettingsClientPreferencesCategoryHeader" xml:space="preserve">
+    <value>Klientindstillinger</value>
+  </data>
+  <data name="SettingsDiagnosticsCategoryHeader" xml:space="preserve">
+    <value>Diagnostik</value>
+  </data>
+  <data name="SettingsHardwareCategoriesHeader" xml:space="preserve">
+    <value>Hardwarekategorier</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>Indstillingerne kunne ikke gemmes. Prøv igen.</value>
+  </data>
+  <data name="SettingsApplied" xml:space="preserve">
+    <value>Indstillinger blev anvendt</value>
+  </data>
+  <data name="SettingsCloseHeader" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="SettingsFolderOpenFailed" xml:space="preserve">
+    <value>Indstillingsmappen kunne ikke åbnes.</value>
+  </data>
+  <data name="SettingsFolderOpenHeader" xml:space="preserve">
+    <value>Åbn datamappe</value>
+  </data>
+  <data name="SettingsFolderOpenToolTip" xml:space="preserve">
+    <value>Åbner HardwareMonitor-mappen med indstillinger og logfiler.</value>
+  </data>
+  <data name="SettingsGeneralTabHeader" xml:space="preserve">
+    <value>Generelt</value>
+  </data>
+  <data name="SettingsHeader" xml:space="preserve">
+    <value>Indstillinger...</value>
+  </data>
+  <data name="SettingsRevertHeader" xml:space="preserve">
+    <value>Tilbagefør</value>
+  </data>
+  <data name="SettingsReverted" xml:space="preserve">
+    <value>Indstillinger blev tilbageført</value>
+  </data>
+  <data name="SettingsSaveHeader" xml:space="preserve">
+    <value>Gem</value>
+  </data>
+  <data name="SettingsSensorsCategoryHeader" xml:space="preserve">
+    <value>Sensorer</value>
+  </data>
+  <data name="SettingsServerTabHeader" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="ToggleSettingsCategories" xml:space="preserve">
+    <value>Vis eller skjul indstillingskategorier</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Indstillinger for MOSAIC</value>
+  </data>
+  <data name="ShowHiddenSensorsHeader" xml:space="preserve">
+    <value>Vis skjulte sensorer</value>
+  </data>
+  <data name="StatusDurationFormat" xml:space="preserve">
+    <value> – {0} ms</value>
+  </data>
+  <data name="StatusFormat" xml:space="preserve">
+    <value>{0} hardwareenhed(er), {1} sensor(er) – Opdateret {2}{3}</value>
+  </data>
+  <data name="SystemThemeHeader" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="ThemeHeader" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="TypeDetailsColumnHeader" xml:space="preserve">
+    <value>Type / detaljer</value>
+  </data>
+  <data name="UpdateCheckFailedFormat" xml:space="preserve">
+    <value>Søgning efter opdatering mislykkedes: {0}</value>
+  </data>
+  <data name="UpdateStarted" xml:space="preserve">
+    <value>Opdateringen er startet. Programmet lukkes nu.</value>
+  </data>
+  <data name="UpdaterCompleted" xml:space="preserve">
+    <value>Opdateringen er fuldført. Genstarter...</value>
+  </data>
+  <data name="UpdaterDownloading" xml:space="preserve">
+    <value>Downloader opdatering...</value>
+  </data>
+  <data name="UpdaterFailedFormat" xml:space="preserve">
+    <value>Opdateringen mislykkedes: {0}</value>
+  </data>
+  <data name="UpdaterManualStartWarningFormat" xml:space="preserve">
+    <value>Start ikke opdateringsprogrammet manuelt. Det opdaterer den programmappe, der er valgt af kommandolinjeargumenterne. Aktuel mappe: {0}</value>
+  </data>
+  <data name="UpdaterPreparing" xml:space="preserve">
+    <value>Forbereder opdateringsprogram...</value>
+  </data>
+  <data name="UpdaterStatus" xml:space="preserve">
+    <value>Forbereder opdatering...</value>
+  </data>
+  <data name="UpdaterTitle" xml:space="preserve">
+    <value>Opdateringsprogram til MOSAIC</value>
+  </data>
+  <data name="ValueControlColumnHeader" xml:space="preserve">
+    <value>Værdi / styring</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalHeader" xml:space="preserve">
+    <value>SMART-opdateringsinterval (cyklusser)</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalInvalid" xml:space="preserve">
+    <value>SMART-opdateringsintervallet skal være mindst én cyklus.</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
+    <value>Opdater SMART-data efter dette antal hardwareopdateringer. Værdien 1 opdaterer ved hver opdatering.</value>
+  </data>
+  <data name="HardwareStateGroupName" xml:space="preserve">
+    <value>Tilstand</value>
+  </data>
+  <data name="BusyMessage" xml:space="preserve">
+    <value>Handlingen er i gang. Vent venligst...</value>
+  </data>
+  <data name="ConnectionNameHeader" xml:space="preserve">
+    <value>Systemnavn</value>
+  </data>
+  <data name="ConnectionNameRequired" xml:space="preserve">
+    <value>Et systemnavn er påkrævet.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierHeader" xml:space="preserve">
+    <value>Multiplikator for opdateringsinterval for inaktive faner</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierInvalid" xml:space="preserve">
+    <value>Multiplikatoren for opdateringsintervallet for inaktive faner skal være mindst 1.</value>
+  </data>
+  <data name="PingCycleIntervalHeader" xml:space="preserve">
+    <value>Pinginterval (cyklusser)</value>
+  </data>
+  <data name="PingCycleIntervalInvalid" xml:space="preserve">
+    <value>Pingintervallet skal være mellem 1 og 1000 cyklusser.</value>
+  </data>
+  <data name="PingCycleIntervalToolTip" xml:space="preserve">
+    <value>Mål forbindelsens latenstid efter dette antal hardwareopdateringscyklusser. Værdien 1 sender et ping ved hver opdatering.</value>
+  </data>
+  <data name="AccessRoleHeader" xml:space="preserve">
+    <value>Adgangsrolle</value>
+  </data>
+  <data name="ServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Tjenestens opdateringsinterval (ms)</value>
+  </data>
+  <data name="ServiceUpdateIntervalInvalid" xml:space="preserve">
+    <value>Tjenestens opdateringsinterval skal være mellem 100 og 300000 millisekunder.</value>
+  </data>
+  <data name="CloseConnectionConfirmationFormat" xml:space="preserve">
+    <value>Luk forbindelsen til '{0}', og fjern dens fane?</value>
+  </data>
+  <data name="StatusPingFormat" xml:space="preserve">
+    <value> - Ping: {0} ms</value>
+  </data>
+  <data name="CredentialsHeader" xml:space="preserve">
+    <value>Legitimationsoplysninger</value>
+  </data>
+  <data name="AddCredentialHeader" xml:space="preserve">
+    <value>Tilføj legitimationsoplysning</value>
+  </data>
+  <data name="RemoveCredentialHeader" xml:space="preserve">
+    <value>Fjern</value>
+  </data>
+  <data name="CredentialNameHeader" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="CredentialRoleHeader" xml:space="preserve">
+    <value>Rolle</value>
+  </data>
+  <data name="CredentialEnabledHeader" xml:space="preserve">
+    <value>Aktiveret</value>
+  </data>
+  <data name="CredentialTokenHeader" xml:space="preserve">
+    <value>Nyt token</value>
+  </data>
+  <data name="CredentialTokenNotice" xml:space="preserve">
+    <value>Nye tokens vises kun her. Lad tokenfeltet være tomt for at bevare en eksisterende legitimationsoplysning uændret.</value>
+  </data>
+  <data name="LocalRoleHeader" xml:space="preserve">
+    <value>Lokal</value>
+  </data>
+  <data name="LocalConnectionProfileName" xml:space="preserve">
+    <value>Lokal</value>
+  </data>
+  <data name="AdministratorRoleHeader" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="UserRoleHeader" xml:space="preserve">
+    <value>Bruger</value>
+  </data>
+  <data name="CredentialConfigurationInvalid" xml:space="preserve">
+    <value>ID'er og navne på legitimationsoplysninger er påkrævede, og ID'er skal være entydige.</value>
+  </data>
+  <data name="CredentialTokenInvalid" xml:space="preserve">
+    <value>Nye legitimationsoplysninger kræver et token på mindst 32 tegn.</value>
+  </data>
+  <data name="AddConnectionTitle" xml:space="preserve">
+    <value>Tilføj forbindelse</value>
+  </data>
+  <data name="EditConnectionTitle" xml:space="preserve">
+    <value>Rediger forbindelse</value>
+  </data>
+  <data name="ConnectHeader" xml:space="preserve">
+    <value>Forbind</value>
+  </data>
+  <data name="CancelHeader" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="EditConnectionHeader" xml:space="preserve">
+    <value>Rediger forbindelse</value>
+  </data>
+  <data name="RetryConnectionHeader" xml:space="preserve">
+    <value>Prøv forbindelsen igen</value>
+  </data>
+  <data name="ConnectionSecurityHeader" xml:space="preserve">
+    <value>Sikkerhed</value>
+  </data>
+  <data name="ConnectionSecurityUnencrypted" xml:space="preserve">
+    <value>Ukrypteret</value>
+  </data>
+  <data name="ConnectionSecurityTLS" xml:space="preserve">
+    <value>TLS med certifikatvalidering</value>
+  </data>
+  <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
+    <value>TLS uden validering af betroet certifikat</value>
+  </data>
+  <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
+    <value>Servercertifikatet valideres ikke. Brug kun denne indstilling til en server, du har tillid til.</value>
+  </data>
+  <data name="ConnectionAdvancedHeader" xml:space="preserve">
+    <value>Avanceret</value>
+  </data>
+  <data name="MaximumConnectionAttemptsHeader" xml:space="preserve">
+    <value>Maksimalt antal efterfølgende forbindelsesforsøg</value>
+  </data>
+  <data name="MaximumConnectionAttemptsInvalid" xml:space="preserve">
+    <value>Det maksimale antal forbindelsesforsøg skal være mindst 1.</value>
+  </data>
+  <data name="TestConnectionHeader" xml:space="preserve">
+    <value>Test forbindelse</value>
+  </data>
+  <data name="ConnectionTestInProgress" xml:space="preserve">
+    <value>Tester forbindelse...</value>
+  </data>
+  <data name="ConnectionTestSucceeded" xml:space="preserve">
+    <value>Forbindelsen lykkedes.</value>
+  </data>
+  <data name="ConnectionTestFailedFormat" xml:space="preserve">
+    <value>Forbindelsen mislykkedes: {0}</value>
+  </data>
+  <data name="ConnectionAttemptStatusFormat" xml:space="preserve">
+    <value>Opretter forbindelse, forsøg {0} af {1}...</value>
+  </data>
+  <data name="ConnectionAttemptFailedFormat" xml:space="preserve">
+    <value>Forbindelsesforsøg {0} af {1} mislykkedes: {2}</value>
+  </data>
+  <data name="ConnectionAttemptsExhaustedFormat" xml:space="preserve">
+    <value>Forbindelsen mislykkedes efter {0} forsøg: {1}</value>
+  </data>
+  <data name="ConnectionUpdateIntervalHeader" xml:space="preserve">
+    <value>Klientens opdateringsinterval (ms)</value>
+  </data>
+  <data name="ConnectionUpdateIntervalInvalid" xml:space="preserve">
+    <value>Klientens opdateringsinterval skal være mellem 100 og 3600000 millisekunder.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Interval for genregistrering (ms, 0 = automatisk)</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Intervallet for genregistrering skal være 0 for automatisk tilstand eller mindst lige så langt som klientens opdateringsinterval.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Brug 0 til automatiske intervaller for genregistrering.</value>
+  </data>
+  <data name="AllowRemoteConnectionsHeader" xml:space="preserve">
+    <value>Tillad fjernforbindelser</value>
+  </data>
+  <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
+    <value>Lad tjenesten køre efter den ejende applikation afsluttes</value>
+  </data>
+  <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
+    <value>Gælder for tjenester, der startes af den lokale applikation. Tjenesten skal genstartes, når denne indstilling ændres.</value>
+  </data>
+  <data name="ServiceStartupPriorityHeader" xml:space="preserve">
+    <value>Prioritet ved automatisk start af tjenesten</value>
+  </data>
+  <data name="ServiceStartupPriorityToolTip" xml:space="preserve">
+    <value>Angiver tjenestens CPU-prioritet, når den starter sammen med operativsystemet.</value>
+  </data>
+  <data name="ServiceStartupPriorityLow" xml:space="preserve">
+    <value>Lav</value>
+  </data>
+  <data name="ServiceStartupPriorityNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="ServiceStartupPriorityHigh" xml:space="preserve">
+    <value>Høj</value>
+  </data>
+  <data name="StartWithOperatingSystemHeader" xml:space="preserve">
+    <value>Start tjenesten sammen med operativsystemet</value>
+  </data>
+  <data name="StartWithOperatingSystemToolTip" xml:space="preserve">
+    <value>Registrerer en systemdækkende opstartspost. Tjenesten starter før brugerlogin og fortsætter uafhængigt af dette program.</value>
+  </data>
+  <data name="ServerCertificatePathHeader" xml:space="preserve">
+    <value>Sti til servercertifikat</value>
+  </data>
+  <data name="ServerCertificatePasswordHeader" xml:space="preserve">
+    <value>Adgangskode til servercertifikat</value>
+  </data>
+  <data name="ServerCertificatePathRequired" xml:space="preserve">
+    <value>Der kræves en sti til servercertifikatet, når TLS er aktiveret.</value>
+  </data>
+  <data name="ServerHostRequired" xml:space="preserve">
+    <value>Der kræves en vært til serverens lytteadresse.</value>
+  </data>
+  <data name="ServiceRestartRequiredNotice" xml:space="preserve">
+    <value>Ændringer af sprog, lytteadresse, TLS og ejerafslutning træder i kraft efter genstart af tjenesten.</value>
+  </data>
+  <data name="UpdateModeHeader" xml:space="preserve">
+    <value>Overførselstilstand for opdateringer</value>
+  </data>
+  <data name="UpdateModeDeltaHeader" xml:space="preserve">
+    <value>Deltaopdateringer (anbefales)</value>
+  </data>
+  <data name="UpdateModeFullSnapshotHeader" xml:space="preserve">
+    <value>Fuldstændige snapshots</value>
+  </data>
+  <data name="UpdateModeDeltaToolTip" xml:space="preserve">
+    <value>Overfører så vidt muligt kun ændringer siden den forrige opdatering og reducerer dermed netværkstrafikken. Et fuldstændigt snapshot sendes automatisk, når det er nødvendigt.</value>
+  </data>
+  <data name="UpdateModeFullSnapshotToolTip" xml:space="preserve">
+    <value>Overfører den komplette hardware- og sensortilstand ved hver opdatering. Dette bruger mere netværksbåndbredde, men afhænger ikke af tidligere opdateringer.</value>
+  </data>
+  <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
+    <value>Update hardware even when no clients are subscribed</value>
+  </data>
+  <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
+    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+  </data>
+  <data name="RemoteUpdateWindowTitle" xml:space="preserve">
+    <value>Remote service updates</value>
+  </data>
+  <data name="RemoteUpdateDescription" xml:space="preserve">
+    <value>Select the connected administrator services that should update themselves.</value>
+  </data>
+  <data name="SelectAllHeader" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="UpdateSelectedServicesHeader" xml:space="preserve">
+    <value>Update selected services</value>
+  </data>
+  <data name="CloseHeader" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
+    <value>Tjenestetilladelser</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change the service update interval</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change monitored hardware</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change service configuration</value>
+  </data>
+  <data name="AllowCredentialChangesHeader" xml:space="preserve">
+    <value>Allow administrators to change credentials</value>
+  </data>
+  <data name="AllowServiceRestartHeader" xml:space="preserve">
+    <value>Allow consumers to restart the service</value>
+  </data>
+  <data name="AllowServiceShutdownHeader" xml:space="preserve">
+    <value>Allow consumers to stop the service</value>
+  </data>
+  <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
+    <value>Allow administrators to update the application package</value>
+  </data>
+  <data name="ForceStorageWakeupHeader" xml:space="preserve">
+    <value>Wake storage devices for sensor updates</value>
+  </data>
+  <data name="ContinueHeader" xml:space="preserve">
+    <value>Fortsæt</value>
+  </data>
+  <data name="InitialConnectionMessage" xml:space="preserve">
+    <value>Vælg, hvordan MOSAIC skal oprette forbindelse ved første start.</value>
+  </data>
+  <data name="InitialLocalConnectionDescription" xml:space="preserve">
+    <value>Overvåg denne computer, og start dens lokale tjeneste efter behov.</value>
+  </data>
+  <data name="InitialRemoteConnectionHeader" xml:space="preserve">
+    <value>Fjern</value>
+  </data>
+  <data name="InitialRemoteConnectionDescription" xml:space="preserve">
+    <value>Opret forbindelse til en MOSAIC-tjeneste på en anden computer.</value>
+  </data>
+  <data name="NoConnectionsTitle" xml:space="preserve">
+    <value>Ingen forbindelser</value>
+  </data>
+  <data name="NoConnectionsMessage" xml:space="preserve">
+    <value>Tilføj et lokalt eller eksternt system for at begynde overvågningen.</value>
+  </data>
+  <data name="ImportedHardwareDataStatusFormat" xml:space="preserve">
+    <value>Importerede hardwaredata (skrivebeskyttet) – Registreret {0:G}</value>
+  </data>
+  <data name="TemperatureUnitHeader" xml:space="preserve">
+    <value>Temperaturenhed</value>
+  </data>
+  <data name="TemperatureUnitCelsiusHeader" xml:space="preserve">
+    <value>Celsius (°C)</value>
+  </data>
+  <data name="TemperatureUnitFahrenheitHeader" xml:space="preserve">
+    <value>Fahrenheit (°F)</value>
+  </data>
+  <data name="TemperatureUnitKelvinHeader" xml:space="preserve">
+    <value>Kelvin (K)</value>
+  </data>
+  <data name="RemoteRepairAvailable" xml:space="preserve">
+    <value>Programmet kan repareres med den aktuelle pakke.</value>
+  </data>
+  <data name="RemoteUpdateAvailableStatus" xml:space="preserve">
+    <value>En opdatering er tilgængelig.</value>
+  </data>
+  <data name="RemoteUpdateCanceled" xml:space="preserve">
+    <value>Opdateringen blev annulleret af en lokal bruger.</value>
+  </data>
+  <data name="RemoteUpdateCountdownFormat" xml:space="preserve">
+    <value>En administrator har anmodet om en opdatering. Den starter om {0} sekunder.</value>
+  </data>
+  <data name="RemoteUpdateFailed" xml:space="preserve">
+    <value>Fjernopdateringen mislykkedes.</value>
+  </data>
+  <data name="RemoteUpdateWaitingForService" xml:space="preserve">
+    <value>Venter på, at den opdaterede tjeneste bliver tilgængelig...</value>
+  </data>
+  <data name="RemoteUpdateWaitingForUser" xml:space="preserve">
+    <value>Venter på bekræftelse på fjernsystemet...</value>
+  </data>
+  <data name="UpdaterApplying" xml:space="preserve">
+    <value>Anvender opdatering...</value>
+  </data>
+  <data name="UpdaterExtracting" xml:space="preserve">
+    <value>Udpakker opdateringspakken...</value>
+  </data>
+  <data name="UpdaterVerifying" xml:space="preserve">
+    <value>Kontrollerer opdateringspakken...</value>
+  </data>
+  <data name="HardwareSelectionFirmwareHeader" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="HardwareSelectionOtherHeader" xml:space="preserve">
+    <value>Andet</value>
+  </data>
+  <data name="HardwareCategoryPollingIntervalHeader" xml:space="preserve">
+    <value>Opdateringsinterval (ms)</value>
+  </data>
+  <data name="HardwareCategoryRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Interval for genregistrering (ms)</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalsDescription" xml:space="preserve">
+    <value>Aktivér de hardwarekategorier, du vil overvåge, og angiv eventuelt et individuelt opdateringsinterval. Kategorier med standardindstillingen følger tjenestens opdateringsinterval.</value>
+  </data>
+  <data name="UseApplicationLanguage" xml:space="preserve">
+    <value>Brug programmets sprog</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalHeader" xml:space="preserve">
+    <value>Brug standard</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalInvalid" xml:space="preserve">
+    <value>Hvert brugerdefineret hardwareopdateringsinterval skal være mellem 100 og 300000 millisekunder.</value>
+  </data>
+  <data name="ServiceControlHeader" xml:space="preserve">
+    <value>Tjenestestyring</value>
+  </data>
+  <data name="RestartServiceHeader" xml:space="preserve">
+    <value>Genstart tjenesten</value>
+  </data>
+  <data name="ShutdownServiceHeader" xml:space="preserve">
+    <value>Stop tjenesten</value>
+  </data>
+  <data name="RestartServiceConfirmationFormat" xml:space="preserve">
+    <value>Vil du virkelig genstarte overvågningstjenesten for "{0}"?</value>
+  </data>
+  <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
+    <value>Vil du virkelig stoppe overvågningstjenesten for "{0}"? Automatisk genoprettelse af forbindelsen forbliver sat på pause, indtil den forsøges igen manuelt.</value>
+  </data>
+  <data name="ServiceControlFailedFormat" xml:space="preserve">
+    <value>Tjenestehandlingen mislykkedes: {0}</value>
+  </data>
+  <data name="ServiceRestartRequestedStatus" xml:space="preserve">
+    <value>Der blev anmodet om genstart af overvågningstjenesten.</value>
+  </data>
+  <data name="ServiceShutdownStatus" xml:space="preserve">
+    <value>Overvågningstjenesten blev stoppet. Automatisk genoprettelse af forbindelsen er sat på pause.</value>
+  </data>
+  <data name="DonationReminderTitle" xml:space="preserve">
+    <value>Støt udviklingen af MOSAIC</value>
+  </data>
+  <data name="DonationReminderGreeting" xml:space="preserve">
+    <value>MOSAIC udvikles uafhængigt</value>
+  </data>
+  <data name="DonationReminderSubtitle" xml:space="preserve">
+    <value>En kort besked fra Blacktempel (Florian)</value>
+  </data>
+  <data name="DonationReminderMessage" xml:space="preserve">
+    <value>Pålidelig hardwareovervågning afhænger af utallige enhedssærheder, protokoldetaljer og lange testsessioner. Det er et løbende arbejde at holde MOSAIC præcis på ny hardware og ved opdateringer af operativsystemet.</value>
+  </data>
+  <data name="DonationReminderOptionalMessage" xml:space="preserve">
+    <value>Hvis MOSAIC sparer dig tid eller hjælper dig med at forstå dit system, kan du støtte arbejdet via GitHub Sponsors eller PayPal. Støtte er værdsat og altid frivillig.</value>
+  </data>
+  <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
+    <value>GitHub Sponsors</value>
+  </data>
+  <data name="DonationPayPalHeader" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="DonationRemindLaterHeader" xml:space="preserve">
+    <value>Påmind mig senere</value>
+  </data>
+  <data name="DonationLinkOpenFailed" xml:space="preserve">
+    <value>Støttesiden kunne ikke åbnes i din browser.</value>
+  </data>
+  <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
+    <value>Udelad USB-lagerenheder</value>
+  </data>
+  <data name="ExcludeUsbDevicesToolTip" xml:space="preserve">
+    <value>Udelader USB-lagerenheder fra registrering, opdatering og vækning. I Windows springes også kortlægning af drevbogstaver og ledig plads samt forespørgsler på Storage Spaces-diskenheder og reservescanninger over for at undgå indirekte USB-adgang.</value>
+  </data>
+  <data name="IncludeStorageSpacesHeader" xml:space="preserve">
+    <value>Overvåg Microsoft Storage Spaces</value>
+  </data>
+  <data name="IncludeStorageSpacesToolTip" xml:space="preserve">
+    <value>Viser Storage Spaces-puljer og virtuelle diske i Windows. Ikke testet med alle versioner af Spaceport-driveren.</value>
+  </data>
+  <data name="AddConnectionToolTip" xml:space="preserve">
+    <value>Åbner en ny lokal eller fjernforbindelsesfane.</value>
+  </data>
+  <data name="AllowApplicationUpdatesToolTip" xml:space="preserve">
+    <value>Tillader autoriserede klienter at udløse programopdateringer.</value>
+  </data>
+  <data name="AllowCredentialChangesToolTip" xml:space="preserve">
+    <value>Tillader autoriserede klienter at tilføje, ændre eller fjerne servicelegitimationsoplysninger.</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesToolTip" xml:space="preserve">
+    <value>Giver autoriserede klienter mulighed for at ændre, hvilken hardware der overvåges.</value>
+  </data>
+  <data name="AllowRemoteConnectionsToolTip" xml:space="preserve">
+    <value>Accepterer forbindelser fra andre computere i stedet for kun denne enhed.</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesToolTip" xml:space="preserve">
+    <value>Tillader autoriserede klienter at ændre servicekonfigurationen.</value>
+  </data>
+  <data name="AllowServiceRestartToolTip" xml:space="preserve">
+    <value>Tillader autoriserede klienter at genstarte denne tjeneste.</value>
+  </data>
+  <data name="AllowServiceShutdownToolTip" xml:space="preserve">
+    <value>Tillader autoriserede klienter at stoppe denne service.</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesToolTip" xml:space="preserve">
+    <value>Giver autoriserede klienter mulighed for at ændre serviceopdateringsintervallet.</value>
+  </data>
+  <data name="CloseConnectionToolTip" xml:space="preserve">
+    <value>Lukker denne forbindelse og fjerner dens fane.</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
+    <value>Hemmeligt token, der bruges til at godkende med denne tjeneste.</value>
+  </data>
+  <data name="ConnectionHostToolTip" xml:space="preserve">
+    <value>Adresse eller værtsnavn på den computer, der kører tjenesten.</value>
+  </data>
+  <data name="ConnectionNameToolTip" xml:space="preserve">
+    <value>Navn vist for denne forbindelse.</value>
+  </data>
+  <data name="ConnectionPortToolTip" xml:space="preserve">
+    <value>Netværksport, der bruges til at oprette forbindelse til tjenesten.</value>
+  </data>
+  <data name="ConnectionSecurityModeToolTip" xml:space="preserve">
+    <value>Styrer TLS-kryptering og servercertifikatvalidering.</value>
+  </data>
+  <data name="ConnectionUpdateIntervalToolTip" xml:space="preserve">
+    <value>Tid mellem opdateringer, som denne forbindelse anmoder om, i millisekunder.</value>
+  </data>
+  <data name="CredentialEnabledToolTip" xml:space="preserve">
+    <value>Giver klienter mulighed for at godkende med denne legitimationsoplysninger.</value>
+  </data>
+  <data name="CredentialIDToolTip" xml:space="preserve">
+    <value>Unik identifikator for denne legitimation.</value>
+  </data>
+  <data name="CredentialNameToolTip" xml:space="preserve">
+    <value>Beskrivende navn for denne legitimation.</value>
+  </data>
+  <data name="CredentialRoleToolTip" xml:space="preserve">
+    <value>Tilladelser givet til kunder, der bruger denne legitimation.</value>
+  </data>
+  <data name="CredentialTokenToolTip" xml:space="preserve">
+    <value>Hemmeligt token brugt af klienter til at godkende.</value>
+  </data>
+  <data name="EditConnectionToolTip" xml:space="preserve">
+    <value>Åbner profilen og indstillingerne for denne forbindelse.</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Udelader skjulte netværkskort og filtergrænseflader fra overvågning.</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Skjuler netværksadaptere, der i øjeblikket er inaktive.</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Skjuler virtuelle netværksadaptere fra overvågning.</value>
+  </data>
+  <data name="FontFamilyToolTip" xml:space="preserve">
+    <value>Ændrer den skrifttype, der bruges i hele applikationen.</value>
+  </data>
+  <data name="FontSizeToolTip" xml:space="preserve">
+    <value>Ændrer tekststørrelsen i hele applikationen.</value>
+  </data>
+  <data name="ForceStorageWakeupToolTip" xml:space="preserve">
+    <value>Vækker sovende drev for at læse sensordata og kan afbryde strømbesparelsen.</value>
+  </data>
+  <data name="HardwareCategoryEnabledToolTip" xml:space="preserve">
+    <value>Inkluderer denne hardwarekategori i overvågning.</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalToolTip" xml:space="preserve">
+    <value>Tid mellem opdateringer for denne hardwarekategori i millisekunder.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierToolTip" xml:space="preserve">
+    <value>Multiplicerer opdateringsintervallet for forbindelser i inaktive faner med denne værdi.</value>
+  </data>
+  <data name="ManualFanDutyToolTip" xml:space="preserve">
+    <value>Indstiller den manuelle blæserhastighed som en procentdel, før den påføres.</value>
+  </data>
+  <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
+    <value>Stopper med at oprette forbindelse igen efter disse mange mislykkede forbindelsesforsøg.</value>
+  </data>
+  <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
+    <value>Adgangskode til tjenestens TLS-certifikatfil.</value>
+  </data>
+  <data name="ServerCertificatePathToolTip" xml:space="preserve">
+    <value>Sti til det certifikat, der bruges af tjenesten til TLS.</value>
+  </data>
+  <data name="ServerUseTLSToolTip" xml:space="preserve">
+    <value>Krypterer fjernforbindelser til denne tjeneste med TLS.</value>
+  </data>
+  <data name="ServiceHostToolTip" xml:space="preserve">
+    <value>Netværksadresse, som tjenesten lytter til.</value>
+  </data>
+  <data name="ServiceLanguageToolTip" xml:space="preserve">
+    <value>Sprog, der bruges af tjenesten til beskeder og rapporter.</value>
+  </data>
+  <data name="ServicePortToolTip" xml:space="preserve">
+    <value>Netværksport, som tjenesten lytter til.</value>
+  </data>
+  <data name="ServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Tid mellem hardwareopdateringer udført af tjenesten i millisekunder.</value>
+  </data>
+  <data name="ShowHiddenSensorsToolTip" xml:space="preserve">
+    <value>Viser sensorer, der normalt ville være skjult.</value>
+  </data>
+  <data name="TemperatureUnitToolTip" xml:space="preserve">
+    <value>Enhed, der bruges til at vise temperaturværdier.</value>
+  </data>
+  <data name="ThemeToolTip" xml:space="preserve">
+    <value>Indstiller programmets lyse eller mørke udseende.</value>
+  </data>
+  <data name="UpdateModeToolTip" xml:space="preserve">
+    <value>Vælger deltaopdateringer eller komplette snapshots for denne forbindelse.</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalToolTip" xml:space="preserve">
+    <value>Bruger tjenestens standardopdateringsinterval for denne hardwarekategori.</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesHeader" xml:space="preserve">
+    <value>Læs DDC/CI-skærmværdier</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesToolTip" xml:space="preserve">
+    <value>Læser lysstyrke og strømtilstand fra eksterne skærme via DDC/CI. Deaktiveret som standard, da en forespørgsel kan vække en skærm.</value>
+  </data>
+  <data name="HardwareSelectionUPSHeader" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="HardwareSelectionChipsetHeader" xml:space="preserve">
+    <value>Chipsæt</value>
+  </data>
+  <data name="HardwareDisplayOrderHeader" xml:space="preserve">
+    <value>Hardwarerækkefølge</value>
+  </data>
+  <data name="HardwareDisplayOrderDescription" xml:space="preserve">
+    <value>Træk kategorierne, eller brug pilene til at ændre deres rækkefølge i denne app. Tjenestens indstillinger ændres ikke.</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpToolTip" xml:space="preserve">
+    <value>Flyt valgt kategori op</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownToolTip" xml:space="preserve">
+    <value>Flyt valgt kategori ned</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersHeader" xml:space="preserve">
+    <value>Søg efter hukommelsesmoduler på ukendte SMBus-controllere</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersWarning" xml:space="preserve">
+    <value>Eksperimentelt: registrering af hukommelse kan få adgang til ikke-verificerede SMBus-controllere. SPD-læsninger og efterfølgende overvågning kan ændre enhedsregistre eller gøre systemet ustabilt. Aktivér kun dette, hvis du accepterer risikoen.</value>
+  </data>
+  <data name="UnknownSMBusDialogTitle" xml:space="preserve">
+    <value>Ukendt SMBus-controller fundet</value>
+  </data>
+  <data name="UnknownSMBusDialogMessage" xml:space="preserve">
+    <value>MOSAIC fandt PCI-SMBus-controllere, som ikke er på den verificerede liste:&#10;{0}&#10;&#10;Vil du åbne en forudfyldt GitHub-sag? Eksperimentel hukommelsesregistrering forbliver slået fra, indtil du aktiverer den i hukommelsesindstillingerne.</value>
+  </data>
+  <data name="UnknownSMBusDialogOpenIssue" xml:space="preserve">
+    <value>Åbn GitHub-sag</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyLink" xml:space="preserve">
+    <value>Kopiér link til sag</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyFailed" xml:space="preserve">
+    <value>Linket til sagen kunne ikke kopieres til udklipsholderen.</value>
+  </data>
+  <data name="UnknownSMBusDialogLater" xml:space="preserve">
+    <value>Ikke nu</value>
+  </data>
+  <data name="UnknownSMBusDialogLaunchFailed" xml:space="preserve">
+    <value>Browseren kunne ikke åbnes. Åbn BlackSharp.Driver-sagsiden manuelt.</value>
+  </data>
+  <data name="LoggingLevelHeader" xml:space="preserve">
+    <value>Logniveau</value>
+  </data>
+  <data name="LoggingLevelToolTip" xml:space="preserve">
+    <value>Angiver den laveste alvorlighedsgrad i separate logfiler for tjeneste, driver og hardware. Sporing giver flest detaljer; Fra deaktiverer disse logfiler.</value>
+  </data>
+  <data name="EnableIoctlLoggingHeader" xml:space="preserve">
+    <value>Log mislykkede driver-IOCTL-kald</value>
+  </data>
+  <data name="EnableIoctlLoggingToolTip" xml:space="preserve">
+    <value>Skriver hvert mislykket driver-IOCTL-kald til en separat fil. Det kan give mange poster og er uafhængigt af det generelle logniveau; slå det kun til ved fejlsøgning.</value>
+  </data>
+  <data name="LogLevelDisabled" xml:space="preserve">
+    <value>Fra</value>
+  </data>
+  <data name="LogLevelTrace" xml:space="preserve">
+    <value>Sporing</value>
+  </data>
+  <data name="LogLevelDebug" xml:space="preserve">
+    <value>Fejlfinding</value>
+  </data>
+  <data name="LogLevelInfo" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="LogLevelWarn" xml:space="preserve">
+    <value>Advarsel</value>
+  </data>
+  <data name="LogLevelError" xml:space="preserve">
+    <value>Fejl</value>
+  </data>
+  <data name="LogLevelFatal" xml:space="preserve">
+    <value>Kritisk</value>
+  </data>
+  <data name="SensorHistoryHeader" xml:space="preserve">
+    <value>Sensorhistorik</value>
+  </data>
+  <data name="SensorHistoryDurationHeader" xml:space="preserve">
+    <value>Sensorhistorik (minutter)</value>
+  </data>
+  <data name="SensorHistoryDurationToolTip" xml:space="preserve">
+    <value>Gem live sensorværdier i hukommelsen i dette antal minutter. De slettes, når forbindelsen lukkes.</value>
+  </data>
+  <data name="SensorHistoryDurationInvalid" xml:space="preserve">
+    <value>Varigheden for sensorhistorik er uden for det tilladte interval.</value>
+  </data>
+  <data name="ShowSensorHistoryToolTip" xml:space="preserve">
+    <value>Vis sensorhistorik</value>
+  </data>
+  <data name="SensorHistoryAutomaticOverviewButton" xml:space="preserve">
+    <value>Genoptag automatisk oversigt</value>
+  </data>
+  <data name="StaleSensorValue" xml:space="preserve">
+    <value>Forældet</value>
+  </data>
+  <data name="StaleSensorToolTipFormat" xml:space="preserve">
+    <value>Seneste gyldige måling. Der er ikke rapporteret en ny værdi i mindst {0} opdateringer.</value>
+  </data>
+  <data name="StartServiceHeader" xml:space="preserve">
+    <value>Start tjeneste</value>
+  </data>
+  <data name="TrayServiceOnlineHeader" xml:space="preserve">
+    <value>Tjenesten kører</value>
+  </data>
+  <data name="TrayServiceOfflineHeader" xml:space="preserve">
+    <value>Tjenesten er ikke tilgængelig</value>
+  </data>
+  <data name="TraySettingsHeader" xml:space="preserve">
+    <value>Tjenesteikon</value>
+  </data>
+  <data name="TraySettingsDescription" xml:space="preserve">
+    <value>Ikonet bruger sproget, der er valgt i MOSAIC.</value>
+  </data>
+  <data name="EnableTrayIconHeader" xml:space="preserve">
+    <value>Brug systembakkeikon</value>
+  </data>
+  <data name="EnableTrayIconToolTip" xml:space="preserve">
+    <value>Vis tjenesteikonet i denne brugers session. Hvis du slår det fra, fjernes også opstart ved login.</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownHeader" xml:space="preserve">
+    <value>Luk ikonet, når tjenesten stopper</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownToolTip" xml:space="preserve">
+    <value>Luk ikonet, når tjenesten lukker normalt. Ved uventet tab af forbindelsen forbliver det åbent.</value>
+  </data>
+  <data name="StartTrayAtLoginHeader" xml:space="preserve">
+    <value>Start ikon ved login</value>
+  </data>
+  <data name="StartTrayAtLoginToolTip" xml:space="preserve">
+    <value>Start ikonet, når denne bruger logger ind, selvom MOSAIC og tjenesten ikke kører.</value>
+  </data>
+  <data name="TrayStartupFailedFormat" xml:space="preserve">
+    <value>Ikonet kunne ikke startes eller registreres: {0}</value>
+  </data>
+  <data name="FullResetHeader" xml:space="preserve">
+    <value>Fuld nulstilling</value>
+  </data>
+  <data name="FullResetConfirmation" xml:space="preserve">
+    <value>Alle lokalt gemte indstillinger, forbindelsesprofiler, tjenesteindstillinger og logfiler slettes permanent. MOSAIC genstarter med det samme. Vil du fortsætte?</value>
+  </data>
+  <data name="FullResetFailed" xml:space="preserve">
+    <value>Den fulde nulstilling kunne ikke fuldføres.</value>
+  </data>
+  <data name="ApplicationDataHeader" xml:space="preserve">
+    <value>Programdata</value>
+  </data>
+  <data name="ApplicationDataUnavailableMessage" xml:space="preserve">
+    <value>Programdata er ikke tilgængelige</value>
+  </data>
+  <data name="SpecialEffectsCategoryHeader" xml:space="preserve">
+    <value>Specialeffekter</value>
+  </data>
+  <data name="SpecialEffectsDescription" xml:space="preserve">
+    <value>Valgfri dekorationer vises ved udvalgte begivenheder uafhængigt af det lyse eller mørke tema.</value>
+  </data>
+  <data name="SpecialEffectsEnabledHeader" xml:space="preserve">
+    <value>Aktivér specialeffekter</value>
+  </data>
+  <data name="SpecialEffectsEnabledToolTip" xml:space="preserve">
+    <value>Vis sæsonbestemte dekorationer i klienten.</value>
+  </data>
+  <data name="SpecialEffectsEventsHeader" xml:space="preserve">
+    <value>Begivenheder</value>
+  </data>
+  <data name="SpecialEffectsEventToolTip" xml:space="preserve">
+    <value>Vis automatisk denne dekoration på dens planlagte datoer.</value>
+  </data>
+  <data name="SpecialEffectsOverrideHeader" xml:space="preserve">
+    <value>Permanent dekoration</value>
+  </data>
+  <data name="SpecialEffectsOverrideToolTip" xml:space="preserve">
+    <value>Vis én dekoration hele året. Hovedkontakten kan stadig slå den fra.</value>
+  </data>
+  <data name="SpecialEffectsAutomatic" xml:space="preserve">
+    <value>Automatisk (efter dato)</value>
+  </data>
+  <data name="SpecialEffectValentinesDay" xml:space="preserve">
+    <value>Valentinsdag</value>
+  </data>
+  <data name="SpecialEffectEaster" xml:space="preserve">
+    <value>Påske</value>
+  </data>
+  <data name="SpecialEffectHalloween" xml:space="preserve">
+    <value>Halloween</value>
+  </data>
+  <data name="SpecialEffectChristmas" xml:space="preserve">
+    <value>Jul</value>
+  </data>
+  <data name="SpecialEffectNewYearsEve" xml:space="preserve">
+    <value>Nytårsaften</value>
+  </data>
+  <data name="SpecialEffectNewYear" xml:space="preserve">
+    <value>Nytår</value>
+  </data>
+  <data name="SpecialEffectsMotionHeader" xml:space="preserve">
+    <value>Animer dekorationer</value>
+  </data>
+  <data name="SpecialEffectsMotionToolTip" xml:space="preserve">
+    <value>Slå bevægelse fra, men behold sæsonfarver og symboler.</value>
+  </data>
+  <data name="RecordSensorHistoryHeader" xml:space="preserve">
+    <value>Registrer sensorhistorik</value>
+  </data>
+  <data name="RecordSensorHistoryToolTip" xml:space="preserve">
+    <value>Tjenesten gemmer sensormålinger til senere visning. Registrering bruger diskplads.</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Følg normalt opdateringsinterval</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Brug tjenestens konfigurerede opdateringsinterval til optagelse.</value>
+  </data>
+  <data name="RecordingIntervalHeader" xml:space="preserve">
+    <value>Tilpasset registreringsinterval (sekunder)</value>
+  </data>
+  <data name="RecordingIntervalToolTip" xml:space="preserve">
+    <value>Hvor ofte tjenesten gemmer målinger. Kortere intervaller bruger mere diskplads.</value>
+  </data>
+  <data name="RecordingRetentionHeader" xml:space="preserve">
+    <value>Bevar registreringer (dage)</value>
+  </data>
+  <data name="RecordingRetentionToolTip" xml:space="preserve">
+    <value>Sletter gemte målinger efter dette antal dage.</value>
+  </data>
+  <data name="SensorHistoryRecordingSettingsInvalid" xml:space="preserve">
+    <value>Vælg et interval fra 0,1 til 3600 sekunder og en opbevaringstid fra 1 til 365 dage.</value>
+  </data>
+  <data name="RecordedHistoryHeader" xml:space="preserve">
+    <value>Registreret historik</value>
+  </data>
+  <data name="RecordedHistoryToolTip" xml:space="preserve">
+    <value>Viser registrerede sensorværdier for den valgte periode.</value>
+  </data>
+  <data name="RecordedHistoryRangeToolTip" xml:space="preserve">
+    <value>Vælg, hvor langt tilbage gemte målinger skal vises.</value>
+  </data>
+  <data name="HistoryRangeOneHour" xml:space="preserve">
+    <value>1 time</value>
+  </data>
+  <data name="HistoryRangeOneDay" xml:space="preserve">
+    <value>24 timer</value>
+  </data>
+  <data name="HistoryRangeOneWeek" xml:space="preserve">
+    <value>7 dage</value>
+  </data>
+  <data name="HistoryRangeOneMonth" xml:space="preserve">
+    <value>30 dage</value>
+  </data>
+  <data name="RecordedHistoryEmpty" xml:space="preserve">
+    <value>Der er ingen gemte målinger for denne periode.</value>
+  </data>
+  <data name="RecordedHistoryLoadFailed" xml:space="preserve">
+    <value>Gemte målinger kunne ikke indlæses.</value>
+  </data>
+  <data name="SensorWarningsHeader" xml:space="preserve">
+    <value>Sensoradvarsler</value>
+  </data>
+  <data name="SensorWarningAboveHeader" xml:space="preserve">
+    <value>Over</value>
+  </data>
+  <data name="SensorWarningBelowHeader" xml:space="preserve">
+    <value>Under</value>
+  </data>
+  <data name="SensorWarningOpenToolTip" xml:space="preserve">
+    <value>Vis og rediger advarselsregler for denne sensor.</value>
+  </data>
+  <data name="SensorWarningAddToolTip" xml:space="preserve">
+    <value>Opret en advarselsregel for den valgte sensor.</value>
+  </data>
+  <data name="SensorWarningRemoveToolTip" xml:space="preserve">
+    <value>Fjern denne advarselsregel.</value>
+  </data>
+  <data name="SensorWarningEnabledToolTip" xml:space="preserve">
+    <value>Kontrollér nye målinger mod denne regel.</value>
+  </data>
+  <data name="SensorWarningDirectionToolTip" xml:space="preserve">
+    <value>Vælg, om værdier over eller under grænsen udløser en advarsel.</value>
+  </data>
+  <data name="SensorWarningThresholdToolTip" xml:space="preserve">
+    <value>Angiv grænsen i sensorens enhed.</value>
+  </data>
+  <data name="ClearHardwareSearchToolTip" xml:space="preserve">
+    <value>Ryd søgning</value>
+  </data>
+  <data name="HardwareSearchNoResults" xml:space="preserve">
+    <value>Ingen matchende hardware eller sensorer fundet.</value>
+  </data>
+  <data name="HardwareSearchPlaceholder" xml:space="preserve">
+    <value>Søg efter hardware og sensorer</value>
+  </data>
+  <data name="HardwareSearchSimilarMatch" xml:space="preserve">
+    <value>Lignende resultat</value>
+  </data>
+  <data name="HardwareSearchToolTip" xml:space="preserve">
+    <value>Find hardware og sensorer på den aktuelle fane.</value>
+  </data>
+  <data name="SensorHistorySelectSensorsHeader" xml:space="preserve">
+    <value>Vælg sensorer</value>
+  </data>
+  <data name="SensorHistoryFilterSensorsPlaceholder" xml:space="preserve">
+    <value>Filtrer sensorer</value>
+  </data>
+  <data name="DetectionStatusHeader" xml:space="preserve">
+    <value>Hardwareregistrering</value>
+  </data>
+  <data name="DetectionStatusToolTip" xml:space="preserve">
+    <value>Vis registreringsresultaterne for denne forbindelse.</value>
+  </data>
+  <data name="DetectionNoData" xml:space="preserve">
+    <value>Registrering · Ingen data</value>
+  </data>
+  <data name="DetectionAllClear" xml:space="preserve">
+    <value>Registrering · OK</value>
+  </data>
+  <data name="DetectionWarningCount" xml:space="preserve">
+    <value>Registrering · {0} problemer</value>
+  </data>
+  <data name="DetectionSkipped" xml:space="preserve">
+    <value>Sprunget over</value>
+  </data>
+  <data name="DetectionFailed" xml:space="preserve">
+    <value>Mislykkedes</value>
+  </data>
+  <data name="DetectionFoundCount" xml:space="preserve">
+    <value>{0} enheder fundet</value>
+  </data>
+  <data name="DetectionNoDevices" xml:space="preserve">
+    <value>Ingen enheder fundet</value>
+  </data>
+  <data name="DetectionPending" xml:space="preserve">
+    <value>Afventer</value>
+  </data>
+  <data name="DetectionMainboardHeader" xml:space="preserve">
+    <value>Bundkort</value>
+  </data>
+  <data name="DetectionMemoryControllerHeader" xml:space="preserve">
+    <value>Hukommelsescontroller</value>
+  </data>
+  <data name="DetectionNetworkThermalHeader" xml:space="preserve">
+    <value>Netværkstemperatur</value>
+  </data>
+  <data name="DetectionSystemMemoryHeader" xml:space="preserve">
+    <value>Systemhukommelse</value>
+  </data>
+  <data name="OnScreenDisplayHeader" xml:space="preserve">
+    <value>Visning på skærmen</value>
+  </data>
+  <data name="OnScreenDisplayPinSensor" xml:space="preserve">
+    <value>Vis denne sensor i visningen på skærmen.</value>
+  </data>
+  <data name="OnScreenDisplayShow" xml:space="preserve">
+    <value>Vis visning på skærmen</value>
+  </data>
+  <data name="OnScreenDisplayClickThrough" xml:space="preserve">
+    <value>Lad museklik gå igennem visningen på skærmen</value>
+  </data>
+  <data name="OnScreenDisplayUnavailable" xml:space="preserve">
+    <value>Ikke tilgængelig</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensor" xml:space="preserve">
+    <value>Fjern denne sensor fra visningen på skærmen.</value>
+  </data>
+  <data name="OnScreenDisplayOpacity" xml:space="preserve">
+    <value>Gennemsigtighed</value>
+  </data>
+  <data name="OnScreenDisplayFontScale" xml:space="preserve">
+    <value>OSD-tekstskalering</value>
+  </data>
+  <data name="OnScreenDisplayHide" xml:space="preserve">
+    <value>Skjul visning på skærmen</value>
+  </data>
+  <data name="OnScreenDisplayOpacityToolTip" xml:space="preserve">
+    <value>Juster gennemsigtigheden af visningen på skærmen.</value>
+  </data>
+  <data name="OnScreenDisplayFontScaleToolTip" xml:space="preserve">
+    <value>Skalerer teksten i OSD. Ved 1,00 er teksten 12 px.</value>
+  </data>
+  <data name="OnScreenDisplayEmpty" xml:space="preserve">
+    <value>Fastgør en sensor med knappen + på hardwarelisten.</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
+    <value>Altid øverst</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTopToolTip" xml:space="preserve">
+    <value>Vis skærmvisningen over andre vinduer.</value>
+  </data>
+  <data name="OnScreenDisplayClickThroughToolTip" xml:space="preserve">
+    <value>Lad museklik gå gennem skærmvisningen.</value>
+  </data>
+  <data name="OnScreenDisplayWindowCategoryHeader" xml:space="preserve">
+    <value>Vindue</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBar" xml:space="preserve">
+    <value>Skjul titellinje</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBarToolTip" xml:space="preserve">
+    <value>Skjul knapperne til indstillinger og lukning. Højreklik på visningen for at åbne menuen.</value>
+  </data>
+  <data name="CloseConnectionHeader" xml:space="preserve">
+    <value>Luk forbindelsen</value>
+  </data>
+  <data name="SensorActionsHeader" xml:space="preserve">
+    <value>Sensorhandlinger</value>
+  </data>
+  <data name="SensorStatusFavorite" xml:space="preserve">
+    <value>Favoritsensor</value>
+  </data>
+  <data name="SensorStatusPinnedToOnScreenDisplay" xml:space="preserve">
+    <value>Fastgjort til skærmvisningen</value>
+  </data>
+  <data name="SensorStatusWarningConfigured" xml:space="preserve">
+    <value>Advarselsregel konfigureret</value>
+  </data>
+  <data name="SensorWarningEditHeader" xml:space="preserve">
+    <value>Rediger sensoradvarsler</value>
+  </data>
+  <data name="OnScreenDisplayWidth" xml:space="preserve">
+    <value>Bredde</value>
+  </data>
+  <data name="OnScreenDisplayWidthToolTip" xml:space="preserve">
+    <value>Juster bredden på visningen på skærmen.</value>
+  </data>
+  <data name="ClearHardwareSearchHeader" xml:space="preserve">
+    <value>Ryd hardwaresøgning</value>
+  </data>
+  <data name="ShowSensorHistoryHeader" xml:space="preserve">
+    <value>Åbn sensorhistorik</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpHeader" xml:space="preserve">
+    <value>Flyt hardwarekategori op</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownHeader" xml:space="preserve">
+    <value>Flyt hardwarekategori ned</value>
+  </data>
+  <data name="OnScreenDisplayPinSensorHeader" xml:space="preserve">
+    <value>Vis denne sensor i visningen på skærmen</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensorHeader" xml:space="preserve">
+    <value>Fjern denne sensor fra visningen på skærmen</value>
+  </data>
+  <data name="SensorWarningAddHeader" xml:space="preserve">
+    <value>Opret en advarselsregel for den valgte sensor</value>
+  </data>
+  <data name="SensorWarningRemoveHeader" xml:space="preserve">
+    <value>Fjern denne advarselsregel</value>
+  </data>
+  <data name="HardwareSearchHeader" xml:space="preserve">
+    <value>Åbn hardwaresøgning</value>
+  </data>
+  <data name="SensorWarningAboveStatus" xml:space="preserve">
+    <value>Over advarselsgrænsen</value>
+  </data>
+  <data name="SensorWarningBelowStatus" xml:space="preserve">
+    <value>Under advarselsgrænsen</value>
+  </data>
+  <data name="AccessibilityConnectionConnected" xml:space="preserve">
+    <value>Forbindelse oprettet.</value>
+  </data>
+  <data name="AccessibilityConnectionDisconnected" xml:space="preserve">
+    <value>Forbindelsen blev afbrudt.</value>
+  </data>
+  <data name="AccessibilityExportCompleted" xml:space="preserve">
+    <value>Eksport fuldført.</value>
+  </data>
+  <data name="AccessibilitySensorWarningCleared" xml:space="preserve">
+    <value>Sensoradvarsel ophævet.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalsHeader" xml:space="preserve">
+    <value>Periodisk genregistrering af hardware</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Tid mellem denne udbyders regelmæssige søgninger. Standardindstillingen følger det fælles interval, hvis det er angivet, ellers udbyderens eget interval.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Angiv et genregistreringsinterval mellem 100 og 86.400.000 ms.</value>
+  </data>
+  <data name="FavoriteSensorAdd" xml:space="preserve">
+    <value>Føj til favoritter</value>
+  </data>
+  <data name="FavoriteSensorAlias" xml:space="preserve">
+    <value>Omdøb favorit</value>
+  </data>
+  <data name="FavoriteSensorDisconnected" xml:space="preserve">
+    <value>Ikke forbundet</value>
+  </data>
+  <data name="FavoriteSensorRemove" xml:space="preserve">
+    <value>Fjern fra favoritter</value>
+  </data>
+  <data name="FavoriteSensorUnavailable" xml:space="preserve">
+    <value>Sensor utilgængelig</value>
+  </data>
+  <data name="FavoritesAllSystems" xml:space="preserve">
+    <value>Alle systemer</value>
+  </data>
+  <data name="FavoritesEmpty" xml:space="preserve">
+    <value>Markér sensorer med stjernen i hardwaretræet for at tilføje dem her.</value>
+  </data>
+  <data name="FavoritesHeader" xml:space="preserve">
+    <value>Favoritter</value>
+  </data>
+  <data name="FavoritesRecentHistory" xml:space="preserve">
+    <value>Seneste 5 minutter</value>
+  </data>
+  <data name="FavoritesValue" xml:space="preserve">
+    <value>Værdi</value>
+  </data>
+  <data name="DriveHealthGood" xml:space="preserve">
+    <value>I orden</value>
+  </data>
+  <data name="DriveHealthCaution" xml:space="preserve">
+    <value>Bemærk</value>
+  </data>
+  <data name="DriveHealthWarning" xml:space="preserve">
+    <value>Advarsel</value>
+  </data>
+  <data name="DriveHealthBad" xml:space="preserve">
+    <value>Kritisk</value>
+  </data>
+  <data name="DriveHealthUnavailable" xml:space="preserve">
+    <value>SMART er ikke tilgængelig</value>
+  </data>
+  <data name="DriveHealthDetails" xml:space="preserve">
+    <value>SMART-oplysninger</value>
+  </data>
+  <data name="SensorRecordingStart" xml:space="preserve">
+    <value>Start optagelse</value>
+  </data>
+  <data name="SensorRecordingStop" xml:space="preserve">
+    <value>Stop optagelse</value>
+  </data>
+  <data name="SensorRecordingActiveFormat" xml:space="preserve">
+    <value>Sensoroptagelse · {0}</value>
+  </data>
+  <data name="SensorRecordingSaving" xml:space="preserve">
+    <value>Afslutter sensoroptagelsen…</value>
+  </data>
+  <data name="SensorRecordingSavedFormat" xml:space="preserve">
+    <value>Sensoroptagelsen er gemt: {0}</value>
+  </data>
+  <data name="SensorRecordingFailed" xml:space="preserve">
+    <value>Sensoroptagelsen kunne ikke gemmes.</value>
+  </data>
+  <data name="SensorRecordingFolderTitle" xml:space="preserve">
+    <value>Vælg en mappe til sensoroptagelsen</value>
+  </data>
+  <data name="SensorRecordingToolTip" xml:space="preserve">
+    <value>Optag sensorværdierne fra denne forbindelse i CSV og SQLite.</value>
+  </data>
+  <data name="SensorRecordingTabIndicator" xml:space="preserve">
+    <value>Sensoroptagelse er aktiv</value>
+  </data>
+  <data name="HotKeysHeader" xml:space="preserve">
+    <value>Tastaturgenveje</value>
+  </data>
+  <data name="HotKeysReadOnlyDescription" xml:space="preserve">
+    <value>Genvejene kan ikke ændres i øjeblikket.</value>
+  </data>
+  <data name="HotKeysTabsHeader" xml:space="preserve">
+    <value>Faner</value>
+  </data>
+  <data name="HotKeysNextTab" xml:space="preserve">
+    <value>Næste fane</value>
+  </data>
+  <data name="HotKeysPreviousTab" xml:space="preserve">
+    <value>Forrige fane</value>
+  </data>
+  <data name="HotKeysMoveTabLeft" xml:space="preserve">
+    <value>Flyt forbindelsesfanen til venstre</value>
+  </data>
+  <data name="HotKeysMoveTabRight" xml:space="preserve">
+    <value>Flyt forbindelsesfanen til højre</value>
+  </data>
+  <data name="HotKeysCancelTabSwitch" xml:space="preserve">
+    <value>Annuller faneskift</value>
+  </data>
+  <data name="HotKeysHardwareGridHeader" xml:space="preserve">
+    <value>Hardwareoversigt</value>
+  </data>
+  <data name="HotKeysNavigateTree" xml:space="preserve">
+    <value>Udvid, skjul eller vælg den overordnede række</value>
+  </data>
+  <data name="HotKeysSelectRow" xml:space="preserve">
+    <value>Vælg en række</value>
+  </data>
+  <data name="HotKeysScrollGrid" xml:space="preserve">
+    <value>Rul og behold den aktuelle markering.</value>
+  </data>
+  <data name="HotKeysSearchHeader" xml:space="preserve">
+    <value>Hardwaresøgning</value>
+  </data>
+  <data name="HotKeysOpenFirstResult" xml:space="preserve">
+    <value>Åbn det første resultat</value>
+  </data>
+  <data name="HotKeysFocusResults" xml:space="preserve">
+    <value>Flyt fokus til resultaterne</value>
+  </data>
+  <data name="HotKeysFocusSearchField" xml:space="preserve">
+    <value>Gå tilbage til søgefeltet</value>
+  </data>
+  <data name="HotKeysNavigateResults" xml:space="preserve">
+    <value>Gennemse resultaterne</value>
+  </data>
+  <data name="HotKeysZoomIn" xml:space="preserve">
+    <value>Zoom ind</value>
+  </data>
+  <data name="HotKeysZoomOut" xml:space="preserve">
+    <value>Zoom ud</value>
+  </data>
+  <data name="HotKeysDialogsHeader" xml:space="preserve">
+    <value>Dialoger</value>
+  </data>
+  <data name="HotKeysDefaultAction" xml:space="preserve">
+    <value>Bekræft standardhandlingen</value>
+  </data>
+  <data name="HotKeysCloseOrCancel" xml:space="preserve">
+    <value>Luk eller annuller</value>
+  </data>
+  <data name="HotKeysCopyMessage" xml:space="preserve">
+    <value>Kopiér meddelelsen</value>
+  </data>
+  <data name="DriveUsageDiscrepancy" xml:space="preserve">
+    <value>Afvigelse</value>
+  </data>
+  <data name="DriveAuthenticityWarning" xml:space="preserve">
+    <value>Mistænkeligt drev</value>
+  </data>
+</root>

@@ -1,0 +1,11 @@
+﻿{
+  "Name": "BlackSharp Sensors",
+  "Description": "Affiche en direct les relevés des services de surveillance locaux et distants sur les touches et molettes du Stream Deck.",
+  "Category": "Capteurs matériels",
+  "Actions": {
+    "com.blacksharp.hardwaremonitor.sensor": {
+      "Name": "Capteur",
+      "Tooltip": "Affiche en direct la valeur d’un capteur matériel."
+    }
+  }
+}

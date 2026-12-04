@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>Đang kết nối</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>Không có dữ liệu</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>Ngoại tuyến</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>Điểm nhấn</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>Nền</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>Màu sắc</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>Nghiêm trọng</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>Số thập phân</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>Hiển thị</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>Tập trung biểu đồ</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>Phạm vi biểu đồ</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>Lịch sử (giây)</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>Đảo ngưỡng</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>Bố cục</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>Không có cảm biến</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>Hồ sơ</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>Tìm kiếm</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>Cảm biến</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>Hiện tên phần cứng</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>Hiện biểu tượng</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>Hiện tên cảm biến</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>Hiện đơn vị</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>Kết quả tương tự</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>Ngưỡng</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>Để trống để giữ token đã lưu</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>Giá trị + biểu đồ</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>Chỉ giá trị</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>Cảnh báo</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>Tối thiểu</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>Tối đa</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>Văn bản</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>Đã kết nối</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>Đặt màu nhấn thông thường trên nút Stream Deck.</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Đặt màu nền của nút Stream Deck.</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>Đặt màu được sử dụng khi đạt đến ngưỡng tới hạn.</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>Sử dụng màu cho trạng thái nghiêm trọng trên nút Stream Deck khi đạt đến ngưỡng này.</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>Đặt số thập phân; -1 tự động chọn độ chính xác.</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>Đặt phần trên cùng của phạm vi biểu đồ; trống sử dụng tỷ lệ tự động.</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>Đặt phần dưới cùng của phạm vi biểu đồ; trống sử dụng tỷ lệ tự động.</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>Đặt số giây giá trị được hiển thị trong biểu đồ.</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>Xử lý các giá trị ở hoặc dưới ngưỡng dưới dạng cảnh báo thay vì các giá trị ở trên ngưỡng đó.</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>Thay đổi ngôn ngữ của thanh tra tài sản này.</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>Thay đổi cách sắp xếp giá trị và biểu đồ trên nút Stream Deck.</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>Chọn kết nối cung cấp dữ liệu cho nút Stream Deck này.</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>Lọc các cảm biến có sẵn theo phần cứng hoặc tên cảm biến.</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>Chọn cảm biến hiển thị trên phím Stream Deck này.</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Hiển thị tên phần cứng trên nút Stream Deck.</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>Hiển thị biểu tượng phần cứng trên nút Stream Deck.</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Hiển thị tên cảm biến trên nút Stream Deck.</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>Hiển thị đơn vị cảm biến bên cạnh giá trị của nó.</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>Đặt màu văn bản trên nút Stream Deck.</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>Mã hóa kết nối đến dịch vụ này bằng TLS.</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>Đặt màu được sử dụng khi đạt đến ngưỡng cảnh báo.</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>Sử dụng màu cảnh báo trên nút Stream Deck khi đạt đến ngưỡng này.</value>
+  </data>
+</root>

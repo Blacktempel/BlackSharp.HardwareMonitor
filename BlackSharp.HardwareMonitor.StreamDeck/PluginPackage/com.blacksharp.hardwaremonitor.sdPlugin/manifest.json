@@ -1,0 +1,47 @@
+﻿{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Actions": [
+    {
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "DisableCaching": true,
+      "Encoder": {
+        "Icon": "imgs/actions/sensor/encoder",
+        "StackColor": "#44D7FF",
+        "background": "imgs/actions/sensor/background",
+        "layout": "layouts/sensor.json"
+      },
+      "Icon": "imgs/actions/sensor/action",
+      "Name": "Sensor",
+      "PropertyInspectorPath": "ui/property-inspector.html",
+      "States": [
+        {
+          "Image": "imgs/actions/sensor/key",
+          "ShowTitle": false
+        }
+      ],
+      "Tooltip": "Displays a live hardware sensor reading.",
+      "UUID": "com.blacksharp.hardwaremonitor.sensor"
+    }
+  ],
+  "Author": "BlackSharp",
+  "Category": "Hardware Sensors",
+  "CategoryIcon": "imgs/plugin/category",
+  "CodePath": "bin/BlackSharp.HardwareMonitor.StreamDeck.exe",
+  "Description": "Displays live readings from local and remote monitoring services on Stream Deck keys and dials.",
+  "Icon": "imgs/plugin/icon",
+  "Name": "Hardware Sensors",
+  "OS": [
+    {
+      "MinimumVersion": "10",
+      "Platform": "windows"
+    }
+  ],
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "6.9"
+  },
+  "UUID": "com.blacksharp.hardwaremonitor"
+}

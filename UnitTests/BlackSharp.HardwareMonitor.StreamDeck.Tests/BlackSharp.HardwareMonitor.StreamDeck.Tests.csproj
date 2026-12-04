@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BlackSharp.Core" Version="1.3.3" />
+    <PackageReference Include="MSTest" Version="4.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BlackSharp.HardwareMonitor.StreamDeck\BlackSharp.HardwareMonitor.StreamDeck.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\BlackSharp.HardwareMonitor.StreamDeck\PluginPackage\com.blacksharp.hardwaremonitor.sdPlugin\manifest.json" Link="manifest.json" CopyToOutputDirectory="PreserveNewest" />
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>Bağlanıyor</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>Veri yok</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>Çevrimdışı</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>Vurgu</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>Arka plan</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>Renkler</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>Ondalık basamak</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>Grafik odaklı</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>Grafik aralığı</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>Geçmiş (saniye)</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>Eşikleri ters çevir</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>Düzen</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>Kullanılabilir sensör yok</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>Sensör</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>Donanım adını göster</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>Simgeyi göster</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>Sensör adını göster</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>Birimi göster</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>Benzer sonuçlar</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>Eşikler</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>Kayıtlı belirteci korumak için boş bırakın</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>Değer + grafik</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>Yalnızca değer</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>Uyarı</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>En az</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>En fazla</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>Metin</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>Bağlı</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>Stream Deck düğmesindeki normal vurgu rengini ayarlar.</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Stream Deck düğmesinin arka plan rengini ayarlar.</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>Kritik bir eşiğe ulaşıldığında kullanılan rengi ayarlar.</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>Bu eşiğe ulaşıldığında Stream Deck düğmesindeki kritik renkleri kullanır.</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>Ondalık basamakları ayarlar; -1 hassasiyeti otomatik olarak seçer.</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>Grafik aralığının üst kısmını ayarlar; boş otomatik ölçeklendirmeyi kullanır.</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>Grafik aralığının alt sınırını ayarlar; boş otomatik ölçeklendirmeyi kullanır.</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>Grafikte kaç saniyelik değer gösterileceğini ayarlar.</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>Bir eşiğin üzerindeki veya altındaki değerleri, bunun üzerindeki değerler yerine uyarı olarak ele alır.</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>Bu özellik denetçisinin dilini değiştirir.</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>Değerin ve grafiğin Stream Deck düğmesindeki düzenlenme biçimini değiştirir.</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>Bu Stream Deck düğmesi için veri sağlayan bağlantıyı seçer.</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>Mevcut sensörleri donanıma veya sensör adına göre filtreler.</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>Bu Stream Deck tuşunda görüntülenen sensörü seçer.</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Stream Deck düğmesindeki donanım adını gösterir.</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>Stream Deck düğmesindeki donanım simgesini gösterir.</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Stream Deck düğmesinde sensör adını gösterir.</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>Sensörün değerinin yanında birimini gösterir.</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>Stream Deck düğmesindeki metnin rengini ayarlar.</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>Bu hizmete olan bağlantıyı TLS ile şifreler.</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>Bir uyarı eşiğine ulaşıldığında kullanılan rengi ayarlar.</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>Bu eşiğe ulaşıldığında Stream Deck düğmesindeki uyarı renklerini kullanır.</value>
+  </data>
+</root>

@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>Ansluter</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>Inga data</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>Frånkopplad</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>Accent</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>Bakgrund</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>Färger</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>Kritisk</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>Decimaler</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>Visning</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>Diagram i fokus</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>Diagramintervall</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>Historik (sekunder)</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>Invertera trösklar</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>Inga sensorer tillgängliga</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>Sök</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>Visa maskinvarunamn</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>Visa ikon</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>Visa sensornamn</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>Visa enhet</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>Liknande träffar</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>Trösklar</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>Lämna tomt för att behålla sparad token</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>Värde + diagram</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>Endast värde</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>Varning</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>Ansluten</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>Fel</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>Ställer in normal accentfärg på Stream Deck-knappen.</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Ställer in Stream Deck-knappens bakgrundsfärg.</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>Ställer in färgen som används när en kritisk tröskel nås.</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>Använder kritiska färger på Stream Deck-knappen när denna tröskel nås.</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>Anger decimaler; -1 väljer precision automatiskt.</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>Ställer in toppen av grafområdet; tomt använder automatisk skalning.</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>Ställer in botten av grafområdet; tomt använder automatisk skalning.</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>Ställer in hur många sekunder av värden som visas i grafen.</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>Behandlar värden vid eller under ett tröskelvärde som varningar istället för värden över det.</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>Ändrar språket för den här fastighetsinspektören.</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>Ändrar hur värdet och grafen är ordnade på Stream Deck-knappen.</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>Väljer anslutningen som tillhandahåller data för denna Stream Deck-knapp.</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>Filtrerar tillgängliga sensorer efter hårdvara eller sensornamn.</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>Väljer sensorn som visas på denna Stream Deck-knapp.</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Visar maskinvarunamnet på Stream Deck-knappen.</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>Visar hårdvaruikonen på Stream Deck-knappen.</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Visar sensornamnet på Stream Deck-knappen.</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>Visar sensorns enhet bredvid dess värde.</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>Ställer in färgen på texten på Stream Deck-knappen.</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>Krypterar anslutningen till denna tjänst med TLS.</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>Ställer in färgen som används när en varningströskel nås.</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>Använder varningsfärger på Stream Deck-knappen när denna tröskel nås.</value>
+  </data>
+</root>

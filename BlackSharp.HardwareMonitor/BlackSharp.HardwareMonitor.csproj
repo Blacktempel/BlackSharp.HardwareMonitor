@@ -1,0 +1,243 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>Resources\app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\Assets\BlackSharp.HardwareMonitor.ico</ApplicationIcon>
+    <AssemblyTitle>MOSAIC</AssemblyTitle>
+    <Product>MOSAIC</Product>
+    <Description>MOSAIC launcher executable.</Description>
+    <MosaicExecutableBaseName>MOSAIC</MosaicExecutableBaseName>
+    <Copyright>Florian K.</Copyright>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">$(NETCoreSdkPortableRuntimeIdentifier)</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <!-- Publish profiles are imported too late to configure the initial project-reference build. -->
+  <PropertyGroup>
+    <_HardwareMonitorPublishProfilePath Condition="'$(PublishProfileFullPath)' != ''">$(PublishProfileFullPath)</_HardwareMonitorPublishProfilePath>
+    <_HardwareMonitorPublishProfilePath Condition="'$(_HardwareMonitorPublishProfilePath)' == '' and '$(PublishProfile)' != ''">$(PublishProfile)</_HardwareMonitorPublishProfilePath>
+    <_HardwareMonitorPublishProfileName Condition="'$(_HardwareMonitorPublishProfilePath)' != ''">$([System.IO.Path]::GetFileNameWithoutExtension('$(_HardwareMonitorPublishProfilePath)'))</_HardwareMonitorPublishProfileName>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_HardwareMonitorPublishProfileName)' == 'Standard' or '$(_HardwareMonitorPublishProfileName)' == 'SingleFile'">
+    <Configuration>Release</Configuration>
+    <Platform>x64</Platform>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_HardwareMonitorPublishProfileName)' == 'Standard'">
+    <BlackSharpSingleFilePackage>false</BlackSharpSingleFilePackage>
+    <PublishSingleFile>false</PublishSingleFile>
+    <PublishSelfContained>false</PublishSelfContained>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_HardwareMonitorPublishProfileName)' == 'SingleFile'">
+    <BlackSharpSingleFilePackage>true</BlackSharpSingleFilePackage>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishSelfContained>true</PublishSelfContained>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference
+      Include="..\BlackSharp.HardwareMonitor.UI\BlackSharp.HardwareMonitor.UI.csproj"
+      AdditionalProperties="Configuration=$(Configuration);Platform=$(Platform);PlatformTarget=$(PlatformTarget)" />
+    <ProjectReference
+      Include="..\BlackSharp.HardwareMonitor.Service\BlackSharp.HardwareMonitor.Service.csproj"
+      ReferenceOutputAssembly="false"
+      AdditionalProperties="Configuration=$(Configuration);Platform=$(Platform);PlatformTarget=$(PlatformTarget);RuntimeIdentifier=$(RuntimeIdentifier);BlackSharpSingleFilePackage=$(BlackSharpSingleFilePackage);SelfContained=$(SelfContained);PublishSelfContained=$(PublishSelfContained)"
+      Private="false" />
+    <ProjectReference
+      Include="..\BlackSharp.HardwareMonitor.Updater\BlackSharp.HardwareMonitor.Updater.csproj"
+      ReferenceOutputAssembly="false"
+      AdditionalProperties="Configuration=$(Configuration);Platform=$(Platform);PlatformTarget=$(PlatformTarget);RuntimeIdentifier=$(RuntimeIdentifier);BlackSharpSingleFilePackage=$(BlackSharpSingleFilePackage);SelfContained=$(SelfContained);PublishSelfContained=$(PublishSelfContained)"
+      Private="false" />
+    <ProjectReference
+      Include="..\BlackSharp.HardwareMonitor.Tray\BlackSharp.HardwareMonitor.Tray.csproj"
+      ReferenceOutputAssembly="false"
+      AdditionalProperties="Configuration=$(Configuration);Platform=$(Platform);PlatformTarget=$(PlatformTarget);RuntimeIdentifier=$(RuntimeIdentifier);BlackSharpSingleFilePackage=$(BlackSharpSingleFilePackage);SelfContained=$(SelfContained);PublishSelfContained=$(PublishSelfContained)"
+      Private="false" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <HardwareMonitorServiceProject>..\BlackSharp.HardwareMonitor.Service\BlackSharp.HardwareMonitor.Service.csproj</HardwareMonitorServiceProject>
+    <HardwareMonitorServiceOutputDir>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\BlackSharp.HardwareMonitor.Service\bin\$(Platform)\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)'))))</HardwareMonitorServiceOutputDir>
+    <HardwareMonitorUpdaterProject>..\BlackSharp.HardwareMonitor.Updater\BlackSharp.HardwareMonitor.Updater.csproj</HardwareMonitorUpdaterProject>
+    <HardwareMonitorUpdaterOutputDir>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\BlackSharp.HardwareMonitor.Updater\bin\$(Platform)\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\'))</HardwareMonitorUpdaterOutputDir>
+    <HardwareMonitorTrayProject>..\BlackSharp.HardwareMonitor.Tray\BlackSharp.HardwareMonitor.Tray.csproj</HardwareMonitorTrayProject>
+    <HardwareMonitorTrayOutputDir>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\BlackSharp.HardwareMonitor.Tray\bin\$(Platform)\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)'))))</HardwareMonitorTrayOutputDir>
+    <HardwareMonitorCompanionPublishTargets Condition="'$(HardwareMonitorCompanionPublishTargets)' == ''">Restore;Publish</HardwareMonitorCompanionPublishTargets>
+  </PropertyGroup>
+
+  <Target
+    Name="BuildHardwareMonitorCompanionExecutableOutput"
+    Condition="'$(DesignTimeBuild)' != 'true'">
+    <MSBuild
+      Projects="$(HardwareMonitorServiceProject);$(HardwareMonitorUpdaterProject);$(HardwareMonitorTrayProject)"
+      Targets="Build"
+      RemoveProperties="PublishProfile;PublishProfileFullPath"
+      Properties="Configuration=$(Configuration);Platform=$(Platform);PlatformTarget=$(PlatformTarget);RuntimeIdentifier=$(RuntimeIdentifier);BlackSharpSingleFilePackage=$(BlackSharpSingleFilePackage);SelfContained=$(SelfContained);PublishSelfContained=$(PublishSelfContained)" />
+  </Target>
+
+  <Target
+    Name="CopyHardwareMonitorCompanionExecutableOutput"
+    AfterTargets="Build"
+    DependsOnTargets="BuildHardwareMonitorCompanionExecutableOutput"
+    Condition="'$(DesignTimeBuild)' != 'true'">
+    <RemoveDir
+      Directories="$(TargetDir)$(RuntimeIdentifier)"
+      Condition="Exists('$(TargetDir)$(RuntimeIdentifier)')" />
+
+    <ItemGroup>
+      <HardwareMonitorCompanionOutputFiles
+        Include="$(HardwareMonitorServiceOutputDir)**\*"
+        Exclude="$(HardwareMonitorServiceOutputDir)ref\**;$(HardwareMonitorServiceOutputDir)obj\**" />
+      <HardwareMonitorUpdaterOutputFiles
+        Include="$(HardwareMonitorUpdaterOutputDir)**\*"
+        Exclude="$(HardwareMonitorUpdaterOutputDir)ref\**;$(HardwareMonitorUpdaterOutputDir)obj\**" />
+      <HardwareMonitorCompanionOutputFiles Include="@(HardwareMonitorUpdaterOutputFiles)" />
+      <HardwareMonitorCompanionOutputFiles Include="$(HardwareMonitorTrayOutputDir)BlackSharp.HardwareMonitor.Tray.*" />
+    </ItemGroup>
+
+    <Copy
+      SourceFiles="@(HardwareMonitorCompanionOutputFiles)"
+      DestinationFiles="@(HardwareMonitorCompanionOutputFiles->'$(TargetDir)%(RecursiveDir)%(Filename)%(Extension)')"
+      SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- Copy build output to network share using native MSBuild tasks (no Exec/robocopy) -->
+  <!--<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <PropertyGroup>
+      <_SolutionDir>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath('$(SolutionDir)'))))</_SolutionDir>
+      <_SolutionName>$([System.IO.Path]::GetFileName($([System.IO.Path]::GetFullPath('$(SolutionDir).'))))</_SolutionName>
+      <_ProjectRelativeDir>$([MSBuild]::EnsureTrailingSlash($([MSBuild]::MakeRelative('$(_SolutionDir)', '$(MSBuildProjectDirectory)\'))))</_ProjectRelativeDir>
+      <_CopyDest>V:\$(_SolutionName)\$(_ProjectRelativeDir)bin\$(ConfigurationName)\$(TargetFramework)\</_CopyDest>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_OutputFiles Include="$(TargetDir)**\*" Exclude="$(TargetDir)ref\**;$(TargetDir)obj\**" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(_OutputFiles)" DestinationFiles="@(_OutputFiles->'$(_CopyDest)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" ContinueOnError="true" />
+  </Target>-->
+
+  <Target
+    Name="CleanHardwareMonitorSingleFilePublishDirectory"
+    BeforeTargets="PrepareForPublish"
+    Condition="'$(BlackSharpSingleFilePackage)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(PublishDir)' != ''">
+    <PropertyGroup>
+      <_HardwareMonitorPublishDir>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(PublishDir)'))))))</_HardwareMonitorPublishDir>
+    </PropertyGroup>
+
+    <RemoveDir Directories="$(_HardwareMonitorPublishDir)" />
+    <MakeDir Directories="$(_HardwareMonitorPublishDir)" />
+  </Target>
+
+  <Target Name="PublishHardwareMonitorSingleFileCompanionExecutables" AfterTargets="Publish" Condition="'$(BlackSharpSingleFilePackage)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(PublishDir)' != ''">
+    <PropertyGroup>
+      <!-- A relative PublishDir would otherwise be resolved against the companion project directory. -->
+      <_HardwareMonitorPublishDir>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(PublishDir)'))))))</_HardwareMonitorPublishDir>
+      <_HardwareMonitorCompanionPublishRoot>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)single-file-companions\'))))))</_HardwareMonitorCompanionPublishRoot>
+      <_HardwareMonitorMainPublishDir>$(_HardwareMonitorCompanionPublishRoot)main\</_HardwareMonitorMainPublishDir>
+      <_HardwareMonitorServicePublishDir>$(_HardwareMonitorCompanionPublishRoot)service\</_HardwareMonitorServicePublishDir>
+      <_HardwareMonitorUpdaterPublishDir>$(_HardwareMonitorCompanionPublishRoot)updater\</_HardwareMonitorUpdaterPublishDir>
+      <_HardwareMonitorTrayPublishDir>$(_HardwareMonitorCompanionPublishRoot)tray\</_HardwareMonitorTrayPublishDir>
+      <_HardwareMonitorSingleFileCompanionPublishProperties>Configuration=$(Configuration);Platform=$(Platform);PlatformTarget=$(PlatformTarget);TargetFramework=$(TargetFramework);RuntimeIdentifier=$(RuntimeIdentifier);PublishRuntimeIdentifier=$(PublishRuntimeIdentifier);BlackSharpSingleFilePackage=$(BlackSharpSingleFilePackage);PublishSingleFile=$(PublishSingleFile);PublishSelfContained=$(PublishSelfContained);SelfContained=$(SelfContained);UseAppHost=$(UseAppHost);IncludeNativeLibrariesForSelfExtract=$(IncludeNativeLibrariesForSelfExtract);IncludeAllContentForSelfExtract=$(IncludeAllContentForSelfExtract);PublishTrimmed=$(PublishTrimmed);EnableCompressionInSingleFile=$(EnableCompressionInSingleFile);DebugType=$(DebugType);CopyOutputSymbolsToPublishDirectory=$(CopyOutputSymbolsToPublishDirectory);PublishDocumentationFile=$(PublishDocumentationFile)</_HardwareMonitorSingleFileCompanionPublishProperties>
+    </PropertyGroup>
+
+    <RemoveDir Directories="$(_HardwareMonitorCompanionPublishRoot)" />
+    <MakeDir Directories="$(_HardwareMonitorMainPublishDir);$(_HardwareMonitorServicePublishDir);$(_HardwareMonitorUpdaterPublishDir);$(_HardwareMonitorTrayPublishDir)" />
+
+    <ItemGroup>
+      <_HardwareMonitorSingleFileMainExecutable Include="$(PublishedSingleFilePath)" />
+    </ItemGroup>
+
+    <Error
+      Condition="!Exists('@(_HardwareMonitorSingleFileMainExecutable)')"
+      Text="Single-file main executable missing: @(_HardwareMonitorSingleFileMainExecutable)" />
+
+    <!-- Rename the completed bundle to the product name in the staging directory. -->
+    <Copy
+      SourceFiles="@(_HardwareMonitorSingleFileMainExecutable)"
+      DestinationFiles="$(_HardwareMonitorMainPublishDir)$(MosaicExecutableBaseName)$(_NativeExecutableExtension)" />
+
+    <MSBuild
+      Projects="$(HardwareMonitorServiceProject)"
+      Targets="$(HardwareMonitorCompanionPublishTargets)"
+      RemoveProperties="PublishProfile;PublishProfileFullPath"
+      Properties="$(_HardwareMonitorSingleFileCompanionPublishProperties);PublishDir=$(_HardwareMonitorServicePublishDir)" />
+
+    <MSBuild
+      Projects="$(HardwareMonitorUpdaterProject)"
+      Targets="$(HardwareMonitorCompanionPublishTargets)"
+      RemoveProperties="PublishProfile;PublishProfileFullPath"
+      Properties="$(_HardwareMonitorSingleFileCompanionPublishProperties);PublishDir=$(_HardwareMonitorUpdaterPublishDir)" />
+
+    <MSBuild
+      Projects="$(HardwareMonitorTrayProject)"
+      Targets="$(HardwareMonitorCompanionPublishTargets)"
+      RemoveProperties="PublishProfile;PublishProfileFullPath"
+      Properties="$(_HardwareMonitorSingleFileCompanionPublishProperties);PublishDir=$(_HardwareMonitorTrayPublishDir)" />
+
+    <ItemGroup>
+      <_HardwareMonitorSingleFileFinalExecutables Include="$(_HardwareMonitorMainPublishDir)$(MosaicExecutableBaseName)$(_NativeExecutableExtension)" />
+      <_HardwareMonitorSingleFileFinalExecutables Include="$(_HardwareMonitorServicePublishDir)BlackSharp.HardwareMonitor.Service$(_NativeExecutableExtension)" />
+      <_HardwareMonitorSingleFileFinalExecutables Include="$(_HardwareMonitorUpdaterPublishDir)BlackSharp.HardwareMonitor.Updater$(_NativeExecutableExtension)" />
+      <_HardwareMonitorSingleFileFinalExecutables Include="$(_HardwareMonitorTrayPublishDir)BlackSharp.HardwareMonitor.Tray$(_NativeExecutableExtension)" />
+      <_MissingHardwareMonitorSingleFileFinalExecutables
+        Include="@(_HardwareMonitorSingleFileFinalExecutables)"
+        Condition="!Exists('%(_HardwareMonitorSingleFileFinalExecutables.FullPath)')" />
+    </ItemGroup>
+
+    <Error
+      Condition="'@(_MissingHardwareMonitorSingleFileFinalExecutables)' != ''"
+      Text="Single-file executable missing: @(_MissingHardwareMonitorSingleFileFinalExecutables, ', ')" />
+
+    <RemoveDir Directories="$(_HardwareMonitorPublishDir)" />
+    <MakeDir Directories="$(_HardwareMonitorPublishDir)" />
+
+    <Copy
+      SourceFiles="@(_HardwareMonitorSingleFileFinalExecutables)"
+      DestinationFolder="$(_HardwareMonitorPublishDir)"
+      SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target
+    Name="ValidateHardwareMonitorSingleFilePublishOutput"
+    AfterTargets="PublishHardwareMonitorSingleFileCompanionExecutables"
+    Condition="'$(BlackSharpSingleFilePackage)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(PublishDir)' != ''">
+    <ItemGroup>
+      <_HardwareMonitorSingleFilePublishExecutables
+        Include="@(_HardwareMonitorSingleFileFinalExecutables->'$(_HardwareMonitorPublishDir)%(Filename)%(Extension)')" />
+      <_MissingHardwareMonitorSingleFilePublishExecutables
+        Include="@(_HardwareMonitorSingleFilePublishExecutables)"
+        Condition="!Exists('%(_HardwareMonitorSingleFilePublishExecutables.FullPath)')" />
+    </ItemGroup>
+
+    <Error
+      Condition="'@(_MissingHardwareMonitorSingleFilePublishExecutables)' != ''"
+      Text="Single-file publish completed without the expected executable(s): @(_MissingHardwareMonitorSingleFilePublishExecutables, ', ')" />
+
+    <Message
+      Text="Single-file package ready: $(_HardwareMonitorPublishDir)"
+      Importance="high" />
+  </Target>
+
+  <Target Name="PublishHardwareMonitorCompanionExecutables" AfterTargets="Publish" Condition="'$(BlackSharpSingleFilePackage)' != 'true' and '$(DesignTimeBuild)' != 'true' and '$(PublishDir)' != ''">
+    <PropertyGroup>
+      <!-- A relative PublishDir would otherwise be resolved against the companion project directory. -->
+      <_HardwareMonitorPublishDir>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(PublishDir)'))))))</_HardwareMonitorPublishDir>
+    </PropertyGroup>
+
+    <MSBuild
+      Projects="$(HardwareMonitorServiceProject);$(HardwareMonitorUpdaterProject);$(HardwareMonitorTrayProject)"
+      Targets="$(HardwareMonitorCompanionPublishTargets)"
+      RemoveProperties="PublishProfile;PublishProfileFullPath"
+      Properties="Configuration=$(Configuration);Platform=$(Platform);PlatformTarget=$(PlatformTarget);TargetFramework=$(TargetFramework);RuntimeIdentifier=$(RuntimeIdentifier);PublishRuntimeIdentifier=$(PublishRuntimeIdentifier);PublishDir=$(_HardwareMonitorPublishDir);BlackSharpSingleFilePackage=$(BlackSharpSingleFilePackage);PublishSingleFile=$(PublishSingleFile);PublishSelfContained=$(PublishSelfContained);SelfContained=$(SelfContained);UseAppHost=$(UseAppHost);IncludeNativeLibrariesForSelfExtract=$(IncludeNativeLibrariesForSelfExtract);IncludeAllContentForSelfExtract=$(IncludeAllContentForSelfExtract);PublishTrimmed=$(PublishTrimmed);EnableCompressionInSingleFile=$(EnableCompressionInSingleFile);DebugType=$(DebugType);CopyOutputSymbolsToPublishDirectory=$(CopyOutputSymbolsToPublishDirectory);PublishDocumentationFile=$(PublishDocumentationFile)" />
+  </Target>
+
+</Project>

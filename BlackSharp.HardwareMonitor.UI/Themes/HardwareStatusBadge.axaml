@@ -1,0 +1,87 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                    xmlns:global="using:BlackSharp.HardwareMonitor.UI">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Spacing="16">
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <ContentControl Classes="good"
+                                    Content="Healthy"
+                                    Tag="{DynamicResource DriveHealthGoodImage}"
+                                    Theme="{DynamicResource HardwareStatusBadgeTheme}"/>
+                    <ContentControl Classes="warning"
+                                    Content="Warning"
+                                    Tag="{DynamicResource DriveHealthWarningImage}"
+                                    Theme="{DynamicResource HardwareStatusBadgeTheme}"/>
+                    <ContentControl Classes="bad"
+                                    Content="Critical"
+                                    Tag="{DynamicResource DriveHealthBadImage}"
+                                    Theme="{DynamicResource HardwareStatusBadgeTheme}"/>
+                    <ContentControl Content="Unavailable"
+                                    Tag="{DynamicResource DriveHealthUnavailableImage}"
+                                    Theme="{DynamicResource HardwareStatusBadgeTheme}"/>
+                </WrapPanel>
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <ContentControl Classes="good"
+                                    Content="75 %"
+                                    Tag="{DynamicResource BatteryChargeGoodImage}"
+                                    Theme="{DynamicResource HardwareStatusBadgeTheme}"/>
+                    <ContentControl Classes="warning"
+                                    Content="15 %"
+                                    Tag="{DynamicResource BatteryChargeWarningImage}"
+                                    Theme="{DynamicResource HardwareStatusBadgeTheme}"/>
+                    <ContentControl Classes="bad"
+                                    Content="5 %"
+                                    Tag="{DynamicResource BatteryChargeBadImage}"
+                                    Theme="{DynamicResource HardwareStatusBadgeTheme}"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="HardwareStatusBadgeTheme"
+                  TargetType="ContentControl">
+        <Setter Property="Foreground" Value="{DynamicResource HardwareStatusUnavailableBrush}"/>
+        <Setter Property="Background" Value="#1A9299A5"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding Foreground}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="{data:ScaledControlThickness 5,1}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{data:ScaledControlSize 5}">
+                        <Image Source="{TemplateBinding Tag}"
+                               Width="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
+                               Height="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
+                               Stretch="Uniform"/>
+                        <TextBlock Grid.Column="1"
+                                   VerticalAlignment="Center"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="{TemplateBinding Content}"
+                                   TextTrimming="CharacterEllipsis"/>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^.good">
+            <Setter Property="Foreground" Value="{DynamicResource HardwareStatusGoodBrush}"/>
+            <Setter Property="Background" Value="#1A82D8A0"/>
+        </Style>
+
+        <Style Selector="^.warning">
+            <Setter Property="Foreground" Value="{DynamicResource HardwareStatusWarningBrush}"/>
+            <Setter Property="Background" Value="#1AF4BE63"/>
+        </Style>
+
+        <Style Selector="^.bad">
+            <Setter Property="Foreground" Value="{DynamicResource HardwareStatusBadBrush}"/>
+            <Setter Property="Background" Value="#1AFF9298"/>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,62 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ui:HardwareMonitorWindow x:Class="BlackSharp.HardwareMonitor.UI.Views.ApplicationUpdateWindow"
+                          xmlns="https://github.com/avaloniaui"
+                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          xmlns:converters="using:Avalonia.Data.Converters"
+                          xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                          xmlns:global="using:BlackSharp.HardwareMonitor.UI"
+                          xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
+                          xmlns:markdown="using:BlackSharp.UI.Avalonia.Markdown.Controls"
+                          xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
+                          xmlns:services="using:BlackSharp.HardwareMonitor.MVVM.Services"
+                          xmlns:ui="using:BlackSharp.HardwareMonitor.UI.Controls"
+                          x:DataType="services:ApplicationUpdateResult"
+                          Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.ApplicationUpdateWindow}"
+                          Title="{x:Static language:Resources.CheckForUpdatesHeader}"
+                          Width="600"
+                          SizeToContent="Height"
+                          ShowInTaskbar="False"
+                          WindowStartupLocation="CenterOwner"
+                          FontFamily="{Binding GlobalFontFamily, Converter={StaticResource FontFamilyConverter}, Source={x:Static global:Global.FontManager}}"
+                          FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}">
+
+    <Grid Margin="24" RowDefinitions="Auto,*,Auto">
+        <StackPanel Spacing="4">
+            <TextBlock FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.6, Source={x:Static global:Global.FontManager}}"
+                       FontWeight="SemiBold"
+                       Text="{Binding Message}"
+                       TextWrapping="Wrap"/>
+            <TextBlock IsVisible="{Binding AvailableVersion, Converter={x:Static converters:ObjectConverters.IsNotNull}}"
+                       Opacity="0.75"
+                       Text="{Binding AvailableVersion, StringFormat='v{0}'}"/>
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Margin="0,16,0,0"
+                Padding="12"
+                BorderBrush="{DynamicResource ThemeBorderLowBrush}"
+                BorderThickness="1"
+                CornerRadius="4"
+                IsVisible="{Binding HasReleaseNotes}">
+            <markdown:GitHubMarkdownViewer x:Name="ReleaseNotesViewer"
+                                           MaxHeight="420"
+                                           IsReadOnly="True"
+                                           LinkClicked="ReleaseNotesLinkClicked"
+                                           Text="{Binding ReleaseNotes, Mode=OneWay}"/>
+        </Border>
+
+        <StackPanel Grid.Row="2"
+                    Margin="0,20,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal"
+                    Spacing="8">
+            <Button Click="ContinueClick"
+                    Content="{x:Static language:Resources.ContinueHeader}"/>
+            <Button Click="CancelClick"
+                    Content="{x:Static language:Resources.CancelHeader}"
+                    IsCancel="True"
+                    IsDefault="True"/>
+        </StackPanel>
+    </Grid>
+</ui:HardwareMonitorWindow>

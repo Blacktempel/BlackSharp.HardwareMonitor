@@ -1,0 +1,85 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ui:HardwareMonitorWindow x:Class="BlackSharp.HardwareMonitor.UI.Views.DonationReminderWindow"
+                          xmlns="https://github.com/avaloniaui"
+                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                          xmlns:global="using:BlackSharp.HardwareMonitor.UI"
+                          xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
+                          xmlns:ui="using:BlackSharp.HardwareMonitor.UI.Controls"
+                          Title="{x:Static language:Resources.DonationReminderTitle}"
+                          Width="{data:ScaledControlSize 300, FixedSize=320}"
+                          SizeToContent="Height"
+                          CanResize="False"
+                          ShowInTaskbar="False"
+                          WindowStartupLocation="CenterOwner"
+                          FontFamily="{Binding GlobalFontFamily, Converter={StaticResource FontFamilyConverter}, Source={x:Static global:Global.FontManager}}"
+                          FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}">
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+        <Grid Margin="28"
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+            <Grid ColumnDefinitions="Auto,*">
+                <Image Width="64"
+                       Height="64"
+                       Margin="0,0,18,0"
+                       VerticalAlignment="Center"
+                       Source="{DynamicResource HardwareMonitorBrandLogo}"
+                       Stretch="Uniform"/>
+
+                <StackPanel Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Spacing="4">
+                    <TextBlock FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.8, Source={x:Static global:Global.FontManager}}"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               Text="{x:Static language:Resources.DonationReminderGreeting}"/>
+                    <TextBlock Opacity="0.72"
+                               TextWrapping="Wrap"
+                               Text="{x:Static language:Resources.DonationReminderSubtitle}"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Grid.Row="1"
+                       Margin="0,24,0,0"
+                       FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                       Text="{x:Static language:Resources.DonationReminderMessage}"
+                       TextWrapping="Wrap"/>
+
+            <TextBlock Grid.Row="2"
+                       Margin="0,14,0,0"
+                       FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                       Text="{x:Static language:Resources.DonationReminderOptionalMessage}"
+                       TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="LinkErrorText"
+                       Grid.Row="3"
+                       Margin="0,16,0,0"
+                       Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                       IsVisible="False"
+                       Text="{x:Static language:Resources.DonationLinkOpenFailed}"
+                       TextWrapping="Wrap"/>
+
+            <Grid Grid.Row="4"
+                  Margin="0,26,0,0"
+                  ColumnDefinitions="Auto,Auto,*,Auto">
+                <Button Grid.Column="0"
+                        MinWidth="140"
+                        Click="GitHubSponsorsClick"
+                        Content="{x:Static language:Resources.DonationGitHubSponsorsHeader}"/>
+                <Button Grid.Column="1"
+                        MinWidth="110"
+                        Margin="10,0,0,0"
+                        Click="PayPalClick"
+                        Content="{x:Static language:Resources.DonationPayPalHeader}"/>
+                <Button Grid.Column="3"
+                        MinWidth="120"
+                        Click="RemindLaterClick"
+                        Content="{x:Static language:Resources.DonationRemindLaterHeader}"
+                        IsCancel="True"/>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+
+</ui:HardwareMonitorWindow>

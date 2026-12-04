@@ -1,0 +1,225 @@
+﻿name: Release
+run-name: Release (${{ inputs.package_type }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_type:
+        description: Application package format
+        required: true
+        default: standard
+        type: choice
+        options:
+          - standard
+          - single-file
+      release_name:
+        description: Optional release title
+        required: false
+        default: ''
+        type: string
+      release_notes:
+        description: Optional release notes
+        required: false
+        default: ''
+        type: string
+      prerelease:
+        description: Mark the release as a prerelease
+        required: false
+        default: false
+        type: boolean
+      include_streamdeck_plugin:
+        description: Build the Stream Deck installer and attach it in a separate 7z archive
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TARGET_REPOSITORY: ${{ github.repository }}
+
+jobs:
+  validate:
+    name: Validate release target
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Read application version and validate repository access
+        id: release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $versionFile = 'Versions/HARDWARE_MONITOR.VERSION'
+
+          if (-not (Test-Path -LiteralPath $versionFile -PathType Leaf)) {
+            throw "Application version file '$versionFile' does not exist."
+          }
+
+          $version = (Get-Content -LiteralPath $versionFile -Raw).Trim()
+
+          if ($version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$') {
+            throw "Application version '$version' in '$versionFile' is not a valid semantic version."
+          }
+
+          $tagName = $version
+
+          git check-ref-format "refs/tags/$tagName"
+          if ($LASTEXITCODE -ne 0) {
+            throw "The generated Git tag is invalid: $tagName"
+          }
+
+          gh repo view $env:TARGET_REPOSITORY --json nameWithOwner | Out-Null
+          if ($LASTEXITCODE -ne 0) {
+            throw "The release repository is not accessible: $env:TARGET_REPOSITORY"
+          }
+
+          $releaseTags = @(
+            gh api `
+              --paginate `
+              "repos/$env:TARGET_REPOSITORY/releases?per_page=100" `
+              --jq '.[].tag_name'
+          )
+          if ($LASTEXITCODE -ne 0) {
+            throw "The existing releases could not be checked: $env:TARGET_REPOSITORY"
+          }
+          if ($releaseTags -contains $tagName) {
+            throw "The release already exists: $tagName"
+          }
+
+          "version=$version" |
+            Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "tag_name=$tagName" |
+            Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+  build:
+    name: Build release packages
+    needs: validate
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+    with:
+      upload_build_artifacts: true
+      package_type: ${{ inputs.package_type }}
+  streamdeck:
+    name: Build optional Stream Deck installer
+    if: ${{ inputs.include_streamdeck_plugin }}
+    needs: validate
+    uses: ./.github/workflows/build-streamdeck.yml
+    permissions:
+      contents: read
+    with:
+      # The Windows application build already runs the Stream Deck tests.
+      run_tests: false
+  publish:
+    name: Create draft release
+    needs:
+      - validate
+      - build
+      - streamdeck
+    if: ${{ always() && needs.validate.result == 'success' && needs.build.result == 'success' && (needs.streamdeck.result == 'success' || (!inputs.include_streamdeck_plugin && needs.streamdeck.result == 'skipped')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+
+    steps:
+      - name: Download Windows package
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: BlackSharp.HardwareMonitor-windows-x64-${{ inputs.package_type }}.7z
+          path: dist
+          skip-decompress: true
+
+      - name: Download Linux package
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: BlackSharp.HardwareMonitor-linux-x64-${{ inputs.package_type }}.7z
+          path: dist
+          skip-decompress: true
+
+      - name: Download optional Stream Deck installer
+        if: ${{ inputs.include_streamdeck_plugin }}
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: com.blacksharp.hardwaremonitor.streamDeckPlugin
+          path: streamdeck
+          skip-decompress: true
+
+      - name: Create application package checksums
+        shell: bash
+        env:
+          PACKAGE_TYPE: ${{ inputs.package_type }}
+        run: |
+          set -euo pipefail
+
+          # Write a checksum for each platform archive.
+          for platform in windows linux; do
+            package="BlackSharp.HardwareMonitor-${platform}-x64-${PACKAGE_TYPE}.7z"
+            archive="dist/${package}"
+            digest="$(openssl dgst -sha3-512 "$archive" | awk '{print $2}')"
+            printf '%s  %s\n' "$digest" "$package" > "${archive}.sha3-512"
+          done
+
+      - name: Archive the Stream Deck installer and create its checksum
+        if: ${{ inputs.include_streamdeck_plugin }}
+        shell: bash
+        working-directory: streamdeck
+        run: |
+          set -euo pipefail
+
+          # Keep the application updater's package-name token out of the plugin archive name.
+          package='MOSAIC-StreamDeck-windows-x64.7z'
+          archive="../dist/$package"
+          installer='com.blacksharp.hardwaremonitor.streamDeckPlugin'
+
+          if [[ ! -s "$installer" ]]; then
+            echo '::error::The Stream Deck installer is missing or empty.'
+            exit 1
+          fi
+
+          7z a -t7z -mx=9 -m0=LZMA2 "$archive" "$installer"
+          digest="$(openssl dgst -sha3-512 "$archive" | awk '{print $2}')"
+          printf '%s  %s\n' "$digest" "$package" > "${archive}.sha3-512"
+
+      - name: Create draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.validate.outputs.tag_name }}
+          RELEASE_NAME: ${{ inputs.release_name }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          set -euo pipefail
+
+          title="${RELEASE_NAME:-MOSAIC $RELEASE_TAG}"
+          notes="${RELEASE_NOTES:-MOSAIC $RELEASE_TAG}"
+          args=(
+            release create "$RELEASE_TAG"
+            dist/*.7z
+            dist/*.sha3-512
+            --repo "$TARGET_REPOSITORY"
+            --target "$GITHUB_SHA"
+            --title "$title"
+            --notes "$notes"
+            --draft
+          )
+
+          if [[ "$PRERELEASE" == "true" ]]; then
+            args+=(--prerelease)
+          fi
+
+          gh "${args[@]}"

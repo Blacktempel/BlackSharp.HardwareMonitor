@@ -1,0 +1,171 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<controls:HardwareMonitorWindow x:Class="BlackSharp.HardwareMonitor.UI.Views.SensorHistoryWindow"
+                                xmlns="https://github.com/avaloniaui"
+                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                xmlns:controls="using:BlackSharp.HardwareMonitor.UI.Controls"
+                                xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                                xmlns:global="using:BlackSharp.HardwareMonitor.UI"
+                                xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
+                                xmlns:selection="using:BlackSharp.MVVM.Models"
+                                xmlns:viewModels="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
+                                x:DataType="viewModels:SensorHistoryWindowViewModel"
+                                Width="800"
+                                Height="480"
+                                MinWidth="480"
+                                MinHeight="300"
+                                WindowStartupLocation="CenterOwner"
+                                FontFamily="{Binding GlobalFontFamily, Converter={StaticResource FontFamilyConverter}, Source={x:Static global:Global.FontManager}}"
+                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}">
+    <controls:HardwareMonitorWindow.Resources>
+        <DataTemplate x:Key="SensorSeriesSelectionTemplate" x:DataType="viewModels:SensorHistorySeriesViewModel">
+            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                      Margin="0,3"
+                      ToolTip.Tip="{Binding DisplayName}">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding DisplayName}"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock FontSize="{data:ScaledControlSize 11}"
+                               Foreground="{DynamicResource SystemControlHighlightAccentBrush}"
+                               IsVisible="{Binding IsSimilarMatch}"
+                               Text="{x:Static language:Resources.HardwareSearchSimilarMatch}"/>
+                </StackPanel>
+            </CheckBox>
+        </DataTemplate>
+    </controls:HardwareMonitorWindow.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,*"
+          Margin="16"
+          RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto"
+              ColumnSpacing="12">
+            <TextBlock
+                       VerticalAlignment="Center"
+                       FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.33, Source={x:Static global:Global.FontManager}}"
+                       FontWeight="SemiBold"
+                       TextTrimming="CharacterEllipsis"
+                       Text="{Binding SensorName}"/>
+
+            <CheckBox
+                      Grid.Column="1"
+                      VerticalAlignment="Center"
+                      Content="{x:Static language:Resources.RecordedHistoryHeader}"
+                      ToolTip.Tip="{x:Static language:Resources.RecordedHistoryToolTip}"
+                      IsChecked="{Binding IsRecordedHistorySelected, Mode=TwoWay}"
+                      IsEnabled="{Binding CanReadRecordedHistory}"/>
+
+            <ComboBox
+                      Grid.Column="2"
+                      MinWidth="{data:ScaledControlSize 110}"
+                      ItemsSource="{Binding HistoryRanges}"
+                      SelectedItem="{Binding SelectedHistoryRange, Mode=TwoWay}"
+                      IsVisible="{Binding IsRecordedHistorySelected}"
+                      ToolTip.Tip="{x:Static language:Resources.RecordedHistoryRangeToolTip}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="selection:SelectionItem">
+                        <TextBlock Text="{Binding DisplayName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <ToggleButton Grid.Column="3"
+                          VerticalAlignment="Center"
+                          Content="{x:Static language:Resources.SensorHistorySelectSensorsHeader}"
+                          ToolTip.Tip="{x:Static language:Resources.SensorHistorySelectSensorsHeader}"
+                          IsChecked="{Binding IsSensorSelectorOpen, Mode=TwoWay}"/>
+
+            <Button x:Name="AutoOverviewButton"
+                    Grid.Column="4"
+                    VerticalAlignment="Center"
+                    Content="{x:Static language:Resources.SensorHistoryAutomaticOverviewButton}"
+                    ToolTip.Tip="{x:Static language:Resources.SensorHistoryAutomaticOverviewButton}"
+                    Click="AutoOverviewButtonClick"
+                    IsEnabled="False"/>
+        </Grid>
+
+        <TextBlock
+                   Grid.Row="1"
+                   IsVisible="{Binding HasStatusText}"
+                   Opacity="0.8"
+                   Text="{Binding StatusText}"
+                   TextWrapping="Wrap"/>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Grid RowDefinitions="*,Auto">
+                <Border BorderBrush="{DynamicResource ThemeBorderLowBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6">
+                    <controls:SensorHistoryPlot x:Name="HistoryPlot"
+                                                Focusable="True"
+                                                AutomationProperties.Name="{x:Static language:Resources.SensorHistoryHeader}"/>
+                </Border>
+
+                <ScrollViewer x:Name="SeriesLegend"
+                              Grid.Row="1"
+                              Margin="{data:ScaledControlThickness 0,6,0,8}"
+                              MaxHeight="{data:ScaledControlSize 84}"
+                              AllowAutoHide="False"
+                              HorizontalScrollBarVisibility="Disabled"
+                              VerticalScrollBarVisibility="Auto"
+                              IsVisible="False">
+                    <ItemsControl x:Name="SeriesLegendItems">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="{data:ScaledControlSize 3}"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="data:SensorHistoryLegendEntry">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5" ToolTip.Tip="{Binding DisplayName}">
+                                    <Border Width="{data:ScaledControlSize 14}"
+                                            Height="{data:ScaledControlSize 3}"
+                                            VerticalAlignment="Center"
+                                            Background="{Binding Swatch}"/>
+                                    <TextBlock Grid.Column="1"
+                                               VerticalAlignment="Center"
+                                               Text="{Binding DisplayName}"
+                                               TextTrimming="CharacterEllipsis"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+            <Border Grid.Column="1"
+                    Width="260"
+                    Padding="12"
+                    BorderBrush="{DynamicResource ThemeBorderLowBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    IsVisible="{Binding IsSensorSelectorOpen}">
+                <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                    <TextBox PlaceholderText="{x:Static language:Resources.SensorHistoryFilterSensorsPlaceholder}"
+                             ToolTip.Tip="{x:Static language:Resources.SensorHistoryFilterSensorsPlaceholder}"
+                             Text="{Binding SensorFilter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <TextBlock Margin="0,6"
+                                       Opacity="0.7"
+                                       IsVisible="{Binding HasNoSensorMatches}"
+                                       Text="{x:Static language:Resources.HardwareSearchNoResults}"
+                                       TextWrapping="Wrap"/>
+
+                            <ItemsControl ItemsSource="{Binding DirectSensorMatches}"
+                                          ItemTemplate="{StaticResource SensorSeriesSelectionTemplate}"/>
+
+                            <Border Height="1"
+                                    Margin="0,8,0,6"
+                                    Background="{DynamicResource ThemeBorderLowBrush}"
+                                    IsVisible="{Binding HasSimilarSensorMatches}"/>
+
+                            <ItemsControl ItemsSource="{Binding SimilarSensorMatches}"
+                                          ItemTemplate="{StaticResource SensorSeriesSelectionTemplate}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</controls:HardwareMonitorWindow>

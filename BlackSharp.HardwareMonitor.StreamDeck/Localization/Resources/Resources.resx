@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>Connecting</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>No data</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>Accent</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>Decimal places</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>Graph focused</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>Graph range</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>History (seconds)</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>Invert thresholds</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>No sensors available</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>Show hardware name</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>Show icon</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>Show sensor name</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>Show unit</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>Similar matches</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>Thresholds</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>Leave empty to keep the saved token</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>Value + graph</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>Value only</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>Sets the normal accent color on the Stream Deck button.</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Sets the Stream Deck button's background color.</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>Sets the color used when a critical threshold is reached.</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>Uses critical colors on the Stream Deck button when this threshold is reached.</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>Sets decimal places; -1 chooses precision automatically.</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>Sets the top of the graph range; empty uses automatic scaling.</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>Sets the bottom of the graph range; empty uses automatic scaling.</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>Sets how many seconds of values are shown in the graph.</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>Treats values at or below a threshold as warnings instead of values above it.</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>Changes the language of this property inspector.</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>Changes how the value and graph are arranged on the Stream Deck button.</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>Chooses the connection that supplies data for this Stream Deck button.</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>Filters available sensors by hardware or sensor name.</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>Selects the sensor displayed on this Stream Deck key.</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Shows the hardware name on the Stream Deck button.</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>Shows the hardware icon on the Stream Deck button.</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Shows the sensor name on the Stream Deck button.</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>Shows the sensor's unit next to its value.</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>Sets the color of text on the Stream Deck button.</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>Encrypts the connection to this service with TLS.</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>Sets the color used when a warning threshold is reached.</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>Uses warning colors on the Stream Deck button when this threshold is reached.</value>
+  </data>
+</root>

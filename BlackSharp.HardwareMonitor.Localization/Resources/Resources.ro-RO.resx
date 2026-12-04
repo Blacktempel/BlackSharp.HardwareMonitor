@@ -1,0 +1,1696 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ApplicationSubtitle" xml:space="preserve">
+    <value>Hardware disponibil, valori în timp real ale senzorilor și comenzi de ventilator acceptate</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>MOSAIC</value>
+  </data>
+  <data name="ApplyButton" xml:space="preserve">
+    <value>Aplică</value>
+  </data>
+  <data name="ApplyManualFanDutyToolTip" xml:space="preserve">
+    <value>Aplică puterea manuală selectată a ventilatorului</value>
+  </data>
+  <data name="AutoButton" xml:space="preserve">
+    <value>Automat</value>
+  </data>
+  <data name="AutomaticControlFailedFormat" xml:space="preserve">
+    <value>Controlul automat a eșuat: {0}</value>
+  </data>
+  <data name="AutomaticControlRestored" xml:space="preserve">
+    <value>Controlul automat a fost restabilit</value>
+  </data>
+  <data name="AutomaticControlWriteFailed" xml:space="preserve">
+    <value>Scrierea controlului automat a eșuat</value>
+  </data>
+  <data name="CheckForUpdatesHeader" xml:space="preserve">
+    <value>Caută actualizări...</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Se caută actualizări...</value>
+  </data>
+  <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
+    <value>Permite certificat care nu este de încredere</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenRequired" xml:space="preserve">
+    <value>Tokenul de conexiune este obligatoriu.</value>
+  </data>
+  <data name="ConnectionGenerateTokenHeader" xml:space="preserve">
+    <value>Generează</value>
+  </data>
+  <data name="ConnectionActionsHeader" xml:space="preserve">
+    <value>Acțiuni pentru conexiune</value>
+  </data>
+  <data name="ConnectionActionsToolTip" xml:space="preserve">
+    <value>Afișează acțiunile disponibile pentru această conexiune.</value>
+  </data>
+  <data name="ScrollTabsLeft" xml:space="preserve">
+    <value>Derulează bara de file spre stânga</value>
+  </data>
+  <data name="ScrollTabsRight" xml:space="preserve">
+    <value>Derulează bara de file spre dreapta</value>
+  </data>
+  <data name="ConnectionHeader" xml:space="preserve">
+    <value>Conexiune</value>
+  </data>
+  <data name="ConnectionHideTokenHeader" xml:space="preserve">
+    <value>Ascunde</value>
+  </data>
+  <data name="ConnectionHostHeader" xml:space="preserve">
+    <value>Gazdă</value>
+  </data>
+  <data name="ConnectionHostRequired" xml:space="preserve">
+    <value>Gazda conexiunii este obligatorie.</value>
+  </data>
+  <data name="ConnectionPortHeader" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="ConnectionPortInvalid" xml:space="preserve">
+    <value>Portul conexiunii trebuie să fie între 1 și 65535.</value>
+  </data>
+  <data name="ConnectionShowTokenHeader" xml:space="preserve">
+    <value>Afișează</value>
+  </data>
+  <data name="ConnectionUseTLSHeader" xml:space="preserve">
+    <value>Utilizează TLS</value>
+  </data>
+  <data name="CurrentDutyFormat" xml:space="preserve">
+    <value>Putere curentă: {0:0.#}%</value>
+  </data>
+  <data name="DarkThemeHeader" xml:space="preserve">
+    <value>Întunecată</value>
+  </data>
+  <data name="DiscoveringHardware" xml:space="preserve">
+    <value>Se detectează hardware-ul...</value>
+  </data>
+  <data name="DriverStatusFormat" xml:space="preserve">
+    <value>Driver: {0}</value>
+  </data>
+  <data name="ExportACPITablesDescription" xml:space="preserve">
+    <value>Salvează tabelele ACPI brute ale sistemului selectat.</value>
+  </data>
+  <data name="ExportACPITablesOption" xml:space="preserve">
+    <value>Tabele ACPI</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesDescription" xml:space="preserve">
+    <value>Include toate tabelele SMBIOS în raportul lizibil.</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesOption" xml:space="preserve">
+    <value>Toate tabelele SMBIOS în raport</value>
+  </data>
+  <data name="ExportHardwareDataDescription" xml:space="preserve">
+    <value>Salvează starea curentă a hardware-ului ca date reutilizabile.</value>
+  </data>
+  <data name="ExportHardwareDataOption" xml:space="preserve">
+    <value>Date hardware</value>
+  </data>
+  <data name="ExportNowHeader" xml:space="preserve">
+    <value>Exportă</value>
+  </data>
+  <data name="ExportOptionsDescription" xml:space="preserve">
+    <value>Alege ce să salvezi din această conexiune.</value>
+  </data>
+  <data name="ExportOptionsHeader" xml:space="preserve">
+    <value>Opțiuni de export</value>
+  </data>
+  <data name="ExportReportDescription" xml:space="preserve">
+    <value>Raportul hardware lizibil este inclus întotdeauna.</value>
+  </data>
+  <data name="ExportReportOption" xml:space="preserve">
+    <value>Raport hardware (obligatoriu)</value>
+  </data>
+  <data name="ExportScreenshotDescription" xml:space="preserve">
+    <value>Salvează o imagine a arborelui curent de senzori.</value>
+  </data>
+  <data name="ExportScreenshotOption" xml:space="preserve">
+    <value>Captură a senzorilor</value>
+  </data>
+  <data name="ExportSensorHistoryDescription" xml:space="preserve">
+    <value>Salvează valorile recente ale senzorilor colectate de această conexiune MOSAIC într-o bază de date SQLite separată (implicit 15 minute). Înregistrarea pe termen lung a serviciului rămâne în propria bază de date.</value>
+  </data>
+  <data name="ExportSensorHistoryOption" xml:space="preserve">
+    <value>Exportă istoricul recent al senzorilor (SQLite)</value>
+  </data>
+  <data name="ExportFolderDialogTitle" xml:space="preserve">
+    <value>Selectează dosarul de destinație</value>
+  </data>
+  <data name="FanControlModeAutomatic" xml:space="preserve">
+    <value>Automat</value>
+  </data>
+  <data name="FanControlModeCurve" xml:space="preserve">
+    <value>Curbă</value>
+  </data>
+  <data name="FanControlModeManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="FanControlModeOff" xml:space="preserve">
+    <value>Oprit</value>
+  </data>
+  <data name="FanControlModeUnknown" xml:space="preserve">
+    <value>Necunoscut</value>
+  </data>
+  <data name="FanControlsGroupName" xml:space="preserve">
+    <value>Comenzi ventilatoare</value>
+  </data>
+  <data name="FontFamilyHeader" xml:space="preserve">
+    <value>Familie de fonturi</value>
+  </data>
+  <data name="FontSizeHeader" xml:space="preserve">
+    <value>Dimensiune font</value>
+  </data>
+  <data name="FontSizeInvalid" xml:space="preserve">
+    <value>Dimensiunea fontului trebuie să fie mai mare decât zero.</value>
+  </data>
+  <data name="HardwareDiscoveryFailedFormat" xml:space="preserve">
+    <value>Detectarea hardware-ului a eșuat: {0}</value>
+  </data>
+  <data name="HardwareReportAndSensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Salvarea raportului hardware și a capturii senzorilor a eșuat: {0}</value>
+  </data>
+  <data name="HardwareReportSaveFailedFormat" xml:space="preserve">
+    <value>Salvarea raportului hardware a eșuat: {0}</value>
+  </data>
+  <data name="HardwareSelectionAuxiliaryControllersHeader" xml:space="preserve">
+    <value>Controlere auxiliare</value>
+  </data>
+  <data name="HardwareSelectionBatteryHeader" xml:space="preserve">
+    <value>Baterie</value>
+  </data>
+  <data name="HardwareSelectionCoolerHeader" xml:space="preserve">
+    <value>Răcitor / AIO</value>
+  </data>
+  <data name="HardwareSelectionCPUHeader" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareSelectionDisplayHeader" xml:space="preserve">
+    <value>Afișaj</value>
+  </data>
+  <data name="HardwareSelectionEmbeddedControllerHeader" xml:space="preserve">
+    <value>Controler încorporat</value>
+  </data>
+  <data name="HardwareSelectionGPUHeader" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="HardwareSelectionHeader" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="HardwareSelectionMemoryHeader" xml:space="preserve">
+    <value>Memorie</value>
+  </data>
+  <data name="HardwareSelectionStorageHeader" xml:space="preserve">
+    <value>Stocare</value>
+  </data>
+  <data name="HardwareSelectionNetworkHeader" xml:space="preserve">
+    <value>Rețea</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersHeader" xml:space="preserve">
+    <value>Exclude adaptoarele de rețea ascunse și interfețele de filtrare</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersHeader" xml:space="preserve">
+    <value>Exclude adaptoarele de rețea inactive</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersHeader" xml:space="preserve">
+    <value>Exclude adaptoarele de rețea virtuale</value>
+  </data>
+  <data name="SettingsNetworkSensorsCategoryHeader" xml:space="preserve">
+    <value>Senzori de rețea</value>
+  </data>
+  <data name="HardwareSelectionPowerMonitorHeader" xml:space="preserve">
+    <value>Monitor de alimentare</value>
+  </data>
+  <data name="HardwareSelectionPSUHeader" xml:space="preserve">
+    <value>Sursă de alimentare</value>
+  </data>
+  <data name="HardwareSelectionSMBIOSHeader" xml:space="preserve">
+    <value>SMBIOS</value>
+  </data>
+  <data name="HardwareSelectionSuperIOHeader" xml:space="preserve">
+    <value>Super I/O</value>
+  </data>
+  <data name="HardwareSensorColumnHeader" xml:space="preserve">
+    <value>Hardware / senzor</value>
+  </data>
+  <data name="InformationGroupName" xml:space="preserve">
+    <value>Informații</value>
+  </data>
+  <data name="InitializingHardwareMonitor" xml:space="preserve">
+    <value>Se inițializează MOSAIC...</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Limbă</value>
+  </data>
+  <data name="LanguageRestartFailed" xml:space="preserve">
+    <value>Aplicația nu a putut fi repornită.</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>Mai târziu</value>
+  </data>
+  <data name="LanguageRestartMessage" xml:space="preserve">
+    <value>Noua limbă va fi aplicată după repornirea aplicației. Repornești acum?</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Repornește acum</value>
+  </data>
+  <data name="RestartRequiredTitle" xml:space="preserve">
+    <value>Este necesară repornirea</value>
+  </data>
+  <data name="LanguageToolTip" xml:space="preserve">
+    <value>Selectează limba aplicației. Sunt afișate numai traducerile instalate.</value>
+  </data>
+  <data name="LightThemeHeader" xml:space="preserve">
+    <value>Luminoasă</value>
+  </data>
+  <data name="ManualControlFailedFormat" xml:space="preserve">
+    <value>Controlul manual a eșuat: {0}</value>
+  </data>
+  <data name="ManualControlWriteFailed" xml:space="preserve">
+    <value>Scrierea controlului manual a eșuat</value>
+  </data>
+  <data name="ManualTargetFormat" xml:space="preserve">
+    <value>Țintă manuală: {0}%</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdHeader" xml:space="preserve">
+    <value>Valori lipsă consecutive înainte de eliminarea unui senzor</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdInvalid" xml:space="preserve">
+    <value>Pragul de eliminare a senzorului lipsă trebuie să fie zero sau mai mare.</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdToolTip" xml:space="preserve">
+    <value>Setează la 0 pentru a păstra senzorii după ce au raportat o valoare validă.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdHeader" xml:space="preserve">
+    <value>Valori lipsă consecutive înainte de a marca un senzor ca învechit</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdInvalid" xml:space="preserve">
+    <value>Pragul pentru marcarea unui senzor ca învechit trebuie să fie cel puțin zero.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdToolTip" xml:space="preserve">
+    <value>Setează 0 pentru a dezactiva marcarea valorilor învechite. Ultima valoare validă rămâne vizibilă până la eliminarea senzorului.</value>
+  </data>
+  <data name="ModeFormat" xml:space="preserve">
+    <value>Mod: {0}</value>
+  </data>
+  <data name="NoHardwareItemsAvailable" xml:space="preserve">
+    <value>Nu există elemente hardware disponibile.</value>
+  </data>
+  <data name="NoSensorValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>Nu este disponibilă nicio actualizare.</value>
+  </data>
+  <data name="OptionsHeader" xml:space="preserve">
+    <value>Opțiuni</value>
+  </data>
+  <data name="RestoreAutomaticFanControlToolTip" xml:space="preserve">
+    <value>Resetează ventilatorul la control automat</value>
+  </data>
+  <data name="SelectedFolderPathUnavailable" xml:space="preserve">
+    <value>Folderul selectat nu este un folder local.</value>
+  </data>
+  <data name="SensorGroupCapacity" xml:space="preserve">
+    <value>Capacitate</value>
+  </data>
+  <data name="SensorGroupClocks" xml:space="preserve">
+    <value>Frecvențe</value>
+  </data>
+  <data name="SensorGroupCurrents" xml:space="preserve">
+    <value>Curenți</value>
+  </data>
+  <data name="SensorGroupData" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="SensorGroupEnergy" xml:space="preserve">
+    <value>Energie</value>
+  </data>
+  <data name="SensorGroupFans" xml:space="preserve">
+    <value>Ventilatoare</value>
+  </data>
+  <data name="SensorGroupFlow" xml:space="preserve">
+    <value>Debit</value>
+  </data>
+  <data name="SensorGroupHumidity" xml:space="preserve">
+    <value>Umiditate</value>
+  </data>
+  <data name="SensorGroupLevels" xml:space="preserve">
+    <value>Niveluri</value>
+  </data>
+  <data name="SensorGroupLoad" xml:space="preserve">
+    <value>Încărcare</value>
+  </data>
+  <data name="SensorGroupNoise" xml:space="preserve">
+    <value>Zgomot</value>
+  </data>
+  <data name="SensorGroupOther" xml:space="preserve">
+    <value>Alți senzori</value>
+  </data>
+  <data name="SensorGroupPower" xml:space="preserve">
+    <value>Putere</value>
+  </data>
+  <data name="SensorGroupPressure" xml:space="preserve">
+    <value>Presiune</value>
+  </data>
+  <data name="SensorGroupTemperatures" xml:space="preserve">
+    <value>Temperaturi</value>
+  </data>
+  <data name="SensorGroupThroughput" xml:space="preserve">
+    <value>Rată de transfer</value>
+  </data>
+  <data name="SensorGroupTime" xml:space="preserve">
+    <value>Timp</value>
+  </data>
+  <data name="SensorGroupVoltages" xml:space="preserve">
+    <value>Tensiuni</value>
+  </data>
+  <data name="SensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Salvarea capturii senzorilor a eșuat: {0}</value>
+  </data>
+  <data name="SensorScreenshotScopeAll" xml:space="preserve">
+    <value>Tot hardware-ul, senzorii, informațiile și comenzile ventilatoarelor</value>
+  </data>
+  <data name="SensorScreenshotScopeWithoutSMBIOS" xml:space="preserve">
+    <value>Hardware, senzori, informații și comenzi ale ventilatoarelor fără SMBIOS</value>
+  </data>
+  <data name="SensorScreenshotSubtitleFormat" xml:space="preserve">
+    <value>{0} – {1} rând(uri) – {2:G}</value>
+  </data>
+  <data name="SensorUpdateFailedFormat" xml:space="preserve">
+    <value>Actualizarea senzorului a eșuat: {0}</value>
+  </data>
+  <data name="SettingsAppearanceCategoryHeader" xml:space="preserve">
+    <value>Aspect</value>
+  </data>
+  <data name="SettingsClientPreferencesCategoryHeader" xml:space="preserve">
+    <value>Preferințele clientului</value>
+  </data>
+  <data name="SettingsDiagnosticsCategoryHeader" xml:space="preserve">
+    <value>Diagnosticare</value>
+  </data>
+  <data name="SettingsHardwareCategoriesHeader" xml:space="preserve">
+    <value>Categorii hardware</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>Setările nu au putut fi salvate. Încearcă din nou.</value>
+  </data>
+  <data name="SettingsApplied" xml:space="preserve">
+    <value>Setările au fost aplicate</value>
+  </data>
+  <data name="SettingsCloseHeader" xml:space="preserve">
+    <value>Închide</value>
+  </data>
+  <data name="SettingsFolderOpenFailed" xml:space="preserve">
+    <value>Folderul de setări nu a putut fi deschis.</value>
+  </data>
+  <data name="SettingsFolderOpenHeader" xml:space="preserve">
+    <value>Deschide folderul de date</value>
+  </data>
+  <data name="SettingsFolderOpenToolTip" xml:space="preserve">
+    <value>Deschide folderul HardwareMonitor cu setările și jurnalele.</value>
+  </data>
+  <data name="SettingsGeneralTabHeader" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="SettingsHeader" xml:space="preserve">
+    <value>Setări...</value>
+  </data>
+  <data name="SettingsRevertHeader" xml:space="preserve">
+    <value>Revocă</value>
+  </data>
+  <data name="SettingsReverted" xml:space="preserve">
+    <value>Setările au fost revocate</value>
+  </data>
+  <data name="SettingsSaveHeader" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="SettingsSensorsCategoryHeader" xml:space="preserve">
+    <value>Senzori</value>
+  </data>
+  <data name="SettingsServerTabHeader" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="ToggleSettingsCategories" xml:space="preserve">
+    <value>Afișează sau ascunde categoriile de setări</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Setări MOSAIC</value>
+  </data>
+  <data name="ShowHiddenSensorsHeader" xml:space="preserve">
+    <value>Afișează senzorii ascunși</value>
+  </data>
+  <data name="StatusDurationFormat" xml:space="preserve">
+    <value> – {0} ms</value>
+  </data>
+  <data name="StatusFormat" xml:space="preserve">
+    <value>{0} dispozitiv(e) hardware, {1} senzor(i) – Actualizat {2}{3}</value>
+  </data>
+  <data name="SystemThemeHeader" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="ThemeHeader" xml:space="preserve">
+    <value>Temă</value>
+  </data>
+  <data name="TypeDetailsColumnHeader" xml:space="preserve">
+    <value>Tip / detalii</value>
+  </data>
+  <data name="UpdateCheckFailedFormat" xml:space="preserve">
+    <value>Căutarea actualizărilor a eșuat: {0}</value>
+  </data>
+  <data name="UpdateStarted" xml:space="preserve">
+    <value>Actualizarea a început. Aplicația se va închide acum.</value>
+  </data>
+  <data name="UpdaterCompleted" xml:space="preserve">
+    <value>Actualizare finalizată. Se repornește...</value>
+  </data>
+  <data name="UpdaterDownloading" xml:space="preserve">
+    <value>Se descarcă actualizarea...</value>
+  </data>
+  <data name="UpdaterFailedFormat" xml:space="preserve">
+    <value>Actualizarea a eșuat: {0}</value>
+  </data>
+  <data name="UpdaterManualStartWarningFormat" xml:space="preserve">
+    <value>Nu porni manual programul de actualizare. Acesta actualizează directorul aplicației selectat prin argumentele liniei de comandă. Director curent: {0}</value>
+  </data>
+  <data name="UpdaterPreparing" xml:space="preserve">
+    <value>Se pregătește programul de actualizare...</value>
+  </data>
+  <data name="UpdaterStatus" xml:space="preserve">
+    <value>Se pregătește actualizarea...</value>
+  </data>
+  <data name="UpdaterTitle" xml:space="preserve">
+    <value>Program de actualizare MOSAIC</value>
+  </data>
+  <data name="ValueControlColumnHeader" xml:space="preserve">
+    <value>Valoare / control</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalHeader" xml:space="preserve">
+    <value>Interval de actualizare SMART (cicluri)</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalInvalid" xml:space="preserve">
+    <value>Intervalul de actualizare SMART trebuie să fie de cel puțin un ciclu.</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
+    <value>Actualizează datele SMART după acest număr de actualizări hardware. Valoarea 1 le actualizează la fiecare actualizare.</value>
+  </data>
+  <data name="HardwareStateGroupName" xml:space="preserve">
+    <value>Stare</value>
+  </data>
+  <data name="BusyMessage" xml:space="preserve">
+    <value>Operațiunea este în curs. Așteaptă...</value>
+  </data>
+  <data name="ConnectionNameHeader" xml:space="preserve">
+    <value>Numele sistemului</value>
+  </data>
+  <data name="ConnectionNameRequired" xml:space="preserve">
+    <value>Este necesar un nume de sistem.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierHeader" xml:space="preserve">
+    <value>Multiplicatorul intervalului de actualizare pentru filele inactive</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierInvalid" xml:space="preserve">
+    <value>Multiplicatorul intervalului de actualizare pentru filele inactive trebuie să fie cel puțin 1.</value>
+  </data>
+  <data name="PingCycleIntervalHeader" xml:space="preserve">
+    <value>Interval ping (cicluri)</value>
+  </data>
+  <data name="PingCycleIntervalInvalid" xml:space="preserve">
+    <value>Intervalul ping trebuie să fie între 1 și 1000 de cicluri.</value>
+  </data>
+  <data name="PingCycleIntervalToolTip" xml:space="preserve">
+    <value>Măsoară latența conexiunii după acest număr de cicluri de actualizare hardware. Valoarea 1 trimite un ping la fiecare actualizare.</value>
+  </data>
+  <data name="AccessRoleHeader" xml:space="preserve">
+    <value>Rol de acces</value>
+  </data>
+  <data name="ServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Intervalul de actualizare al serviciului (ms)</value>
+  </data>
+  <data name="ServiceUpdateIntervalInvalid" xml:space="preserve">
+    <value>Intervalul de actualizare al serviciului trebuie să fie între 100 și 300000 de milisecunde.</value>
+  </data>
+  <data name="CloseConnectionConfirmationFormat" xml:space="preserve">
+    <value>Închizi conexiunea la '{0}' și elimini fila acesteia?</value>
+  </data>
+  <data name="StatusPingFormat" xml:space="preserve">
+    <value> - Ping: {0} ms</value>
+  </data>
+  <data name="CredentialsHeader" xml:space="preserve">
+    <value>Date de autentificare</value>
+  </data>
+  <data name="AddCredentialHeader" xml:space="preserve">
+    <value>Adaugă date de autentificare</value>
+  </data>
+  <data name="RemoveCredentialHeader" xml:space="preserve">
+    <value>Eliminare</value>
+  </data>
+  <data name="CredentialNameHeader" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="CredentialRoleHeader" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="CredentialEnabledHeader" xml:space="preserve">
+    <value>Activat</value>
+  </data>
+  <data name="CredentialTokenHeader" xml:space="preserve">
+    <value>Token nou</value>
+  </data>
+  <data name="CredentialTokenNotice" xml:space="preserve">
+    <value>Tokenurile noi sunt afișate numai aici. Lasă tokenul necompletat pentru a păstra neschimbate datele de autentificare existente.</value>
+  </data>
+  <data name="LocalRoleHeader" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="LocalConnectionProfileName" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="AdministratorRoleHeader" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="UserRoleHeader" xml:space="preserve">
+    <value>Utilizator</value>
+  </data>
+  <data name="CredentialConfigurationInvalid" xml:space="preserve">
+    <value>ID-urile și numele datelor de autentificare sunt obligatorii, iar ID-urile trebuie să fie unice.</value>
+  </data>
+  <data name="CredentialTokenInvalid" xml:space="preserve">
+    <value>Datele de autentificare noi necesită un token cu cel puțin 32 de caractere.</value>
+  </data>
+  <data name="AddConnectionTitle" xml:space="preserve">
+    <value>Adaugă conexiune</value>
+  </data>
+  <data name="EditConnectionTitle" xml:space="preserve">
+    <value>Editează conexiunea</value>
+  </data>
+  <data name="ConnectHeader" xml:space="preserve">
+    <value>Conectare</value>
+  </data>
+  <data name="CancelHeader" xml:space="preserve">
+    <value>Anulare</value>
+  </data>
+  <data name="EditConnectionHeader" xml:space="preserve">
+    <value>Editează conexiunea</value>
+  </data>
+  <data name="RetryConnectionHeader" xml:space="preserve">
+    <value>Reîncearcă conectarea</value>
+  </data>
+  <data name="ConnectionSecurityHeader" xml:space="preserve">
+    <value>Securitate</value>
+  </data>
+  <data name="ConnectionSecurityUnencrypted" xml:space="preserve">
+    <value>Necriptat</value>
+  </data>
+  <data name="ConnectionSecurityTLS" xml:space="preserve">
+    <value>TLS cu validarea certificatului</value>
+  </data>
+  <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
+    <value>TLS fără validarea certificatului de încredere</value>
+  </data>
+  <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
+    <value>Certificatul serverului nu va fi validat. Folosește această opțiune numai pentru un server de încredere.</value>
+  </data>
+  <data name="ConnectionAdvancedHeader" xml:space="preserve">
+    <value>Avansat</value>
+  </data>
+  <data name="MaximumConnectionAttemptsHeader" xml:space="preserve">
+    <value>Număr maxim de încercări consecutive de conectare</value>
+  </data>
+  <data name="MaximumConnectionAttemptsInvalid" xml:space="preserve">
+    <value>Numărul maxim de încercări de conectare trebuie să fie cel puțin 1.</value>
+  </data>
+  <data name="TestConnectionHeader" xml:space="preserve">
+    <value>Testează conexiunea</value>
+  </data>
+  <data name="ConnectionTestInProgress" xml:space="preserve">
+    <value>Se testează conexiunea...</value>
+  </data>
+  <data name="ConnectionTestSucceeded" xml:space="preserve">
+    <value>Conexiune reușită.</value>
+  </data>
+  <data name="ConnectionTestFailedFormat" xml:space="preserve">
+    <value>Conexiunea a eșuat: {0}</value>
+  </data>
+  <data name="ConnectionAttemptStatusFormat" xml:space="preserve">
+    <value>Se conectează, încercarea {0} din {1}...</value>
+  </data>
+  <data name="ConnectionAttemptFailedFormat" xml:space="preserve">
+    <value>Încercarea de conectare {0} din {1} a eșuat: {2}</value>
+  </data>
+  <data name="ConnectionAttemptsExhaustedFormat" xml:space="preserve">
+    <value>Conexiunea a eșuat după {0} încercări: {1}</value>
+  </data>
+  <data name="ConnectionUpdateIntervalHeader" xml:space="preserve">
+    <value>Intervalul de actualizare al clientului (ms)</value>
+  </data>
+  <data name="ConnectionUpdateIntervalInvalid" xml:space="preserve">
+    <value>Intervalul de actualizare al clientului trebuie să fie între 100 și 3600000 de milisecunde.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Interval de redetectare (ms, 0 = automat)</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Intervalul de redetectare trebuie să fie 0 pentru modul automat sau cel puțin egal cu intervalul de actualizare al clientului.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Folosește 0 pentru intervale automate de redetectare.</value>
+  </data>
+  <data name="AllowRemoteConnectionsHeader" xml:space="preserve">
+    <value>Permite conexiuni la distanță</value>
+  </data>
+  <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
+    <value>Menține serviciul în funcțiune după închiderea aplicației proprietare</value>
+  </data>
+  <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
+    <value>Se aplică serviciilor pornite de aplicația locală. Serviciul trebuie repornit după modificarea acestei setări.</value>
+  </data>
+  <data name="ServiceStartupPriorityHeader" xml:space="preserve">
+    <value>Prioritatea pornirii automate a serviciului</value>
+  </data>
+  <data name="ServiceStartupPriorityToolTip" xml:space="preserve">
+    <value>Stabilește prioritatea de procesor a serviciului la pornirea odată cu sistemul de operare.</value>
+  </data>
+  <data name="ServiceStartupPriorityLow" xml:space="preserve">
+    <value>Scăzută</value>
+  </data>
+  <data name="ServiceStartupPriorityNormal" xml:space="preserve">
+    <value>Normală</value>
+  </data>
+  <data name="ServiceStartupPriorityHigh" xml:space="preserve">
+    <value>Ridicată</value>
+  </data>
+  <data name="StartWithOperatingSystemHeader" xml:space="preserve">
+    <value>Pornește serviciul odată cu sistemul de operare</value>
+  </data>
+  <data name="StartWithOperatingSystemToolTip" xml:space="preserve">
+    <value>Înregistrează o pornire automată la nivel de sistem. Serviciul pornește înainte de autentificarea utilizatorului și continuă să ruleze independent de această aplicație.</value>
+  </data>
+  <data name="ServerCertificatePathHeader" xml:space="preserve">
+    <value>Calea certificatului serverului</value>
+  </data>
+  <data name="ServerCertificatePasswordHeader" xml:space="preserve">
+    <value>Parola certificatului serverului</value>
+  </data>
+  <data name="ServerCertificatePathRequired" xml:space="preserve">
+    <value>Este necesară o cale a certificatului serverului când TLS este activat.</value>
+  </data>
+  <data name="ServerHostRequired" xml:space="preserve">
+    <value>Este necesară o gazdă de ascultare a serverului.</value>
+  </data>
+  <data name="ServiceRestartRequiredNotice" xml:space="preserve">
+    <value>Modificările de limbă, ascultare, TLS și ieșirea proprietarului intră în vigoare după repornirea serviciului.</value>
+  </data>
+  <data name="UpdateModeHeader" xml:space="preserve">
+    <value>Mod de transmitere a actualizărilor</value>
+  </data>
+  <data name="UpdateModeDeltaHeader" xml:space="preserve">
+    <value>Actualizări delta (recomandate)</value>
+  </data>
+  <data name="UpdateModeFullSnapshotHeader" xml:space="preserve">
+    <value>Instantanee complete</value>
+  </data>
+  <data name="UpdateModeDeltaToolTip" xml:space="preserve">
+    <value>Transferă, atunci când este posibil, numai modificările de la actualizarea anterioară, reducând traficul de rețea. Un instantaneu complet este trimis automat când este necesar.</value>
+  </data>
+  <data name="UpdateModeFullSnapshotToolTip" xml:space="preserve">
+    <value>Transferă starea completă a hardware-ului și a senzorilor la fiecare actualizare. Utilizează mai multă lățime de bandă, dar nu depinde de actualizările anterioare.</value>
+  </data>
+  <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
+    <value>Update hardware even when no clients are subscribed</value>
+  </data>
+  <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
+    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+  </data>
+  <data name="RemoteUpdateWindowTitle" xml:space="preserve">
+    <value>Remote service updates</value>
+  </data>
+  <data name="RemoteUpdateDescription" xml:space="preserve">
+    <value>Select the connected administrator services that should update themselves.</value>
+  </data>
+  <data name="SelectAllHeader" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="UpdateSelectedServicesHeader" xml:space="preserve">
+    <value>Update selected services</value>
+  </data>
+  <data name="CloseHeader" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
+    <value>Permisiunile serviciului</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change the service update interval</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change monitored hardware</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change service configuration</value>
+  </data>
+  <data name="AllowCredentialChangesHeader" xml:space="preserve">
+    <value>Allow administrators to change credentials</value>
+  </data>
+  <data name="AllowServiceRestartHeader" xml:space="preserve">
+    <value>Allow consumers to restart the service</value>
+  </data>
+  <data name="AllowServiceShutdownHeader" xml:space="preserve">
+    <value>Allow consumers to stop the service</value>
+  </data>
+  <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
+    <value>Allow administrators to update the application package</value>
+  </data>
+  <data name="ForceStorageWakeupHeader" xml:space="preserve">
+    <value>Wake storage devices for sensor updates</value>
+  </data>
+  <data name="ContinueHeader" xml:space="preserve">
+    <value>Continuă</value>
+  </data>
+  <data name="InitialConnectionMessage" xml:space="preserve">
+    <value>Alege modul în care MOSAIC se va conecta la prima pornire.</value>
+  </data>
+  <data name="InitialLocalConnectionDescription" xml:space="preserve">
+    <value>Monitorizează acest computer și pornește serviciul local când este necesar.</value>
+  </data>
+  <data name="InitialRemoteConnectionHeader" xml:space="preserve">
+    <value>La distanță</value>
+  </data>
+  <data name="InitialRemoteConnectionDescription" xml:space="preserve">
+    <value>Conectează-te la un serviciu MOSAIC de pe alt computer.</value>
+  </data>
+  <data name="NoConnectionsTitle" xml:space="preserve">
+    <value>Nicio conexiune</value>
+  </data>
+  <data name="NoConnectionsMessage" xml:space="preserve">
+    <value>Adaugă un sistem local sau la distanță pentru a începe monitorizarea.</value>
+  </data>
+  <data name="ImportedHardwareDataStatusFormat" xml:space="preserve">
+    <value>Date hardware importate (doar în citire) – Capturate la {0:G}</value>
+  </data>
+  <data name="TemperatureUnitHeader" xml:space="preserve">
+    <value>Unitate de temperatură</value>
+  </data>
+  <data name="TemperatureUnitCelsiusHeader" xml:space="preserve">
+    <value>Celsius (°C)</value>
+  </data>
+  <data name="TemperatureUnitFahrenheitHeader" xml:space="preserve">
+    <value>Fahrenheit (°F)</value>
+  </data>
+  <data name="TemperatureUnitKelvinHeader" xml:space="preserve">
+    <value>Kelvin (K)</value>
+  </data>
+  <data name="RemoteRepairAvailable" xml:space="preserve">
+    <value>Aplicația poate fi reparată cu pachetul curent.</value>
+  </data>
+  <data name="RemoteUpdateAvailableStatus" xml:space="preserve">
+    <value>Este disponibilă o actualizare.</value>
+  </data>
+  <data name="RemoteUpdateCanceled" xml:space="preserve">
+    <value>Actualizarea a fost anulată de un utilizator local.</value>
+  </data>
+  <data name="RemoteUpdateCountdownFormat" xml:space="preserve">
+    <value>Un administrator a solicitat o actualizare. Aceasta începe în {0} secunde.</value>
+  </data>
+  <data name="RemoteUpdateFailed" xml:space="preserve">
+    <value>Actualizarea la distanță a eșuat.</value>
+  </data>
+  <data name="RemoteUpdateWaitingForService" xml:space="preserve">
+    <value>Se așteaptă ca serviciul actualizat să devină accesibil...</value>
+  </data>
+  <data name="RemoteUpdateWaitingForUser" xml:space="preserve">
+    <value>Se așteaptă confirmarea pe sistemul la distanță...</value>
+  </data>
+  <data name="UpdaterApplying" xml:space="preserve">
+    <value>Se aplică actualizarea...</value>
+  </data>
+  <data name="UpdaterExtracting" xml:space="preserve">
+    <value>Se extrage pachetul de actualizare...</value>
+  </data>
+  <data name="UpdaterVerifying" xml:space="preserve">
+    <value>Se verifică pachetul de actualizare...</value>
+  </data>
+  <data name="HardwareSelectionFirmwareHeader" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="HardwareSelectionOtherHeader" xml:space="preserve">
+    <value>Altele</value>
+  </data>
+  <data name="HardwareCategoryPollingIntervalHeader" xml:space="preserve">
+    <value>Interval de actualizare (ms)</value>
+  </data>
+  <data name="HardwareCategoryRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Interval de redetectare (ms)</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalsDescription" xml:space="preserve">
+    <value>Activează categoriile hardware pe care vrei să le monitorizezi și atribuie-le opțional un interval de actualizare propriu. Categoriile cu setarea implicită urmează intervalul de actualizare al serviciului.</value>
+  </data>
+  <data name="UseApplicationLanguage" xml:space="preserve">
+    <value>Folosește limba aplicației</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalHeader" xml:space="preserve">
+    <value>Utilizează valoarea implicită</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalInvalid" xml:space="preserve">
+    <value>Fiecare interval personalizat de actualizare hardware trebuie să fie între 100 și 300000 de milisecunde.</value>
+  </data>
+  <data name="ServiceControlHeader" xml:space="preserve">
+    <value>Controlul serviciului</value>
+  </data>
+  <data name="RestartServiceHeader" xml:space="preserve">
+    <value>Reporniți serviciul</value>
+  </data>
+  <data name="ShutdownServiceHeader" xml:space="preserve">
+    <value>Opriți serviciul</value>
+  </data>
+  <data name="RestartServiceConfirmationFormat" xml:space="preserve">
+    <value>Sigur doriți să reporniți serviciul de monitorizare pentru "{0}"?</value>
+  </data>
+  <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
+    <value>Sigur doriți să opriți serviciul de monitorizare pentru "{0}"? Reconectarea automată va rămâne întreruptă până când va fi reîncercată manual.</value>
+  </data>
+  <data name="ServiceControlFailedFormat" xml:space="preserve">
+    <value>Acțiunea serviciului a eșuat: {0}</value>
+  </data>
+  <data name="ServiceRestartRequestedStatus" xml:space="preserve">
+    <value>A fost solicitată repornirea serviciului de monitorizare.</value>
+  </data>
+  <data name="ServiceShutdownStatus" xml:space="preserve">
+    <value>Serviciul de monitorizare a fost oprit. Reconectarea automată este întreruptă.</value>
+  </data>
+  <data name="DonationReminderTitle" xml:space="preserve">
+    <value>Susține dezvoltarea MOSAIC</value>
+  </data>
+  <data name="DonationReminderGreeting" xml:space="preserve">
+    <value>MOSAIC este dezvoltat independent</value>
+  </data>
+  <data name="DonationReminderSubtitle" xml:space="preserve">
+    <value>Un mesaj scurt de la Blacktempel (Florian)</value>
+  </data>
+  <data name="DonationReminderMessage" xml:space="preserve">
+    <value>Monitorizarea fiabilă a hardware-ului depinde de nenumărate particularități ale dispozitivelor, detalii de protocol și sesiuni lungi de testare. Menținerea preciziei MOSAIC pentru hardware nou și actualizări ale sistemului de operare este o activitate continuă.</value>
+  </data>
+  <data name="DonationReminderOptionalMessage" xml:space="preserve">
+    <value>Dacă MOSAIC îți economisește timp sau te ajută să îți înțelegi sistemul, poți susține această activitate prin GitHub Sponsors sau PayPal. Orice sprijin este apreciat și rămâne întotdeauna opțional.</value>
+  </data>
+  <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
+    <value>GitHub Sponsors</value>
+  </data>
+  <data name="DonationPayPalHeader" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="DonationRemindLaterHeader" xml:space="preserve">
+    <value>Amintește-mi mai târziu</value>
+  </data>
+  <data name="DonationLinkOpenFailed" xml:space="preserve">
+    <value>Pagina de susținere nu a putut fi deschisă în browser.</value>
+  </data>
+  <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
+    <value>Exclude dispozitivele de stocare USB</value>
+  </data>
+  <data name="ExcludeUsbDevicesToolTip" xml:space="preserve">
+    <value>Exclude dispozitivele de stocare USB de la detectare, actualizare și reactivare. În Windows sunt omise și asocierea literelor de unitate și a spațiului liber, interogările volumelor Storage Spaces și scanările alternative pentru a evita accesul USB indirect.</value>
+  </data>
+  <data name="IncludeStorageSpacesHeader" xml:space="preserve">
+    <value>Monitorizează Microsoft Storage Spaces</value>
+  </data>
+  <data name="IncludeStorageSpacesToolTip" xml:space="preserve">
+    <value>Afișează grupurile și discurile virtuale Storage Spaces în Windows. Nu a fost testat cu toate versiunile driverului Spaceport.</value>
+  </data>
+  <data name="AddConnectionToolTip" xml:space="preserve">
+    <value>Deschide o nouă filă de conexiune locală sau la distanță.</value>
+  </data>
+  <data name="AllowApplicationUpdatesToolTip" xml:space="preserve">
+    <value>Permite clienților autorizați să declanșeze actualizări ale aplicației.</value>
+  </data>
+  <data name="AllowCredentialChangesToolTip" xml:space="preserve">
+    <value>Permite clienților autorizați să adauge, să modifice sau să elimine acreditările de serviciu.</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesToolTip" xml:space="preserve">
+    <value>Permite clienților autorizați să schimbe hardware-ul monitorizat.</value>
+  </data>
+  <data name="AllowRemoteConnectionsToolTip" xml:space="preserve">
+    <value>Acceptă conexiuni de la alte computere în loc de numai acest dispozitiv.</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesToolTip" xml:space="preserve">
+    <value>Permite clienților autorizați să modifice configurația serviciului.</value>
+  </data>
+  <data name="AllowServiceRestartToolTip" xml:space="preserve">
+    <value>Permite clienților autorizați să repornească acest serviciu.</value>
+  </data>
+  <data name="AllowServiceShutdownToolTip" xml:space="preserve">
+    <value>Permite clienților autorizați să oprească acest serviciu.</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesToolTip" xml:space="preserve">
+    <value>Permite clienților autorizați să modifice intervalul de actualizare a serviciului.</value>
+  </data>
+  <data name="CloseConnectionToolTip" xml:space="preserve">
+    <value>Închide această conexiune și elimină fila acesteia.</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
+    <value>Jeton secret folosit pentru autentificarea cu acest serviciu.</value>
+  </data>
+  <data name="ConnectionHostToolTip" xml:space="preserve">
+    <value>Adresa sau numele gazdei computerului care rulează serviciul.</value>
+  </data>
+  <data name="ConnectionNameToolTip" xml:space="preserve">
+    <value>Numele afișat pentru această conexiune.</value>
+  </data>
+  <data name="ConnectionPortToolTip" xml:space="preserve">
+    <value>Portul de rețea folosit pentru a se conecta la serviciu.</value>
+  </data>
+  <data name="ConnectionSecurityModeToolTip" xml:space="preserve">
+    <value>Controlează criptarea TLS și validarea certificatului de server.</value>
+  </data>
+  <data name="ConnectionUpdateIntervalToolTip" xml:space="preserve">
+    <value>Timpul dintre actualizările solicitate de această conexiune, în milisecunde.</value>
+  </data>
+  <data name="CredentialEnabledToolTip" xml:space="preserve">
+    <value>Permite clienților să se autentifice cu această autentificare.</value>
+  </data>
+  <data name="CredentialIDToolTip" xml:space="preserve">
+    <value>identificator unic pentru această acreditare.</value>
+  </data>
+  <data name="CredentialNameToolTip" xml:space="preserve">
+    <value>Nume descriptiv pentru această acreditare.</value>
+  </data>
+  <data name="CredentialRoleToolTip" xml:space="preserve">
+    <value>Permisiuni acordate clienților care utilizează această acreditare.</value>
+  </data>
+  <data name="CredentialTokenToolTip" xml:space="preserve">
+    <value>Token secret folosit de clienți pentru a se autentifica.</value>
+  </data>
+  <data name="EditConnectionToolTip" xml:space="preserve">
+    <value>Deschide profilul și setările pentru această conexiune.</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Exclude adaptoarele de rețea ascunse și interfețele de filtrare din monitorizare.</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Ascunde adaptoarele de rețea care sunt momentan inactive.</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Ascunde adaptoarele de rețea virtuale de la monitorizare.</value>
+  </data>
+  <data name="FontFamilyToolTip" xml:space="preserve">
+    <value>Schimbă fontul folosit în aplicație.</value>
+  </data>
+  <data name="FontSizeToolTip" xml:space="preserve">
+    <value>Modifică dimensiunea textului în întreaga aplicație.</value>
+  </data>
+  <data name="ForceStorageWakeupToolTip" xml:space="preserve">
+    <value>Trezește unitățile în stare de repaus pentru a citi datele senzorului și poate întrerupe economisirea energiei.</value>
+  </data>
+  <data name="HardwareCategoryEnabledToolTip" xml:space="preserve">
+    <value>Include această categorie de hardware în monitorizare.</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalToolTip" xml:space="preserve">
+    <value>Timp între actualizări pentru această categorie de hardware, în milisecunde.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierToolTip" xml:space="preserve">
+    <value>Înmulțește intervalul de actualizare pentru conexiunile din filele inactive cu această valoare.</value>
+  </data>
+  <data name="ManualFanDutyToolTip" xml:space="preserve">
+    <value>Setează viteza ventilatorului manual ca procent înainte de a fi aplicată.</value>
+  </data>
+  <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
+    <value>Se oprește reconectarea după atâtea încercări eșuate de conectare.</value>
+  </data>
+  <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
+    <value>Parola pentru fișierul de certificat TLS al serviciului.</value>
+  </data>
+  <data name="ServerCertificatePathToolTip" xml:space="preserve">
+    <value>Calea către certificatul utilizat de serviciu pentru TLS.</value>
+  </data>
+  <data name="ServerUseTLSToolTip" xml:space="preserve">
+    <value>Criptează conexiunile de la distanță la acest serviciu cu TLS.</value>
+  </data>
+  <data name="ServiceHostToolTip" xml:space="preserve">
+    <value>Adresă de rețea pe care ascultă serviciul.</value>
+  </data>
+  <data name="ServiceLanguageToolTip" xml:space="preserve">
+    <value>Limba utilizată de serviciu pentru mesaje și rapoarte.</value>
+  </data>
+  <data name="ServicePortToolTip" xml:space="preserve">
+    <value>Portul de rețea pe care ascultă serviciul.</value>
+  </data>
+  <data name="ServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Timpul dintre reîmprospătările hardware efectuate de serviciu, în milisecunde.</value>
+  </data>
+  <data name="ShowHiddenSensorsToolTip" xml:space="preserve">
+    <value>Afișează senzori care ar fi în mod normal ascunși.</value>
+  </data>
+  <data name="TemperatureUnitToolTip" xml:space="preserve">
+    <value>Unitate utilizată pentru afișarea valorilor temperaturii.</value>
+  </data>
+  <data name="ThemeToolTip" xml:space="preserve">
+    <value>Setează aspectul deschis sau întunecat al aplicației.</value>
+  </data>
+  <data name="UpdateModeToolTip" xml:space="preserve">
+    <value>Selectează actualizări delta sau instantanee complete pentru această conexiune.</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalToolTip" xml:space="preserve">
+    <value>Utilizează intervalul de actualizare standard al serviciului pentru această categorie de hardware.</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesHeader" xml:space="preserve">
+    <value>Citește valorile DDC/CI ale monitorului</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesToolTip" xml:space="preserve">
+    <value>Citește luminozitatea și modul de alimentare al monitoarelor externe prin DDC/CI. Dezactivat implicit deoarece o interogare poate trezi un monitor în repaus.</value>
+  </data>
+  <data name="HardwareSelectionUPSHeader" xml:space="preserve">
+    <value>Surse de alimentare neîntreruptibilă</value>
+  </data>
+  <data name="HardwareSelectionChipsetHeader" xml:space="preserve">
+    <value>Chipset</value>
+  </data>
+  <data name="HardwareDisplayOrderHeader" xml:space="preserve">
+    <value>Ordinea hardware</value>
+  </data>
+  <data name="HardwareDisplayOrderDescription" xml:space="preserve">
+    <value>Trage categoriile sau folosește săgețile pentru a le schimba ordinea în această aplicație. Setările serviciului nu se modifică.</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpToolTip" xml:space="preserve">
+    <value>Mută categoria selectată în sus</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownToolTip" xml:space="preserve">
+    <value>Mută categoria selectată în jos</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersHeader" xml:space="preserve">
+    <value>Caută module de memorie pe controlere SMBus necunoscute</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersWarning" xml:space="preserve">
+    <value>Experimental: detectarea memoriei poate accesa controlere SMBus neverificate. Citirile SPD și monitorizarea ulterioară pot modifica registrele dispozitivelor sau destabiliza sistemul. Activează această opțiune doar dacă accepți riscul.</value>
+  </data>
+  <data name="UnknownSMBusDialogTitle" xml:space="preserve">
+    <value>Controler SMBus necunoscut detectat</value>
+  </data>
+  <data name="UnknownSMBusDialogMessage" xml:space="preserve">
+    <value>MOSAIC a găsit controlere PCI SMBus care nu sunt în lista verificată:&#10;{0}&#10;&#10;Vrei să deschizi un raport GitHub completat automat? Detectarea experimentală a memoriei rămâne dezactivată până o activezi în setările memoriei.</value>
+  </data>
+  <data name="UnknownSMBusDialogOpenIssue" xml:space="preserve">
+    <value>Deschide raportul GitHub</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyLink" xml:space="preserve">
+    <value>Copiază linkul raportului</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyFailed" xml:space="preserve">
+    <value>Linkul raportului nu a putut fi copiat în clipboard.</value>
+  </data>
+  <data name="UnknownSMBusDialogLater" xml:space="preserve">
+    <value>Nu acum</value>
+  </data>
+  <data name="UnknownSMBusDialogLaunchFailed" xml:space="preserve">
+    <value>Browserul nu a putut fi deschis. Deschide manual pagina de rapoarte BlackSharp.Driver.</value>
+  </data>
+  <data name="LoggingLevelHeader" xml:space="preserve">
+    <value>Nivel de jurnalizare</value>
+  </data>
+  <data name="LoggingLevelToolTip" xml:space="preserve">
+    <value>Stabilește gravitatea minimă înregistrată în jurnale separate pentru serviciu, driver și hardware. Urmărire oferă cele mai multe detalii; Dezactivat oprește aceste jurnale.</value>
+  </data>
+  <data name="EnableIoctlLoggingHeader" xml:space="preserve">
+    <value>Înregistrează cererile IOCTL eșuate ale driverului</value>
+  </data>
+  <data name="EnableIoctlLoggingToolTip" xml:space="preserve">
+    <value>Scrie fiecare cerere IOCTL eșuată a driverului într-un fișier separat. Poate produce multe intrări și este independent de nivelul general de jurnalizare; activează doar pentru diagnosticare.</value>
+  </data>
+  <data name="LogLevelDisabled" xml:space="preserve">
+    <value>Dezactivat</value>
+  </data>
+  <data name="LogLevelTrace" xml:space="preserve">
+    <value>Urmărire</value>
+  </data>
+  <data name="LogLevelDebug" xml:space="preserve">
+    <value>Depanare</value>
+  </data>
+  <data name="LogLevelInfo" xml:space="preserve">
+    <value>Informații</value>
+  </data>
+  <data name="LogLevelWarn" xml:space="preserve">
+    <value>Avertisment</value>
+  </data>
+  <data name="LogLevelError" xml:space="preserve">
+    <value>Eroare</value>
+  </data>
+  <data name="LogLevelFatal" xml:space="preserve">
+    <value>Critic</value>
+  </data>
+  <data name="SensorHistoryHeader" xml:space="preserve">
+    <value>Istoricul senzorului</value>
+  </data>
+  <data name="SensorHistoryDurationHeader" xml:space="preserve">
+    <value>Istoricul senzorului (minute)</value>
+  </data>
+  <data name="SensorHistoryDurationToolTip" xml:space="preserve">
+    <value>Păstrează valorile senzorilor în timp real în memorie pentru acest număr de minute. Sunt eliminate la închiderea conexiunii.</value>
+  </data>
+  <data name="SensorHistoryDurationInvalid" xml:space="preserve">
+    <value>Durata istoricului senzorului este în afara intervalului permis.</value>
+  </data>
+  <data name="ShowSensorHistoryToolTip" xml:space="preserve">
+    <value>Afișează istoricul senzorului</value>
+  </data>
+  <data name="SensorHistoryAutomaticOverviewButton" xml:space="preserve">
+    <value>Reia vizualizarea de ansamblu automată</value>
+  </data>
+  <data name="StaleSensorValue" xml:space="preserve">
+    <value>Învechit</value>
+  </data>
+  <data name="StaleSensorToolTipFormat" xml:space="preserve">
+    <value>Ultima valoare validă. Nu a fost raportată nicio valoare nouă timp de cel puțin {0} actualizări.</value>
+  </data>
+  <data name="StartServiceHeader" xml:space="preserve">
+    <value>Pornește serviciul</value>
+  </data>
+  <data name="TrayServiceOnlineHeader" xml:space="preserve">
+    <value>Serviciul rulează</value>
+  </data>
+  <data name="TrayServiceOfflineHeader" xml:space="preserve">
+    <value>Serviciul nu este disponibil</value>
+  </data>
+  <data name="TraySettingsHeader" xml:space="preserve">
+    <value>Pictograma serviciului</value>
+  </data>
+  <data name="TraySettingsDescription" xml:space="preserve">
+    <value>Pictograma folosește limba selectată în MOSAIC.</value>
+  </data>
+  <data name="EnableTrayIconHeader" xml:space="preserve">
+    <value>Folosește pictograma din zona de notificare</value>
+  </data>
+  <data name="EnableTrayIconToolTip" xml:space="preserve">
+    <value>Afișează pictograma serviciului în această sesiune. Dezactivarea elimină și pornirea la autentificare.</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownHeader" xml:space="preserve">
+    <value>Închide pictograma la oprirea serviciului</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownToolTip" xml:space="preserve">
+    <value>Închide pictograma când serviciul asociat se oprește normal. Rămâne deschisă dacă conexiunea se întrerupe neașteptat.</value>
+  </data>
+  <data name="StartTrayAtLoginHeader" xml:space="preserve">
+    <value>Pornește pictograma la autentificare</value>
+  </data>
+  <data name="StartTrayAtLoginToolTip" xml:space="preserve">
+    <value>Pornește pictograma la autentificarea acestui utilizator, chiar dacă MOSAIC și serviciul nu rulează.</value>
+  </data>
+  <data name="TrayStartupFailedFormat" xml:space="preserve">
+    <value>Pictograma nu a putut fi pornită sau înregistrată: {0}</value>
+  </data>
+  <data name="FullResetHeader" xml:space="preserve">
+    <value>Resetare completă</value>
+  </data>
+  <data name="FullResetConfirmation" xml:space="preserve">
+    <value>Toate setările, profilurile de conexiune, setările serviciului și jurnalele salvate local vor fi șterse definitiv. MOSAIC va reporni imediat. Vrei să continui?</value>
+  </data>
+  <data name="FullResetFailed" xml:space="preserve">
+    <value>Resetarea completă nu a putut fi finalizată.</value>
+  </data>
+  <data name="ApplicationDataHeader" xml:space="preserve">
+    <value>Datele aplicației</value>
+  </data>
+  <data name="ApplicationDataUnavailableMessage" xml:space="preserve">
+    <value>Datele aplicației nu sunt disponibile</value>
+  </data>
+  <data name="SpecialEffectsCategoryHeader" xml:space="preserve">
+    <value>Efecte speciale</value>
+  </data>
+  <data name="SpecialEffectsDescription" xml:space="preserve">
+    <value>Decorațiunile opționale apar la evenimentele selectate, independent de tema luminoasă sau întunecată.</value>
+  </data>
+  <data name="SpecialEffectsEnabledHeader" xml:space="preserve">
+    <value>Activează efectele speciale</value>
+  </data>
+  <data name="SpecialEffectsEnabledToolTip" xml:space="preserve">
+    <value>Afișează decorațiuni de sezon în aplicație.</value>
+  </data>
+  <data name="SpecialEffectsEventsHeader" xml:space="preserve">
+    <value>Evenimente</value>
+  </data>
+  <data name="SpecialEffectsEventToolTip" xml:space="preserve">
+    <value>Afișează automat această decorațiune în perioada stabilită.</value>
+  </data>
+  <data name="SpecialEffectsOverrideHeader" xml:space="preserve">
+    <value>Decorațiune permanentă</value>
+  </data>
+  <data name="SpecialEffectsOverrideToolTip" xml:space="preserve">
+    <value>Păstrează o decorațiune activă tot anul. Comutatorul principal o poate dezactiva în continuare.</value>
+  </data>
+  <data name="SpecialEffectsAutomatic" xml:space="preserve">
+    <value>Automat (în funcție de dată)</value>
+  </data>
+  <data name="SpecialEffectValentinesDay" xml:space="preserve">
+    <value>Ziua Îndrăgostiților</value>
+  </data>
+  <data name="SpecialEffectEaster" xml:space="preserve">
+    <value>Paște</value>
+  </data>
+  <data name="SpecialEffectHalloween" xml:space="preserve">
+    <value>Halloween</value>
+  </data>
+  <data name="SpecialEffectChristmas" xml:space="preserve">
+    <value>Crăciun</value>
+  </data>
+  <data name="SpecialEffectNewYearsEve" xml:space="preserve">
+    <value>Ajunul Anului Nou</value>
+  </data>
+  <data name="SpecialEffectNewYear" xml:space="preserve">
+    <value>Anul Nou</value>
+  </data>
+  <data name="SpecialEffectsMotionHeader" xml:space="preserve">
+    <value>Animează decorațiunile</value>
+  </data>
+  <data name="SpecialEffectsMotionToolTip" xml:space="preserve">
+    <value>Dezactivează mișcarea, păstrând culorile și simbolurile de sezon.</value>
+  </data>
+  <data name="RecordSensorHistoryHeader" xml:space="preserve">
+    <value>Înregistrează istoricul senzorilor</value>
+  </data>
+  <data name="RecordSensorHistoryToolTip" xml:space="preserve">
+    <value>Serviciul salvează citirile senzorilor pentru vizualizare ulterioară. Înregistrarea folosește spațiu pe disc.</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Urmează intervalul normal de actualizare</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Folosește intervalul de actualizare configurat al serviciului pentru înregistrare.</value>
+  </data>
+  <data name="RecordingIntervalHeader" xml:space="preserve">
+    <value>Interval de înregistrare personalizat (secunde)</value>
+  </data>
+  <data name="RecordingIntervalToolTip" xml:space="preserve">
+    <value>Cât de des salvează serviciul citirile. Intervalele mai scurte folosesc mai mult spațiu.</value>
+  </data>
+  <data name="RecordingRetentionHeader" xml:space="preserve">
+    <value>Păstrează înregistrările (zile)</value>
+  </data>
+  <data name="RecordingRetentionToolTip" xml:space="preserve">
+    <value>Șterge citirile salvate după acest număr de zile.</value>
+  </data>
+  <data name="SensorHistoryRecordingSettingsInvalid" xml:space="preserve">
+    <value>Alege un interval între 0,1 și 3600 de secunde și o perioadă de păstrare între 1 și 365 de zile.</value>
+  </data>
+  <data name="RecordedHistoryHeader" xml:space="preserve">
+    <value>Istoric înregistrat</value>
+  </data>
+  <data name="RecordedHistoryToolTip" xml:space="preserve">
+    <value>Afișează valorile senzorilor înregistrate pentru intervalul de timp selectat.</value>
+  </data>
+  <data name="RecordedHistoryRangeToolTip" xml:space="preserve">
+    <value>Alege cât de departe în trecut să fie afișate citirile salvate.</value>
+  </data>
+  <data name="HistoryRangeOneHour" xml:space="preserve">
+    <value>1 oră</value>
+  </data>
+  <data name="HistoryRangeOneDay" xml:space="preserve">
+    <value>24 de ore</value>
+  </data>
+  <data name="HistoryRangeOneWeek" xml:space="preserve">
+    <value>7 zile</value>
+  </data>
+  <data name="HistoryRangeOneMonth" xml:space="preserve">
+    <value>30 de zile</value>
+  </data>
+  <data name="RecordedHistoryEmpty" xml:space="preserve">
+    <value>Nu există citiri salvate pentru această perioadă.</value>
+  </data>
+  <data name="RecordedHistoryLoadFailed" xml:space="preserve">
+    <value>Citirile salvate nu au putut fi încărcate.</value>
+  </data>
+  <data name="SensorWarningsHeader" xml:space="preserve">
+    <value>Avertizări pentru senzori</value>
+  </data>
+  <data name="SensorWarningAboveHeader" xml:space="preserve">
+    <value>Peste</value>
+  </data>
+  <data name="SensorWarningBelowHeader" xml:space="preserve">
+    <value>Sub</value>
+  </data>
+  <data name="SensorWarningOpenToolTip" xml:space="preserve">
+    <value>Afișează și editează regulile de avertizare pentru acest senzor.</value>
+  </data>
+  <data name="SensorWarningAddToolTip" xml:space="preserve">
+    <value>Creează o regulă de avertizare pentru senzorul selectat.</value>
+  </data>
+  <data name="SensorWarningRemoveToolTip" xml:space="preserve">
+    <value>Elimină această regulă de avertizare.</value>
+  </data>
+  <data name="SensorWarningEnabledToolTip" xml:space="preserve">
+    <value>Compară valorile noi cu această regulă.</value>
+  </data>
+  <data name="SensorWarningDirectionToolTip" xml:space="preserve">
+    <value>Alege dacă valorile peste sau sub limită declanșează avertizarea.</value>
+  </data>
+  <data name="SensorWarningThresholdToolTip" xml:space="preserve">
+    <value>Setează limita în unitatea senzorului.</value>
+  </data>
+  <data name="ClearHardwareSearchToolTip" xml:space="preserve">
+    <value>Șterge căutarea</value>
+  </data>
+  <data name="HardwareSearchNoResults" xml:space="preserve">
+    <value>Nu s-au găsit componente hardware sau senzori corespunzători.</value>
+  </data>
+  <data name="HardwareSearchPlaceholder" xml:space="preserve">
+    <value>Caută hardware și senzori</value>
+  </data>
+  <data name="HardwareSearchSimilarMatch" xml:space="preserve">
+    <value>Rezultat similar</value>
+  </data>
+  <data name="HardwareSearchToolTip" xml:space="preserve">
+    <value>Găsește hardware și senzori în fila curentă.</value>
+  </data>
+  <data name="SensorHistorySelectSensorsHeader" xml:space="preserve">
+    <value>Selectează senzori</value>
+  </data>
+  <data name="SensorHistoryFilterSensorsPlaceholder" xml:space="preserve">
+    <value>Filtrează senzori</value>
+  </data>
+  <data name="DetectionStatusHeader" xml:space="preserve">
+    <value>Detectarea hardware-ului</value>
+  </data>
+  <data name="DetectionStatusToolTip" xml:space="preserve">
+    <value>Afișează rezultatele detectării pentru această conexiune.</value>
+  </data>
+  <data name="DetectionNoData" xml:space="preserve">
+    <value>Detectare · Fără date</value>
+  </data>
+  <data name="DetectionAllClear" xml:space="preserve">
+    <value>Detectare · OK</value>
+  </data>
+  <data name="DetectionWarningCount" xml:space="preserve">
+    <value>Detectare · {0} probleme</value>
+  </data>
+  <data name="DetectionSkipped" xml:space="preserve">
+    <value>Omis</value>
+  </data>
+  <data name="DetectionFailed" xml:space="preserve">
+    <value>Eșuat</value>
+  </data>
+  <data name="DetectionFoundCount" xml:space="preserve">
+    <value>{0} dispozitive găsite</value>
+  </data>
+  <data name="DetectionNoDevices" xml:space="preserve">
+    <value>Nu s-au găsit dispozitive</value>
+  </data>
+  <data name="DetectionPending" xml:space="preserve">
+    <value>În așteptare</value>
+  </data>
+  <data name="DetectionMainboardHeader" xml:space="preserve">
+    <value>Placă de bază</value>
+  </data>
+  <data name="DetectionMemoryControllerHeader" xml:space="preserve">
+    <value>Controler de memorie</value>
+  </data>
+  <data name="DetectionNetworkThermalHeader" xml:space="preserve">
+    <value>Temperatura rețelei</value>
+  </data>
+  <data name="DetectionSystemMemoryHeader" xml:space="preserve">
+    <value>Memorie de sistem</value>
+  </data>
+  <data name="OnScreenDisplayHeader" xml:space="preserve">
+    <value>Afișare pe ecran</value>
+  </data>
+  <data name="OnScreenDisplayPinSensor" xml:space="preserve">
+    <value>Afișează acest senzor pe ecran.</value>
+  </data>
+  <data name="OnScreenDisplayShow" xml:space="preserve">
+    <value>Afișează panoul pe ecran</value>
+  </data>
+  <data name="OnScreenDisplayClickThrough" xml:space="preserve">
+    <value>Permite clicurilor să treacă prin panoul de pe ecran</value>
+  </data>
+  <data name="OnScreenDisplayUnavailable" xml:space="preserve">
+    <value>Indisponibil</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensor" xml:space="preserve">
+    <value>Elimină acest senzor din panoul de pe ecran.</value>
+  </data>
+  <data name="OnScreenDisplayOpacity" xml:space="preserve">
+    <value>Opacitate</value>
+  </data>
+  <data name="OnScreenDisplayFontScale" xml:space="preserve">
+    <value>Scalarea textului OSD</value>
+  </data>
+  <data name="OnScreenDisplayHide" xml:space="preserve">
+    <value>Ascunde panoul de pe ecran</value>
+  </data>
+  <data name="OnScreenDisplayOpacityToolTip" xml:space="preserve">
+    <value>Reglează transparența panoului de pe ecran.</value>
+  </data>
+  <data name="OnScreenDisplayFontScaleToolTip" xml:space="preserve">
+    <value>Ajustează dimensiunea textului OSD. La 1,00, textul are 12 px.</value>
+  </data>
+  <data name="OnScreenDisplayEmpty" xml:space="preserve">
+    <value>Fixează un senzor cu butonul + din lista hardware.</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
+    <value>Întotdeauna deasupra</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTopToolTip" xml:space="preserve">
+    <value>Afișează panoul peste celelalte ferestre.</value>
+  </data>
+  <data name="OnScreenDisplayClickThroughToolTip" xml:space="preserve">
+    <value>Permite clicurilor să treacă prin panou.</value>
+  </data>
+  <data name="OnScreenDisplayWindowCategoryHeader" xml:space="preserve">
+    <value>Fereastră</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBar" xml:space="preserve">
+    <value>Ascunde bara de titlu</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBarToolTip" xml:space="preserve">
+    <value>Ascunde butoanele pentru setări și închidere. Fă clic dreapta pe panou pentru a deschide meniul.</value>
+  </data>
+  <data name="CloseConnectionHeader" xml:space="preserve">
+    <value>Închide conexiunea</value>
+  </data>
+  <data name="SensorActionsHeader" xml:space="preserve">
+    <value>Acțiuni pentru senzor</value>
+  </data>
+  <data name="SensorStatusFavorite" xml:space="preserve">
+    <value>Senzor favorit</value>
+  </data>
+  <data name="SensorStatusPinnedToOnScreenDisplay" xml:space="preserve">
+    <value>Fixat în afișajul pe ecran</value>
+  </data>
+  <data name="SensorStatusWarningConfigured" xml:space="preserve">
+    <value>Regulă de avertizare configurată</value>
+  </data>
+  <data name="SensorWarningEditHeader" xml:space="preserve">
+    <value>Editează avertizările senzorului</value>
+  </data>
+  <data name="OnScreenDisplayWidth" xml:space="preserve">
+    <value>Lățime</value>
+  </data>
+  <data name="OnScreenDisplayWidthToolTip" xml:space="preserve">
+    <value>Reglează lățimea panoului de pe ecran.</value>
+  </data>
+  <data name="ClearHardwareSearchHeader" xml:space="preserve">
+    <value>Șterge căutarea hardware</value>
+  </data>
+  <data name="ShowSensorHistoryHeader" xml:space="preserve">
+    <value>Deschide istoricul senzorului</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpHeader" xml:space="preserve">
+    <value>Mută categoria hardware în sus</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownHeader" xml:space="preserve">
+    <value>Mută categoria hardware în jos</value>
+  </data>
+  <data name="OnScreenDisplayPinSensorHeader" xml:space="preserve">
+    <value>Afișează acest senzor pe ecran</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensorHeader" xml:space="preserve">
+    <value>Elimină acest senzor din panoul de pe ecran</value>
+  </data>
+  <data name="SensorWarningAddHeader" xml:space="preserve">
+    <value>Creează o regulă de avertizare pentru senzorul selectat</value>
+  </data>
+  <data name="SensorWarningRemoveHeader" xml:space="preserve">
+    <value>Elimină această regulă de avertizare</value>
+  </data>
+  <data name="HardwareSearchHeader" xml:space="preserve">
+    <value>Deschide căutarea hardware</value>
+  </data>
+  <data name="SensorWarningAboveStatus" xml:space="preserve">
+    <value>Peste pragul de avertizare</value>
+  </data>
+  <data name="SensorWarningBelowStatus" xml:space="preserve">
+    <value>Sub pragul de avertizare</value>
+  </data>
+  <data name="AccessibilityConnectionConnected" xml:space="preserve">
+    <value>Conexiune stabilită.</value>
+  </data>
+  <data name="AccessibilityConnectionDisconnected" xml:space="preserve">
+    <value>Conexiune întreruptă.</value>
+  </data>
+  <data name="AccessibilityExportCompleted" xml:space="preserve">
+    <value>Export finalizat.</value>
+  </data>
+  <data name="AccessibilitySensorWarningCleared" xml:space="preserve">
+    <value>Avertizarea senzorului a fost anulată.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalsHeader" xml:space="preserve">
+    <value>Redetectare periodică a hardware-ului</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Timpul dintre scanările periodice ale acestui furnizor. Setarea implicită folosește intervalul general, dacă este configurat, sau intervalul furnizorului în caz contrar.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Introdu un interval de redetectare între 100 și 86.400.000 ms.</value>
+  </data>
+  <data name="FavoriteSensorAdd" xml:space="preserve">
+    <value>Adaugă la favorite</value>
+  </data>
+  <data name="FavoriteSensorAlias" xml:space="preserve">
+    <value>Redenumește favoritul</value>
+  </data>
+  <data name="FavoriteSensorDisconnected" xml:space="preserve">
+    <value>Neconectat</value>
+  </data>
+  <data name="FavoriteSensorRemove" xml:space="preserve">
+    <value>Elimină din favorite</value>
+  </data>
+  <data name="FavoriteSensorUnavailable" xml:space="preserve">
+    <value>Senzor indisponibil</value>
+  </data>
+  <data name="FavoritesAllSystems" xml:space="preserve">
+    <value>Toate sistemele</value>
+  </data>
+  <data name="FavoritesEmpty" xml:space="preserve">
+    <value>Marchează senzorii cu steaua din arborele hardware pentru a-i adăuga aici.</value>
+  </data>
+  <data name="FavoritesHeader" xml:space="preserve">
+    <value>Favorite</value>
+  </data>
+  <data name="FavoritesRecentHistory" xml:space="preserve">
+    <value>Ultimele 5 minute</value>
+  </data>
+  <data name="FavoritesValue" xml:space="preserve">
+    <value>Valoare</value>
+  </data>
+  <data name="DriveHealthGood" xml:space="preserve">
+    <value>În stare bună</value>
+  </data>
+  <data name="DriveHealthCaution" xml:space="preserve">
+    <value>Atenție</value>
+  </data>
+  <data name="DriveHealthWarning" xml:space="preserve">
+    <value>Avertisment</value>
+  </data>
+  <data name="DriveHealthBad" xml:space="preserve">
+    <value>Critic</value>
+  </data>
+  <data name="DriveHealthUnavailable" xml:space="preserve">
+    <value>SMART indisponibil</value>
+  </data>
+  <data name="DriveHealthDetails" xml:space="preserve">
+    <value>Detalii SMART</value>
+  </data>
+  <data name="SensorRecordingStart" xml:space="preserve">
+    <value>Pornește înregistrarea</value>
+  </data>
+  <data name="SensorRecordingStop" xml:space="preserve">
+    <value>Oprește înregistrarea</value>
+  </data>
+  <data name="SensorRecordingActiveFormat" xml:space="preserve">
+    <value>Înregistrarea senzorilor · {0}</value>
+  </data>
+  <data name="SensorRecordingSaving" xml:space="preserve">
+    <value>Se finalizează înregistrarea senzorilor…</value>
+  </data>
+  <data name="SensorRecordingSavedFormat" xml:space="preserve">
+    <value>Înregistrarea senzorilor a fost salvată: {0}</value>
+  </data>
+  <data name="SensorRecordingFailed" xml:space="preserve">
+    <value>Înregistrarea senzorilor nu a putut fi salvată.</value>
+  </data>
+  <data name="SensorRecordingFolderTitle" xml:space="preserve">
+    <value>Alege un dosar pentru înregistrarea senzorilor</value>
+  </data>
+  <data name="SensorRecordingToolTip" xml:space="preserve">
+    <value>Înregistrează valorile senzorilor acestei conexiuni în CSV și SQLite.</value>
+  </data>
+  <data name="SensorRecordingTabIndicator" xml:space="preserve">
+    <value>Înregistrarea senzorilor este activă</value>
+  </data>
+  <data name="HotKeysHeader" xml:space="preserve">
+    <value>Comenzi rapide de la tastatură</value>
+  </data>
+  <data name="HotKeysReadOnlyDescription" xml:space="preserve">
+    <value>Aceste comenzi rapide nu pot fi modificate momentan.</value>
+  </data>
+  <data name="HotKeysTabsHeader" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="HotKeysNextTab" xml:space="preserve">
+    <value>Fila următoare</value>
+  </data>
+  <data name="HotKeysPreviousTab" xml:space="preserve">
+    <value>Fila anterioară</value>
+  </data>
+  <data name="HotKeysMoveTabLeft" xml:space="preserve">
+    <value>Mută fila conexiunii la stânga</value>
+  </data>
+  <data name="HotKeysMoveTabRight" xml:space="preserve">
+    <value>Mută fila conexiunii la dreapta</value>
+  </data>
+  <data name="HotKeysCancelTabSwitch" xml:space="preserve">
+    <value>Anulează comutarea între file</value>
+  </data>
+  <data name="HotKeysHardwareGridHeader" xml:space="preserve">
+    <value>Tabel hardware</value>
+  </data>
+  <data name="HotKeysNavigateTree" xml:space="preserve">
+    <value>Extinde, restrânge sau selectează rândul părinte</value>
+  </data>
+  <data name="HotKeysSelectRow" xml:space="preserve">
+    <value>Selectează un rând</value>
+  </data>
+  <data name="HotKeysScrollGrid" xml:space="preserve">
+    <value>Derulează și păstrează selecția curentă.</value>
+  </data>
+  <data name="HotKeysSearchHeader" xml:space="preserve">
+    <value>Căutare hardware</value>
+  </data>
+  <data name="HotKeysOpenFirstResult" xml:space="preserve">
+    <value>Deschide primul rezultat</value>
+  </data>
+  <data name="HotKeysFocusResults" xml:space="preserve">
+    <value>Mută focalizarea la rezultate</value>
+  </data>
+  <data name="HotKeysFocusSearchField" xml:space="preserve">
+    <value>Revino la câmpul de căutare</value>
+  </data>
+  <data name="HotKeysNavigateResults" xml:space="preserve">
+    <value>Navighează prin rezultate</value>
+  </data>
+  <data name="HotKeysZoomIn" xml:space="preserve">
+    <value>Mărește</value>
+  </data>
+  <data name="HotKeysZoomOut" xml:space="preserve">
+    <value>Micșorează</value>
+  </data>
+  <data name="HotKeysDialogsHeader" xml:space="preserve">
+    <value>Ferestre de dialog</value>
+  </data>
+  <data name="HotKeysDefaultAction" xml:space="preserve">
+    <value>Confirmă acțiunea implicită</value>
+  </data>
+  <data name="HotKeysCloseOrCancel" xml:space="preserve">
+    <value>Închide sau anulează</value>
+  </data>
+  <data name="HotKeysCopyMessage" xml:space="preserve">
+    <value>Copiază mesajul</value>
+  </data>
+  <data name="DriveUsageDiscrepancy" xml:space="preserve">
+    <value>Discrepanță</value>
+  </data>
+  <data name="DriveAuthenticityWarning" xml:space="preserve">
+    <value>Unitate suspectă</value>
+  </data>
+</root>

@@ -1,0 +1,121 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware Sensors</title>
+  <link rel="stylesheet" href="property-inspector.css">
+</head>
+<body>
+  <header class="brand">
+    <img src="../imgs/plugin/icon.png" alt="">
+    <div>
+        <strong>Hardware Sensors</strong>
+    </div>
+    <i id="connection-dot" class="status-dot"></i>
+  </header>
+
+  <main>
+    <section class="panel hero-panel">
+      <label for="profile" data-i18n="profile" data-i18n-title="profileTip">Profile</label>
+      <select id="profile" data-i18n-title="profileTip"></select>
+      <div id="profile-status" class="status-line"></div>
+
+      <label for="sensor-search" data-i18n="search" data-i18n-title="sensorSearchTip">Search</label>
+      <input id="sensor-search" type="search" autocomplete="off" placeholder="Search" data-i18n-title="sensorSearchTip">
+
+      <div id="sensor-label" class="field-label" data-i18n="sensor">Sensor</div>
+      <div id="sensor" class="sensor-list" role="listbox" aria-labelledby="sensor-label" data-i18n-title="sensorSelectionTip"></div>
+    </section>
+
+    <details class="panel" open>
+      <summary data-i18n="appearance">Appearance</summary>
+      <div class="content">
+        <label for="view-mode" data-i18n="layout" data-i18n-title="layoutTip">Layout</label>
+        <select id="view-mode" data-i18n-title="layoutTip">
+          <option value="ValueAndGraph" data-i18n="valueGraph">Value + graph</option>
+          <option value="ValueOnly" data-i18n="valueOnly">Value only</option>
+          <option value="GraphFocused" data-i18n="graphFocused">Graph focused</option>
+        </select>
+
+        <fieldset>
+          <legend data-i18n="display">Display</legend>
+          <label class="check" data-i18n-title="showHardwareTip"><input id="show-hardware" type="checkbox"><span data-i18n="showHardware">Show hardware name</span></label>
+          <label class="check" data-i18n-title="showSensorTip"><input id="show-sensor" type="checkbox"><span data-i18n="showSensor">Show sensor name</span></label>
+          <label class="check" data-i18n-title="showUnitTip"><input id="show-unit" type="checkbox"><span data-i18n="showUnit">Show unit</span></label>
+          <label class="check" data-i18n-title="showIconTip"><input id="show-icon" type="checkbox"><span data-i18n="showIcon">Show icon</span></label>
+        </fieldset>
+
+        <div class="grid two">
+          <label data-i18n-title="decimalsTip"><span data-i18n="decimals">Decimal places</span><input id="decimals" type="number" min="-1" max="6" step="1"></label>
+          <label data-i18n-title="historyTip"><span data-i18n="history">History (seconds)</span><input id="history" type="number" min="10" max="600" step="10"></label>
+        </div>
+
+        <fieldset>
+          <legend data-i18n="thresholds">Thresholds</legend>
+          <div class="grid two">
+            <label data-i18n-title="warningThresholdTip"><span data-i18n="warning">Warning</span><input id="warning-threshold" type="number" step="any"></label>
+            <label data-i18n-title="criticalThresholdTip"><span data-i18n="critical">Critical</span><input id="critical-threshold" type="number" step="any"></label>
+          </div>
+          <label class="check" data-i18n-title="invertThresholdsTip"><input id="invert-thresholds" type="checkbox"><span data-i18n="invert">Invert thresholds</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend data-i18n="graphRange">Graph range</legend>
+          <div class="grid two">
+            <label data-i18n-title="graphMinimumTip"><span data-i18n="minimum">Minimum</span><input id="graph-min" type="number" step="any"></label>
+            <label data-i18n-title="graphMaximumTip"><span data-i18n="maximum">Maximum</span><input id="graph-max" type="number" step="any"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend data-i18n="colors">Colors</legend>
+          <div class="color-grid">
+            <label data-i18n-title="textColorTip"><input id="foreground-color" type="color"><span data-i18n="text">Text</span></label>
+            <label data-i18n-title="accentColorTip"><input id="accent-color" type="color"><span data-i18n="accent">Accent</span></label>
+            <label data-i18n-title="backgroundColorTip"><input id="background-color" type="color"><span data-i18n="background">Background</span></label>
+            <label data-i18n-title="warningColorTip"><input id="warning-color" type="color"><span data-i18n="warning">Warning</span></label>
+            <label data-i18n-title="criticalColorTip"><input id="critical-color" type="color"><span data-i18n="critical">Critical</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary data-i18n="connection">Connection</summary>
+      <div class="content">
+        <div id="profile-list" class="profile-list"></div>
+        <button id="add-profile" type="button" class="secondary" data-i18n="addConnection">Add connection</button>
+
+        <form id="profile-form" class="profile-form hidden">
+          <input id="remote-id" type="hidden">
+          <label data-i18n-title="connectionNameTip"><span data-i18n="name">Name</span><input id="remote-name" required maxlength="80"></label>
+          <div class="grid host-port">
+            <label data-i18n-title="connectionHostTip"><span data-i18n="host">Host</span><input id="remote-host" required maxlength="253"></label>
+            <label data-i18n-title="connectionPortTip"><span data-i18n="port">Port</span><input id="remote-port" type="number" required min="1" max="65535" value="48731"></label>
+          </div>
+          <label class="check" data-i18n-title="useTLSTip"><input id="remote-tls" type="checkbox"><span data-i18n="useTLS">Use TLS</span></label>
+          <label class="check" data-i18n-title="allowUntrustedTip"><input id="remote-untrusted" type="checkbox"><span data-i18n="allowUntrusted">Allow untrusted certificate</span></label>
+          <label data-i18n-title="connectionTokenTip"><span data-i18n="token">Token</span><input id="remote-token" type="password" autocomplete="new-password"></label>
+          <small data-i18n="tokenHint">Leave empty to keep the saved token</small>
+          <div class="button-row">
+            <button type="submit" data-i18n="save">Save</button>
+            <button id="cancel-profile" type="button" class="ghost" data-i18n="cancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary data-i18n="language">Language</summary>
+      <div class="content">
+        <select id="language" data-i18n-title="languageTip"></select>
+      </div>
+    </details>
+  </main>
+
+  <script src="property-inspector.js"></script>
+</body>
+</html>

@@ -1,0 +1,1696 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ApplicationSubtitle" xml:space="preserve">
+    <value>Dostupný hardware, aktuální hodnoty snímačů a podporované ovládání ventilátorů</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>MOSAIC</value>
+  </data>
+  <data name="ApplyButton" xml:space="preserve">
+    <value>Použít</value>
+  </data>
+  <data name="ApplyManualFanDutyToolTip" xml:space="preserve">
+    <value>Použít vybraný ruční výkon ventilátoru</value>
+  </data>
+  <data name="AutoButton" xml:space="preserve">
+    <value>Automaticky</value>
+  </data>
+  <data name="AutomaticControlFailedFormat" xml:space="preserve">
+    <value>Automatické řízení selhalo: {0}</value>
+  </data>
+  <data name="AutomaticControlRestored" xml:space="preserve">
+    <value>Automatické řízení bylo obnoveno</value>
+  </data>
+  <data name="AutomaticControlWriteFailed" xml:space="preserve">
+    <value>Zápis automatického řízení selhal</value>
+  </data>
+  <data name="CheckForUpdatesHeader" xml:space="preserve">
+    <value>Vyhledat aktualizace...</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Vyhledávají se aktualizace...</value>
+  </data>
+  <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
+    <value>Povolit nedůvěryhodný certifikát</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenRequired" xml:space="preserve">
+    <value>Je vyžadován token připojení.</value>
+  </data>
+  <data name="ConnectionGenerateTokenHeader" xml:space="preserve">
+    <value>Vygenerovat</value>
+  </data>
+  <data name="ConnectionActionsHeader" xml:space="preserve">
+    <value>Akce pro připojení</value>
+  </data>
+  <data name="ConnectionActionsToolTip" xml:space="preserve">
+    <value>Zobrazí dostupné akce pro toto připojení.</value>
+  </data>
+  <data name="ScrollTabsLeft" xml:space="preserve">
+    <value>Posunout lištu karet doleva</value>
+  </data>
+  <data name="ScrollTabsRight" xml:space="preserve">
+    <value>Posunout lištu karet doprava</value>
+  </data>
+  <data name="ConnectionHeader" xml:space="preserve">
+    <value>Připojení</value>
+  </data>
+  <data name="ConnectionHideTokenHeader" xml:space="preserve">
+    <value>Skrýt</value>
+  </data>
+  <data name="ConnectionHostHeader" xml:space="preserve">
+    <value>Hostitel</value>
+  </data>
+  <data name="ConnectionHostRequired" xml:space="preserve">
+    <value>Je vyžadován hostitel připojení.</value>
+  </data>
+  <data name="ConnectionPortHeader" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="ConnectionPortInvalid" xml:space="preserve">
+    <value>Port připojení musí být v rozsahu 1–65535.</value>
+  </data>
+  <data name="ConnectionShowTokenHeader" xml:space="preserve">
+    <value>Zobrazit</value>
+  </data>
+  <data name="ConnectionUseTLSHeader" xml:space="preserve">
+    <value>Použít TLS</value>
+  </data>
+  <data name="CurrentDutyFormat" xml:space="preserve">
+    <value>Aktuální výkon: {0:0.#}%</value>
+  </data>
+  <data name="DarkThemeHeader" xml:space="preserve">
+    <value>Tmavý</value>
+  </data>
+  <data name="DiscoveringHardware" xml:space="preserve">
+    <value>Vyhledává se hardware...</value>
+  </data>
+  <data name="DriverStatusFormat" xml:space="preserve">
+    <value>Ovladač: {0}</value>
+  </data>
+  <data name="ExportACPITablesDescription" xml:space="preserve">
+    <value>Uloží surové tabulky ACPI vybraného systému.</value>
+  </data>
+  <data name="ExportACPITablesOption" xml:space="preserve">
+    <value>Tabulky ACPI</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesDescription" xml:space="preserve">
+    <value>Zahrne úplný výpis tabulek SMBIOS do čitelné zprávy.</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesOption" xml:space="preserve">
+    <value>Všechny tabulky SMBIOS ve zprávě</value>
+  </data>
+  <data name="ExportHardwareDataDescription" xml:space="preserve">
+    <value>Uloží aktuální snímek hardwaru jako opakovaně použitelná data.</value>
+  </data>
+  <data name="ExportHardwareDataOption" xml:space="preserve">
+    <value>Data hardwaru</value>
+  </data>
+  <data name="ExportNowHeader" xml:space="preserve">
+    <value>Exportovat</value>
+  </data>
+  <data name="ExportOptionsDescription" xml:space="preserve">
+    <value>Vyber, co chceš z tohoto připojení uložit.</value>
+  </data>
+  <data name="ExportOptionsHeader" xml:space="preserve">
+    <value>Možnosti exportu</value>
+  </data>
+  <data name="ExportReportDescription" xml:space="preserve">
+    <value>Čitelná zpráva o hardwaru je vždy součástí exportu.</value>
+  </data>
+  <data name="ExportReportOption" xml:space="preserve">
+    <value>Zpráva o hardwaru (povinné)</value>
+  </data>
+  <data name="ExportScreenshotDescription" xml:space="preserve">
+    <value>Uloží obrázek aktuálního stromu senzorů.</value>
+  </data>
+  <data name="ExportScreenshotOption" xml:space="preserve">
+    <value>Snímek senzorů</value>
+  </data>
+  <data name="ExportSensorHistoryDescription" xml:space="preserve">
+    <value>Ulož nedávné hodnoty senzorů získané tímto připojením MOSAIC do samostatné databáze SQLite (ve výchozím nastavení 15 minut). Dlouhodobý záznam služby zůstává v její vlastní databázi.</value>
+  </data>
+  <data name="ExportSensorHistoryOption" xml:space="preserve">
+    <value>Exportovat nedávnou historii senzorů (SQLite)</value>
+  </data>
+  <data name="ExportFolderDialogTitle" xml:space="preserve">
+    <value>Vybrat výstupní složku</value>
+  </data>
+  <data name="FanControlModeAutomatic" xml:space="preserve">
+    <value>Automatické</value>
+  </data>
+  <data name="FanControlModeCurve" xml:space="preserve">
+    <value>Křivka</value>
+  </data>
+  <data name="FanControlModeManual" xml:space="preserve">
+    <value>Ruční</value>
+  </data>
+  <data name="FanControlModeOff" xml:space="preserve">
+    <value>Vypnuto</value>
+  </data>
+  <data name="FanControlModeUnknown" xml:space="preserve">
+    <value>Neznámé</value>
+  </data>
+  <data name="FanControlsGroupName" xml:space="preserve">
+    <value>Ovládání ventilátorů</value>
+  </data>
+  <data name="FontFamilyHeader" xml:space="preserve">
+    <value>Rodina písma</value>
+  </data>
+  <data name="FontSizeHeader" xml:space="preserve">
+    <value>Velikost písma</value>
+  </data>
+  <data name="FontSizeInvalid" xml:space="preserve">
+    <value>Velikost písma musí být větší než nula.</value>
+  </data>
+  <data name="HardwareDiscoveryFailedFormat" xml:space="preserve">
+    <value>Vyhledání hardwaru selhalo: {0}</value>
+  </data>
+  <data name="HardwareReportAndSensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Uložení sestavy hardwaru a snímku snímačů selhalo: {0}</value>
+  </data>
+  <data name="HardwareReportSaveFailedFormat" xml:space="preserve">
+    <value>Uložení sestavy hardwaru selhalo: {0}</value>
+  </data>
+  <data name="HardwareSelectionAuxiliaryControllersHeader" xml:space="preserve">
+    <value>Pomocné řadiče</value>
+  </data>
+  <data name="HardwareSelectionBatteryHeader" xml:space="preserve">
+    <value>Baterie</value>
+  </data>
+  <data name="HardwareSelectionCoolerHeader" xml:space="preserve">
+    <value>Chladič / AIO</value>
+  </data>
+  <data name="HardwareSelectionCPUHeader" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareSelectionDisplayHeader" xml:space="preserve">
+    <value>Displej</value>
+  </data>
+  <data name="HardwareSelectionEmbeddedControllerHeader" xml:space="preserve">
+    <value>Vestavěný řadič</value>
+  </data>
+  <data name="HardwareSelectionGPUHeader" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="HardwareSelectionHeader" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="HardwareSelectionMemoryHeader" xml:space="preserve">
+    <value>Paměť</value>
+  </data>
+  <data name="HardwareSelectionStorageHeader" xml:space="preserve">
+    <value>Úložiště</value>
+  </data>
+  <data name="HardwareSelectionNetworkHeader" xml:space="preserve">
+    <value>Síť</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersHeader" xml:space="preserve">
+    <value>Vyloučit skryté síťové adaptéry a filtrovací rozhraní</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersHeader" xml:space="preserve">
+    <value>Vyloučit neaktivní síťové adaptéry</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersHeader" xml:space="preserve">
+    <value>Vyloučit virtuální síťové adaptéry</value>
+  </data>
+  <data name="SettingsNetworkSensorsCategoryHeader" xml:space="preserve">
+    <value>Síťové senzory</value>
+  </data>
+  <data name="HardwareSelectionPowerMonitorHeader" xml:space="preserve">
+    <value>Monitor napájení</value>
+  </data>
+  <data name="HardwareSelectionPSUHeader" xml:space="preserve">
+    <value>Napájecí zdroj</value>
+  </data>
+  <data name="HardwareSelectionSMBIOSHeader" xml:space="preserve">
+    <value>SMBIOS</value>
+  </data>
+  <data name="HardwareSelectionSuperIOHeader" xml:space="preserve">
+    <value>Super I/O</value>
+  </data>
+  <data name="HardwareSensorColumnHeader" xml:space="preserve">
+    <value>Hardware / snímač</value>
+  </data>
+  <data name="InformationGroupName" xml:space="preserve">
+    <value>Informace</value>
+  </data>
+  <data name="InitializingHardwareMonitor" xml:space="preserve">
+    <value>Inicializuje se MOSAIC...</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="LanguageRestartFailed" xml:space="preserve">
+    <value>Aplikaci se nepodařilo restartovat.</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>Později</value>
+  </data>
+  <data name="LanguageRestartMessage" xml:space="preserve">
+    <value>Nový jazyk se použije po restartování aplikace. Restartovat nyní?</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Restartovat nyní</value>
+  </data>
+  <data name="RestartRequiredTitle" xml:space="preserve">
+    <value>Je vyžadován restart</value>
+  </data>
+  <data name="LanguageToolTip" xml:space="preserve">
+    <value>Vyber jazyk aplikace. Zobrazují se pouze nainstalované překlady.</value>
+  </data>
+  <data name="LightThemeHeader" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="ManualControlFailedFormat" xml:space="preserve">
+    <value>Ruční řízení selhalo: {0}</value>
+  </data>
+  <data name="ManualControlWriteFailed" xml:space="preserve">
+    <value>Zápis ručního řízení selhal</value>
+  </data>
+  <data name="ManualTargetFormat" xml:space="preserve">
+    <value>Ruční cíl: {0}%</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdHeader" xml:space="preserve">
+    <value>Počet po sobě chybějících hodnot před odebráním snímače</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdInvalid" xml:space="preserve">
+    <value>Prahová hodnota pro odebrání chybějícího snímače musí být nula nebo vyšší.</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdToolTip" xml:space="preserve">
+    <value>Nastavením na 0 budou snímače po nahlášení platné hodnoty zachovány.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdHeader" xml:space="preserve">
+    <value>Počet po sobě chybějících hodnot před označením snímače jako zastaralého</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdInvalid" xml:space="preserve">
+    <value>Hranice pro označení snímače jako zastaralého musí být nula nebo vyšší.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdToolTip" xml:space="preserve">
+    <value>Nastavením na 0 vypneš označování zastaralých hodnot. Poslední platná hodnota zůstane viditelná až do odebrání snímače.</value>
+  </data>
+  <data name="ModeFormat" xml:space="preserve">
+    <value>Režim: {0}</value>
+  </data>
+  <data name="NoHardwareItemsAvailable" xml:space="preserve">
+    <value>Nejsou k dispozici žádné položky hardwaru.</value>
+  </data>
+  <data name="NoSensorValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>Není k dispozici žádná aktualizace.</value>
+  </data>
+  <data name="OptionsHeader" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="RestoreAutomaticFanControlToolTip" xml:space="preserve">
+    <value>Obnovit automatické řízení ventilátoru</value>
+  </data>
+  <data name="SelectedFolderPathUnavailable" xml:space="preserve">
+    <value>Vybraná složka není místní složkou.</value>
+  </data>
+  <data name="SensorGroupCapacity" xml:space="preserve">
+    <value>Kapacita</value>
+  </data>
+  <data name="SensorGroupClocks" xml:space="preserve">
+    <value>Frekvence</value>
+  </data>
+  <data name="SensorGroupCurrents" xml:space="preserve">
+    <value>Proudy</value>
+  </data>
+  <data name="SensorGroupData" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="SensorGroupEnergy" xml:space="preserve">
+    <value>Energie</value>
+  </data>
+  <data name="SensorGroupFans" xml:space="preserve">
+    <value>Ventilátory</value>
+  </data>
+  <data name="SensorGroupFlow" xml:space="preserve">
+    <value>Průtok</value>
+  </data>
+  <data name="SensorGroupHumidity" xml:space="preserve">
+    <value>Vlhkost</value>
+  </data>
+  <data name="SensorGroupLevels" xml:space="preserve">
+    <value>Úrovně</value>
+  </data>
+  <data name="SensorGroupLoad" xml:space="preserve">
+    <value>Zatížení</value>
+  </data>
+  <data name="SensorGroupNoise" xml:space="preserve">
+    <value>Hluk</value>
+  </data>
+  <data name="SensorGroupOther" xml:space="preserve">
+    <value>Ostatní snímače</value>
+  </data>
+  <data name="SensorGroupPower" xml:space="preserve">
+    <value>Výkon</value>
+  </data>
+  <data name="SensorGroupPressure" xml:space="preserve">
+    <value>Tlak</value>
+  </data>
+  <data name="SensorGroupTemperatures" xml:space="preserve">
+    <value>Teploty</value>
+  </data>
+  <data name="SensorGroupThroughput" xml:space="preserve">
+    <value>Propustnost</value>
+  </data>
+  <data name="SensorGroupTime" xml:space="preserve">
+    <value>Čas</value>
+  </data>
+  <data name="SensorGroupVoltages" xml:space="preserve">
+    <value>Napětí</value>
+  </data>
+  <data name="SensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Uložení snímku snímačů selhalo: {0}</value>
+  </data>
+  <data name="SensorScreenshotScopeAll" xml:space="preserve">
+    <value>Veškerý hardware, snímače, informace a ovládání ventilátorů</value>
+  </data>
+  <data name="SensorScreenshotScopeWithoutSMBIOS" xml:space="preserve">
+    <value>Hardware, snímače, informace a ovládání ventilátorů bez SMBIOS</value>
+  </data>
+  <data name="SensorScreenshotSubtitleFormat" xml:space="preserve">
+    <value>{0} – {1} řádků – {2:G}</value>
+  </data>
+  <data name="SensorUpdateFailedFormat" xml:space="preserve">
+    <value>Aktualizace snímače selhala: {0}</value>
+  </data>
+  <data name="SettingsAppearanceCategoryHeader" xml:space="preserve">
+    <value>Vzhled</value>
+  </data>
+  <data name="SettingsClientPreferencesCategoryHeader" xml:space="preserve">
+    <value>Předvolby klienta</value>
+  </data>
+  <data name="SettingsDiagnosticsCategoryHeader" xml:space="preserve">
+    <value>Diagnostika</value>
+  </data>
+  <data name="SettingsHardwareCategoriesHeader" xml:space="preserve">
+    <value>Kategorie hardwaru</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>Nastavení se nepodařilo uložit. Zkus to znovu.</value>
+  </data>
+  <data name="SettingsApplied" xml:space="preserve">
+    <value>Nastavení bylo použito</value>
+  </data>
+  <data name="SettingsCloseHeader" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="SettingsFolderOpenFailed" xml:space="preserve">
+    <value>Složku nastavení se nepodařilo otevřít.</value>
+  </data>
+  <data name="SettingsFolderOpenHeader" xml:space="preserve">
+    <value>Otevřít složku s daty</value>
+  </data>
+  <data name="SettingsFolderOpenToolTip" xml:space="preserve">
+    <value>Otevře složku HardwareMonitor s nastavením a protokoly.</value>
+  </data>
+  <data name="SettingsGeneralTabHeader" xml:space="preserve">
+    <value>Obecné</value>
+  </data>
+  <data name="SettingsHeader" xml:space="preserve">
+    <value>Nastavení...</value>
+  </data>
+  <data name="SettingsRevertHeader" xml:space="preserve">
+    <value>Vrátit změny</value>
+  </data>
+  <data name="SettingsReverted" xml:space="preserve">
+    <value>Nastavení bylo vráceno</value>
+  </data>
+  <data name="SettingsSaveHeader" xml:space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="SettingsSensorsCategoryHeader" xml:space="preserve">
+    <value>Snímače</value>
+  </data>
+  <data name="SettingsServerTabHeader" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="ToggleSettingsCategories" xml:space="preserve">
+    <value>Zobrazit nebo skrýt kategorie nastavení</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Nastavení MOSAIC</value>
+  </data>
+  <data name="ShowHiddenSensorsHeader" xml:space="preserve">
+    <value>Zobrazit skryté snímače</value>
+  </data>
+  <data name="StatusDurationFormat" xml:space="preserve">
+    <value> – {0} ms</value>
+  </data>
+  <data name="StatusFormat" xml:space="preserve">
+    <value>{0} hardwarových zařízení, {1} snímačů – Aktualizováno {2}{3}</value>
+  </data>
+  <data name="SystemThemeHeader" xml:space="preserve">
+    <value>Systémový</value>
+  </data>
+  <data name="ThemeHeader" xml:space="preserve">
+    <value>Motiv</value>
+  </data>
+  <data name="TypeDetailsColumnHeader" xml:space="preserve">
+    <value>Typ / podrobnosti</value>
+  </data>
+  <data name="UpdateCheckFailedFormat" xml:space="preserve">
+    <value>Kontrola aktualizací selhala: {0}</value>
+  </data>
+  <data name="UpdateStarted" xml:space="preserve">
+    <value>Aktualizace byla spuštěna. Aplikace se nyní zavře.</value>
+  </data>
+  <data name="UpdaterCompleted" xml:space="preserve">
+    <value>Aktualizace byla dokončena. Restartuje se...</value>
+  </data>
+  <data name="UpdaterDownloading" xml:space="preserve">
+    <value>Stahuje se aktualizace...</value>
+  </data>
+  <data name="UpdaterFailedFormat" xml:space="preserve">
+    <value>Aktualizace selhala: {0}</value>
+  </data>
+  <data name="UpdaterManualStartWarningFormat" xml:space="preserve">
+    <value>Nespouštěj aktualizační program ručně. Aktualizuje adresář aplikace vybraný argumenty příkazového řádku. Aktuální adresář: {0}</value>
+  </data>
+  <data name="UpdaterPreparing" xml:space="preserve">
+    <value>Připravuje se aktualizační program...</value>
+  </data>
+  <data name="UpdaterStatus" xml:space="preserve">
+    <value>Připravuje se aktualizace...</value>
+  </data>
+  <data name="UpdaterTitle" xml:space="preserve">
+    <value>Aktualizační program MOSAIC</value>
+  </data>
+  <data name="ValueControlColumnHeader" xml:space="preserve">
+    <value>Hodnota / ovládání</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalHeader" xml:space="preserve">
+    <value>Interval aktualizace SMART (cykly)</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalInvalid" xml:space="preserve">
+    <value>Interval aktualizace SMART musí být alespoň jeden cyklus.</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
+    <value>Aktualizovat data SMART po tomto počtu aktualizací hardwaru. Hodnota 1 je aktualizuje při každé aktualizaci.</value>
+  </data>
+  <data name="HardwareStateGroupName" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="BusyMessage" xml:space="preserve">
+    <value>Operace právě probíhá. Počkej prosím...</value>
+  </data>
+  <data name="ConnectionNameHeader" xml:space="preserve">
+    <value>Název systému</value>
+  </data>
+  <data name="ConnectionNameRequired" xml:space="preserve">
+    <value>Název systému je povinný.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierHeader" xml:space="preserve">
+    <value>Násobitel intervalu aktualizace neaktivních karet</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierInvalid" xml:space="preserve">
+    <value>Násobitel intervalu aktualizace neaktivních karet musí být alespoň 1.</value>
+  </data>
+  <data name="PingCycleIntervalHeader" xml:space="preserve">
+    <value>Interval pingu (cykly)</value>
+  </data>
+  <data name="PingCycleIntervalInvalid" xml:space="preserve">
+    <value>Interval pingu musí být mezi 1 a 1000 cykly.</value>
+  </data>
+  <data name="PingCycleIntervalToolTip" xml:space="preserve">
+    <value>Změřit latenci připojení po tomto počtu cyklů aktualizace hardwaru. Hodnota 1 odešle ping při každé aktualizaci.</value>
+  </data>
+  <data name="AccessRoleHeader" xml:space="preserve">
+    <value>Přístupová role</value>
+  </data>
+  <data name="ServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Interval aktualizace služby (ms)</value>
+  </data>
+  <data name="ServiceUpdateIntervalInvalid" xml:space="preserve">
+    <value>Interval aktualizace služby musí být mezi 100 a 300000 milisekundami.</value>
+  </data>
+  <data name="CloseConnectionConfirmationFormat" xml:space="preserve">
+    <value>Zavřít připojení k '{0}' a odebrat jeho kartu?</value>
+  </data>
+  <data name="StatusPingFormat" xml:space="preserve">
+    <value> - Ping: {0} ms</value>
+  </data>
+  <data name="CredentialsHeader" xml:space="preserve">
+    <value>Přihlašovací údaje</value>
+  </data>
+  <data name="AddCredentialHeader" xml:space="preserve">
+    <value>Přidat přihlašovací údaj</value>
+  </data>
+  <data name="RemoveCredentialHeader" xml:space="preserve">
+    <value>Odebrat</value>
+  </data>
+  <data name="CredentialNameHeader" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="CredentialRoleHeader" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="CredentialEnabledHeader" xml:space="preserve">
+    <value>Povoleno</value>
+  </data>
+  <data name="CredentialTokenHeader" xml:space="preserve">
+    <value>Nový token</value>
+  </data>
+  <data name="CredentialTokenNotice" xml:space="preserve">
+    <value>Nové tokeny se zobrazují pouze zde. Pokud chceš stávající přihlašovací údaj ponechat beze změny, nech token prázdný.</value>
+  </data>
+  <data name="LocalRoleHeader" xml:space="preserve">
+    <value>Místní</value>
+  </data>
+  <data name="LocalConnectionProfileName" xml:space="preserve">
+    <value>Místní</value>
+  </data>
+  <data name="AdministratorRoleHeader" xml:space="preserve">
+    <value>Správce</value>
+  </data>
+  <data name="UserRoleHeader" xml:space="preserve">
+    <value>Uživatel</value>
+  </data>
+  <data name="CredentialConfigurationInvalid" xml:space="preserve">
+    <value>Jsou vyžadována ID a názvy přihlašovacích údajů a ID musí být jedinečná.</value>
+  </data>
+  <data name="CredentialTokenInvalid" xml:space="preserve">
+    <value>Nové přihlašovací údaje vyžadují token s alespoň 32 znaky.</value>
+  </data>
+  <data name="AddConnectionTitle" xml:space="preserve">
+    <value>Přidat připojení</value>
+  </data>
+  <data name="EditConnectionTitle" xml:space="preserve">
+    <value>Upravit připojení</value>
+  </data>
+  <data name="ConnectHeader" xml:space="preserve">
+    <value>Připojit</value>
+  </data>
+  <data name="CancelHeader" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="EditConnectionHeader" xml:space="preserve">
+    <value>Upravit připojení</value>
+  </data>
+  <data name="RetryConnectionHeader" xml:space="preserve">
+    <value>Zkusit připojení znovu</value>
+  </data>
+  <data name="ConnectionSecurityHeader" xml:space="preserve">
+    <value>Zabezpečení</value>
+  </data>
+  <data name="ConnectionSecurityUnencrypted" xml:space="preserve">
+    <value>Nešifrované</value>
+  </data>
+  <data name="ConnectionSecurityTLS" xml:space="preserve">
+    <value>TLS s ověřením certifikátu</value>
+  </data>
+  <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
+    <value>TLS bez důvěryhodného ověření certifikátu</value>
+  </data>
+  <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
+    <value>Certifikát serveru nebude ověřen. Tuto možnost použij pouze pro důvěryhodný server.</value>
+  </data>
+  <data name="ConnectionAdvancedHeader" xml:space="preserve">
+    <value>Pokročilé</value>
+  </data>
+  <data name="MaximumConnectionAttemptsHeader" xml:space="preserve">
+    <value>Maximum po sobě jdoucích pokusů o připojení</value>
+  </data>
+  <data name="MaximumConnectionAttemptsInvalid" xml:space="preserve">
+    <value>Maximální počet pokusů o připojení musí být alespoň 1.</value>
+  </data>
+  <data name="TestConnectionHeader" xml:space="preserve">
+    <value>Otestovat připojení</value>
+  </data>
+  <data name="ConnectionTestInProgress" xml:space="preserve">
+    <value>Probíhá test připojení...</value>
+  </data>
+  <data name="ConnectionTestSucceeded" xml:space="preserve">
+    <value>Připojení bylo úspěšné.</value>
+  </data>
+  <data name="ConnectionTestFailedFormat" xml:space="preserve">
+    <value>Připojení se nezdařilo: {0}</value>
+  </data>
+  <data name="ConnectionAttemptStatusFormat" xml:space="preserve">
+    <value>Připojování, pokus {0} z {1}...</value>
+  </data>
+  <data name="ConnectionAttemptFailedFormat" xml:space="preserve">
+    <value>Pokus o připojení {0} z {1} se nezdařil: {2}</value>
+  </data>
+  <data name="ConnectionAttemptsExhaustedFormat" xml:space="preserve">
+    <value>Připojení se nezdařilo po {0} pokusech: {1}</value>
+  </data>
+  <data name="ConnectionUpdateIntervalHeader" xml:space="preserve">
+    <value>Interval aktualizace klienta (ms)</value>
+  </data>
+  <data name="ConnectionUpdateIntervalInvalid" xml:space="preserve">
+    <value>Interval aktualizace klienta musí být mezi 100 a 3600000 milisekundami.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Interval opětovného zjišťování (ms, 0 = automaticky)</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Interval opětovného zjišťování musí být 0 pro automatický režim nebo alespoň stejně dlouhý jako interval aktualizace klienta.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Hodnota 0 nastaví automatické intervaly opětovného zjišťování.</value>
+  </data>
+  <data name="AllowRemoteConnectionsHeader" xml:space="preserve">
+    <value>Povolit vzdálená připojení</value>
+  </data>
+  <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
+    <value>Ponechat službu spuštěnou po ukončení vlastnící aplikace</value>
+  </data>
+  <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
+    <value>Platí pro služby spuštěné místní aplikací. Po změně tohoto nastavení je nutné službu restartovat.</value>
+  </data>
+  <data name="ServiceStartupPriorityHeader" xml:space="preserve">
+    <value>Priorita automatického spouštění služby</value>
+  </data>
+  <data name="ServiceStartupPriorityToolTip" xml:space="preserve">
+    <value>Určuje prioritu služby při přidělování času procesoru, když se spouští s operačním systémem.</value>
+  </data>
+  <data name="ServiceStartupPriorityLow" xml:space="preserve">
+    <value>Nízká</value>
+  </data>
+  <data name="ServiceStartupPriorityNormal" xml:space="preserve">
+    <value>Normální</value>
+  </data>
+  <data name="ServiceStartupPriorityHigh" xml:space="preserve">
+    <value>Vysoká</value>
+  </data>
+  <data name="StartWithOperatingSystemHeader" xml:space="preserve">
+    <value>Spouštět službu s operačním systémem</value>
+  </data>
+  <data name="StartWithOperatingSystemToolTip" xml:space="preserve">
+    <value>Zaregistruje systémové automatické spuštění. Služba se spustí před přihlášením uživatele a běží nezávisle na této aplikaci.</value>
+  </data>
+  <data name="ServerCertificatePathHeader" xml:space="preserve">
+    <value>Cesta k certifikátu serveru</value>
+  </data>
+  <data name="ServerCertificatePasswordHeader" xml:space="preserve">
+    <value>Heslo certifikátu serveru</value>
+  </data>
+  <data name="ServerCertificatePathRequired" xml:space="preserve">
+    <value>Při povoleném TLS je vyžadována cesta k certifikátu serveru.</value>
+  </data>
+  <data name="ServerHostRequired" xml:space="preserve">
+    <value>Je vyžadován hostitel naslouchání serveru.</value>
+  </data>
+  <data name="ServiceRestartRequiredNotice" xml:space="preserve">
+    <value>Změny jazyka, naslouchání, TLS a ukončení vlastníka se projeví po restartování služby.</value>
+  </data>
+  <data name="UpdateModeHeader" xml:space="preserve">
+    <value>Režim přenosu aktualizací</value>
+  </data>
+  <data name="UpdateModeDeltaHeader" xml:space="preserve">
+    <value>Rozdílové aktualizace (doporučené)</value>
+  </data>
+  <data name="UpdateModeFullSnapshotHeader" xml:space="preserve">
+    <value>Úplné snímky</value>
+  </data>
+  <data name="UpdateModeDeltaToolTip" xml:space="preserve">
+    <value>Pokud je to možné, přenáší pouze změny od předchozí aktualizace, čímž omezuje síťový provoz. V případě potřeby se automaticky odešle úplný snímek.</value>
+  </data>
+  <data name="UpdateModeFullSnapshotToolTip" xml:space="preserve">
+    <value>Při každé aktualizaci přenáší úplný stav hardwaru a senzorů. Využívá více šířky pásma sítě, ale není závislý na předchozích aktualizacích.</value>
+  </data>
+  <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
+    <value>Update hardware even when no clients are subscribed</value>
+  </data>
+  <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
+    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+  </data>
+  <data name="RemoteUpdateWindowTitle" xml:space="preserve">
+    <value>Remote service updates</value>
+  </data>
+  <data name="RemoteUpdateDescription" xml:space="preserve">
+    <value>Select the connected administrator services that should update themselves.</value>
+  </data>
+  <data name="SelectAllHeader" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="UpdateSelectedServicesHeader" xml:space="preserve">
+    <value>Update selected services</value>
+  </data>
+  <data name="CloseHeader" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
+    <value>Oprávnění služby</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change the service update interval</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change monitored hardware</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change service configuration</value>
+  </data>
+  <data name="AllowCredentialChangesHeader" xml:space="preserve">
+    <value>Allow administrators to change credentials</value>
+  </data>
+  <data name="AllowServiceRestartHeader" xml:space="preserve">
+    <value>Allow consumers to restart the service</value>
+  </data>
+  <data name="AllowServiceShutdownHeader" xml:space="preserve">
+    <value>Allow consumers to stop the service</value>
+  </data>
+  <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
+    <value>Allow administrators to update the application package</value>
+  </data>
+  <data name="ForceStorageWakeupHeader" xml:space="preserve">
+    <value>Wake storage devices for sensor updates</value>
+  </data>
+  <data name="ContinueHeader" xml:space="preserve">
+    <value>Pokračovat</value>
+  </data>
+  <data name="InitialConnectionMessage" xml:space="preserve">
+    <value>Zvol, jak se má MOSAIC při prvním spuštění připojit.</value>
+  </data>
+  <data name="InitialLocalConnectionDescription" xml:space="preserve">
+    <value>Monitorovat tento počítač a v případě potřeby spustit místní službu.</value>
+  </data>
+  <data name="InitialRemoteConnectionHeader" xml:space="preserve">
+    <value>Vzdálené</value>
+  </data>
+  <data name="InitialRemoteConnectionDescription" xml:space="preserve">
+    <value>Připojit se ke službě MOSAIC na jiném počítači.</value>
+  </data>
+  <data name="NoConnectionsTitle" xml:space="preserve">
+    <value>Žádná připojení</value>
+  </data>
+  <data name="NoConnectionsMessage" xml:space="preserve">
+    <value>Chceš-li zahájit monitorování, přidej místní nebo vzdálený systém.</value>
+  </data>
+  <data name="ImportedHardwareDataStatusFormat" xml:space="preserve">
+    <value>Importovaná hardwarová data (jen pro čtení) – Zachyceno {0:G}</value>
+  </data>
+  <data name="TemperatureUnitHeader" xml:space="preserve">
+    <value>Jednotka teploty</value>
+  </data>
+  <data name="TemperatureUnitCelsiusHeader" xml:space="preserve">
+    <value>Stupně Celsia (°C)</value>
+  </data>
+  <data name="TemperatureUnitFahrenheitHeader" xml:space="preserve">
+    <value>Stupně Fahrenheita (°F)</value>
+  </data>
+  <data name="TemperatureUnitKelvinHeader" xml:space="preserve">
+    <value>Kelvin (K)</value>
+  </data>
+  <data name="RemoteRepairAvailable" xml:space="preserve">
+    <value>Aplikaci lze opravit pomocí aktuálního balíčku.</value>
+  </data>
+  <data name="RemoteUpdateAvailableStatus" xml:space="preserve">
+    <value>Je k dispozici aktualizace.</value>
+  </data>
+  <data name="RemoteUpdateCanceled" xml:space="preserve">
+    <value>Aktualizace byla zrušena místním uživatelem.</value>
+  </data>
+  <data name="RemoteUpdateCountdownFormat" xml:space="preserve">
+    <value>Správce požádal o aktualizaci. Spustí se za {0} sekund.</value>
+  </data>
+  <data name="RemoteUpdateFailed" xml:space="preserve">
+    <value>Vzdálená aktualizace se nezdařila.</value>
+  </data>
+  <data name="RemoteUpdateWaitingForService" xml:space="preserve">
+    <value>Čeká se, až bude aktualizovaná služba dostupná...</value>
+  </data>
+  <data name="RemoteUpdateWaitingForUser" xml:space="preserve">
+    <value>Čeká se na potvrzení ve vzdáleném systému...</value>
+  </data>
+  <data name="UpdaterApplying" xml:space="preserve">
+    <value>Používá se aktualizace...</value>
+  </data>
+  <data name="UpdaterExtracting" xml:space="preserve">
+    <value>Rozbaluje se balíček aktualizace...</value>
+  </data>
+  <data name="UpdaterVerifying" xml:space="preserve">
+    <value>Ověřuje se balíček aktualizace...</value>
+  </data>
+  <data name="HardwareSelectionFirmwareHeader" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="HardwareSelectionOtherHeader" xml:space="preserve">
+    <value>Ostatní</value>
+  </data>
+  <data name="HardwareCategoryPollingIntervalHeader" xml:space="preserve">
+    <value>Interval aktualizace (ms)</value>
+  </data>
+  <data name="HardwareCategoryRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Interval opětovného zjišťování (ms)</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalsDescription" xml:space="preserve">
+    <value>Zapni hardwarové kategorie, které chceš sledovat, a volitelně jim nastav vlastní interval aktualizace. Kategorie s výchozím nastavením používají interval aktualizace služby.</value>
+  </data>
+  <data name="UseApplicationLanguage" xml:space="preserve">
+    <value>Použít jazyk aplikace</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalHeader" xml:space="preserve">
+    <value>Použít výchozí</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalInvalid" xml:space="preserve">
+    <value>Každý vlastní interval aktualizace hardwaru musí být mezi 100 a 300000 milisekundami.</value>
+  </data>
+  <data name="ServiceControlHeader" xml:space="preserve">
+    <value>Ovládání služby</value>
+  </data>
+  <data name="RestartServiceHeader" xml:space="preserve">
+    <value>Restartovat službu</value>
+  </data>
+  <data name="ShutdownServiceHeader" xml:space="preserve">
+    <value>Zastavit službu</value>
+  </data>
+  <data name="RestartServiceConfirmationFormat" xml:space="preserve">
+    <value>Opravdu chcete restartovat monitorovací službu pro "{0}"?</value>
+  </data>
+  <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
+    <value>Opravdu chcete zastavit monitorovací službu pro "{0}"? Automatické opětovné připojení zůstane pozastaveno, dokud nebude ručně spuštěn další pokus.</value>
+  </data>
+  <data name="ServiceControlFailedFormat" xml:space="preserve">
+    <value>Akce služby se nezdařila: {0}</value>
+  </data>
+  <data name="ServiceRestartRequestedStatus" xml:space="preserve">
+    <value>Byl vyžádán restart monitorovací služby.</value>
+  </data>
+  <data name="ServiceShutdownStatus" xml:space="preserve">
+    <value>Monitorovací služba byla zastavena. Automatické opětovné připojení je pozastaveno.</value>
+  </data>
+  <data name="DonationReminderTitle" xml:space="preserve">
+    <value>Podpořte vývoj MOSAIC</value>
+  </data>
+  <data name="DonationReminderGreeting" xml:space="preserve">
+    <value>MOSAIC vzniká nezávisle</value>
+  </data>
+  <data name="DonationReminderSubtitle" xml:space="preserve">
+    <value>Krátká zpráva od Blacktempel (Florian)</value>
+  </data>
+  <data name="DonationReminderMessage" xml:space="preserve">
+    <value>Spolehlivé monitorování hardwaru závisí na nespočtu zvláštností zařízení, detailech protokolů a dlouhém testování. Udržovat MOSAIC přesný pro nový hardware i aktualizace operačních systémů je průběžná práce.</value>
+  </data>
+  <data name="DonationReminderOptionalMessage" xml:space="preserve">
+    <value>Pokud vám MOSAIC šetří čas nebo pomáhá lépe porozumět systému, můžete tuto práci podpořit přes GitHub Sponsors nebo PayPal. Každá podpora potěší a je vždy dobrovolná.</value>
+  </data>
+  <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
+    <value>GitHub Sponsors</value>
+  </data>
+  <data name="DonationPayPalHeader" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="DonationRemindLaterHeader" xml:space="preserve">
+    <value>Připomenout později</value>
+  </data>
+  <data name="DonationLinkOpenFailed" xml:space="preserve">
+    <value>Stránku podpory se nepodařilo otevřít v prohlížeči.</value>
+  </data>
+  <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
+    <value>Vyloučit úložná zařízení USB</value>
+  </data>
+  <data name="ExcludeUsbDevicesToolTip" xml:space="preserve">
+    <value>Vynechá rozpoznávání, aktualizace a probouzení úložných zařízení USB. Ve Windows se vynechá také mapování písmen jednotek a volného místa, dotazování svazků Storage Spaces a záložní vyhledávání, aby nedocházelo k nepřímému přístupu přes USB.</value>
+  </data>
+  <data name="IncludeStorageSpacesHeader" xml:space="preserve">
+    <value>Sledovat Microsoft Storage Spaces</value>
+  </data>
+  <data name="IncludeStorageSpacesToolTip" xml:space="preserve">
+    <value>Zobrazuje fondy a virtuální disky Storage Spaces ve Windows. Nebylo ověřeno se všemi verzemi ovladače Spaceport.</value>
+  </data>
+  <data name="AddConnectionToolTip" xml:space="preserve">
+    <value>Otevře novou kartu místního nebo vzdáleného připojení.</value>
+  </data>
+  <data name="AllowApplicationUpdatesToolTip" xml:space="preserve">
+    <value>Umožňuje autorizovaným klientům spouštět aktualizace aplikací.</value>
+  </data>
+  <data name="AllowCredentialChangesToolTip" xml:space="preserve">
+    <value>Umožňuje autorizovaným klientům přidávat, měnit nebo odebírat přihlašovací údaje služby.</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesToolTip" xml:space="preserve">
+    <value>Umožňuje oprávněným klientům změnit, který hardware je monitorován.</value>
+  </data>
+  <data name="AllowRemoteConnectionsToolTip" xml:space="preserve">
+    <value>Přijímá připojení z jiných počítačů namísto pouze tohoto zařízení.</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesToolTip" xml:space="preserve">
+    <value>Umožňuje oprávněným klientům měnit konfiguraci služby.</value>
+  </data>
+  <data name="AllowServiceRestartToolTip" xml:space="preserve">
+    <value>Umožňuje autorizovaným klientům restartovat tuto službu.</value>
+  </data>
+  <data name="AllowServiceShutdownToolTip" xml:space="preserve">
+    <value>Umožňuje oprávněným klientům zastavit tuto službu.</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesToolTip" xml:space="preserve">
+    <value>Umožňuje oprávněným klientům změnit interval aktualizace služby.</value>
+  </data>
+  <data name="CloseConnectionToolTip" xml:space="preserve">
+    <value>Uzavře toto připojení a odebere jeho záložku.</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
+    <value>Tajný token používaný k ověření s touto službou.</value>
+  </data>
+  <data name="ConnectionHostToolTip" xml:space="preserve">
+    <value>Adresa nebo název hostitele počítače se službou.</value>
+  </data>
+  <data name="ConnectionNameToolTip" xml:space="preserve">
+    <value>Název uvedený pro toto připojení.</value>
+  </data>
+  <data name="ConnectionPortToolTip" xml:space="preserve">
+    <value>Síťový port používaný pro připojení ke službě.</value>
+  </data>
+  <data name="ConnectionSecurityModeToolTip" xml:space="preserve">
+    <value>Řídí šifrování TLS a ověření certifikátu serveru.</value>
+  </data>
+  <data name="ConnectionUpdateIntervalToolTip" xml:space="preserve">
+    <value>Čas mezi aktualizacemi požadovanými tímto připojením v milisekundách.</value>
+  </data>
+  <data name="CredentialEnabledToolTip" xml:space="preserve">
+    <value>Umožňuje klientům ověření pomocí tohoto pověření.</value>
+  </data>
+  <data name="CredentialIDToolTip" xml:space="preserve">
+    <value>Jedinečný identifikátor pro toto pověření.</value>
+  </data>
+  <data name="CredentialNameToolTip" xml:space="preserve">
+    <value>Popisný název tohoto pověření.</value>
+  </data>
+  <data name="CredentialRoleToolTip" xml:space="preserve">
+    <value>Oprávnění udělená klientům používajícím toto pověření.</value>
+  </data>
+  <data name="CredentialTokenToolTip" xml:space="preserve">
+    <value>Tajný token používaný klienty k ověření.</value>
+  </data>
+  <data name="EditConnectionToolTip" xml:space="preserve">
+    <value>Otevře profil a nastavení pro toto připojení.</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Nezahrne skryté síťové adaptéry ani filtrovací rozhraní do monitorování.</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Skryje síťové adaptéry, které jsou aktuálně neaktivní.</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Skryje virtuální síťové adaptéry před monitorováním.</value>
+  </data>
+  <data name="FontFamilyToolTip" xml:space="preserve">
+    <value>Změní písmo používané v celé aplikaci.</value>
+  </data>
+  <data name="FontSizeToolTip" xml:space="preserve">
+    <value>Změní velikost textu v celé aplikaci.</value>
+  </data>
+  <data name="ForceStorageWakeupToolTip" xml:space="preserve">
+    <value>Probudí spící disky za účelem čtení dat senzoru a může přerušit úsporu energie.</value>
+  </data>
+  <data name="HardwareCategoryEnabledToolTip" xml:space="preserve">
+    <value>Zahrnuje tuto kategorii hardwaru do monitorování.</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalToolTip" xml:space="preserve">
+    <value>Čas mezi aktualizacemi pro tuto kategorii hardwaru v milisekundách.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierToolTip" xml:space="preserve">
+    <value>Vynásobí interval aktualizace pro připojení na neaktivních kartách touto hodnotou.</value>
+  </data>
+  <data name="ManualFanDutyToolTip" xml:space="preserve">
+    <value>Nastaví ruční rychlost ventilátoru v procentech před jejím použitím.</value>
+  </data>
+  <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
+    <value>Přestane znovu připojovat po tolika neúspěšných pokusech o připojení.</value>
+  </data>
+  <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
+    <value>Heslo pro soubor certifikátu TLS služby.</value>
+  </data>
+  <data name="ServerCertificatePathToolTip" xml:space="preserve">
+    <value>Cesta k certifikátu používanému službou pro TLS.</value>
+  </data>
+  <data name="ServerUseTLSToolTip" xml:space="preserve">
+    <value>Šifruje vzdálená připojení k této službě pomocí TLS.</value>
+  </data>
+  <data name="ServiceHostToolTip" xml:space="preserve">
+    <value>Síťová adresa, na které služba naslouchá.</value>
+  </data>
+  <data name="ServiceLanguageToolTip" xml:space="preserve">
+    <value>Jazyk používaný službou pro zprávy a hlášení.</value>
+  </data>
+  <data name="ServicePortToolTip" xml:space="preserve">
+    <value>Síťový port, na kterém služba naslouchá.</value>
+  </data>
+  <data name="ServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Čas mezi aktualizacemi hardwaru provedenými službou v milisekundách.</value>
+  </data>
+  <data name="ShowHiddenSensorsToolTip" xml:space="preserve">
+    <value>Zobrazí senzory, které by byly normálně skryté.</value>
+  </data>
+  <data name="TemperatureUnitToolTip" xml:space="preserve">
+    <value>Jednotka používaná k zobrazení hodnot teploty.</value>
+  </data>
+  <data name="ThemeToolTip" xml:space="preserve">
+    <value>Nastaví světlý nebo tmavý vzhled aplikace.</value>
+  </data>
+  <data name="UpdateModeToolTip" xml:space="preserve">
+    <value>Vybere rozdílové aktualizace nebo úplné snímky pro toto připojení.</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalToolTip" xml:space="preserve">
+    <value>Používá standardní interval aktualizace služby pro tuto kategorii hardwaru.</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesHeader" xml:space="preserve">
+    <value>Číst hodnoty monitoru DDC/CI</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesToolTip" xml:space="preserve">
+    <value>Čte jas a režim napájení externích monitorů přes DDC/CI. Ve výchozím stavu je vypnuto, protože dotaz může probudit monitor.</value>
+  </data>
+  <data name="HardwareSelectionUPSHeader" xml:space="preserve">
+    <value>Záložní zdroje</value>
+  </data>
+  <data name="HardwareSelectionChipsetHeader" xml:space="preserve">
+    <value>Čipová sada</value>
+  </data>
+  <data name="HardwareDisplayOrderHeader" xml:space="preserve">
+    <value>Pořadí hardwaru</value>
+  </data>
+  <data name="HardwareDisplayOrderDescription" xml:space="preserve">
+    <value>Přetáhni kategorie nebo použij šipky ke změně jejich pořadí v této aplikaci. Nastavení služby se nezmění.</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpToolTip" xml:space="preserve">
+    <value>Posunout vybranou kategorii nahoru</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownToolTip" xml:space="preserve">
+    <value>Posunout vybranou kategorii dolů</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersHeader" xml:space="preserve">
+    <value>Hledat paměťové moduly na neznámých řadičích SMBus</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersWarning" xml:space="preserve">
+    <value>Experimentální: zjišťování paměti může přistupovat k neověřeným řadičům SMBus. Čtení SPD a následné sledování může změnit registry zařízení nebo destabilizovat systém. Zapni tuto možnost pouze tehdy, pokud přijímáš riziko.</value>
+  </data>
+  <data name="UnknownSMBusDialogTitle" xml:space="preserve">
+    <value>Zjištěn neznámý řadič SMBus</value>
+  </data>
+  <data name="UnknownSMBusDialogMessage" xml:space="preserve">
+    <value>MOSAIC našel řadiče PCI SMBus, které nejsou v ověřeném seznamu:&#10;{0}&#10;&#10;Otevřít předvyplněné hlášení na GitHubu? Experimentální zjišťování paměti zůstane vypnuté, dokud ho nezapneš v nastavení paměti.</value>
+  </data>
+  <data name="UnknownSMBusDialogOpenIssue" xml:space="preserve">
+    <value>Otevřít hlášení na GitHubu</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyLink" xml:space="preserve">
+    <value>Kopírovat odkaz na hlášení</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyFailed" xml:space="preserve">
+    <value>Odkaz na hlášení se nepodařilo zkopírovat do schránky.</value>
+  </data>
+  <data name="UnknownSMBusDialogLater" xml:space="preserve">
+    <value>Teď ne</value>
+  </data>
+  <data name="UnknownSMBusDialogLaunchFailed" xml:space="preserve">
+    <value>Prohlížeč se nepodařilo otevřít. Otevři stránku hlášení BlackSharp.Driver ručně.</value>
+  </data>
+  <data name="LoggingLevelHeader" xml:space="preserve">
+    <value>Úroveň protokolování</value>
+  </data>
+  <data name="LoggingLevelToolTip" xml:space="preserve">
+    <value>Určuje nejnižší závažnost záznamů v oddělených protokolech služby, ovladače a hardwaru. Trace obsahuje nejvíce podrobností; Vypnuto tyto protokoly zakáže.</value>
+  </data>
+  <data name="EnableIoctlLoggingHeader" xml:space="preserve">
+    <value>Protokolovat neúspěšné požadavky IOCTL ovladače</value>
+  </data>
+  <data name="EnableIoctlLoggingToolTip" xml:space="preserve">
+    <value>Zapisuje každý neúspěšný požadavek IOCTL ovladače do samostatného souboru. Může vzniknout mnoho záznamů a nastavení je nezávislé na obecném režimu protokolování; zapínejte jen pro diagnostiku.</value>
+  </data>
+  <data name="LogLevelDisabled" xml:space="preserve">
+    <value>Vypnuto</value>
+  </data>
+  <data name="LogLevelTrace" xml:space="preserve">
+    <value>Trasování</value>
+  </data>
+  <data name="LogLevelDebug" xml:space="preserve">
+    <value>Ladění</value>
+  </data>
+  <data name="LogLevelInfo" xml:space="preserve">
+    <value>Informace</value>
+  </data>
+  <data name="LogLevelWarn" xml:space="preserve">
+    <value>Varování</value>
+  </data>
+  <data name="LogLevelError" xml:space="preserve">
+    <value>Chyba</value>
+  </data>
+  <data name="LogLevelFatal" xml:space="preserve">
+    <value>Kritická chyba</value>
+  </data>
+  <data name="SensorHistoryHeader" xml:space="preserve">
+    <value>Historie senzorů</value>
+  </data>
+  <data name="SensorHistoryDurationHeader" xml:space="preserve">
+    <value>Historie senzorů (minuty)</value>
+  </data>
+  <data name="SensorHistoryDurationToolTip" xml:space="preserve">
+    <value>Uchovávej hodnoty živých senzorů v paměti po zadaný počet minut. Zavřením připojení se odstraní.</value>
+  </data>
+  <data name="SensorHistoryDurationInvalid" xml:space="preserve">
+    <value>Doba uchování historie senzorů je mimo povolený rozsah.</value>
+  </data>
+  <data name="ShowSensorHistoryToolTip" xml:space="preserve">
+    <value>Zobrazit historii senzoru</value>
+  </data>
+  <data name="SensorHistoryAutomaticOverviewButton" xml:space="preserve">
+    <value>Obnovit automatický přehled</value>
+  </data>
+  <data name="StaleSensorValue" xml:space="preserve">
+    <value>Zastaralé</value>
+  </data>
+  <data name="StaleSensorToolTipFormat" xml:space="preserve">
+    <value>Poslední platná hodnota. Nejméně {0} aktualizací nebyla nahlášena nová hodnota.</value>
+  </data>
+  <data name="StartServiceHeader" xml:space="preserve">
+    <value>Spustit službu</value>
+  </data>
+  <data name="TrayServiceOnlineHeader" xml:space="preserve">
+    <value>Služba běží</value>
+  </data>
+  <data name="TrayServiceOfflineHeader" xml:space="preserve">
+    <value>Služba není dostupná</value>
+  </data>
+  <data name="TraySettingsHeader" xml:space="preserve">
+    <value>Ikona služby</value>
+  </data>
+  <data name="TraySettingsDescription" xml:space="preserve">
+    <value>Ikona používá jazyk nastavený v MOSAIC.</value>
+  </data>
+  <data name="EnableTrayIconHeader" xml:space="preserve">
+    <value>Používat ikonu v oznamovací oblasti</value>
+  </data>
+  <data name="EnableTrayIconToolTip" xml:space="preserve">
+    <value>Zobrazit ikonu služby v této uživatelské relaci. Vypnutí také odebere spuštění při přihlášení.</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownHeader" xml:space="preserve">
+    <value>Zavřít ikonu při ukončení služby</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownToolTip" xml:space="preserve">
+    <value>Při řádném ukončení služby zavře ikonu. Při neočekávaném přerušení spojení zůstane otevřená.</value>
+  </data>
+  <data name="StartTrayAtLoginHeader" xml:space="preserve">
+    <value>Spustit ikonu při přihlášení</value>
+  </data>
+  <data name="StartTrayAtLoginToolTip" xml:space="preserve">
+    <value>Spustit ikonu při přihlášení tohoto uživatele, i když MOSAIC a služba neběží.</value>
+  </data>
+  <data name="TrayStartupFailedFormat" xml:space="preserve">
+    <value>Ikonu se nepodařilo spustit nebo zaregistrovat: {0}</value>
+  </data>
+  <data name="FullResetHeader" xml:space="preserve">
+    <value>Úplný reset</value>
+  </data>
+  <data name="FullResetConfirmation" xml:space="preserve">
+    <value>Všechna místně uložená nastavení, profily připojení, nastavení služby a protokoly budou trvale odstraněny. MOSAIC se okamžitě restartuje. Chceš pokračovat?</value>
+  </data>
+  <data name="FullResetFailed" xml:space="preserve">
+    <value>Úplný reset se nepodařilo dokončit.</value>
+  </data>
+  <data name="ApplicationDataHeader" xml:space="preserve">
+    <value>Data aplikace</value>
+  </data>
+  <data name="ApplicationDataUnavailableMessage" xml:space="preserve">
+    <value>Data aplikace nejsou dostupná</value>
+  </data>
+  <data name="SpecialEffectsCategoryHeader" xml:space="preserve">
+    <value>Speciální efekty</value>
+  </data>
+  <data name="SpecialEffectsDescription" xml:space="preserve">
+    <value>Volitelné dekorace se zobrazují při vybraných událostech nezávisle na světlém nebo tmavém motivu.</value>
+  </data>
+  <data name="SpecialEffectsEnabledHeader" xml:space="preserve">
+    <value>Povolit speciální efekty</value>
+  </data>
+  <data name="SpecialEffectsEnabledToolTip" xml:space="preserve">
+    <value>Zobrazovat v klientovi sezónní dekorace.</value>
+  </data>
+  <data name="SpecialEffectsEventsHeader" xml:space="preserve">
+    <value>Události</value>
+  </data>
+  <data name="SpecialEffectsEventToolTip" xml:space="preserve">
+    <value>Zobrazovat tuto dekoraci automaticky v plánovaném období.</value>
+  </data>
+  <data name="SpecialEffectsOverrideHeader" xml:space="preserve">
+    <value>Trvalá dekorace</value>
+  </data>
+  <data name="SpecialEffectsOverrideToolTip" xml:space="preserve">
+    <value>Ponechat jednu dekoraci aktivní po celý rok. Hlavní přepínač ji stále může vypnout.</value>
+  </data>
+  <data name="SpecialEffectsAutomatic" xml:space="preserve">
+    <value>Automaticky (podle data)</value>
+  </data>
+  <data name="SpecialEffectValentinesDay" xml:space="preserve">
+    <value>Valentýn</value>
+  </data>
+  <data name="SpecialEffectEaster" xml:space="preserve">
+    <value>Velikonoce</value>
+  </data>
+  <data name="SpecialEffectHalloween" xml:space="preserve">
+    <value>Halloween</value>
+  </data>
+  <data name="SpecialEffectChristmas" xml:space="preserve">
+    <value>Vánoce</value>
+  </data>
+  <data name="SpecialEffectNewYearsEve" xml:space="preserve">
+    <value>Silvestr</value>
+  </data>
+  <data name="SpecialEffectNewYear" xml:space="preserve">
+    <value>Nový rok</value>
+  </data>
+  <data name="SpecialEffectsMotionHeader" xml:space="preserve">
+    <value>Animovat dekorace</value>
+  </data>
+  <data name="SpecialEffectsMotionToolTip" xml:space="preserve">
+    <value>Vypnout pohyb a zachovat sezónní barvy a symboly.</value>
+  </data>
+  <data name="RecordSensorHistoryHeader" xml:space="preserve">
+    <value>Zaznamenávat historii senzorů</value>
+  </data>
+  <data name="RecordSensorHistoryToolTip" xml:space="preserve">
+    <value>Služba ukládá hodnoty senzorů pro pozdější zobrazení. Záznam využívá místo na disku.</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Použít běžný interval aktualizace</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Pro ukládání záznamů použije nastavený interval aktualizace služby.</value>
+  </data>
+  <data name="RecordingIntervalHeader" xml:space="preserve">
+    <value>Vlastní interval záznamu (sekundy)</value>
+  </data>
+  <data name="RecordingIntervalToolTip" xml:space="preserve">
+    <value>Jak často služba ukládá hodnoty. Kratší intervaly využívají více místa na disku.</value>
+  </data>
+  <data name="RecordingRetentionHeader" xml:space="preserve">
+    <value>Uchovávat záznamy (dny)</value>
+  </data>
+  <data name="RecordingRetentionToolTip" xml:space="preserve">
+    <value>Po tomto počtu dní smaže uložené hodnoty.</value>
+  </data>
+  <data name="SensorHistoryRecordingSettingsInvalid" xml:space="preserve">
+    <value>Zvol interval od 0,1 do 3600 sekund a dobu uchování od 1 do 365 dní.</value>
+  </data>
+  <data name="RecordedHistoryHeader" xml:space="preserve">
+    <value>Zaznamenaná historie</value>
+  </data>
+  <data name="RecordedHistoryToolTip" xml:space="preserve">
+    <value>Zobrazí zaznamenané hodnoty senzorů za vybrané časové období.</value>
+  </data>
+  <data name="RecordedHistoryRangeToolTip" xml:space="preserve">
+    <value>Vyber, jak daleko zpět se mají uložené hodnoty zobrazit.</value>
+  </data>
+  <data name="HistoryRangeOneHour" xml:space="preserve">
+    <value>1 hodina</value>
+  </data>
+  <data name="HistoryRangeOneDay" xml:space="preserve">
+    <value>24 hodin</value>
+  </data>
+  <data name="HistoryRangeOneWeek" xml:space="preserve">
+    <value>7 dní</value>
+  </data>
+  <data name="HistoryRangeOneMonth" xml:space="preserve">
+    <value>30 dní</value>
+  </data>
+  <data name="RecordedHistoryEmpty" xml:space="preserve">
+    <value>Pro toto období nejsou k dispozici žádné uložené hodnoty.</value>
+  </data>
+  <data name="RecordedHistoryLoadFailed" xml:space="preserve">
+    <value>Uložené hodnoty se nepodařilo načíst.</value>
+  </data>
+  <data name="SensorWarningsHeader" xml:space="preserve">
+    <value>Varování senzorů</value>
+  </data>
+  <data name="SensorWarningAboveHeader" xml:space="preserve">
+    <value>Nad</value>
+  </data>
+  <data name="SensorWarningBelowHeader" xml:space="preserve">
+    <value>Pod</value>
+  </data>
+  <data name="SensorWarningOpenToolTip" xml:space="preserve">
+    <value>Zobrazit a upravit pravidla varování pro tento senzor.</value>
+  </data>
+  <data name="SensorWarningAddToolTip" xml:space="preserve">
+    <value>Vytvoř pravidlo varování pro vybraný senzor.</value>
+  </data>
+  <data name="SensorWarningRemoveToolTip" xml:space="preserve">
+    <value>Odeber toto pravidlo varování.</value>
+  </data>
+  <data name="SensorWarningEnabledToolTip" xml:space="preserve">
+    <value>Kontroluj nové hodnoty podle tohoto pravidla.</value>
+  </data>
+  <data name="SensorWarningDirectionToolTip" xml:space="preserve">
+    <value>Vyber, zda varování spustí hodnoty nad nebo pod limitem.</value>
+  </data>
+  <data name="SensorWarningThresholdToolTip" xml:space="preserve">
+    <value>Nastav limit v jednotkách senzoru.</value>
+  </data>
+  <data name="ClearHardwareSearchToolTip" xml:space="preserve">
+    <value>Vymazat hledání</value>
+  </data>
+  <data name="HardwareSearchNoResults" xml:space="preserve">
+    <value>Nebyl nalezen žádný odpovídající hardware ani senzor.</value>
+  </data>
+  <data name="HardwareSearchPlaceholder" xml:space="preserve">
+    <value>Hledat hardware a senzory</value>
+  </data>
+  <data name="HardwareSearchSimilarMatch" xml:space="preserve">
+    <value>Podobný výsledek</value>
+  </data>
+  <data name="HardwareSearchToolTip" xml:space="preserve">
+    <value>Najít hardware a senzory na aktuální kartě.</value>
+  </data>
+  <data name="SensorHistorySelectSensorsHeader" xml:space="preserve">
+    <value>Vybrat senzory</value>
+  </data>
+  <data name="SensorHistoryFilterSensorsPlaceholder" xml:space="preserve">
+    <value>Filtrovat senzory</value>
+  </data>
+  <data name="DetectionStatusHeader" xml:space="preserve">
+    <value>Detekce hardwaru</value>
+  </data>
+  <data name="DetectionStatusToolTip" xml:space="preserve">
+    <value>Zobrazit výsledky detekce pro toto připojení.</value>
+  </data>
+  <data name="DetectionNoData" xml:space="preserve">
+    <value>Detekce · Žádná data</value>
+  </data>
+  <data name="DetectionAllClear" xml:space="preserve">
+    <value>Detekce · OK</value>
+  </data>
+  <data name="DetectionWarningCount" xml:space="preserve">
+    <value>Detekce · {0} problémů</value>
+  </data>
+  <data name="DetectionSkipped" xml:space="preserve">
+    <value>Přeskočeno</value>
+  </data>
+  <data name="DetectionFailed" xml:space="preserve">
+    <value>Selhalo</value>
+  </data>
+  <data name="DetectionFoundCount" xml:space="preserve">
+    <value>Nalezeno {0} zařízení</value>
+  </data>
+  <data name="DetectionNoDevices" xml:space="preserve">
+    <value>Nenalezena žádná zařízení</value>
+  </data>
+  <data name="DetectionPending" xml:space="preserve">
+    <value>Čeká</value>
+  </data>
+  <data name="DetectionMainboardHeader" xml:space="preserve">
+    <value>Základní deska</value>
+  </data>
+  <data name="DetectionMemoryControllerHeader" xml:space="preserve">
+    <value>Řadič paměti</value>
+  </data>
+  <data name="DetectionNetworkThermalHeader" xml:space="preserve">
+    <value>Teplota sítě</value>
+  </data>
+  <data name="DetectionSystemMemoryHeader" xml:space="preserve">
+    <value>Systémová paměť</value>
+  </data>
+  <data name="OnScreenDisplayHeader" xml:space="preserve">
+    <value>Zobrazení na obrazovce</value>
+  </data>
+  <data name="OnScreenDisplayPinSensor" xml:space="preserve">
+    <value>Zobrazit tento senzor v zobrazení na obrazovce.</value>
+  </data>
+  <data name="OnScreenDisplayShow" xml:space="preserve">
+    <value>Zobrazit zobrazení na obrazovce</value>
+  </data>
+  <data name="OnScreenDisplayClickThrough" xml:space="preserve">
+    <value>Propouštět kliknutí myší skrz zobrazení na obrazovce</value>
+  </data>
+  <data name="OnScreenDisplayUnavailable" xml:space="preserve">
+    <value>Nedostupné</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensor" xml:space="preserve">
+    <value>Odebrat tento senzor ze zobrazení na obrazovce.</value>
+  </data>
+  <data name="OnScreenDisplayOpacity" xml:space="preserve">
+    <value>Krytí</value>
+  </data>
+  <data name="OnScreenDisplayFontScale" xml:space="preserve">
+    <value>Měřítko textu OSD</value>
+  </data>
+  <data name="OnScreenDisplayHide" xml:space="preserve">
+    <value>Skrýt zobrazení na obrazovce</value>
+  </data>
+  <data name="OnScreenDisplayOpacityToolTip" xml:space="preserve">
+    <value>Upraví průhlednost zobrazení na obrazovce.</value>
+  </data>
+  <data name="OnScreenDisplayFontScaleToolTip" xml:space="preserve">
+    <value>Nastaví velikost textu OSD. Při hodnotě 1,00 má text velikost 12 px.</value>
+  </data>
+  <data name="OnScreenDisplayEmpty" xml:space="preserve">
+    <value>Připněte senzor tlačítkem + v seznamu hardwaru.</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
+    <value>Vždy navrchu</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTopToolTip" xml:space="preserve">
+    <value>Zobrazovat displej nad ostatními okny.</value>
+  </data>
+  <data name="OnScreenDisplayClickThroughToolTip" xml:space="preserve">
+    <value>Předávat kliknutí myší skrz displej.</value>
+  </data>
+  <data name="OnScreenDisplayWindowCategoryHeader" xml:space="preserve">
+    <value>Okno</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBar" xml:space="preserve">
+    <value>Skrýt záhlaví</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBarToolTip" xml:space="preserve">
+    <value>Skryje tlačítka nastavení a zavření. Nabídku otevřeš kliknutím pravým tlačítkem na panel.</value>
+  </data>
+  <data name="CloseConnectionHeader" xml:space="preserve">
+    <value>Zavřít připojení</value>
+  </data>
+  <data name="SensorActionsHeader" xml:space="preserve">
+    <value>Akce senzoru</value>
+  </data>
+  <data name="SensorStatusFavorite" xml:space="preserve">
+    <value>Oblíbený senzor</value>
+  </data>
+  <data name="SensorStatusPinnedToOnScreenDisplay" xml:space="preserve">
+    <value>Připnuto k zobrazení na obrazovce</value>
+  </data>
+  <data name="SensorStatusWarningConfigured" xml:space="preserve">
+    <value>Nastavené pravidlo upozornění</value>
+  </data>
+  <data name="SensorWarningEditHeader" xml:space="preserve">
+    <value>Upravit varování senzoru</value>
+  </data>
+  <data name="OnScreenDisplayWidth" xml:space="preserve">
+    <value>Šířka</value>
+  </data>
+  <data name="OnScreenDisplayWidthToolTip" xml:space="preserve">
+    <value>Uprav šířku zobrazení na obrazovce.</value>
+  </data>
+  <data name="ClearHardwareSearchHeader" xml:space="preserve">
+    <value>Vymazat hledání hardwaru</value>
+  </data>
+  <data name="ShowSensorHistoryHeader" xml:space="preserve">
+    <value>Otevřít historii senzoru</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpHeader" xml:space="preserve">
+    <value>Posunout kategorii hardwaru nahoru</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownHeader" xml:space="preserve">
+    <value>Posunout kategorii hardwaru dolů</value>
+  </data>
+  <data name="OnScreenDisplayPinSensorHeader" xml:space="preserve">
+    <value>Zobrazit tento senzor v zobrazení na obrazovce</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensorHeader" xml:space="preserve">
+    <value>Odebrat tento senzor ze zobrazení na obrazovce</value>
+  </data>
+  <data name="SensorWarningAddHeader" xml:space="preserve">
+    <value>Vytvoř pravidlo varování pro vybraný senzor</value>
+  </data>
+  <data name="SensorWarningRemoveHeader" xml:space="preserve">
+    <value>Odeber toto pravidlo varování</value>
+  </data>
+  <data name="HardwareSearchHeader" xml:space="preserve">
+    <value>Otevřít hledání hardwaru</value>
+  </data>
+  <data name="SensorWarningAboveStatus" xml:space="preserve">
+    <value>Nad mezí varování</value>
+  </data>
+  <data name="SensorWarningBelowStatus" xml:space="preserve">
+    <value>Pod mezí varování</value>
+  </data>
+  <data name="AccessibilityConnectionConnected" xml:space="preserve">
+    <value>Spojení navázáno.</value>
+  </data>
+  <data name="AccessibilityConnectionDisconnected" xml:space="preserve">
+    <value>Spojení přerušeno.</value>
+  </data>
+  <data name="AccessibilityExportCompleted" xml:space="preserve">
+    <value>Export dokončen.</value>
+  </data>
+  <data name="AccessibilitySensorWarningCleared" xml:space="preserve">
+    <value>Upozornění senzoru zrušeno.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalsHeader" xml:space="preserve">
+    <value>Pravidelné vyhledávání hardwaru</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Čas mezi pravidelnými kontrolami tohoto poskytovatele. Výchozí nastavení používá společný interval, pokud je nastavený, jinak vlastní interval poskytovatele.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Zadej interval vyhledávání poskytovatele mezi 100 a 86 400 000 ms.</value>
+  </data>
+  <data name="FavoriteSensorAdd" xml:space="preserve">
+    <value>Přidat k oblíbeným</value>
+  </data>
+  <data name="FavoriteSensorAlias" xml:space="preserve">
+    <value>Přejmenovat oblíbenou položku</value>
+  </data>
+  <data name="FavoriteSensorDisconnected" xml:space="preserve">
+    <value>Nepřipojeno</value>
+  </data>
+  <data name="FavoriteSensorRemove" xml:space="preserve">
+    <value>Odebrat z oblíbených</value>
+  </data>
+  <data name="FavoriteSensorUnavailable" xml:space="preserve">
+    <value>Senzor není dostupný</value>
+  </data>
+  <data name="FavoritesAllSystems" xml:space="preserve">
+    <value>Všechny systémy</value>
+  </data>
+  <data name="FavoritesEmpty" xml:space="preserve">
+    <value>Přidej sem senzory kliknutím na hvězdičku ve stromu hardwaru.</value>
+  </data>
+  <data name="FavoritesHeader" xml:space="preserve">
+    <value>Oblíbené</value>
+  </data>
+  <data name="FavoritesRecentHistory" xml:space="preserve">
+    <value>Posledních 5 minut</value>
+  </data>
+  <data name="FavoritesValue" xml:space="preserve">
+    <value>Hodnota</value>
+  </data>
+  <data name="DriveHealthGood" xml:space="preserve">
+    <value>V pořádku</value>
+  </data>
+  <data name="DriveHealthCaution" xml:space="preserve">
+    <value>Upozornění</value>
+  </data>
+  <data name="DriveHealthWarning" xml:space="preserve">
+    <value>Varování</value>
+  </data>
+  <data name="DriveHealthBad" xml:space="preserve">
+    <value>Kritický stav</value>
+  </data>
+  <data name="DriveHealthUnavailable" xml:space="preserve">
+    <value>SMART není dostupný</value>
+  </data>
+  <data name="DriveHealthDetails" xml:space="preserve">
+    <value>Podrobnosti SMART</value>
+  </data>
+  <data name="SensorRecordingStart" xml:space="preserve">
+    <value>Spustit záznam</value>
+  </data>
+  <data name="SensorRecordingStop" xml:space="preserve">
+    <value>Zastavit záznam</value>
+  </data>
+  <data name="SensorRecordingActiveFormat" xml:space="preserve">
+    <value>Záznam senzorů · {0}</value>
+  </data>
+  <data name="SensorRecordingSaving" xml:space="preserve">
+    <value>Dokončuje se záznam senzorů…</value>
+  </data>
+  <data name="SensorRecordingSavedFormat" xml:space="preserve">
+    <value>Záznam senzorů uložen: {0}</value>
+  </data>
+  <data name="SensorRecordingFailed" xml:space="preserve">
+    <value>Záznam senzorů se nepodařilo uložit.</value>
+  </data>
+  <data name="SensorRecordingFolderTitle" xml:space="preserve">
+    <value>Vyber složku pro záznam senzorů</value>
+  </data>
+  <data name="SensorRecordingToolTip" xml:space="preserve">
+    <value>Zaznamená hodnoty senzorů z tohoto připojení do CSV a SQLite.</value>
+  </data>
+  <data name="SensorRecordingTabIndicator" xml:space="preserve">
+    <value>Záznam senzorů je aktivní</value>
+  </data>
+  <data name="HotKeysHeader" xml:space="preserve">
+    <value>Klávesové zkratky</value>
+  </data>
+  <data name="HotKeysReadOnlyDescription" xml:space="preserve">
+    <value>Tyto zkratky zatím nelze měnit.</value>
+  </data>
+  <data name="HotKeysTabsHeader" xml:space="preserve">
+    <value>Karty</value>
+  </data>
+  <data name="HotKeysNextTab" xml:space="preserve">
+    <value>Další karta</value>
+  </data>
+  <data name="HotKeysPreviousTab" xml:space="preserve">
+    <value>Předchozí karta</value>
+  </data>
+  <data name="HotKeysMoveTabLeft" xml:space="preserve">
+    <value>Přesunout kartu připojení doleva</value>
+  </data>
+  <data name="HotKeysMoveTabRight" xml:space="preserve">
+    <value>Přesunout kartu připojení doprava</value>
+  </data>
+  <data name="HotKeysCancelTabSwitch" xml:space="preserve">
+    <value>Zrušit přepínání karet</value>
+  </data>
+  <data name="HotKeysHardwareGridHeader" xml:space="preserve">
+    <value>Přehled hardwaru</value>
+  </data>
+  <data name="HotKeysNavigateTree" xml:space="preserve">
+    <value>Rozbalit, sbalit nebo vybrat nadřazený řádek</value>
+  </data>
+  <data name="HotKeysSelectRow" xml:space="preserve">
+    <value>Vybrat řádek</value>
+  </data>
+  <data name="HotKeysScrollGrid" xml:space="preserve">
+    <value>Posouvat a zachovat aktuální výběr.</value>
+  </data>
+  <data name="HotKeysSearchHeader" xml:space="preserve">
+    <value>Vyhledávání hardwaru</value>
+  </data>
+  <data name="HotKeysOpenFirstResult" xml:space="preserve">
+    <value>Otevřít první výsledek</value>
+  </data>
+  <data name="HotKeysFocusResults" xml:space="preserve">
+    <value>Přejít na výsledky</value>
+  </data>
+  <data name="HotKeysFocusSearchField" xml:space="preserve">
+    <value>Vrátit se do vyhledávacího pole</value>
+  </data>
+  <data name="HotKeysNavigateResults" xml:space="preserve">
+    <value>Procházet výsledky</value>
+  </data>
+  <data name="HotKeysZoomIn" xml:space="preserve">
+    <value>Přiblížit</value>
+  </data>
+  <data name="HotKeysZoomOut" xml:space="preserve">
+    <value>Oddálit</value>
+  </data>
+  <data name="HotKeysDialogsHeader" xml:space="preserve">
+    <value>Dialogy</value>
+  </data>
+  <data name="HotKeysDefaultAction" xml:space="preserve">
+    <value>Potvrdit výchozí akci</value>
+  </data>
+  <data name="HotKeysCloseOrCancel" xml:space="preserve">
+    <value>Zavřít nebo zrušit</value>
+  </data>
+  <data name="HotKeysCopyMessage" xml:space="preserve">
+    <value>Zkopírovat zprávu</value>
+  </data>
+  <data name="DriveUsageDiscrepancy" xml:space="preserve">
+    <value>Nesrovnalost</value>
+  </data>
+  <data name="DriveAuthenticityWarning" xml:space="preserve">
+    <value>Podezřelý disk</value>
+  </data>
+</root>

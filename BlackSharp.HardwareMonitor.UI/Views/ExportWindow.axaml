@@ -1,0 +1,84 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ui:HardwareMonitorWindow x:Class="BlackSharp.HardwareMonitor.UI.Views.ExportWindow"
+                          xmlns="https://github.com/avaloniaui"
+                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                          xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
+                          xmlns:ui="using:BlackSharp.HardwareMonitor.UI.Controls"
+                          xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
+                          x:DataType="vm:ExportWindowViewModel"
+                          Title="{x:Static language:Resources.ExportOptionsHeader}"
+                          Width="590"
+                          MaxHeight="760"
+                          SizeToContent="Height"
+                          CanResize="False"
+                          ShowInTaskbar="False"
+                          WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="24"
+          RowDefinitions="Auto,*,Auto">
+        <StackPanel Spacing="6">
+            <TextBlock FontSize="{data:ScaledControlSize 22}"
+                       FontWeight="SemiBold"
+                       Text="{x:Static language:Resources.ExportOptionsHeader}"/>
+            <TextBlock Opacity="0.7"
+                       Text="{x:Static language:Resources.ExportOptionsDescription}"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
+                      Margin="0,12,0,0"
+                      VerticalScrollBarVisibility="Auto">
+            <Border Padding="16,12"
+                    Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                    CornerRadius="6">
+                <StackPanel Spacing="6">
+                    <CheckBox IsChecked="{Binding IncludeReport}"
+                              IsEnabled="False"
+                              Content="{x:Static language:Resources.ExportReportOption}"
+                              ToolTip.Tip="{x:Static language:Resources.ExportReportDescription}"/>
+
+                    <CheckBox x:Name="IncludeAllSMBIOSTablesCheckBox"
+                              Margin="24,0,0,0"
+                              IsChecked="{Binding IncludeAllSMBIOSTables, Mode=TwoWay}"
+                              Content="{x:Static language:Resources.ExportAllSMBIOSTablesOption}"
+                              ToolTip.Tip="{x:Static language:Resources.ExportAllSMBIOSTablesDescription}"/>
+
+                    <CheckBox IsChecked="{Binding IncludeHardwareData, Mode=TwoWay}"
+                              Content="{x:Static language:Resources.ExportHardwareDataOption}"
+                              ToolTip.Tip="{x:Static language:Resources.ExportHardwareDataDescription}"/>
+
+                    <CheckBox Margin="24,0,0,0"
+                              IsChecked="{Binding IncludeSensorHistory, Mode=TwoWay}"
+                              Content="{x:Static language:Resources.ExportSensorHistoryOption}"
+                              ToolTip.Tip="{x:Static language:Resources.ExportSensorHistoryDescription}"/>
+
+                    <CheckBox IsChecked="{Binding IncludeScreenshot, Mode=TwoWay}"
+                              Content="{x:Static language:Resources.ExportScreenshotOption}"
+                              ToolTip.Tip="{x:Static language:Resources.ExportScreenshotDescription}"/>
+
+                    <CheckBox IsChecked="{Binding IncludeACPITables, Mode=TwoWay}"
+                              Content="{x:Static language:Resources.ExportACPITablesOption}"
+                              ToolTip.Tip="{x:Static language:Resources.ExportACPITablesDescription}"/>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2"
+                    Margin="0,14,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal"
+                    Spacing="10">
+            <Button MinWidth="110"
+                    Command="{Binding ExportCommand}"
+                    Content="{x:Static language:Resources.ExportNowHeader}"
+                    IsDefault="True"/>
+            <Button MinWidth="100"
+                    Command="{Binding CancelCommand}"
+                    Content="{x:Static language:Resources.CancelHeader}"
+                    IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+
+</ui:HardwareMonitorWindow>

@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>正在連線</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>無資料</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>離線</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>強調色</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>顏色</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>嚴重</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>小數位數</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>顯示</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>突出圖表</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>圖表範圍</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>歷史（秒）</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>反轉臨界值</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>版面</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>沒有可用感測器</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>設定檔</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>感測器</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>顯示硬體名稱</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>顯示圖示</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>顯示感測器名稱</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>顯示單位</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>相似結果</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>臨界值</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>留空以保留已儲存的權杖</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>數值 + 圖表</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>僅數值</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>最小值</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>最大值</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>已連線</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>錯誤</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>設定 Stream Deck 按鈕上的正常強調色。</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>設定Stream Deck 按鈕的背景顏色。</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>設定達到臨界閾值時所使用的顏色。</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>達到此閾值時，Stream Deck 按鈕使用嚴重狀態的顏色。</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>設定小數位； -1自動選擇精度。</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>設定圖形範圍的頂部；空使用自動縮放。</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>設定圖表範圍的底部；空使用自動縮放。</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>設定圖表中顯示數值的秒數。</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>將等於或低於閾值的值視為警告，而不是將高於閾值的值視為警告。</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>變更此屬性檢查器的語言。</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>更改 Stream Deck 按鈕上值和圖表的排列方式。</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>選擇為此 Stream Deck 按鈕提供資料的連線。</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>按硬體或感測器名稱過濾可用感測器。</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>選擇此 Stream Deck 鍵上顯示的感測器。</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>在 Stream Deck 按鈕上顯示硬體名稱。</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>在 Stream Deck 按鈕上顯示硬體圖示。</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>在 Stream Deck 按鈕上顯示感測器名稱。</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>在其值旁邊顯示感測器的單位。</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>設定 Stream Deck 按鈕上的文字顏色。</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>使用 TLS 加密與此服務的連線。</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>設定達到警告閾值時所使用的顏色。</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>達到此閾值時，在 Stream Deck 按鈕上使用警告顏色。</value>
+  </data>
+</root>

@@ -1,0 +1,52 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <Description>Displays live hardware sensor readings and graphs from compatible monitoring services on Elgato Stream Deck.</Description>
+    <Copyright>Florian K.</Copyright>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
+    <BlackSharpStreamDeckVersionFile>$(BlackSharpVersionsDirectory)STREAMDECK.VERSION</BlackSharpStreamDeckVersionFile>
+    <BlackSharpStreamDeckVersion Condition="Exists('$(BlackSharpStreamDeckVersionFile)')">$([System.IO.File]::ReadAllText('$(BlackSharpStreamDeckVersionFile)').Trim())</BlackSharpStreamDeckVersion>
+    <Version>$(BlackSharpStreamDeckVersion)</Version>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BlackSharp.Core" Version="1.3.3" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.Client" Version="1.0.0" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Client\BlackSharp.HardwareMonitoring.Client.csproj')" />
+    <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Client\BlackSharp.HardwareMonitoring.Client.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Client\BlackSharp.HardwareMonitoring.Client.csproj')" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.Contracts" Version="1.0.0" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj')" />
+    <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj')" />
+    <ProjectReference Include="..\BlackSharp.HardwareMonitor.Localization\BlackSharp.HardwareMonitor.Localization.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="$(AssemblyName).Tests" />
+    <UpToDateCheckInput Include="$(BlackSharpStreamDeckVersionFile)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Localization\Resources\Resources.resx">
+      <StronglyTypedClassName>Resources</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)StreamDeckResources.Designer.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>BlackSharp.HardwareMonitor.StreamDeck.Localization.Resources</StronglyTypedNamespace>
+      <PublicClass>false</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <Target Name="PrepareLocalizationResourcesForDesignTime" BeforeTargets="CoreCompile" DependsOnTargets="PrepareResources" Condition="'$(DesignTimeBuild)' == 'true'" />
+
+  <Target Name="ValidateBlackSharpStreamDeckVersion" BeforeTargets="PrepareForBuild;Pack">
+    <Error Condition="!Exists('$(BlackSharpStreamDeckVersionFile)')"
+           Text="The Stream Deck version file '$(BlackSharpStreamDeckVersionFile)' does not exist." />
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(BlackSharpStreamDeckVersion)', '^[0-9]+\.[0-9]+\.[0-9]+$'))"
+           Text="The Stream Deck version '$(BlackSharpStreamDeckVersion)' in '$(BlackSharpStreamDeckVersionFile)' must have three numeric parts." />
+  </Target>
+
+</Project>

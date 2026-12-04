@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>Se conectează</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>Fără date</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>Accent</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>Fundal</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>Culori</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>Critic</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>Zecimale</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>Afișare</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>Grafic evidențiat</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>Interval grafic</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>Istoric (secunde)</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>Inversează pragurile</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>Aspect</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>Nu sunt senzori disponibili</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>Căutare</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>Senzor</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>Arată numele hardware-ului</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>Arată pictograma</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>Arată numele senzorului</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>Arată unitatea</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>Rezultate similare</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>Praguri</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>Lăsați gol pentru a păstra tokenul salvat</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>Valoare + grafic</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>Doar valoare</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>Avertizare</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>Minim</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>Maxim</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>Conectat</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>Eroare</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>Setează culoarea normală de accent pe butonul Stream Deck.</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Setează culoarea de fundal a butonului Stream Deck.</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>Setează culoarea utilizată atunci când este atins un prag critic.</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>Folosește culori critice pe butonul Stream Deck când este atins acest prag.</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>Setează zecimale; -1 alege automat precizia.</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>Setează partea de sus a intervalului grafic; gol folosește scalarea automată.</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>Setează partea de jos a intervalului grafic; gol folosește scalarea automată.</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>Setează câte secunde de valori sunt afișate în grafic.</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>tratează valorile la sau sub un prag ca avertismente în loc de valorile peste acesta.</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>Schimbă limba acestui inspector de proprietate.</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>Modifică modul în care valoarea și graficul sunt aranjate pe butonul Stream Deck.</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>Selectează conexiunea care furnizează date pentru acest buton Stream Deck.</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>Filtrează senzorii disponibili după hardware sau numele senzorului.</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>Selectează senzorul afișat pe această tastă Stream Deck.</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Afișează numele hardware pe butonul Stream Deck.</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>Afișează pictograma hardware pe butonul Stream Deck.</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Afișează numele senzorului pe butonul Stream Deck.</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>Afișează unitatea senzorului lângă valoarea sa.</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>Setează culoarea textului pe butonul Stream Deck.</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>Criptează conexiunea la acest serviciu cu TLS.</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>Setează culoarea utilizată atunci când este atins un prag de avertizare.</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>Folosește culori de avertizare pe butonul Stream Deck când este atins acest prag.</value>
+  </data>
+</root>

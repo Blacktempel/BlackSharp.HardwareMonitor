@@ -1,0 +1,82 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/CI-CD/" />
+  <Folder Name="/CI-CD/Scripts/">
+    <File Path=".github/scripts/Stage-BuildArtifacts.ps1" />
+  </Folder>
+  <Folder Name="/CI-CD/Workflows/">
+    <File Path=".github/workflows/build-streamdeck.yml" />
+    <File Path=".github/workflows/build.yml" />
+    <File Path=".github/workflows/release.yml" />
+    <File Path=".github/workflows/stale.yml" />
+  </Folder>
+  <Folder Name="/Documentation/">
+    <File Path="CONTRIBUTING.md" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/HardwareMonitor/">
+    <Project Path="BlackSharp.HardwareMonitor.Contracts/BlackSharp.HardwareMonitor.Contracts.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.Localization/BlackSharp.HardwareMonitor.Localization.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.MVVM/BlackSharp.HardwareMonitor.MVVM.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.Service/BlackSharp.HardwareMonitor.Service.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.Tray/BlackSharp.HardwareMonitor.Tray.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.UI/BlackSharp.HardwareMonitor.UI.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.Updater/BlackSharp.HardwareMonitor.Updater.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor/BlackSharp.HardwareMonitor.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/Misc/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+  </Folder>
+  <Folder Name="/StreamDeck/">
+    <Project Path="BlackSharp.HardwareMonitor.StreamDeck/BlackSharp.HardwareMonitor.StreamDeck.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/UnitTests/">
+    <File Path="UnitTests/CodeCoverage.runsettings" />
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.Contracts.Tests/BlackSharp.HardwareMonitor.Contracts.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.Service.Tests/BlackSharp.HardwareMonitor.Service.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.Localization.Tests/BlackSharp.HardwareMonitor.Localization.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.MVVM.Tests/BlackSharp.HardwareMonitor.MVVM.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.StreamDeck.Tests/BlackSharp.HardwareMonitor.StreamDeck.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.UI.Tests/BlackSharp.HardwareMonitor.UI.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.Updater.Tests/BlackSharp.HardwareMonitor.Updater.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+</Solution>

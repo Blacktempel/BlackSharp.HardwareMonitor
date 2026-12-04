@@ -1,0 +1,11 @@
+﻿{
+  "Name": "BlackSharp Sensors",
+  "Description": "在 Stream Deck 按键和旋钮上显示来自本地和远程监控服务的实时传感器读数。",
+  "Category": "硬件传感器",
+  "Actions": {
+    "com.blacksharp.hardwaremonitor.sensor": {
+      "Name": "传感器",
+      "Tooltip": "显示硬件传感器的实时读数。"
+    }
+  }
+}

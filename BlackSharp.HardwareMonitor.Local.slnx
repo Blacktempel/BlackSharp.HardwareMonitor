@@ -1,0 +1,170 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/CI-CD/" />
+  <Folder Name="/CI-CD/Scripts/">
+    <File Path=".github/scripts/Stage-BuildArtifacts.ps1" />
+  </Folder>
+  <Folder Name="/CI-CD/Workflows/">
+    <File Path=".github/workflows/build-streamdeck.yml" />
+    <File Path=".github/workflows/build.yml" />
+    <File Path=".github/workflows/release.yml" />
+    <File Path=".github/workflows/stale.yml" />
+  </Folder>
+  <Folder Name="/Documentation/">
+    <File Path="CONTRIBUTING.md" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/HardwareMonitor/">
+    <Project Path="BlackSharp.HardwareMonitor.Contracts/BlackSharp.HardwareMonitor.Contracts.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.Localization/BlackSharp.HardwareMonitor.Localization.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.MVVM/BlackSharp.HardwareMonitor.MVVM.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.Service/BlackSharp.HardwareMonitor.Service.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.Tray/BlackSharp.HardwareMonitor.Tray.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.UI/BlackSharp.HardwareMonitor.UI.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor.Updater/BlackSharp.HardwareMonitor.Updater.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlackSharp.HardwareMonitor/BlackSharp.HardwareMonitor.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/Local Dependencies/">
+    <Project Path="../BlackSharp.Driver/BlackSharp.Driver/BlackSharp.Driver.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Driver/HAWK/HAWK.vcxproj" Id="0446f76b-c149-4621-b17c-897103b89898" />
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware/BlackSharp.Hardware.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.Abstractions/BlackSharp.Hardware.Abstractions.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.ACPI/BlackSharp.Hardware.ACPI.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.AuxiliaryControllers/BlackSharp.Hardware.AuxiliaryControllers.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.Battery/BlackSharp.Hardware.Battery.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.Chipset/BlackSharp.Hardware.Chipset.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.Cooler/BlackSharp.Hardware.Cooler.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.CPU/BlackSharp.Hardware.CPU.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.Display/BlackSharp.Hardware.Display.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.EmbeddedController/BlackSharp.Hardware.EmbeddedController.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.GPU/BlackSharp.Hardware.GPU.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.Localization/BlackSharp.Hardware.Localization.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.Memory/BlackSharp.Hardware.Memory.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.Network/BlackSharp.Hardware.Network.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.PowerMonitor/BlackSharp.Hardware.PowerMonitor.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.PSU/BlackSharp.Hardware.PSU.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.SMBIOS/BlackSharp.Hardware.SMBIOS.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.Storage/BlackSharp.Hardware.Storage.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.SuperIO/BlackSharp.Hardware.SuperIO.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.Hardware/BlackSharp.Hardware.UPS/BlackSharp.Hardware.UPS.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.HardwareMonitoring/BlackSharp.HardwareMonitoring.ApplicationUpdates/BlackSharp.HardwareMonitoring.ApplicationUpdates.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.HardwareMonitoring/BlackSharp.HardwareMonitoring.Backend.BlackSharp/BlackSharp.HardwareMonitoring.Backend.BlackSharp.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.HardwareMonitoring/BlackSharp.HardwareMonitoring.Client/BlackSharp.HardwareMonitoring.Client.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.HardwareMonitoring/BlackSharp.HardwareMonitoring.Contracts/BlackSharp.HardwareMonitoring.Contracts.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.HardwareMonitoring/BlackSharp.HardwareMonitoring.DataAccess/BlackSharp.HardwareMonitoring.DataAccess.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../BlackSharp.HardwareMonitoring/BlackSharp.HardwareMonitoring.Service/BlackSharp.HardwareMonitoring.Service.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/Misc/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+  </Folder>
+  <Folder Name="/StreamDeck/">
+    <Project Path="BlackSharp.HardwareMonitor.StreamDeck/BlackSharp.HardwareMonitor.StreamDeck.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/UnitTests/">
+    <File Path="UnitTests/CodeCoverage.runsettings" />
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.Contracts.Tests/BlackSharp.HardwareMonitor.Contracts.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.Service.Tests/BlackSharp.HardwareMonitor.Service.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.Localization.Tests/BlackSharp.HardwareMonitor.Localization.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.MVVM.Tests/BlackSharp.HardwareMonitor.MVVM.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.StreamDeck.Tests/BlackSharp.HardwareMonitor.StreamDeck.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.UI.Tests/BlackSharp.HardwareMonitor.UI.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="UnitTests/BlackSharp.HardwareMonitor.Updater.Tests/BlackSharp.HardwareMonitor.Updater.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/Version/">
+    <File Path="Versions/HARDWARE_MONITOR.VERSION" />
+    <File Path="Versions/STREAMDECK.VERSION" />
+  </Folder>
+</Solution>

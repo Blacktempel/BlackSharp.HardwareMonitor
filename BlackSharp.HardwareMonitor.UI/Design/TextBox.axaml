@@ -1,0 +1,22 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Width="320" Spacing="10">
+                <TextBox Text="Windows Test"
+                         Theme="{DynamicResource SettingsTextBoxTheme}"/>
+                <TextBox PlaceholderText="Authentication token"
+                         Theme="{DynamicResource SettingsTextBoxTheme}"/>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="SettingsTextBoxTheme"
+                  TargetType="TextBox"
+                  BasedOn="{StaticResource {x:Type TextBox}}">
+    </ControlTheme>
+
+</ResourceDictionary>

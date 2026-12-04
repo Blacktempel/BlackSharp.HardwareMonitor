@@ -1,0 +1,11 @@
+﻿{
+  "Name": "BlackSharp Sensors",
+  "Description": "Muestra lecturas en directo de servicios de monitorización locales y remotos en las teclas y los diales de Stream Deck.",
+  "Category": "Sensores de hardware",
+  "Actions": {
+    "com.blacksharp.hardwaremonitor.sensor": {
+      "Name": "Sensor",
+      "Tooltip": "Muestra en directo la lectura de un sensor de hardware."
+    }
+  }
+}

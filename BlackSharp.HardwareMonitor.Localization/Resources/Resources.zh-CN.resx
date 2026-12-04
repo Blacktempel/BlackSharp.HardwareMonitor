@@ -1,0 +1,1696 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ApplicationSubtitle" xml:space="preserve">
+    <value>可用硬件、实时传感器值和受支持的风扇控制</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>MOSAIC</value>
+  </data>
+  <data name="ApplyButton" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="ApplyManualFanDutyToolTip" xml:space="preserve">
+    <value>应用所选的手动风扇功率</value>
+  </data>
+  <data name="AutoButton" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="AutomaticControlFailedFormat" xml:space="preserve">
+    <value>自动控制失败：{0}</value>
+  </data>
+  <data name="AutomaticControlRestored" xml:space="preserve">
+    <value>已恢复自动控制</value>
+  </data>
+  <data name="AutomaticControlWriteFailed" xml:space="preserve">
+    <value>自动控制写入失败</value>
+  </data>
+  <data name="CheckForUpdatesHeader" xml:space="preserve">
+    <value>检查更新...</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>正在检查更新...</value>
+  </data>
+  <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
+    <value>允许不受信任的证书</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
+    <value>令牌</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenRequired" xml:space="preserve">
+    <value>需要连接令牌。</value>
+  </data>
+  <data name="ConnectionGenerateTokenHeader" xml:space="preserve">
+    <value>生成</value>
+  </data>
+  <data name="ConnectionActionsHeader" xml:space="preserve">
+    <value>连接操作</value>
+  </data>
+  <data name="ConnectionActionsToolTip" xml:space="preserve">
+    <value>显示此连接的可用操作。</value>
+  </data>
+  <data name="ScrollTabsLeft" xml:space="preserve">
+    <value>向左滚动标签栏</value>
+  </data>
+  <data name="ScrollTabsRight" xml:space="preserve">
+    <value>向右滚动标签栏</value>
+  </data>
+  <data name="ConnectionHeader" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="ConnectionHideTokenHeader" xml:space="preserve">
+    <value>隐藏</value>
+  </data>
+  <data name="ConnectionHostHeader" xml:space="preserve">
+    <value>主机</value>
+  </data>
+  <data name="ConnectionHostRequired" xml:space="preserve">
+    <value>需要连接主机。</value>
+  </data>
+  <data name="ConnectionPortHeader" xml:space="preserve">
+    <value>端口</value>
+  </data>
+  <data name="ConnectionPortInvalid" xml:space="preserve">
+    <value>连接端口必须为1–65535。</value>
+  </data>
+  <data name="ConnectionShowTokenHeader" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="ConnectionUseTLSHeader" xml:space="preserve">
+    <value>使用TLS</value>
+  </data>
+  <data name="CurrentDutyFormat" xml:space="preserve">
+    <value>当前功率：{0:0.#}%</value>
+  </data>
+  <data name="DarkThemeHeader" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="DiscoveringHardware" xml:space="preserve">
+    <value>正在检测硬件...</value>
+  </data>
+  <data name="DriverStatusFormat" xml:space="preserve">
+    <value>驱动程序：{0}</value>
+  </data>
+  <data name="ExportACPITablesDescription" xml:space="preserve">
+    <value>保存所选系统的原始 ACPI 表。</value>
+  </data>
+  <data name="ExportACPITablesOption" xml:space="preserve">
+    <value>ACPI 表</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesDescription" xml:space="preserve">
+    <value>在可读报告中包含所有 SMBIOS 表。</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesOption" xml:space="preserve">
+    <value>报告中的所有 SMBIOS 表</value>
+  </data>
+  <data name="ExportHardwareDataDescription" xml:space="preserve">
+    <value>将当前硬件状态保存为可重复使用的数据。</value>
+  </data>
+  <data name="ExportHardwareDataOption" xml:space="preserve">
+    <value>硬件数据</value>
+  </data>
+  <data name="ExportNowHeader" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="ExportOptionsDescription" xml:space="preserve">
+    <value>选择要从此连接保存的内容。</value>
+  </data>
+  <data name="ExportOptionsHeader" xml:space="preserve">
+    <value>导出选项</value>
+  </data>
+  <data name="ExportReportDescription" xml:space="preserve">
+    <value>始终包含可读的硬件报告。</value>
+  </data>
+  <data name="ExportReportOption" xml:space="preserve">
+    <value>硬件报告（必选）</value>
+  </data>
+  <data name="ExportScreenshotDescription" xml:space="preserve">
+    <value>保存当前传感器树的图像。</value>
+  </data>
+  <data name="ExportScreenshotOption" xml:space="preserve">
+    <value>传感器截图</value>
+  </data>
+  <data name="ExportSensorHistoryDescription" xml:space="preserve">
+    <value>将此 MOSAIC 连接采集的近期传感器读数保存到单独的 SQLite 数据库中（默认最近 15 分钟）。服务的长期记录仍保留在服务自己的数据库中。</value>
+  </data>
+  <data name="ExportSensorHistoryOption" xml:space="preserve">
+    <value>导出近期传感器历史记录 (SQLite)</value>
+  </data>
+  <data name="ExportFolderDialogTitle" xml:space="preserve">
+    <value>选择输出文件夹</value>
+  </data>
+  <data name="FanControlModeAutomatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="FanControlModeCurve" xml:space="preserve">
+    <value>曲线</value>
+  </data>
+  <data name="FanControlModeManual" xml:space="preserve">
+    <value>手动</value>
+  </data>
+  <data name="FanControlModeOff" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="FanControlModeUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="FanControlsGroupName" xml:space="preserve">
+    <value>风扇控制</value>
+  </data>
+  <data name="FontFamilyHeader" xml:space="preserve">
+    <value>字体系列</value>
+  </data>
+  <data name="FontSizeHeader" xml:space="preserve">
+    <value>字体大小</value>
+  </data>
+  <data name="FontSizeInvalid" xml:space="preserve">
+    <value>字体大小必须大于零。</value>
+  </data>
+  <data name="HardwareDiscoveryFailedFormat" xml:space="preserve">
+    <value>硬件检测失败：{0}</value>
+  </data>
+  <data name="HardwareReportAndSensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>保存硬件报告和传感器屏幕截图失败：{0}</value>
+  </data>
+  <data name="HardwareReportSaveFailedFormat" xml:space="preserve">
+    <value>保存硬件报告失败：{0}</value>
+  </data>
+  <data name="HardwareSelectionAuxiliaryControllersHeader" xml:space="preserve">
+    <value>辅助控制器</value>
+  </data>
+  <data name="HardwareSelectionBatteryHeader" xml:space="preserve">
+    <value>电池</value>
+  </data>
+  <data name="HardwareSelectionCoolerHeader" xml:space="preserve">
+    <value>散热器 / AIO</value>
+  </data>
+  <data name="HardwareSelectionCPUHeader" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareSelectionDisplayHeader" xml:space="preserve">
+    <value>显示器</value>
+  </data>
+  <data name="HardwareSelectionEmbeddedControllerHeader" xml:space="preserve">
+    <value>嵌入式控制器</value>
+  </data>
+  <data name="HardwareSelectionGPUHeader" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="HardwareSelectionHeader" xml:space="preserve">
+    <value>硬件</value>
+  </data>
+  <data name="HardwareSelectionMemoryHeader" xml:space="preserve">
+    <value>内存</value>
+  </data>
+  <data name="HardwareSelectionStorageHeader" xml:space="preserve">
+    <value>存储</value>
+  </data>
+  <data name="HardwareSelectionNetworkHeader" xml:space="preserve">
+    <value>网络</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersHeader" xml:space="preserve">
+    <value>排除隐藏的网络适配器和筛选器接口</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersHeader" xml:space="preserve">
+    <value>排除非活动网络适配器</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersHeader" xml:space="preserve">
+    <value>排除虚拟网络适配器</value>
+  </data>
+  <data name="SettingsNetworkSensorsCategoryHeader" xml:space="preserve">
+    <value>网络传感器</value>
+  </data>
+  <data name="HardwareSelectionPowerMonitorHeader" xml:space="preserve">
+    <value>电源监视器</value>
+  </data>
+  <data name="HardwareSelectionPSUHeader" xml:space="preserve">
+    <value>电源</value>
+  </data>
+  <data name="HardwareSelectionSMBIOSHeader" xml:space="preserve">
+    <value>SMBIOS</value>
+  </data>
+  <data name="HardwareSelectionSuperIOHeader" xml:space="preserve">
+    <value>Super I/O</value>
+  </data>
+  <data name="HardwareSensorColumnHeader" xml:space="preserve">
+    <value>硬件 / 传感器</value>
+  </data>
+  <data name="InformationGroupName" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="InitializingHardwareMonitor" xml:space="preserve">
+    <value>正在初始化 MOSAIC...</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="LanguageRestartFailed" xml:space="preserve">
+    <value>无法重新启动应用程序。</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>稍后</value>
+  </data>
+  <data name="LanguageRestartMessage" xml:space="preserve">
+    <value>新语言将在应用程序重新启动后应用。是否立即重新启动？</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>立即重新启动</value>
+  </data>
+  <data name="RestartRequiredTitle" xml:space="preserve">
+    <value>需要重新启动</value>
+  </data>
+  <data name="LanguageToolTip" xml:space="preserve">
+    <value>选择应用程序语言。仅显示已安装的翻译。</value>
+  </data>
+  <data name="LightThemeHeader" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="ManualControlFailedFormat" xml:space="preserve">
+    <value>手动控制失败：{0}</value>
+  </data>
+  <data name="ManualControlWriteFailed" xml:space="preserve">
+    <value>手动控制写入失败</value>
+  </data>
+  <data name="ManualTargetFormat" xml:space="preserve">
+    <value>手动目标：{0}%</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdHeader" xml:space="preserve">
+    <value>删除传感器前连续缺失值的次数</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdInvalid" xml:space="preserve">
+    <value>缺失传感器移除阈值必须大于或等于零。</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdToolTip" xml:space="preserve">
+    <value>设为0可在传感器报告过有效值后将其保留。</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdHeader" xml:space="preserve">
+    <value>将传感器标记为陈旧前连续缺失值的次数</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdInvalid" xml:space="preserve">
+    <value>陈旧传感器阈值必须大于或等于0。</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdToolTip" xml:space="preserve">
+    <value>设为0可关闭陈旧标记。删除传感器前仍会显示最后一个有效值。</value>
+  </data>
+  <data name="ModeFormat" xml:space="preserve">
+    <value>模式：{0}</value>
+  </data>
+  <data name="NoHardwareItemsAvailable" xml:space="preserve">
+    <value>没有可用的硬件项目。</value>
+  </data>
+  <data name="NoSensorValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>没有可用的更新。</value>
+  </data>
+  <data name="OptionsHeader" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="RestoreAutomaticFanControlToolTip" xml:space="preserve">
+    <value>将风扇重置为自动控制</value>
+  </data>
+  <data name="SelectedFolderPathUnavailable" xml:space="preserve">
+    <value>所选文件夹不是本地文件夹。</value>
+  </data>
+  <data name="SensorGroupCapacity" xml:space="preserve">
+    <value>容量</value>
+  </data>
+  <data name="SensorGroupClocks" xml:space="preserve">
+    <value>时钟</value>
+  </data>
+  <data name="SensorGroupCurrents" xml:space="preserve">
+    <value>电流</value>
+  </data>
+  <data name="SensorGroupData" xml:space="preserve">
+    <value>数据</value>
+  </data>
+  <data name="SensorGroupEnergy" xml:space="preserve">
+    <value>能量</value>
+  </data>
+  <data name="SensorGroupFans" xml:space="preserve">
+    <value>风扇</value>
+  </data>
+  <data name="SensorGroupFlow" xml:space="preserve">
+    <value>流量</value>
+  </data>
+  <data name="SensorGroupHumidity" xml:space="preserve">
+    <value>湿度</value>
+  </data>
+  <data name="SensorGroupLevels" xml:space="preserve">
+    <value>级别</value>
+  </data>
+  <data name="SensorGroupLoad" xml:space="preserve">
+    <value>负载</value>
+  </data>
+  <data name="SensorGroupNoise" xml:space="preserve">
+    <value>噪声</value>
+  </data>
+  <data name="SensorGroupOther" xml:space="preserve">
+    <value>其他传感器</value>
+  </data>
+  <data name="SensorGroupPower" xml:space="preserve">
+    <value>功率</value>
+  </data>
+  <data name="SensorGroupPressure" xml:space="preserve">
+    <value>压力</value>
+  </data>
+  <data name="SensorGroupTemperatures" xml:space="preserve">
+    <value>温度</value>
+  </data>
+  <data name="SensorGroupThroughput" xml:space="preserve">
+    <value>吞吐量</value>
+  </data>
+  <data name="SensorGroupTime" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="SensorGroupVoltages" xml:space="preserve">
+    <value>电压</value>
+  </data>
+  <data name="SensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>保存传感器屏幕截图失败：{0}</value>
+  </data>
+  <data name="SensorScreenshotScopeAll" xml:space="preserve">
+    <value>所有硬件、传感器、信息和风扇控制</value>
+  </data>
+  <data name="SensorScreenshotScopeWithoutSMBIOS" xml:space="preserve">
+    <value>除SMBIOS外的硬件、传感器、信息和风扇控制</value>
+  </data>
+  <data name="SensorScreenshotSubtitleFormat" xml:space="preserve">
+    <value>{0} - {1}行 - {2:G}</value>
+  </data>
+  <data name="SensorUpdateFailedFormat" xml:space="preserve">
+    <value>传感器更新失败：{0}</value>
+  </data>
+  <data name="SettingsAppearanceCategoryHeader" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="SettingsClientPreferencesCategoryHeader" xml:space="preserve">
+    <value>客户端偏好设置</value>
+  </data>
+  <data name="SettingsDiagnosticsCategoryHeader" xml:space="preserve">
+    <value>诊断</value>
+  </data>
+  <data name="SettingsHardwareCategoriesHeader" xml:space="preserve">
+    <value>硬件类别</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>无法保存设置。请重试。</value>
+  </data>
+  <data name="SettingsApplied" xml:space="preserve">
+    <value>已应用设置</value>
+  </data>
+  <data name="SettingsCloseHeader" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="SettingsFolderOpenFailed" xml:space="preserve">
+    <value>无法打开设置文件夹。</value>
+  </data>
+  <data name="SettingsFolderOpenHeader" xml:space="preserve">
+    <value>打开数据文件夹</value>
+  </data>
+  <data name="SettingsFolderOpenToolTip" xml:space="preserve">
+    <value>打开包含设置和日志的 HardwareMonitor 文件夹。</value>
+  </data>
+  <data name="SettingsGeneralTabHeader" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="SettingsHeader" xml:space="preserve">
+    <value>设置...</value>
+  </data>
+  <data name="SettingsRevertHeader" xml:space="preserve">
+    <value>还原</value>
+  </data>
+  <data name="SettingsReverted" xml:space="preserve">
+    <value>已还原设置</value>
+  </data>
+  <data name="SettingsSaveHeader" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="SettingsSensorsCategoryHeader" xml:space="preserve">
+    <value>传感器</value>
+  </data>
+  <data name="SettingsServerTabHeader" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="ToggleSettingsCategories" xml:space="preserve">
+    <value>显示或隐藏设置类别</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>MOSAIC 设置</value>
+  </data>
+  <data name="ShowHiddenSensorsHeader" xml:space="preserve">
+    <value>显示隐藏的传感器</value>
+  </data>
+  <data name="StatusDurationFormat" xml:space="preserve">
+    <value> - {0}毫秒</value>
+  </data>
+  <data name="StatusFormat" xml:space="preserve">
+    <value>{0}个硬件设备，{1}个传感器 - 更新于{2}{3}</value>
+  </data>
+  <data name="SystemThemeHeader" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="ThemeHeader" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="TypeDetailsColumnHeader" xml:space="preserve">
+    <value>类型 / 详细信息</value>
+  </data>
+  <data name="UpdateCheckFailedFormat" xml:space="preserve">
+    <value>检查更新失败：{0}</value>
+  </data>
+  <data name="UpdateStarted" xml:space="preserve">
+    <value>更新已开始。应用程序现在将关闭。</value>
+  </data>
+  <data name="UpdaterCompleted" xml:space="preserve">
+    <value>更新完成。正在重新启动...</value>
+  </data>
+  <data name="UpdaterDownloading" xml:space="preserve">
+    <value>正在下载更新...</value>
+  </data>
+  <data name="UpdaterFailedFormat" xml:space="preserve">
+    <value>更新失败：{0}</value>
+  </data>
+  <data name="UpdaterManualStartWarningFormat" xml:space="preserve">
+    <value>请勿手动启动更新程序。它会更新由命令行参数选择的应用程序目录。当前目录：{0}</value>
+  </data>
+  <data name="UpdaterPreparing" xml:space="preserve">
+    <value>正在准备更新程序...</value>
+  </data>
+  <data name="UpdaterStatus" xml:space="preserve">
+    <value>正在准备更新...</value>
+  </data>
+  <data name="UpdaterTitle" xml:space="preserve">
+    <value>MOSAIC 更新程序</value>
+  </data>
+  <data name="ValueControlColumnHeader" xml:space="preserve">
+    <value>值 / 控制</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalHeader" xml:space="preserve">
+    <value>SMART 更新间隔（周期）</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalInvalid" xml:space="preserve">
+    <value>SMART 更新间隔必须至少为一个周期。</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
+    <value>经过指定次数的硬件更新后刷新 SMART 数据。值为 1 时每次更新都会刷新。</value>
+  </data>
+  <data name="HardwareStateGroupName" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="BusyMessage" xml:space="preserve">
+    <value>操作正在进行中。请稍候...</value>
+  </data>
+  <data name="ConnectionNameHeader" xml:space="preserve">
+    <value>系统名称</value>
+  </data>
+  <data name="ConnectionNameRequired" xml:space="preserve">
+    <value>系统名称为必填项。</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierHeader" xml:space="preserve">
+    <value>非活动选项卡更新间隔倍数</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierInvalid" xml:space="preserve">
+    <value>非活动选项卡更新间隔倍数必须至少为1。</value>
+  </data>
+  <data name="PingCycleIntervalHeader" xml:space="preserve">
+    <value>Ping间隔 (周期)</value>
+  </data>
+  <data name="PingCycleIntervalInvalid" xml:space="preserve">
+    <value>Ping间隔必须介于1到1000个周期之间。</value>
+  </data>
+  <data name="PingCycleIntervalToolTip" xml:space="preserve">
+    <value>每经过此数量的硬件更新周期后测量连接延迟。值为1时，每次更新都会发送Ping。</value>
+  </data>
+  <data name="AccessRoleHeader" xml:space="preserve">
+    <value>访问角色</value>
+  </data>
+  <data name="ServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>服务更新间隔 (ms)</value>
+  </data>
+  <data name="ServiceUpdateIntervalInvalid" xml:space="preserve">
+    <value>服务更新间隔必须介于100到300000毫秒之间。</value>
+  </data>
+  <data name="CloseConnectionConfirmationFormat" xml:space="preserve">
+    <value>是否关闭与'{0}'的连接并移除其选项卡?</value>
+  </data>
+  <data name="StatusPingFormat" xml:space="preserve">
+    <value> - Ping: {0} ms</value>
+  </data>
+  <data name="CredentialsHeader" xml:space="preserve">
+    <value>凭据</value>
+  </data>
+  <data name="AddCredentialHeader" xml:space="preserve">
+    <value>添加凭据</value>
+  </data>
+  <data name="RemoveCredentialHeader" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="CredentialNameHeader" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="CredentialRoleHeader" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="CredentialEnabledHeader" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="CredentialTokenHeader" xml:space="preserve">
+    <value>新令牌</value>
+  </data>
+  <data name="CredentialTokenNotice" xml:space="preserve">
+    <value>新令牌仅在此处显示。将令牌留空可保持现有凭据不变。</value>
+  </data>
+  <data name="LocalRoleHeader" xml:space="preserve">
+    <value>本地</value>
+  </data>
+  <data name="LocalConnectionProfileName" xml:space="preserve">
+    <value>本地</value>
+  </data>
+  <data name="AdministratorRoleHeader" xml:space="preserve">
+    <value>管理员</value>
+  </data>
+  <data name="UserRoleHeader" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="CredentialConfigurationInvalid" xml:space="preserve">
+    <value>凭据ID和名称为必填项，并且ID必须唯一。</value>
+  </data>
+  <data name="CredentialTokenInvalid" xml:space="preserve">
+    <value>新凭据需要至少包含32个字符的令牌。</value>
+  </data>
+  <data name="AddConnectionTitle" xml:space="preserve">
+    <value>添加连接</value>
+  </data>
+  <data name="EditConnectionTitle" xml:space="preserve">
+    <value>编辑连接</value>
+  </data>
+  <data name="ConnectHeader" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="CancelHeader" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="EditConnectionHeader" xml:space="preserve">
+    <value>编辑连接</value>
+  </data>
+  <data name="RetryConnectionHeader" xml:space="preserve">
+    <value>重试连接</value>
+  </data>
+  <data name="ConnectionSecurityHeader" xml:space="preserve">
+    <value>安全性</value>
+  </data>
+  <data name="ConnectionSecurityUnencrypted" xml:space="preserve">
+    <value>未加密</value>
+  </data>
+  <data name="ConnectionSecurityTLS" xml:space="preserve">
+    <value>使用证书验证的 TLS</value>
+  </data>
+  <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
+    <value>不验证受信任证书的 TLS</value>
+  </data>
+  <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
+    <value>不会验证服务器证书。仅对可信服务器使用此选项。</value>
+  </data>
+  <data name="ConnectionAdvancedHeader" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="MaximumConnectionAttemptsHeader" xml:space="preserve">
+    <value>最大连续连接尝试次数</value>
+  </data>
+  <data name="MaximumConnectionAttemptsInvalid" xml:space="preserve">
+    <value>最大连接尝试次数必须至少为 1。</value>
+  </data>
+  <data name="TestConnectionHeader" xml:space="preserve">
+    <value>测试连接</value>
+  </data>
+  <data name="ConnectionTestInProgress" xml:space="preserve">
+    <value>正在测试连接...</value>
+  </data>
+  <data name="ConnectionTestSucceeded" xml:space="preserve">
+    <value>连接成功。</value>
+  </data>
+  <data name="ConnectionTestFailedFormat" xml:space="preserve">
+    <value>连接失败：{0}</value>
+  </data>
+  <data name="ConnectionAttemptStatusFormat" xml:space="preserve">
+    <value>正在连接，第 {0}/{1} 次尝试...</value>
+  </data>
+  <data name="ConnectionAttemptFailedFormat" xml:space="preserve">
+    <value>第 {0}/{1} 次连接尝试失败：{2}</value>
+  </data>
+  <data name="ConnectionAttemptsExhaustedFormat" xml:space="preserve">
+    <value>尝试 {0} 次后连接失败：{1}</value>
+  </data>
+  <data name="ConnectionUpdateIntervalHeader" xml:space="preserve">
+    <value>客户端更新间隔 (ms)</value>
+  </data>
+  <data name="ConnectionUpdateIntervalInvalid" xml:space="preserve">
+    <value>客户端更新间隔必须介于100到3600000毫秒之间。</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalHeader" xml:space="preserve">
+    <value>重新发现间隔 (ms, 0 = 自动)</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>重新发现间隔在自动模式下必须为0，或者至少与客户端更新间隔一样长。</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>设为 0 可自动选择重新检测间隔。</value>
+  </data>
+  <data name="AllowRemoteConnectionsHeader" xml:space="preserve">
+    <value>允许远程连接</value>
+  </data>
+  <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
+    <value>所属应用程序退出后保持服务运行</value>
+  </data>
+  <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
+    <value>适用于由本地应用程序启动的服务。更改此设置后需要重新启动服务。</value>
+  </data>
+  <data name="ServiceStartupPriorityHeader" xml:space="preserve">
+    <value>服务自动启动优先级</value>
+  </data>
+  <data name="ServiceStartupPriorityToolTip" xml:space="preserve">
+    <value>设置随操作系统启动的服务的 CPU 优先级。</value>
+  </data>
+  <data name="ServiceStartupPriorityLow" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="ServiceStartupPriorityNormal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="ServiceStartupPriorityHigh" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="StartWithOperatingSystemHeader" xml:space="preserve">
+    <value>随操作系统启动服务</value>
+  </data>
+  <data name="StartWithOperatingSystemToolTip" xml:space="preserve">
+    <value>注册系统级启动项。服务会在用户登录前启动，并独立于此应用程序持续运行。</value>
+  </data>
+  <data name="ServerCertificatePathHeader" xml:space="preserve">
+    <value>服务器证书路径</value>
+  </data>
+  <data name="ServerCertificatePasswordHeader" xml:space="preserve">
+    <value>服务器证书密码</value>
+  </data>
+  <data name="ServerCertificatePathRequired" xml:space="preserve">
+    <value>启用 TLS 时必须提供服务器证书路径。</value>
+  </data>
+  <data name="ServerHostRequired" xml:space="preserve">
+    <value>必须提供服务器侦听主机。</value>
+  </data>
+  <data name="ServiceRestartRequiredNotice" xml:space="preserve">
+    <value>语言、侦听器、TLS 和所属应用退出行为的更改将在服务重新启动后生效。</value>
+  </data>
+  <data name="UpdateModeHeader" xml:space="preserve">
+    <value>更新传输模式</value>
+  </data>
+  <data name="UpdateModeDeltaHeader" xml:space="preserve">
+    <value>增量更新 (推荐)</value>
+  </data>
+  <data name="UpdateModeFullSnapshotHeader" xml:space="preserve">
+    <value>完整快照</value>
+  </data>
+  <data name="UpdateModeDeltaToolTip" xml:space="preserve">
+    <value>尽可能仅传输自上次更新以来的更改，以减少网络流量。需要时会自动发送完整快照。</value>
+  </data>
+  <data name="UpdateModeFullSnapshotToolTip" xml:space="preserve">
+    <value>每次更新都会传输完整的硬件和传感器状态。此模式会使用更多网络带宽，但不依赖之前的更新。</value>
+  </data>
+  <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
+    <value>Update hardware even when no clients are subscribed</value>
+  </data>
+  <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
+    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+  </data>
+  <data name="RemoteUpdateWindowTitle" xml:space="preserve">
+    <value>Remote service updates</value>
+  </data>
+  <data name="RemoteUpdateDescription" xml:space="preserve">
+    <value>Select the connected administrator services that should update themselves.</value>
+  </data>
+  <data name="SelectAllHeader" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="UpdateSelectedServicesHeader" xml:space="preserve">
+    <value>Update selected services</value>
+  </data>
+  <data name="CloseHeader" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
+    <value>服务权限</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change the service update interval</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change monitored hardware</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change service configuration</value>
+  </data>
+  <data name="AllowCredentialChangesHeader" xml:space="preserve">
+    <value>Allow administrators to change credentials</value>
+  </data>
+  <data name="AllowServiceRestartHeader" xml:space="preserve">
+    <value>Allow consumers to restart the service</value>
+  </data>
+  <data name="AllowServiceShutdownHeader" xml:space="preserve">
+    <value>Allow consumers to stop the service</value>
+  </data>
+  <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
+    <value>Allow administrators to update the application package</value>
+  </data>
+  <data name="ForceStorageWakeupHeader" xml:space="preserve">
+    <value>Wake storage devices for sensor updates</value>
+  </data>
+  <data name="ContinueHeader" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="InitialConnectionMessage" xml:space="preserve">
+    <value>选择 MOSAIC 首次启动时的连接方式。</value>
+  </data>
+  <data name="InitialLocalConnectionDescription" xml:space="preserve">
+    <value>监视此计算机，并在需要时启动其本地服务。</value>
+  </data>
+  <data name="InitialRemoteConnectionHeader" xml:space="preserve">
+    <value>远程</value>
+  </data>
+  <data name="InitialRemoteConnectionDescription" xml:space="preserve">
+    <value>连接到另一台计算机上的 MOSAIC 服务。</value>
+  </data>
+  <data name="NoConnectionsTitle" xml:space="preserve">
+    <value>无连接</value>
+  </data>
+  <data name="NoConnectionsMessage" xml:space="preserve">
+    <value>添加本地或远程系统以开始监视。</value>
+  </data>
+  <data name="ImportedHardwareDataStatusFormat" xml:space="preserve">
+    <value>导入的硬件数据（只读）- 捕获时间：{0:G}</value>
+  </data>
+  <data name="TemperatureUnitHeader" xml:space="preserve">
+    <value>温度单位</value>
+  </data>
+  <data name="TemperatureUnitCelsiusHeader" xml:space="preserve">
+    <value>摄氏 (°C)</value>
+  </data>
+  <data name="TemperatureUnitFahrenheitHeader" xml:space="preserve">
+    <value>华氏 (°F)</value>
+  </data>
+  <data name="TemperatureUnitKelvinHeader" xml:space="preserve">
+    <value>开尔文 (K)</value>
+  </data>
+  <data name="RemoteRepairAvailable" xml:space="preserve">
+    <value>可以使用当前软件包修复应用程序。</value>
+  </data>
+  <data name="RemoteUpdateAvailableStatus" xml:space="preserve">
+    <value>有可用更新。</value>
+  </data>
+  <data name="RemoteUpdateCanceled" xml:space="preserve">
+    <value>本地用户已取消更新。</value>
+  </data>
+  <data name="RemoteUpdateCountdownFormat" xml:space="preserve">
+    <value>管理员请求了更新。更新将在 {0} 秒后开始。</value>
+  </data>
+  <data name="RemoteUpdateFailed" xml:space="preserve">
+    <value>远程更新失败。</value>
+  </data>
+  <data name="RemoteUpdateWaitingForService" xml:space="preserve">
+    <value>正在等待更新后的服务可访问...</value>
+  </data>
+  <data name="RemoteUpdateWaitingForUser" xml:space="preserve">
+    <value>正在等待远程系统确认...</value>
+  </data>
+  <data name="UpdaterApplying" xml:space="preserve">
+    <value>正在应用更新...</value>
+  </data>
+  <data name="UpdaterExtracting" xml:space="preserve">
+    <value>正在提取更新包...</value>
+  </data>
+  <data name="UpdaterVerifying" xml:space="preserve">
+    <value>正在验证更新包...</value>
+  </data>
+  <data name="HardwareSelectionFirmwareHeader" xml:space="preserve">
+    <value>固件</value>
+  </data>
+  <data name="HardwareSelectionOtherHeader" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="HardwareCategoryPollingIntervalHeader" xml:space="preserve">
+    <value>更新间隔 (ms)</value>
+  </data>
+  <data name="HardwareCategoryRediscoveryIntervalHeader" xml:space="preserve">
+    <value>重新发现间隔 (ms)</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalsDescription" xml:space="preserve">
+    <value>启用要监控的硬件类别，并可选择为其设置单独的更新间隔。设为默认值的类别将使用服务更新间隔。</value>
+  </data>
+  <data name="UseApplicationLanguage" xml:space="preserve">
+    <value>使用应用程序语言</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalHeader" xml:space="preserve">
+    <value>使用默认值</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalInvalid" xml:space="preserve">
+    <value>每个自定义硬件更新间隔必须介于 100 到 300000 毫秒之间。</value>
+  </data>
+  <data name="ServiceControlHeader" xml:space="preserve">
+    <value>服务控制</value>
+  </data>
+  <data name="RestartServiceHeader" xml:space="preserve">
+    <value>重启服务</value>
+  </data>
+  <data name="ShutdownServiceHeader" xml:space="preserve">
+    <value>停止服务</value>
+  </data>
+  <data name="RestartServiceConfirmationFormat" xml:space="preserve">
+    <value>确实要为 "{0}" 重启监控服务吗？</value>
+  </data>
+  <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
+    <value>确实要为 "{0}" 停止监控服务吗？自动重新连接将保持暂停，直到手动重试。</value>
+  </data>
+  <data name="ServiceControlFailedFormat" xml:space="preserve">
+    <value>服务操作失败：{0}</value>
+  </data>
+  <data name="ServiceRestartRequestedStatus" xml:space="preserve">
+    <value>已请求重启监控服务。</value>
+  </data>
+  <data name="ServiceShutdownStatus" xml:space="preserve">
+    <value>监控服务已停止。自动重新连接已暂停。</value>
+  </data>
+  <data name="DonationReminderTitle" xml:space="preserve">
+    <value>支持 MOSAIC 开发</value>
+  </data>
+  <data name="DonationReminderGreeting" xml:space="preserve">
+    <value>MOSAIC 由独立开发者维护</value>
+  </data>
+  <data name="DonationReminderSubtitle" xml:space="preserve">
+    <value>来自 Blacktempel (Florian) 的简短说明</value>
+  </data>
+  <data name="DonationReminderMessage" xml:space="preserve">
+    <value>可靠的硬件监控需要处理大量设备差异、协议细节并进行长时间测试。让 MOSAIC 在新硬件和操作系统更新后仍保持准确，是一项持续性的工作。</value>
+  </data>
+  <data name="DonationReminderOptionalMessage" xml:space="preserve">
+    <value>如果 MOSAIC 为你节省了时间或帮助你更好地了解系统，你可以通过 GitHub Sponsors 或 PayPal 支持这项工作。任何支持都非常宝贵，但始终完全自愿。</value>
+  </data>
+  <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
+    <value>GitHub Sponsors</value>
+  </data>
+  <data name="DonationPayPalHeader" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="DonationRemindLaterHeader" xml:space="preserve">
+    <value>稍后提醒</value>
+  </data>
+  <data name="DonationLinkOpenFailed" xml:space="preserve">
+    <value>无法在浏览器中打开支持页面。</value>
+  </data>
+  <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
+    <value>排除 USB 存储设备</value>
+  </data>
+  <data name="ExcludeUsbDevicesToolTip" xml:space="preserve">
+    <value>跳过 USB 存储设备的检测、更新和唤醒。在 Windows 上，还会跳过盘符与可用空间映射、Storage Spaces 卷查询及备用扫描，以避免间接访问 USB 设备。</value>
+  </data>
+  <data name="IncludeStorageSpacesHeader" xml:space="preserve">
+    <value>监控 Microsoft Storage Spaces</value>
+  </data>
+  <data name="IncludeStorageSpacesToolTip" xml:space="preserve">
+    <value>显示 Windows 上的 Storage Spaces 存储池和虚拟磁盘。尚未针对所有版本的 Spaceport 驱动程序进行测试。</value>
+  </data>
+  <data name="AddConnectionToolTip" xml:space="preserve">
+    <value>打开新的本地或远程连接选项卡。</value>
+  </data>
+  <data name="AllowApplicationUpdatesToolTip" xml:space="preserve">
+    <value>允许授权客户端触发应用程序更新。</value>
+  </data>
+  <data name="AllowCredentialChangesToolTip" xml:space="preserve">
+    <value>允许授权客户端添加、更改或删除服务凭据。</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesToolTip" xml:space="preserve">
+    <value>允许授权客户端更改监控的硬件。</value>
+  </data>
+  <data name="AllowRemoteConnectionsToolTip" xml:space="preserve">
+    <value>接受来自其他计算机的连接，而不仅仅是此设备。</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesToolTip" xml:space="preserve">
+    <value>允许授权客户端更改服务配置。</value>
+  </data>
+  <data name="AllowServiceRestartToolTip" xml:space="preserve">
+    <value>允许授权客户端重新启动此服务。</value>
+  </data>
+  <data name="AllowServiceShutdownToolTip" xml:space="preserve">
+    <value>允许授权客户端停止此服务。</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesToolTip" xml:space="preserve">
+    <value>允许授权客户端更改服务更新间隔。</value>
+  </data>
+  <data name="CloseConnectionToolTip" xml:space="preserve">
+    <value>关闭此连接并删除其选项卡。</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
+    <value>用于通过此服务进行身份验证的秘密令牌。</value>
+  </data>
+  <data name="ConnectionHostToolTip" xml:space="preserve">
+    <value>运行服务的计算机的地址或主机名。</value>
+  </data>
+  <data name="ConnectionNameToolTip" xml:space="preserve">
+    <value>显示此连接的名称。</value>
+  </data>
+  <data name="ConnectionPortToolTip" xml:space="preserve">
+    <value>用于连接服务的网络端口。</value>
+  </data>
+  <data name="ConnectionSecurityModeToolTip" xml:space="preserve">
+    <value>控制 TLS 加密和服务器证书验证。</value>
+  </data>
+  <data name="ConnectionUpdateIntervalToolTip" xml:space="preserve">
+    <value>此连接请求的更新之间的时间，以毫秒为单位。</value>
+  </data>
+  <data name="CredentialEnabledToolTip" xml:space="preserve">
+    <value>允许客户端使用此凭据进行身份验证。</value>
+  </data>
+  <data name="CredentialIDToolTip" xml:space="preserve">
+    <value>此凭证的唯一标识符。</value>
+  </data>
+  <data name="CredentialNameToolTip" xml:space="preserve">
+    <value>此凭证的描述性名称。</value>
+  </data>
+  <data name="CredentialRoleToolTip" xml:space="preserve">
+    <value>授予使用此凭据的客户端的权限。</value>
+  </data>
+  <data name="CredentialTokenToolTip" xml:space="preserve">
+    <value>客户端用于身份验证的秘密令牌。</value>
+  </data>
+  <data name="EditConnectionToolTip" xml:space="preserve">
+    <value>打开此连接的配置文件和设置。</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersToolTip" xml:space="preserve">
+    <value>将隐藏的网络适配器和筛选器接口排除在监控范围之外。</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersToolTip" xml:space="preserve">
+    <value>隐藏当前不活动的网络适配器。</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersToolTip" xml:space="preserve">
+    <value>隐藏虚拟网络适配器以防止监控。</value>
+  </data>
+  <data name="FontFamilyToolTip" xml:space="preserve">
+    <value>更改整个应用程序使用的字体。</value>
+  </data>
+  <data name="FontSizeToolTip" xml:space="preserve">
+    <value>更改整个应用程序中的文本大小。</value>
+  </data>
+  <data name="ForceStorageWakeupToolTip" xml:space="preserve">
+    <value>唤醒休眠驱动器以读取传感器数据，并可能中断节能。</value>
+  </data>
+  <data name="HardwareCategoryEnabledToolTip" xml:space="preserve">
+    <value>在监控中包含该硬件类别。</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalToolTip" xml:space="preserve">
+    <value>此硬件类别的更新间隔时间（以毫秒为单位）。</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierToolTip" xml:space="preserve">
+    <value>将非活动选项卡中连接的更新间隔乘以该值。</value>
+  </data>
+  <data name="ManualFanDutyToolTip" xml:space="preserve">
+    <value>在应用之前将手动风扇速度设置为百分比。</value>
+  </data>
+  <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
+    <value>在多次失败的连接尝试后停止重新连接。</value>
+  </data>
+  <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
+    <value>服务的 TLS 证书文件的密码。</value>
+  </data>
+  <data name="ServerCertificatePathToolTip" xml:space="preserve">
+    <value>服务用于 TLS 的证书的路径。</value>
+  </data>
+  <data name="ServerUseTLSToolTip" xml:space="preserve">
+    <value>使用 TLS 加密与此服务的远程连接。</value>
+  </data>
+  <data name="ServiceHostToolTip" xml:space="preserve">
+    <value>服务侦听的网络地址。</value>
+  </data>
+  <data name="ServiceLanguageToolTip" xml:space="preserve">
+    <value>服务用于消息和报告的语言。</value>
+  </data>
+  <data name="ServicePortToolTip" xml:space="preserve">
+    <value>服务监听的网络端口。</value>
+  </data>
+  <data name="ServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>服务执行的硬件刷新之间的时间（以毫秒为单位）。</value>
+  </data>
+  <data name="ShowHiddenSensorsToolTip" xml:space="preserve">
+    <value>显示通常隐藏的传感器。</value>
+  </data>
+  <data name="TemperatureUnitToolTip" xml:space="preserve">
+    <value>用于显示温度值的单位。</value>
+  </data>
+  <data name="ThemeToolTip" xml:space="preserve">
+    <value>设置应用程序的浅色或深色外观。</value>
+  </data>
+  <data name="UpdateModeToolTip" xml:space="preserve">
+    <value>为此连接选择增量更新或完整快照。</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalToolTip" xml:space="preserve">
+    <value>使用此硬件类别的服务标准更新间隔。</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesHeader" xml:space="preserve">
+    <value>读取显示器 DDC/CI 值</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesToolTip" xml:space="preserve">
+    <value>通过 DDC/CI 读取外接显示器的亮度和电源模式。默认关闭，因为查询可能唤醒休眠的显示器。</value>
+  </data>
+  <data name="HardwareSelectionUPSHeader" xml:space="preserve">
+    <value>不间断电源</value>
+  </data>
+  <data name="HardwareSelectionChipsetHeader" xml:space="preserve">
+    <value>芯片组</value>
+  </data>
+  <data name="HardwareDisplayOrderHeader" xml:space="preserve">
+    <value>硬件顺序</value>
+  </data>
+  <data name="HardwareDisplayOrderDescription" xml:space="preserve">
+    <value>拖动类别或使用箭头调整它们在此应用中的顺序。服务设置不会改变。</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpToolTip" xml:space="preserve">
+    <value>上移所选类别</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownToolTip" xml:space="preserve">
+    <value>下移所选类别</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersHeader" xml:space="preserve">
+    <value>检查未知 SMBus 控制器上的内存模块</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersWarning" xml:space="preserve">
+    <value>实验性功能：内存检测可能访问未经验证的 SMBus 控制器。读取 SPD 和后续监控可能修改设备寄存器或导致系统不稳定。仅在你接受此风险时启用。</value>
+  </data>
+  <data name="UnknownSMBusDialogTitle" xml:space="preserve">
+    <value>检测到未知 SMBus 控制器</value>
+  </data>
+  <data name="UnknownSMBusDialogMessage" xml:space="preserve">
+    <value>MOSAIC 发现了不在已验证列表中的 PCI SMBus 控制器：&#10;{0}&#10;&#10;要打开预填内容的 GitHub Issue 吗？实验性内存探测将保持关闭，直到你在内存设置中启用它。</value>
+  </data>
+  <data name="UnknownSMBusDialogOpenIssue" xml:space="preserve">
+    <value>打开 GitHub Issue</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyLink" xml:space="preserve">
+    <value>复制 Issue 链接</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyFailed" xml:space="preserve">
+    <value>无法将 Issue 链接复制到剪贴板。</value>
+  </data>
+  <data name="UnknownSMBusDialogLater" xml:space="preserve">
+    <value>暂不</value>
+  </data>
+  <data name="UnknownSMBusDialogLaunchFailed" xml:space="preserve">
+    <value>无法打开浏览器。请手动打开 BlackSharp.Driver 的 Issue 页面。</value>
+  </data>
+  <data name="LoggingLevelHeader" xml:space="preserve">
+    <value>日志级别</value>
+  </data>
+  <data name="LoggingLevelToolTip" xml:space="preserve">
+    <value>设置服务、驱动程序和硬件各自日志中记录的最低严重级别。跟踪记录最详细的信息；关闭将禁用这些日志。</value>
+  </data>
+  <data name="EnableIoctlLoggingHeader" xml:space="preserve">
+    <value>记录失败的驱动程序 IOCTL</value>
+  </data>
+  <data name="EnableIoctlLoggingToolTip" xml:space="preserve">
+    <value>将每次失败的驱动程序 IOCTL 请求写入单独文件。这可能产生大量记录，且不受常规日志级别控制；仅在诊断时启用。</value>
+  </data>
+  <data name="LogLevelDisabled" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="LogLevelTrace" xml:space="preserve">
+    <value>跟踪</value>
+  </data>
+  <data name="LogLevelDebug" xml:space="preserve">
+    <value>调试</value>
+  </data>
+  <data name="LogLevelInfo" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="LogLevelWarn" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="LogLevelError" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="LogLevelFatal" xml:space="preserve">
+    <value>严重</value>
+  </data>
+  <data name="SensorHistoryHeader" xml:space="preserve">
+    <value>传感器历史</value>
+  </data>
+  <data name="SensorHistoryDurationHeader" xml:space="preserve">
+    <value>传感器历史（分钟）</value>
+  </data>
+  <data name="SensorHistoryDurationToolTip" xml:space="preserve">
+    <value>将实时传感器值在内存中保留指定分钟数。关闭连接后，这些值会被清除。</value>
+  </data>
+  <data name="SensorHistoryDurationInvalid" xml:space="preserve">
+    <value>传感器历史时长超出允许范围。</value>
+  </data>
+  <data name="ShowSensorHistoryToolTip" xml:space="preserve">
+    <value>显示传感器历史</value>
+  </data>
+  <data name="SensorHistoryAutomaticOverviewButton" xml:space="preserve">
+    <value>恢复自动总览</value>
+  </data>
+  <data name="StaleSensorValue" xml:space="preserve">
+    <value>已过期</value>
+  </data>
+  <data name="StaleSensorToolTipFormat" xml:space="preserve">
+    <value>上次有效读数。至少 {0} 次刷新未报告新数值。</value>
+  </data>
+  <data name="StartServiceHeader" xml:space="preserve">
+    <value>启动服务</value>
+  </data>
+  <data name="TrayServiceOnlineHeader" xml:space="preserve">
+    <value>服务正在运行</value>
+  </data>
+  <data name="TrayServiceOfflineHeader" xml:space="preserve">
+    <value>服务不可用</value>
+  </data>
+  <data name="TraySettingsHeader" xml:space="preserve">
+    <value>服务托盘图标</value>
+  </data>
+  <data name="TraySettingsDescription" xml:space="preserve">
+    <value>托盘图标使用在 MOSAIC 中选择的语言。</value>
+  </data>
+  <data name="EnableTrayIconHeader" xml:space="preserve">
+    <value>使用托盘图标</value>
+  </data>
+  <data name="EnableTrayIconToolTip" xml:space="preserve">
+    <value>在当前用户会话中显示服务托盘图标。关闭后也会取消登录时启动。</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownHeader" xml:space="preserve">
+    <value>服务关闭时退出托盘</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownToolTip" xml:space="preserve">
+    <value>关联服务正常关闭时退出托盘。连接意外中断时，托盘保持运行。</value>
+  </data>
+  <data name="StartTrayAtLoginHeader" xml:space="preserve">
+    <value>登录时启动托盘图标</value>
+  </data>
+  <data name="StartTrayAtLoginToolTip" xml:space="preserve">
+    <value>即使 MOSAIC 和服务未运行，也在该用户登录时启动托盘图标。</value>
+  </data>
+  <data name="TrayStartupFailedFormat" xml:space="preserve">
+    <value>无法启动或注册托盘图标：{0}</value>
+  </data>
+  <data name="FullResetHeader" xml:space="preserve">
+    <value>完全重置</value>
+  </data>
+  <data name="FullResetConfirmation" xml:space="preserve">
+    <value>所有本地保存的设置、连接配置、服务设置和日志都将被永久删除。MOSAIC 将立即重启。是否继续？</value>
+  </data>
+  <data name="FullResetFailed" xml:space="preserve">
+    <value>无法完成完全重置。</value>
+  </data>
+  <data name="ApplicationDataHeader" xml:space="preserve">
+    <value>应用数据</value>
+  </data>
+  <data name="ApplicationDataUnavailableMessage" xml:space="preserve">
+    <value>应用程序数据不可用</value>
+  </data>
+  <data name="SpecialEffectsCategoryHeader" xml:space="preserve">
+    <value>特殊效果</value>
+  </data>
+  <data name="SpecialEffectsDescription" xml:space="preserve">
+    <value>可选装饰会在选定活动期间显示，且独立于浅色或深色主题。</value>
+  </data>
+  <data name="SpecialEffectsEnabledHeader" xml:space="preserve">
+    <value>启用特殊效果</value>
+  </data>
+  <data name="SpecialEffectsEnabledToolTip" xml:space="preserve">
+    <value>在客户端显示节日装饰。</value>
+  </data>
+  <data name="SpecialEffectsEventsHeader" xml:space="preserve">
+    <value>活动</value>
+  </data>
+  <data name="SpecialEffectsEventToolTip" xml:space="preserve">
+    <value>在预定日期自动显示此装饰。</value>
+  </data>
+  <data name="SpecialEffectsOverrideHeader" xml:space="preserve">
+    <value>常驻装饰</value>
+  </data>
+  <data name="SpecialEffectsOverrideToolTip" xml:space="preserve">
+    <value>全年显示一种装饰。总开关仍可将其关闭。</value>
+  </data>
+  <data name="SpecialEffectsAutomatic" xml:space="preserve">
+    <value>自动（按日期）</value>
+  </data>
+  <data name="SpecialEffectValentinesDay" xml:space="preserve">
+    <value>情人节</value>
+  </data>
+  <data name="SpecialEffectEaster" xml:space="preserve">
+    <value>复活节</value>
+  </data>
+  <data name="SpecialEffectHalloween" xml:space="preserve">
+    <value>万圣节</value>
+  </data>
+  <data name="SpecialEffectChristmas" xml:space="preserve">
+    <value>圣诞节</value>
+  </data>
+  <data name="SpecialEffectNewYearsEve" xml:space="preserve">
+    <value>跨年夜</value>
+  </data>
+  <data name="SpecialEffectNewYear" xml:space="preserve">
+    <value>新年</value>
+  </data>
+  <data name="SpecialEffectsMotionHeader" xml:space="preserve">
+    <value>为装饰添加动画</value>
+  </data>
+  <data name="SpecialEffectsMotionToolTip" xml:space="preserve">
+    <value>关闭动态效果，同时保留节日色彩和图标。</value>
+  </data>
+  <data name="RecordSensorHistoryHeader" xml:space="preserve">
+    <value>记录传感器历史</value>
+  </data>
+  <data name="RecordSensorHistoryToolTip" xml:space="preserve">
+    <value>服务保存传感器读数，供以后查看。记录会占用磁盘空间。</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>跟随正常刷新间隔</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>使用服务配置的刷新间隔记录传感器数据。</value>
+  </data>
+  <data name="RecordingIntervalHeader" xml:space="preserve">
+    <value>自定义记录间隔（秒）</value>
+  </data>
+  <data name="RecordingIntervalToolTip" xml:space="preserve">
+    <value>服务保存读数的频率。间隔越短，占用的磁盘空间越多。</value>
+  </data>
+  <data name="RecordingRetentionHeader" xml:space="preserve">
+    <value>保留记录（天）</value>
+  </data>
+  <data name="RecordingRetentionToolTip" xml:space="preserve">
+    <value>超过指定天数后删除已保存的读数。</value>
+  </data>
+  <data name="SensorHistoryRecordingSettingsInvalid" xml:space="preserve">
+    <value>请选择 0.1 至 3600 秒的间隔，以及 1 至 365 天的保留期。</value>
+  </data>
+  <data name="RecordedHistoryHeader" xml:space="preserve">
+    <value>已记录的历史</value>
+  </data>
+  <data name="RecordedHistoryToolTip" xml:space="preserve">
+    <value>显示所选时间范围内记录的传感器数值。</value>
+  </data>
+  <data name="RecordedHistoryRangeToolTip" xml:space="preserve">
+    <value>选择要查看多久以前的已保存读数。</value>
+  </data>
+  <data name="HistoryRangeOneHour" xml:space="preserve">
+    <value>1 小时</value>
+  </data>
+  <data name="HistoryRangeOneDay" xml:space="preserve">
+    <value>24 小时</value>
+  </data>
+  <data name="HistoryRangeOneWeek" xml:space="preserve">
+    <value>7 天</value>
+  </data>
+  <data name="HistoryRangeOneMonth" xml:space="preserve">
+    <value>30 天</value>
+  </data>
+  <data name="RecordedHistoryEmpty" xml:space="preserve">
+    <value>此时间段没有已保存的读数。</value>
+  </data>
+  <data name="RecordedHistoryLoadFailed" xml:space="preserve">
+    <value>无法加载已保存的读数。</value>
+  </data>
+  <data name="SensorWarningsHeader" xml:space="preserve">
+    <value>传感器警告</value>
+  </data>
+  <data name="SensorWarningAboveHeader" xml:space="preserve">
+    <value>高于</value>
+  </data>
+  <data name="SensorWarningBelowHeader" xml:space="preserve">
+    <value>低于</value>
+  </data>
+  <data name="SensorWarningOpenToolTip" xml:space="preserve">
+    <value>查看并编辑此传感器的警告规则。</value>
+  </data>
+  <data name="SensorWarningAddToolTip" xml:space="preserve">
+    <value>为所选传感器创建警告规则。</value>
+  </data>
+  <data name="SensorWarningRemoveToolTip" xml:space="preserve">
+    <value>移除此警告规则。</value>
+  </data>
+  <data name="SensorWarningEnabledToolTip" xml:space="preserve">
+    <value>根据此规则检查新的读数。</value>
+  </data>
+  <data name="SensorWarningDirectionToolTip" xml:space="preserve">
+    <value>选择数值高于还是低于阈值时触发警告。</value>
+  </data>
+  <data name="SensorWarningThresholdToolTip" xml:space="preserve">
+    <value>使用传感器的原始单位设置阈值。</value>
+  </data>
+  <data name="ClearHardwareSearchToolTip" xml:space="preserve">
+    <value>清除搜索</value>
+  </data>
+  <data name="HardwareSearchNoResults" xml:space="preserve">
+    <value>未找到匹配的硬件或传感器。</value>
+  </data>
+  <data name="HardwareSearchPlaceholder" xml:space="preserve">
+    <value>搜索硬件和传感器</value>
+  </data>
+  <data name="HardwareSearchSimilarMatch" xml:space="preserve">
+    <value>相似结果</value>
+  </data>
+  <data name="HardwareSearchToolTip" xml:space="preserve">
+    <value>在当前标签页中查找硬件和传感器。</value>
+  </data>
+  <data name="SensorHistorySelectSensorsHeader" xml:space="preserve">
+    <value>选择传感器</value>
+  </data>
+  <data name="SensorHistoryFilterSensorsPlaceholder" xml:space="preserve">
+    <value>筛选传感器</value>
+  </data>
+  <data name="DetectionStatusHeader" xml:space="preserve">
+    <value>硬件检测</value>
+  </data>
+  <data name="DetectionStatusToolTip" xml:space="preserve">
+    <value>显示此连接的硬件检测结果。</value>
+  </data>
+  <data name="DetectionNoData" xml:space="preserve">
+    <value>检测 · 无数据</value>
+  </data>
+  <data name="DetectionAllClear" xml:space="preserve">
+    <value>检测 · 正常</value>
+  </data>
+  <data name="DetectionWarningCount" xml:space="preserve">
+    <value>检测 · {0} 个问题</value>
+  </data>
+  <data name="DetectionSkipped" xml:space="preserve">
+    <value>已跳过</value>
+  </data>
+  <data name="DetectionFailed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="DetectionFoundCount" xml:space="preserve">
+    <value>发现 {0} 个设备</value>
+  </data>
+  <data name="DetectionNoDevices" xml:space="preserve">
+    <value>未发现设备</value>
+  </data>
+  <data name="DetectionPending" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="DetectionMainboardHeader" xml:space="preserve">
+    <value>主板</value>
+  </data>
+  <data name="DetectionMemoryControllerHeader" xml:space="preserve">
+    <value>内存控制器</value>
+  </data>
+  <data name="DetectionNetworkThermalHeader" xml:space="preserve">
+    <value>网络温度</value>
+  </data>
+  <data name="DetectionSystemMemoryHeader" xml:space="preserve">
+    <value>系统内存</value>
+  </data>
+  <data name="OnScreenDisplayHeader" xml:space="preserve">
+    <value>屏幕叠加显示</value>
+  </data>
+  <data name="OnScreenDisplayPinSensor" xml:space="preserve">
+    <value>在屏幕叠加层中显示此传感器。</value>
+  </data>
+  <data name="OnScreenDisplayShow" xml:space="preserve">
+    <value>显示屏幕叠加层</value>
+  </data>
+  <data name="OnScreenDisplayClickThrough" xml:space="preserve">
+    <value>让鼠标点击穿过屏幕叠加层</value>
+  </data>
+  <data name="OnScreenDisplayUnavailable" xml:space="preserve">
+    <value>不可用</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensor" xml:space="preserve">
+    <value>从屏幕叠加层中移除此传感器。</value>
+  </data>
+  <data name="OnScreenDisplayOpacity" xml:space="preserve">
+    <value>不透明度</value>
+  </data>
+  <data name="OnScreenDisplayFontScale" xml:space="preserve">
+    <value>OSD 文字缩放</value>
+  </data>
+  <data name="OnScreenDisplayHide" xml:space="preserve">
+    <value>隐藏屏幕叠加层</value>
+  </data>
+  <data name="OnScreenDisplayOpacityToolTip" xml:space="preserve">
+    <value>调整屏幕叠加层的透明度。</value>
+  </data>
+  <data name="OnScreenDisplayFontScaleToolTip" xml:space="preserve">
+    <value>调整 OSD 文字大小。设为 1.00 时，文字大小为 12 px。</value>
+  </data>
+  <data name="OnScreenDisplayEmpty" xml:space="preserve">
+    <value>使用硬件列表中的 + 按钮固定传感器。</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
+    <value>始终置顶</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTopToolTip" xml:space="preserve">
+    <value>将屏幕显示窗口保持在其他窗口上方。</value>
+  </data>
+  <data name="OnScreenDisplayClickThroughToolTip" xml:space="preserve">
+    <value>允许鼠标点击穿透屏幕显示窗口。</value>
+  </data>
+  <data name="OnScreenDisplayWindowCategoryHeader" xml:space="preserve">
+    <value>窗口</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBar" xml:space="preserve">
+    <value>隐藏标题栏</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBarToolTip" xml:space="preserve">
+    <value>隐藏设置和关闭按钮。右键单击显示窗口即可打开菜单。</value>
+  </data>
+  <data name="CloseConnectionHeader" xml:space="preserve">
+    <value>关闭连接</value>
+  </data>
+  <data name="SensorActionsHeader" xml:space="preserve">
+    <value>传感器操作</value>
+  </data>
+  <data name="SensorStatusFavorite" xml:space="preserve">
+    <value>已收藏此传感器</value>
+  </data>
+  <data name="SensorStatusPinnedToOnScreenDisplay" xml:space="preserve">
+    <value>已固定到屏幕显示（OSD）</value>
+  </data>
+  <data name="SensorStatusWarningConfigured" xml:space="preserve">
+    <value>已配置警告规则</value>
+  </data>
+  <data name="SensorWarningEditHeader" xml:space="preserve">
+    <value>编辑传感器警告</value>
+  </data>
+  <data name="OnScreenDisplayWidth" xml:space="preserve">
+    <value>宽度</value>
+  </data>
+  <data name="OnScreenDisplayWidthToolTip" xml:space="preserve">
+    <value>调整屏幕叠加层的宽度。</value>
+  </data>
+  <data name="ClearHardwareSearchHeader" xml:space="preserve">
+    <value>清除硬件搜索</value>
+  </data>
+  <data name="ShowSensorHistoryHeader" xml:space="preserve">
+    <value>打开传感器历史</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpHeader" xml:space="preserve">
+    <value>上移硬件类别</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownHeader" xml:space="preserve">
+    <value>下移硬件类别</value>
+  </data>
+  <data name="OnScreenDisplayPinSensorHeader" xml:space="preserve">
+    <value>在屏幕叠加层中显示此传感器</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensorHeader" xml:space="preserve">
+    <value>从屏幕叠加层中移除此传感器</value>
+  </data>
+  <data name="SensorWarningAddHeader" xml:space="preserve">
+    <value>为所选传感器创建警告规则</value>
+  </data>
+  <data name="SensorWarningRemoveHeader" xml:space="preserve">
+    <value>移除此警告规则</value>
+  </data>
+  <data name="HardwareSearchHeader" xml:space="preserve">
+    <value>打开硬件搜索</value>
+  </data>
+  <data name="SensorWarningAboveStatus" xml:space="preserve">
+    <value>高于警告阈值</value>
+  </data>
+  <data name="SensorWarningBelowStatus" xml:space="preserve">
+    <value>低于警告阈值</value>
+  </data>
+  <data name="AccessibilityConnectionConnected" xml:space="preserve">
+    <value>已建立连接。</value>
+  </data>
+  <data name="AccessibilityConnectionDisconnected" xml:space="preserve">
+    <value>连接已中断。</value>
+  </data>
+  <data name="AccessibilityExportCompleted" xml:space="preserve">
+    <value>导出已完成。</value>
+  </data>
+  <data name="AccessibilitySensorWarningCleared" xml:space="preserve">
+    <value>传感器警告已解除。</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalsHeader" xml:space="preserve">
+    <value>定期重新发现硬件</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>此提供程序定期扫描的间隔。选择默认设置时，如果已设置全局间隔，则使用该间隔；否则使用此提供程序的默认间隔。</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>请输入介于 100 和 86,400,000 毫秒之间的提供程序重新发现间隔。</value>
+  </data>
+  <data name="FavoriteSensorAdd" xml:space="preserve">
+    <value>添加到收藏</value>
+  </data>
+  <data name="FavoriteSensorAlias" xml:space="preserve">
+    <value>重命名收藏项</value>
+  </data>
+  <data name="FavoriteSensorDisconnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="FavoriteSensorRemove" xml:space="preserve">
+    <value>从收藏中移除</value>
+  </data>
+  <data name="FavoriteSensorUnavailable" xml:space="preserve">
+    <value>传感器不可用</value>
+  </data>
+  <data name="FavoritesAllSystems" xml:space="preserve">
+    <value>所有系统</value>
+  </data>
+  <data name="FavoritesEmpty" xml:space="preserve">
+    <value>在硬件树中点击传感器旁的星标，将其添加到这里。</value>
+  </data>
+  <data name="FavoritesHeader" xml:space="preserve">
+    <value>收藏</value>
+  </data>
+  <data name="FavoritesRecentHistory" xml:space="preserve">
+    <value>最近 5 分钟</value>
+  </data>
+  <data name="FavoritesValue" xml:space="preserve">
+    <value>数值</value>
+  </data>
+  <data name="DriveHealthGood" xml:space="preserve">
+    <value>健康</value>
+  </data>
+  <data name="DriveHealthCaution" xml:space="preserve">
+    <value>需留意</value>
+  </data>
+  <data name="DriveHealthWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="DriveHealthBad" xml:space="preserve">
+    <value>严重</value>
+  </data>
+  <data name="DriveHealthUnavailable" xml:space="preserve">
+    <value>SMART 不可用</value>
+  </data>
+  <data name="DriveHealthDetails" xml:space="preserve">
+    <value>SMART 详情</value>
+  </data>
+  <data name="SensorRecordingStart" xml:space="preserve">
+    <value>开始记录</value>
+  </data>
+  <data name="SensorRecordingStop" xml:space="preserve">
+    <value>停止记录</value>
+  </data>
+  <data name="SensorRecordingActiveFormat" xml:space="preserve">
+    <value>正在记录传感器 · {0}</value>
+  </data>
+  <data name="SensorRecordingSaving" xml:space="preserve">
+    <value>正在完成传感器记录…</value>
+  </data>
+  <data name="SensorRecordingSavedFormat" xml:space="preserve">
+    <value>已保存传感器记录：{0}</value>
+  </data>
+  <data name="SensorRecordingFailed" xml:space="preserve">
+    <value>无法保存传感器记录。</value>
+  </data>
+  <data name="SensorRecordingFolderTitle" xml:space="preserve">
+    <value>选择传感器记录的保存文件夹</value>
+  </data>
+  <data name="SensorRecordingToolTip" xml:space="preserve">
+    <value>将此连接的传感器读数记录到 CSV 和 SQLite。</value>
+  </data>
+  <data name="SensorRecordingTabIndicator" xml:space="preserve">
+    <value>传感器记录正在进行</value>
+  </data>
+  <data name="HotKeysHeader" xml:space="preserve">
+    <value>键盘快捷键</value>
+  </data>
+  <data name="HotKeysReadOnlyDescription" xml:space="preserve">
+    <value>目前无法修改这些快捷键。</value>
+  </data>
+  <data name="HotKeysTabsHeader" xml:space="preserve">
+    <value>标签页</value>
+  </data>
+  <data name="HotKeysNextTab" xml:space="preserve">
+    <value>下一个标签页</value>
+  </data>
+  <data name="HotKeysPreviousTab" xml:space="preserve">
+    <value>上一个标签页</value>
+  </data>
+  <data name="HotKeysMoveTabLeft" xml:space="preserve">
+    <value>向左移动连接标签页</value>
+  </data>
+  <data name="HotKeysMoveTabRight" xml:space="preserve">
+    <value>向右移动连接标签页</value>
+  </data>
+  <data name="HotKeysCancelTabSwitch" xml:space="preserve">
+    <value>取消切换标签页</value>
+  </data>
+  <data name="HotKeysHardwareGridHeader" xml:space="preserve">
+    <value>硬件列表</value>
+  </data>
+  <data name="HotKeysNavigateTree" xml:space="preserve">
+    <value>展开、折叠或选择父行</value>
+  </data>
+  <data name="HotKeysSelectRow" xml:space="preserve">
+    <value>选择一行</value>
+  </data>
+  <data name="HotKeysScrollGrid" xml:space="preserve">
+    <value>滚动并保留当前选择。</value>
+  </data>
+  <data name="HotKeysSearchHeader" xml:space="preserve">
+    <value>硬件搜索</value>
+  </data>
+  <data name="HotKeysOpenFirstResult" xml:space="preserve">
+    <value>打开第一条结果</value>
+  </data>
+  <data name="HotKeysFocusResults" xml:space="preserve">
+    <value>将焦点移到结果列表</value>
+  </data>
+  <data name="HotKeysFocusSearchField" xml:space="preserve">
+    <value>返回搜索框</value>
+  </data>
+  <data name="HotKeysNavigateResults" xml:space="preserve">
+    <value>浏览搜索结果</value>
+  </data>
+  <data name="HotKeysZoomIn" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="HotKeysZoomOut" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="HotKeysDialogsHeader" xml:space="preserve">
+    <value>对话框</value>
+  </data>
+  <data name="HotKeysDefaultAction" xml:space="preserve">
+    <value>确认默认操作</value>
+  </data>
+  <data name="HotKeysCloseOrCancel" xml:space="preserve">
+    <value>关闭或取消</value>
+  </data>
+  <data name="HotKeysCopyMessage" xml:space="preserve">
+    <value>复制消息</value>
+  </data>
+  <data name="DriveUsageDiscrepancy" xml:space="preserve">
+    <value>不一致</value>
+  </data>
+  <data name="DriveAuthenticityWarning" xml:space="preserve">
+    <value>疑似假冒</value>
+  </data>
+</root>

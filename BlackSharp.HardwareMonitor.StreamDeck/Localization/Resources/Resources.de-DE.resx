@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>Verbinden</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>Keine Daten</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>Akzent</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>Hintergrund</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>Farben</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>Kritisch</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>Dezimalstellen</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>Anzeige</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>Diagrammfokus</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>Diagrammbereich</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>Verlauf (Sekunden)</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>Schwellwerte umkehren</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>Keine Sensoren verfügbar</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>Hardwarename anzeigen</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>Symbol anzeigen</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>Sensorname anzeigen</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>Einheit anzeigen</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>Ähnliche Treffer</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>Schwellwerte</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>Leer lassen, um das gespeicherte Token zu behalten</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>Wert + Diagramm</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>Nur Wert</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>Verbunden</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>Legt die normale Akzentfarbe für die Taste fest.</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Legt die Hintergrundfarbe der Taste fest.</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>Legt die Farbe für den kritischen Status fest.</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>Grenzwert für die kritische Statusfarbe der Taste.</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>Anzahl der Nachkommastellen; -1 wählt die Genauigkeit automatisch.</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>Legt die Obergrenze des Diagramms fest; ein leeres Feld skaliert automatisch.</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>Legt die Untergrenze des Diagramms fest; ein leeres Feld skaliert automatisch.</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>Legt fest, wie viele Sekunden Werte im Diagramm angezeigt werden.</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>Wertet niedrige statt hohe Werte als Warnung oder kritisch.</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>Ändert die Sprache des Stream-Deck-Konfigurationsfensters.</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>Bestimmt, wie Wert und Diagramm auf der Taste angeordnet sind.</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>Wählt die Verbindung, von der diese Taste Sensordaten erhält.</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>Filtert verfügbare Sensoren nach Hardware oder Sensorname.</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>Wählt den auf dieser Stream Deck-Taste angezeigten Sensor aus.</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Zeigt den Hardwarenamen auf der Taste an.</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>Zeigt das Hardwaresymbol auf der Taste an.</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Zeigt den Sensornamen auf der Taste an.</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>Zeigt die Einheit des Sensors neben seinem Wert an.</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>Legt die Farbe des Textes auf der Taste fest.</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>Verschlüsselt die Verbindung zu diesem Dienst mit TLS.</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>Legt die Farbe für den Warnstatus fest.</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>Grenzwert für die Warnfarbe der Taste.</value>
+  </data>
+</root>

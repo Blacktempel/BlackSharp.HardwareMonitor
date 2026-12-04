@@ -1,0 +1,152 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<controls:HardwareMonitorWindow x:Class="BlackSharp.HardwareMonitor.UI.Views.SensorWarningWindow"
+                                xmlns="https://github.com/avaloniaui"
+                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                xmlns:actions="using:Avalonia.Xaml.Interactions.Core"
+                                xmlns:controls="using:BlackSharp.HardwareMonitor.UI.Controls"
+                                xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                                xmlns:global="using:BlackSharp.HardwareMonitor.UI"
+                                xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
+                                xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
+                                xmlns:models="using:BlackSharp.HardwareMonitor.MVVM.Models"
+                                xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
+                                xmlns:selection="using:BlackSharp.MVVM.Models"
+                                xmlns:uiControls="using:BlackSharp.UI.Avalonia.Controls"
+                                xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
+                                x:DataType="vm:SensorWarningWindowViewModel"
+                                Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.SensorWarningWindow}"
+                                Title="{Binding Title, FallbackValue={x:Static language:Resources.SensorWarningsHeader}}"
+                                Width="660"
+                                Height="480"
+                                MinWidth="500"
+                                MinHeight="320"
+                                WindowStartupLocation="CenterOwner"
+                                FontFamily="{Binding GlobalFontFamily, Converter={StaticResource FontFamilyConverter}, Source={x:Static global:Global.FontManager}}"
+                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}">
+
+    <controls:HardwareMonitorWindow.KeyBindings>
+        <KeyBinding Gesture="{Binding Dismiss.Gesture, Mode=OneWay, Source={x:Static global:Global.HotKeys}}" Command="{Binding CancelCommand}"/>
+    </controls:HardwareMonitorWindow.KeyBindings>
+
+    <interactivity:Interaction.Behaviors>
+        <actions:EventTriggerBehavior EventName="Opened">
+            <actions:InvokeCommandAction Command="{Binding LoadCommand}"/>
+        </actions:EventTriggerBehavior>
+    </interactivity:Interaction.Behaviors>
+
+    <uiControls:SettingsLayout Margin="14,14,14,0"
+                               Theme="{StaticResource SinglePageSettingsLayoutTheme}"
+                               SaveButtonContent="{x:Static language:Resources.SettingsSaveHeader}"
+                               SaveButtonCommand="{Binding SaveCommand}"
+                               CloseButtonContent="{x:Static language:Resources.CancelHeader}"
+                               CloseButtonCommand="{Binding CancelCommand}">
+        <uiControls:SettingsLayout.Styles>
+            <Style Selector="uiControls|SettingsLayout /template/ Button#PART_SaveButton, uiControls|SettingsLayout /template/ Button#PART_CloseButton">
+                <Setter Property="IsEnabled" Value="{Binding !IsBusy, DataType={x:Type vm:SensorWarningWindowViewModel}}"/>
+            </Style>
+        </uiControls:SettingsLayout.Styles>
+
+        <uiControls:SettingsLayout.FooterStatusContent>
+            <TextBlock Text="{Binding StatusText}"
+                       TextWrapping="Wrap"/>
+        </uiControls:SettingsLayout.FooterStatusContent>
+
+        <TabItem Header="{x:Static language:Resources.SensorWarningsHeader}" IsSelected="True">
+            <Grid Margin="4,0,4,12"
+                  RowDefinitions="Auto,Auto,*"
+                  RowSpacing="12">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+                    <TextBlock FontWeight="SemiBold"
+                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.3, Source={x:Static global:Global.FontManager}}"
+                               Text="{Binding SensorName}"
+                               TextTrimming="CharacterEllipsis"/>
+
+                    <TextBlock VerticalAlignment="Center"
+                               Opacity="0.7"
+                               Text="{Binding Unit}"/>
+                </StackPanel>
+
+                <Grid Grid.Row="1"
+                      ColumnDefinitions="*,Auto">
+                    <TextBlock VerticalAlignment="Center"
+                               Opacity="0.75"
+                               Text="{x:Static language:Resources.SensorWarningsHeader}"/>
+
+                    <Button Grid.Column="1"
+                            Width="{data:ScaledControlSize 30}"
+                            Height="{data:ScaledControlSize 30}"
+                            Padding="0"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            FontSize="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
+                            Content="+"
+                            Command="{Binding AddRuleCommand}"
+                            IsEnabled="{Binding CanEdit}"
+                            AutomationProperties.Name="{x:Static language:Resources.SensorWarningAddHeader}"
+                            ToolTip.Tip="{x:Static language:Resources.SensorWarningAddToolTip}"/>
+                </Grid>
+
+                <ScrollViewer Grid.Row="2"
+                              VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Rules}"
+                                  IsEnabled="{Binding CanEdit}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:SensorWarningRuleItem">
+                                <Border Padding="12"
+                                        Margin="0,0,0,8"
+                                        BorderBrush="{DynamicResource ThemeBorderLowBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="6">
+                                    <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                                          ColumnSpacing="10">
+                                        <CheckBox VerticalAlignment="Center"
+                                                  IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                                  ToolTip.Tip="{x:Static language:Resources.SensorWarningEnabledToolTip}"/>
+
+                                        <ComboBox Grid.Column="1"
+                                                  ItemsSource="{Binding Comparisons}"
+                                                  SelectedItem="{Binding SelectedComparison, Mode=TwoWay}"
+                                                  ToolTip.Tip="{x:Static language:Resources.SensorWarningDirectionToolTip}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="selection:SelectionItem">
+                                                    <TextBlock Text="{Binding DisplayName}"/>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+
+                                        <NumericUpDown Grid.Column="2"
+                                                       Width="{data:ScaledControlSize 130}"
+                                                       Minimum="-1000000000000000000000000"
+                                                       Maximum="1000000000000000000000000"
+                                                       Value="{Binding Threshold, Mode=TwoWay}"
+                                                       ToolTip.Tip="{x:Static language:Resources.SensorWarningThresholdToolTip}"/>
+
+                                        <Button Grid.Column="3"
+                                                Width="{data:ScaledControlSize 30}"
+                                                Height="{data:ScaledControlSize 30}"
+                                                Padding="0"
+                                                HorizontalContentAlignment="Center"
+                                                VerticalContentAlignment="Center"
+                                                Command="{Binding $parent[controls:HardwareMonitorWindow].((vm:SensorWarningWindowViewModel)DataContext).RemoveRuleCommand}"
+                                                CommandParameter="{Binding}"
+                                                AutomationProperties.Name="{x:Static language:Resources.SensorWarningRemoveHeader}"
+                                                ToolTip.Tip="{x:Static language:Resources.SensorWarningRemoveToolTip}">
+                                            <Image Width="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
+                                                   Height="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Stretch="Uniform"
+                                                   Source="{StaticResource RemoveSensorWarningIconImage}"/>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </TabItem>
+    </uiControls:SettingsLayout>
+</controls:HardwareMonitorWindow>

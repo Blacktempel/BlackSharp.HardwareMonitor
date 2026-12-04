@@ -1,0 +1,15 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:frameworkControls="using:BlackSharp.UI.Avalonia.Controls"
+                    xmlns:controls="using:BlackSharp.HardwareMonitor.UI.Controls">
+
+    <ControlTheme x:Key="{x:Type controls:HardwareMonitorWindow}"
+                  TargetType="controls:HardwareMonitorWindow"
+                  BasedOn="{StaticResource {x:Type frameworkControls:DecoratedWindow}}">
+        <Setter Property="Icon" Value="{DynamicResource HardwareMonitorWindowIcon}"/>
+        <Setter Property="TitleBarIcon" Value="{DynamicResource HardwareMonitorBrandLogo}"/>
+    </ControlTheme>
+
+</ResourceDictionary>

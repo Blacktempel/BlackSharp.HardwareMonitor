@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>연결 중</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>데이터 없음</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>오프라인</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>강조</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>배경</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>색상</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>위험</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>소수 자릿수</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>표시</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>그래프 중심</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>그래프 범위</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>기록(초)</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>임계값 반전</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>레이아웃</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>사용 가능한 센서 없음</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>프로필</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>검색</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>센서</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>하드웨어 이름 표시</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>아이콘 표시</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>센서 이름 표시</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>단위 표시</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>유사한 결과</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>임계값</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>저장된 토큰을 유지하려면 비워 두세요</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>값 + 그래프</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>값만</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>경고</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>최소</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>최대</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>텍스트</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>연결됨</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>오류</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>Stream Deck 버튼의 일반 강조 색상을 설정합니다.</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Stream Deck 버튼의 배경색을 설정합니다.</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>위험 임계값에 도달했을 때 사용되는 색상을 설정합니다.</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>이 임계값에 도달하면 Stream Deck 버튼에 위험 상태 색상을 사용합니다.</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>소수점 자리를 설정합니다. -1은 자동으로 정밀도를 선택합니다.</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>그래프 범위의 상단을 설정합니다. 비어 있으면 자동 크기 조정을 사용합니다.</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>그래프 범위의 하단을 설정합니다. 비어 있으면 자동 크기 조정을 사용합니다.</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>그래프에 값이 몇 초 동안 표시되는지 설정합니다.</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>임계값보다 높은 값 대신 경고로 임계값 이하의 값을 처리합니다.</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>이 속성 검사기의 언어를 변경합니다.</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>Stream Deck 버튼에 값과 그래프가 배열되는 방식을 변경합니다.</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>이 Stream Deck 버튼에 데이터를 제공하는 연결을 선택합니다.</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>하드웨어 또는 센서 이름별로 사용 ​​가능한 센서를 필터링합니다.</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>이 Stream Deck 키에 표시되는 센서를 선택합니다.</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Stream Deck 버튼에 하드웨어 이름이 표시됩니다.</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>Stream Deck 버튼에 하드웨어 아이콘을 표시합니다.</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Stream Deck 버튼에 센서 이름이 표시됩니다.</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>값 옆에 센서의 단위를 표시합니다.</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>Stream Deck 버튼의 텍스트 색상을 설정합니다.</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>TLS를 사용하여 이 서비스에 대한 연결을 암호화합니다.</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>경고 임계값에 도달했을 때 사용되는 색상을 설정합니다.</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>이 임계값에 도달하면 Stream Deck 버튼에 경고 색상을 사용합니다.</value>
+  </data>
+</root>

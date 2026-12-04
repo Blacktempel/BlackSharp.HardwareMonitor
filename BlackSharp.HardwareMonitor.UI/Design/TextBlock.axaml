@@ -1,0 +1,38 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ava="clr-namespace:BlackSharp.UI.Avalonia.Data;assembly=BlackSharp.UI.Avalonia"
+                    xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                    xmlns:global="using:BlackSharp.HardwareMonitor.UI">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Width="360" Spacing="12">
+                <TextBlock Text="Settings header"
+                           FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                           Theme="{DynamicResource SettingsHeaderTextBlockTheme}"/>
+                <TextBlock Text="Regular settings description"
+                           Theme="{DynamicResource SettingsTextBlockTheme}"/>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="SettingsTextBlockTheme"
+                  TargetType="TextBlock">
+        <Setter Property="FontFamily"
+                Value="{Binding GlobalFontFamily, Converter={StaticResource FontFamilyConverter}, Source={x:Static global:Global.FontManager}}"/>
+        <Setter Property="FontSize">
+            <ava:ScaleFontBinding Path="GlobalFontSize"
+                                  Source="{x:Static global:Global.FontManager}"/>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="SettingsHeaderTextBlockTheme"
+                  TargetType="TextBlock">
+        <Setter Property="FontFamily"
+                Value="{Binding GlobalFontFamily, Converter={StaticResource FontFamilyConverter}, Source={x:Static global:Global.FontManager}}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <Menu Theme="{DynamicResource HardwareMonitorMenuTheme}">
+                <MenuItem Header="Options">
+                    <MenuItem Header="Settings"/>
+                    <Separator/>
+                    <MenuItem Header="More">
+                        <MenuItem Header="Details"/>
+                    </MenuItem>
+                </MenuItem>
+            </Menu>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="HardwareMonitorMenuTheme"
+                  TargetType="Menu"
+                  BasedOn="{StaticResource {x:Type Menu}}">
+    </ControlTheme>
+
+</ResourceDictionary>

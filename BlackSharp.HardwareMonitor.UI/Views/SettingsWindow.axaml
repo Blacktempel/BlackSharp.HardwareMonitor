@@ -1,0 +1,550 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<controls:HardwareMonitorWindow x:Class="BlackSharp.HardwareMonitor.UI.Views.SettingsWindow"
+                                xmlns="https://github.com/avaloniaui"
+                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                xmlns:behaviors="using:BlackSharp.UI.Avalonia.Behaviors"
+                                xmlns:controls="using:BlackSharp.HardwareMonitor.UI.Controls"
+                                xmlns:converters="using:BlackSharp.HardwareMonitor.UI.Converters"
+                                xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                                xmlns:global="using:BlackSharp.HardwareMonitor.UI"
+                                xmlns:input="using:BlackSharp.HardwareMonitor.UI.Input"
+                                xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
+                                xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
+                                xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
+                                xmlns:models="using:BlackSharp.HardwareMonitor.MVVM.Models"
+                                xmlns:selection="using:BlackSharp.MVVM.Models"
+                                xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+                                xmlns:uiControls="using:BlackSharp.UI.Avalonia.Controls"
+                                xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
+                                x:DataType="vm:SettingsWindowViewModel"
+                                Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.SettingsWindow}"
+                                Title="{x:Static language:Resources.SettingsWindowTitle}"
+                                Width="900"
+                                Height="640"
+                                MinWidth="650"
+                                MinHeight="420"
+                                WindowStartupLocation="CenterOwner"
+                                FontFamily="{Binding GlobalFontFamily, Converter={StaticResource FontFamilyConverter}, Source={x:Static global:Global.FontManager}}"
+                                FontSize="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}">
+
+    <controls:HardwareMonitorWindow.Resources>
+        <converters:SumLayoutLengthsConverter x:Key="HardwareOrderContentHeightConverter"/>
+    </controls:HardwareMonitorWindow.Resources>
+
+    <controls:HardwareMonitorWindow.KeyBindings>
+        <KeyBinding Gesture="{Binding Dismiss.Gesture, Mode=OneWay, Source={x:Static global:Global.HotKeys}}" Command="{Binding CloseSettingsCommand}"/>
+    </controls:HardwareMonitorWindow.KeyBindings>
+
+    <uiControls:SettingsLayout Margin="14,14,14,0"
+                               SaveButtonContent="{x:Static language:Resources.SettingsSaveHeader}"
+                               SaveButtonCommand="{Binding SaveSettingsCommand}"
+                               ApplyButtonContent="{x:Static language:Resources.ApplyButton}"
+                               ApplyButtonCommand="{Binding ApplySettingsCommand}"
+                               RevertButtonContent="{x:Static language:Resources.SettingsRevertHeader}"
+                               RevertButtonCommand="{Binding RevertSettingsCommand}"
+                               CloseButtonContent="{x:Static language:Resources.SettingsCloseHeader}"
+                               CloseButtonCommand="{Binding CloseSettingsCommand}">
+        <uiControls:SettingsLayout.FooterLeadingContent>
+            <Button Command="{Binding OpenSettingsDirectoryCommand}"
+                    Content="{x:Static language:Resources.SettingsFolderOpenHeader}"
+                    Theme="{StaticResource SettingsButtonTheme}"
+                    ToolTip.Tip="{x:Static language:Resources.SettingsFolderOpenToolTip}"/>
+        </uiControls:SettingsLayout.FooterLeadingContent>
+
+        <uiControls:SettingsLayout.FooterStatusContent>
+            <TextBlock VerticalAlignment="Center"
+                       Opacity="0.7"
+                       Theme="{StaticResource SettingsTextBlockTheme}"
+                       Text="{Binding StatusText}"
+                       TextTrimming="CharacterEllipsis"/>
+        </uiControls:SettingsLayout.FooterStatusContent>
+
+        <TabItem Header="{x:Static language:Resources.SettingsGeneralTabHeader}"
+                 Theme="{StaticResource SettingsTabItemTheme}">
+            <uiControls:SettingsCategoryPanel Margin="0,4,0,0"
+                                              Theme="{StaticResource SettingsCategoryPanelTheme}"
+                                              CategoryPaneWidth="{data:ScaledControlSize 60, FixedSize=140}"
+                                              CategoryTemplate="{StaticResource SettingsCategoryItemTemplate}"
+                                              CategoryItemContainerTheme="{StaticResource SettingsCategoryListItemTheme}"
+                                              CategoryToggleToolTip="{x:Static language:Resources.ToggleSettingsCategories}"
+                                              Categories="{Binding GeneralSettingsCategories}"
+                                              SelectedCategory="{Binding SelectedGeneralSettingsCategory, Mode=TwoWay}">
+                <Grid>
+                    <!-- Hardware order category -->
+                    <Border IsVisible="{Binding IsHardwareOrderCategorySelected}"
+                            Padding="22,18"
+                            Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+                        <ScrollViewer x:Name="HardwareOrderScrollViewer"
+                                      HorizontalScrollBarVisibility="Auto"
+                                      VerticalScrollBarVisibility="Auto">
+                            <Grid Width="{Binding #HardwareOrderScrollViewer.Viewport.Width}"
+                                  Height="{Binding #HardwareOrderScrollViewer.Viewport.Height}"
+                                  MinWidth="{data:ScaledControlSize 170}"
+                                  RowDefinitions="Auto,*">
+                                <Grid.MinHeight>
+                                    <MultiBinding Converter="{StaticResource HardwareOrderContentHeightConverter}">
+                                        <Binding Path="DesiredSize.Height" ElementName="HardwareOrderHeader"/>
+                                        <Binding Path="MinHeight" ElementName="HardwareOrderListPanel"/>
+                                    </MultiBinding>
+                                </Grid.MinHeight>
+
+                                <!-- Hardware order header -->
+                                <StackPanel x:Name="HardwareOrderHeader"
+                                            Margin="{data:ScaledControlThickness 0,0,0,12}"
+                                            Spacing="{data:ScaledControlSize 12}">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.HardwareDisplayOrderHeader}"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock Opacity="0.75"
+                                               Theme="{StaticResource SettingsTextBlockTheme}"
+                                               Text="{x:Static language:Resources.HardwareDisplayOrderDescription}"
+                                               TextWrapping="Wrap"/>
+                                </StackPanel>
+
+                                <Grid x:Name="HardwareOrderListPanel"
+                                      Grid.Row="1"
+                                      MinHeight="{data:ScaledControlSize 90}"
+                                      ColumnDefinitions="*,Auto"
+                                      ColumnSpacing="{data:ScaledControlSize 10}">
+
+                                    <!-- Hardware order list -->
+                                    <ListBox x:Name="HardwareDisplayOrderList"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                             ItemContainerTheme="{StaticResource SettingsCategoryListItemTheme}"
+                                             Theme="{StaticResource SettingsListBoxTheme}"
+                                             ItemsSource="{Binding HardwareDisplayOrderItems}"
+                                             SelectedItem="{Binding SelectedHardwareDisplayOrderItem, Mode=TwoWay}">
+                                        <interactivity:Interaction.Behaviors>
+                                            <behaviors:ReorderableDataGridBehavior ItemsSource="{Binding HardwareDisplayOrderItems}"
+                                                                                   ReorderCommand="{Binding ReorderHardwareDisplayOrderCommand}"
+                                                                                   DropIndicatorBrush="{DynamicResource SystemControlHighlightAccentBrush}"/>
+                                        </interactivity:Interaction.Behaviors>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="models:HardwareDisplayOrderItem">
+                                                <Grid ColumnDefinitions="Auto,*"
+                                                      ColumnSpacing="{data:ScaledControlSize 10}">
+                                                    <Image Theme="{StaticResource HardwareCategoryIconImageTheme}"
+                                                           Source="{Binding HardwareKind, Converter={StaticResource HardwareIconImageConverter}}"/>
+                                                    <TextBlock Grid.Column="1"
+                                                               VerticalAlignment="Center"
+                                                               Text="{Binding DisplayName}"
+                                                               TextWrapping="Wrap"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+
+                                    <!-- Hardware order controls -->
+                                    <StackPanel Grid.Column="1"
+                                                VerticalAlignment="Top"
+                                                Spacing="{data:ScaledControlSize 8}">
+                                        <Button Width="{data:ScaledControlSize 36}"
+                                                Height="{data:ScaledControlSize 36}"
+                                                Padding="0"
+                                                HorizontalContentAlignment="Center"
+                                                VerticalContentAlignment="Center"
+                                                Command="{Binding MoveHardwareDisplayOrderUpCommand}"
+                                                CommandParameter="{Binding SelectedItem, ElementName=HardwareDisplayOrderList}"
+                                                Theme="{StaticResource SettingsButtonTheme}"
+                                                ToolTip.Tip="{x:Static language:Resources.HardwareDisplayOrderMoveUpToolTip}"
+                                                AutomationProperties.Name="{x:Static language:Resources.HardwareDisplayOrderMoveUpHeader}">
+                                            <PathIcon Width="{data:ScaledControlSize 24}"
+                                                      Height="{data:ScaledControlSize 24}"
+                                                      Data="M12 3L2 13L4.1 15.1L10.5 8.7V21H13.5V8.7L19.9 15.1L22 13Z"/>
+                                        </Button>
+                                        <Button Width="{data:ScaledControlSize 36}"
+                                                Height="{data:ScaledControlSize 36}"
+                                                Padding="0"
+                                                HorizontalContentAlignment="Center"
+                                                VerticalContentAlignment="Center"
+                                                Command="{Binding MoveHardwareDisplayOrderDownCommand}"
+                                                CommandParameter="{Binding SelectedItem, ElementName=HardwareDisplayOrderList}"
+                                                Theme="{StaticResource SettingsButtonTheme}"
+                                                ToolTip.Tip="{x:Static language:Resources.HardwareDisplayOrderMoveDownToolTip}"
+                                                AutomationProperties.Name="{x:Static language:Resources.HardwareDisplayOrderMoveDownHeader}">
+                                            <PathIcon Width="{data:ScaledControlSize 24}"
+                                                      Height="{data:ScaledControlSize 24}"
+                                                      Data="M10.5 3V15.3L4.1 8.9L2 11L12 21L22 11L19.9 8.9L13.5 15.3V3Z"/>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Settings -->
+                    <ScrollViewer IsVisible="{Binding !IsHardwareOrderCategorySelected}"
+                                  Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                                  VerticalScrollBarVisibility="Auto">
+                        <Border Padding="22,18"
+                                Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+                            <Grid>
+                                <StackPanel IsVisible="{Binding IsClientPreferencesCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.SettingsClientPreferencesCategoryHeader}"/>
+
+                                    <!-- Client preferences category -->
+                                    <ScrollViewer x:Name="ClientPreferencesScrollViewer"
+                                                  HorizontalScrollBarVisibility="Auto"
+                                                  VerticalScrollBarVisibility="Disabled">
+                                        <uiControls:GridEx Width="{Binding #ClientPreferencesScrollViewer.Viewport.Width}"
+                                                           MinWidth="{data:ScaledControlSize 240}"
+                                                           ColumnDefinitions="Auto,2*,3*"
+                                                           RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+                                            <!-- Theme -->
+                                            <Image Grid.Row="0"
+                                                   Theme="{StaticResource SettingsIconImageTheme}"
+                                                   ToolTip.Tip="{x:Static language:Resources.ThemeToolTip}"
+                                                   Source="{StaticResource ThemeSettingsIconImage}"/>
+                                            <TextBlock Grid.Row="0"
+                                                       Grid.Column="1"
+                                                       VerticalAlignment="Center"
+                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                       Text="{x:Static language:Resources.ThemeHeader}"
+                                                       TextWrapping="Wrap"
+                                                       ToolTip.Tip="{x:Static language:Resources.ThemeToolTip}"/>
+                                            <ComboBox Grid.Row="0"
+                                                      Grid.Column="2"
+                                                      Theme="{StaticResource SettingsComboBoxTheme}"
+                                                      ItemsSource="{Binding ThemeModes}"
+                                                      ToolTip.Tip="{x:Static language:Resources.ThemeToolTip}"
+                                                      SelectedItem="{Binding SelectedThemeMode, Mode=TwoWay}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="selection:SelectionItem">
+                                                        <TextBlock Text="{Binding DisplayName}"/>
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+
+                                            <!-- Font Size -->
+                                            <Image Grid.Row="1"
+                                                   Theme="{StaticResource SettingsIconImageTheme}"
+                                                   ToolTip.Tip="{x:Static language:Resources.FontSizeToolTip}"
+                                                   Source="{StaticResource FontSizeSettingsIconImage}"/>
+                                            <TextBlock Grid.Row="1"
+                                                       Grid.Column="1"
+                                                       VerticalAlignment="Center"
+                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                       Text="{x:Static language:Resources.FontSizeHeader}"
+                                                       TextWrapping="Wrap"
+                                                       ToolTip.Tip="{x:Static language:Resources.FontSizeToolTip}"/>
+                                            <uiControls:GridEx Grid.Row="1"
+                                                               Grid.Column="2"
+                                                               ColumnDefinitions="*,Auto">
+                                                <Slider VerticalAlignment="Center"
+                                                        Minimum="8"
+                                                        Maximum="28"
+                                                        TickFrequency="1"
+                                                        IsSnapToTickEnabled="True"
+                                                        ToolTip.Tip="{x:Static language:Resources.FontSizeToolTip}"
+                                                        Value="{Binding FontSize, Mode=TwoWay}"/>
+                                                <NumericUpDown Grid.Column="1"
+                                                               MinWidth="{data:ScaledControlSize 100}"
+                                                               Minimum="8"
+                                                               Maximum="28"
+                                                               Increment="1"
+                                                               ToolTip.Tip="{x:Static language:Resources.FontSizeToolTip}"
+                                                               Value="{Binding FontSize, Mode=TwoWay}"/>
+                                            </uiControls:GridEx>
+
+                                            <!-- Font Family -->
+                                            <Image Grid.Row="2"
+                                                   Theme="{StaticResource SettingsIconImageTheme}"
+                                                   ToolTip.Tip="{x:Static language:Resources.FontFamilyToolTip}"
+                                                   Source="{StaticResource FontFamilySettingsIconImage}"/>
+                                            <TextBlock Grid.Row="2"
+                                                       Grid.Column="1"
+                                                       VerticalAlignment="Center"
+                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                       Text="{x:Static language:Resources.FontFamilyHeader}"
+                                                       TextWrapping="Wrap"
+                                                       ToolTip.Tip="{x:Static language:Resources.FontFamilyToolTip}"/>
+                                            <ComboBox Grid.Row="2"
+                                                      Grid.Column="2"
+                                                      Grid.IsSharedSizeScope="True"
+                                                      Theme="{StaticResource SettingsComboBoxTheme}"
+                                                      ItemsSource="{Binding FontFamilies}"
+                                                      ToolTip.Tip="{x:Static language:Resources.FontFamilyToolTip}"
+                                                      SelectedItem="{Binding FontFamily, Mode=TwoWay}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="sys:String">
+                                                        <uiControls:GridEx>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition SharedSizeGroup="FontFamilyName"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition SharedSizeGroup="FontFamilyPreview"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Grid.Column="0"
+                                                                       Text="{Binding}"/>
+                                                            <TextBlock Grid.Column="1"
+                                                                       Text=" - "/>
+                                                            <TextBlock Grid.Column="2"
+                                                                       FontFamily="{Binding Converter={StaticResource FontFamilyConverter}}"
+                                                                       Text="{Binding}"/>
+                                                        </uiControls:GridEx>
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+
+                                            <!-- Language -->
+                                            <Image Grid.Row="3"
+                                                   Theme="{StaticResource SettingsIconImageTheme}"
+                                                   ToolTip.Tip="{x:Static language:Resources.LanguageToolTip}"
+                                                   Source="{StaticResource LanguageSettingsIconImage}"/>
+                                            <TextBlock Grid.Row="3"
+                                                       Grid.Column="1"
+                                                       VerticalAlignment="Center"
+                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                       Text="{x:Static language:Resources.LanguageHeader}"
+                                                       TextWrapping="Wrap"
+                                                       ToolTip.Tip="{x:Static language:Resources.LanguageToolTip}"/>
+                                            <ComboBox Grid.Row="3"
+                                                      Grid.Column="2"
+                                                      Theme="{StaticResource SettingsComboBoxTheme}"
+                                                      ItemsSource="{Binding SupportedLanguages}"
+                                                      ItemTemplate="{StaticResource CultureItemTemplate}"
+                                                      SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                                      ToolTip.Tip="{x:Static language:Resources.LanguageToolTip}"/>
+
+                                            <!-- Temperature Unit -->
+                                            <Image Grid.Row="4"
+                                                   Theme="{StaticResource SettingsIconImageTheme}"
+                                                   ToolTip.Tip="{x:Static language:Resources.TemperatureUnitToolTip}"
+                                                   Source="{StaticResource TemperatureUnitSettingsIconImage}"/>
+                                            <TextBlock Grid.Row="4"
+                                                       Grid.Column="1"
+                                                       VerticalAlignment="Center"
+                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                       Text="{x:Static language:Resources.TemperatureUnitHeader}"
+                                                       TextWrapping="Wrap"
+                                                       ToolTip.Tip="{x:Static language:Resources.TemperatureUnitToolTip}"/>
+                                            <ComboBox Grid.Row="4"
+                                                      Grid.Column="2"
+                                                      Theme="{StaticResource SettingsComboBoxTheme}"
+                                                      ItemsSource="{Binding TemperatureUnits}"
+                                                      ToolTip.Tip="{x:Static language:Resources.TemperatureUnitToolTip}"
+                                                      SelectedItem="{Binding SelectedTemperatureUnit, Mode=TwoWay}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="selection:SelectionItem">
+                                                        <TextBlock Text="{Binding DisplayName}"/>
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+
+                                            <!-- Inactive Tab Update Interval Multiplier -->
+                                            <Image Grid.Row="5"
+                                                   Theme="{StaticResource SettingsIconImageTheme}"
+                                                   ToolTip.Tip="{x:Static language:Resources.InactiveTabUpdateIntervalMultiplierToolTip}"
+                                                   Source="{StaticResource InactiveTabUpdateIntervalMultiplierSettingsIconImage}"/>
+                                            <TextBlock Grid.Row="5"
+                                                       Grid.Column="1"
+                                                       VerticalAlignment="Center"
+                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                       Text="{x:Static language:Resources.InactiveTabUpdateIntervalMultiplierHeader}"
+                                                       TextWrapping="Wrap"
+                                                       ToolTip.Tip="{x:Static language:Resources.InactiveTabUpdateIntervalMultiplierToolTip}"/>
+                                            <NumericUpDown Grid.Row="5"
+                                                           Grid.Column="2"
+                                                           Minimum="1"
+                                                           Maximum="100"
+                                                           Increment="1"
+                                                           ToolTip.Tip="{x:Static language:Resources.InactiveTabUpdateIntervalMultiplierToolTip}"
+                                                           Value="{Binding InactiveTabUpdateIntervalMultiplier, Mode=TwoWay}"/>
+
+                                            <!-- Ping Cycle Interval -->
+                                            <Image Grid.Row="6"
+                                                   Theme="{StaticResource SettingsIconImageTheme}"
+                                                   ToolTip.Tip="{x:Static language:Resources.PingCycleIntervalToolTip}"
+                                                   Source="{StaticResource PingCycleIntervalSettingsIconImage}"/>
+                                            <TextBlock Grid.Row="6"
+                                                       Grid.Column="1"
+                                                       VerticalAlignment="Center"
+                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                       Text="{x:Static language:Resources.PingCycleIntervalHeader}"
+                                                       TextWrapping="Wrap"
+                                                       ToolTip.Tip="{x:Static language:Resources.PingCycleIntervalToolTip}"/>
+                                            <NumericUpDown Grid.Row="6"
+                                                           Grid.Column="2"
+                                                           Minimum="1"
+                                                           Maximum="1000"
+                                                           Increment="1"
+                                                           ToolTip.Tip="{x:Static language:Resources.PingCycleIntervalToolTip}"
+                                                           Value="{Binding PingCycleInterval, Mode=TwoWay}"/>
+
+                                            <!-- Local sensor history retention -->
+                                            <Image Grid.Row="7"
+                                                   Theme="{StaticResource SettingsIconImageTheme}"
+                                                   ToolTip.Tip="{x:Static language:Resources.SensorHistoryDurationToolTip}"
+                                                   Source="{StaticResource SensorHistoryIconImage}"/>
+                                            <TextBlock Grid.Row="7"
+                                                       Grid.Column="1"
+                                                       VerticalAlignment="Center"
+                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                       Text="{x:Static language:Resources.SensorHistoryDurationHeader}"
+                                                       TextWrapping="Wrap"
+                                                       ToolTip.Tip="{x:Static language:Resources.SensorHistoryDurationToolTip}"/>
+                                            <NumericUpDown Grid.Row="7"
+                                                           Grid.Column="2"
+                                                           Minimum="1"
+                                                           Maximum="{Binding MaximumSensorHistoryDurationMinutes}"
+                                                           Increment="1"
+                                                           ToolTip.Tip="{x:Static language:Resources.SensorHistoryDurationToolTip}"
+                                                           Value="{Binding SensorHistoryDurationMinutes, Mode=TwoWay}"/>
+                                        </uiControls:GridEx>
+                                    </ScrollViewer>
+                                </StackPanel>
+
+                                <!-- Service tray category -->
+                                <StackPanel IsVisible="{Binding IsTrayCategorySelected}"
+                                            Spacing="14">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.TraySettingsHeader}"/>
+                                    <TextBlock Opacity="0.75"
+                                               Text="{x:Static language:Resources.TraySettingsDescription}"
+                                               TextWrapping="Wrap"/>
+                                    <CheckBox Content="{x:Static language:Resources.EnableTrayIconHeader}"
+                                              IsChecked="{Binding EnableTrayIcon, Mode=TwoWay}"
+                                              ToolTip.Tip="{x:Static language:Resources.EnableTrayIconToolTip}"/>
+                                    <CheckBox Content="{x:Static language:Resources.CloseTrayOnServiceShutdownHeader}"
+                                              IsChecked="{Binding CloseTrayOnServiceShutdown, Mode=TwoWay}"
+                                              IsEnabled="{Binding EnableTrayIcon}"
+                                              ToolTip.Tip="{x:Static language:Resources.CloseTrayOnServiceShutdownToolTip}"/>
+                                    <CheckBox Content="{x:Static language:Resources.StartTrayAtLoginHeader}"
+                                              IsChecked="{Binding StartTrayAtLogin, Mode=TwoWay}"
+                                              IsEnabled="{Binding EnableTrayIcon}"
+                                              ToolTip.Tip="{x:Static language:Resources.StartTrayAtLoginToolTip}"/>
+                                </StackPanel>
+
+                                <!-- Seasonal decorations -->
+                                <StackPanel IsVisible="{Binding IsSpecialEffectsCategorySelected}"
+                                            Spacing="16">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.SpecialEffectsCategoryHeader}"/>
+                                    <TextBlock Opacity="0.75"
+                                               Text="{x:Static language:Resources.SpecialEffectsDescription}"
+                                               TextWrapping="Wrap"/>
+                                    <CheckBox Content="{x:Static language:Resources.SpecialEffectsEnabledHeader}"
+                                              IsChecked="{Binding SpecialEffectsEnabled, Mode=TwoWay}"
+                                              ToolTip.Tip="{x:Static language:Resources.SpecialEffectsEnabledToolTip}"/>
+                                    <CheckBox Content="{x:Static language:Resources.SpecialEffectsMotionHeader}"
+                                              IsChecked="{Binding AnimateSpecialEffects, Mode=TwoWay}"
+                                              IsEnabled="{Binding SpecialEffectsEnabled}"
+                                              ToolTip.Tip="{x:Static language:Resources.SpecialEffectsMotionToolTip}"/>
+
+                                    <TextBlock FontWeight="SemiBold"
+                                               Text="{x:Static language:Resources.SpecialEffectsEventsHeader}"/>
+                                    <ItemsControl ItemsSource="{Binding SpecialEffectItems}"
+                                                  IsEnabled="{Binding SpecialEffectsEnabled}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="models:SpecialEffectSettingItem">
+                                                <CheckBox Margin="0,3"
+                                                          Content="{Binding DisplayName}"
+                                                          IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                                          ToolTip.Tip="{x:Static language:Resources.SpecialEffectsEventToolTip}"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <TextBlock FontWeight="SemiBold"
+                                               Text="{x:Static language:Resources.SpecialEffectsOverrideHeader}"
+                                               ToolTip.Tip="{x:Static language:Resources.SpecialEffectsOverrideToolTip}"/>
+                                    <ComboBox Theme="{StaticResource SettingsComboBoxTheme}"
+                                              ItemsSource="{Binding ForcedSpecialEffects}"
+                                              IsEnabled="{Binding SpecialEffectsEnabled}"
+                                              SelectedItem="{Binding SelectedForcedSpecialEffect, Mode=TwoWay}"
+                                              ToolTip.Tip="{x:Static language:Resources.SpecialEffectsOverrideToolTip}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="selection:SelectionItem">
+                                                <TextBlock Text="{Binding DisplayName}"/>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <!-- Keyboard shortcuts category -->
+                                <StackPanel IsVisible="{Binding IsHotKeysCategorySelected}"
+                                            Spacing="{data:ScaledControlSize 12}">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.HotKeysHeader}"/>
+                                    <TextBlock Opacity="0.75"
+                                               Text="{x:Static language:Resources.HotKeysReadOnlyDescription}"
+                                               TextWrapping="Wrap"/>
+
+                                    <!-- HotKey groups -->
+                                    <ItemsControl ItemsSource="{Binding Groups, Mode=OneWay, Source={x:Static global:Global.HotKeys}}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="input:ClientHotKeyGroup">
+                                                <StackPanel Margin="{data:ScaledControlThickness 0,8,0,8}"
+                                                            Spacing="{data:ScaledControlSize 6}">
+                                                    <TextBlock FontWeight="SemiBold"
+                                                               Text="{Binding Header}"
+                                                               TextWrapping="Wrap"/>
+
+                                                    <!-- HotKey items -->
+                                                    <ItemsControl ItemsSource="{Binding Items}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="input:ClientHotKey">
+                                                                <Grid ColumnDefinitions="*,*"
+                                                                      ColumnSpacing="{data:ScaledControlSize 8}">
+                                                                    <TextBlock VerticalAlignment="Center"
+                                                                               Theme="{StaticResource SettingsTextBlockTheme}"
+                                                                               Text="{Binding Action}"
+                                                                               TextWrapping="Wrap"/>
+                                                                    <ItemsControl Grid.Column="1"
+                                                                                  ItemsSource="{Binding Shortcuts}">
+                                                                        <ItemsControl.ItemsPanel>
+                                                                            <ItemsPanelTemplate>
+                                                                                <WrapPanel/>
+                                                                            </ItemsPanelTemplate>
+                                                                        </ItemsControl.ItemsPanel>
+                                                                        <ItemsControl.ItemTemplate>
+                                                                            <DataTemplate x:DataType="input:ClientHotKeyGesture">
+                                                                                <!-- The control captures shortcuts on focus; the overview only displays them. -->
+                                                                                <uiControls:HotKeyTextBox Margin="{data:ScaledControlThickness 0,2,4,2}"
+                                                                                                          Theme="{StaticResource SettingsTextBoxTheme}"
+                                                                                                          Focusable="False"
+                                                                                                          IsHitTestVisible="False"
+                                                                                                          HotKey="{Binding DisplayText, Mode=OneWay}"/>
+                                                                            </DataTemplate>
+                                                                        </ItemsControl.ItemTemplate>
+                                                                    </ItemsControl>
+                                                                </Grid>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+
+                                <!-- Application data category -->
+                                <StackPanel IsVisible="{Binding IsApplicationDataCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.ApplicationDataHeader}"/>
+                                    <Button HorizontalAlignment="Left"
+                                            Command="{Binding FullResetCommand}"
+                                            Content="{x:Static language:Resources.FullResetHeader}"
+                                            Theme="{StaticResource SettingsButtonTheme}"
+                                            ToolTip.Tip="{x:Static language:Resources.FullResetConfirmation}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </ScrollViewer>
+                </Grid>
+            </uiControls:SettingsCategoryPanel>
+        </TabItem>
+    </uiControls:SettingsLayout>
+
+</controls:HardwareMonitorWindow>

@@ -1,0 +1,11 @@
+﻿{
+  "Name": "BlackSharp Sensors",
+  "Description": "Zeigt aktuelle Sensorwerte von lokalen und entfernten Diensten auf Stream-Deck-Tasten und Drehreglern.",
+  "Category": "Hardware-Sensoren",
+  "Actions": {
+    "com.blacksharp.hardwaremonitor.sensor": {
+      "Name": "Sensor",
+      "Tooltip": "Zeigt den aktuellen Messwert eines Hardware-Sensors."
+    }
+  }
+}

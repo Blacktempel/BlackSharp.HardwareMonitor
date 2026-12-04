@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>Menghubungkan</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>Tidak ada data</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>Luring</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>Aksen</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>Latar belakang</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>Warna</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>Kritis</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>Angka desimal</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>Tampilan</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>Fokus grafik</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>Rentang grafik</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>Riwayat (detik)</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>Balik ambang</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>Tata letak</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>Tidak ada sensor tersedia</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>Cari</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>Tampilkan nama perangkat</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>Tampilkan ikon</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>Tampilkan nama sensor</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>Tampilkan unit</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>Hasil serupa</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>Ambang</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>Kosongkan untuk mempertahankan token tersimpan</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>Nilai + grafik</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>Nilai saja</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>Peringatan</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>Maksimum</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>Teks</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>Terhubung</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>Kesalahan</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>Mengatur warna aksen normal pada tombol Stream Deck.</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Mengatur warna latar belakang tombol Stream Deck.</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>Mengatur warna yang digunakan ketika ambang batas kritis tercapai.</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>Menggunakan warna kritis pada tombol Stream Deck ketika ambang batas ini tercapai.</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>Mengatur jumlah angka di belakang koma; -1 memilih presisi secara otomatis.</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>Menetapkan bagian atas rentang grafik; kosong menggunakan penskalaan otomatis.</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>Menetapkan bagian bawah rentang grafik; kosong menggunakan penskalaan otomatis.</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>Menetapkan berapa detik nilai yang ditampilkan dalam grafik.</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>Memperlakukan nilai pada atau di bawah ambang batas sebagai peringatan, bukan nilai di atasnya.</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>Mengubah bahasa pemeriksa properti ini.</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>Mengubah cara nilai dan grafik disusun pada tombol Stream Deck.</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>Memilih koneksi yang memasok data untuk tombol Stream Deck ini.</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>Memfilter sensor yang tersedia berdasarkan perangkat keras atau nama sensor.</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>Memilih sensor yang ditampilkan pada tombol Stream Deck ini.</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Menampilkan nama perangkat keras pada tombol Stream Deck.</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>Menampilkan ikon perangkat keras pada tombol Stream Deck.</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Menampilkan nama sensor pada tombol Stream Deck.</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>Menampilkan unit sensor di samping nilainya.</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>Mengatur warna teks pada tombol Stream Deck.</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>Mengenkripsi koneksi ke layanan ini dengan TLS.</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>Mengatur warna yang digunakan ketika ambang peringatan tercapai.</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>Menggunakan warna peringatan pada tombol Stream Deck ketika ambang batas ini tercapai.</value>
+  </data>
+</root>

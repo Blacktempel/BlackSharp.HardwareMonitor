@@ -1,0 +1,253 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="BlackSharp.HardwareMonitor.UI.Views.OnScreenDisplayWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BlackSharp.HardwareMonitor.UI.Controls"
+        xmlns:converters="using:BlackSharp.HardwareMonitor.UI.Converters"
+        xmlns:frameworkConverters="using:BlackSharp.UI.Avalonia.Converter"
+        xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
+        xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
+        xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
+        xmlns:models="using:BlackSharp.HardwareMonitor.MVVM.Models"
+        x:DataType="vm:OnScreenDisplayViewModel"
+        Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.OnScreenDisplay}"
+        Title="{x:Static language:Resources.OnScreenDisplayHeader}"
+        Width="{Binding Width, Mode=OneWay}"
+        MinWidth="{x:Static models:OnScreenDisplaySettings.MinimumWidth}"
+        MaxWidth="{x:Static models:OnScreenDisplaySettings.MaximumWidth}"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        CanResize="True"
+        ShowActivated="False"
+        ShowInTaskbar="False"
+        Topmost="{Binding AlwaysOnTop}"
+        WindowDecorations="None"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent">
+    <Window.Resources>
+        <frameworkConverters:DoubleMultiplyConverter x:Key="TitleBarSizeConverter"/>
+        <x:Double x:Key="TitleBarDefaultSize">30</x:Double>
+
+        <ControlTheme x:Key="OnScreenDisplaySensorNameNormalTheme" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+        </ControlTheme>
+        <ControlTheme x:Key="OnScreenDisplaySensorNameAboveTheme" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource AboveSensorWarningBrush}"/>
+        </ControlTheme>
+        <ControlTheme x:Key="OnScreenDisplaySensorNameBelowTheme" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource BelowSensorWarningBrush}"/>
+        </ControlTheme>
+        <converters:SensorWarningControlThemeConverter x:Key="OnScreenDisplaySensorNameThemeConverter"
+                                                       NormalTheme="{StaticResource OnScreenDisplaySensorNameNormalTheme}"
+                                                       AboveTheme="{StaticResource OnScreenDisplaySensorNameAboveTheme}"
+                                                       BelowTheme="{StaticResource OnScreenDisplaySensorNameBelowTheme}"/>
+
+        <ControlTheme x:Key="OnScreenDisplayCloseButtonTheme" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" CornerRadius="0,10,0,0">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#C42B31"/>
+            </Style>
+        </ControlTheme>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+            BorderBrush="{DynamicResource ThemeBorderLowBrush}"
+            BorderThickness="1"
+            CornerRadius="10"
+            Opacity="{Binding Opacity}"
+            PointerPressed="OnDisplayPointerPressed">
+        <Border.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="{x:Static language:Resources.SettingsHeader}"
+                          Command="{Binding OpenSettingsCommand}"/>
+                <MenuItem Header="{x:Static language:Resources.OnScreenDisplayHideTitleBar}"
+                          ToggleType="CheckBox"
+                          IsChecked="{Binding HideTitleBar, Mode=TwoWay}"/>
+                <Separator/>
+                <MenuItem Header="{x:Static language:Resources.OnScreenDisplayHide}"
+                          Command="{Binding ToggleVisibilityCommand}"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <Grid RowDefinitions="Auto,*">
+            <!-- Title bar -->
+            <Grid x:Name="TitleBarGrid"
+                  Grid.Row="0"
+                  Height="{Binding FontScale, Converter={StaticResource TitleBarSizeConverter}, ConverterParameter={StaticResource TitleBarDefaultSize}}"
+                  IsVisible="{Binding IsTitleBarVisible}"
+                  Background="Transparent">
+                <Button Width="{Binding #TitleBarGrid.Height}"
+                        Height="{Binding #TitleBarGrid.Height}"
+                        FontSize="{Binding TextFontSize}"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Command="{Binding OpenSettingsCommand}"
+                        Content="⚙"
+                        AutomationProperties.Name="{x:Static language:Resources.SettingsHeader}"
+                        ToolTip.Tip="{x:Static language:Resources.SettingsHeader}"/>
+                <Button Width="{Binding #TitleBarGrid.Height}"
+                        Height="{Binding #TitleBarGrid.Height}"
+                        FontSize="{Binding TextFontSize}"
+                        HorizontalAlignment="Right"
+                        Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                        Theme="{StaticResource OnScreenDisplayCloseButtonTheme}"
+                        Command="{Binding ToggleVisibilityCommand}"
+                        Content="×"
+                        AutomationProperties.Name="{x:Static language:Resources.OnScreenDisplayHide}"
+                        ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayHide}"/>
+            </Grid>
+
+            <StackPanel Grid.Row="1" Margin="12,2,12,12" Spacing="8">
+                <ScrollViewer MaxHeight="400"
+                              Grid.IsSharedSizeScope="True"
+                              HorizontalScrollBarVisibility="Disabled"
+                              VerticalScrollBarVisibility="Auto">
+                    <!-- Hardware groups -->
+                    <ItemsControl ItemsSource="{Binding Groups}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:OnScreenDisplayHardwareGroup">
+                                <StackPanel Spacing="3" Margin="0,2,0,8">
+                                    <!-- Hardware group header with icon and name -->
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <Image Width="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
+                                               Height="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
+                                               VerticalAlignment="Center"
+                                               Stretch="Uniform"
+                                               Source="{Binding HardwareKind, Converter={StaticResource HardwareIconImageConverter}}"/>
+                                        <TextBlock FontSize="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                                                   Text="{Binding HardwareName}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip.Tip="{Binding HardwareName}"/>
+                                    </StackPanel>
+
+                                    <!-- Hardware group sensors -->
+                                    <ItemsControl ItemsSource="{Binding Sensors}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="models:OnScreenDisplaySensorRow">
+                                                <Grid ColumnSpacing="6" Margin="4,2" HorizontalAlignment="Stretch">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="1.1*"/>
+                                                        <ColumnDefinition Width="1.7*"/>
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Status"/>
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Reading"/>
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Remove"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <!-- Sensor name -->
+                                                    <TextBlock VerticalAlignment="Center"
+                                                               FontSize="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
+                                                               Text="{Binding SensorName}"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               AutomationProperties.ItemStatus="{Binding WarningStatusText}"
+                                                               ToolTip.Tip="{Binding SensorName}">
+                                                        <TextBlock.Theme>
+                                                            <MultiBinding Converter="{StaticResource OnScreenDisplaySensorNameThemeConverter}">
+                                                                <Binding Path="HasAboveWarning"/>
+                                                                <Binding Path="HasBelowWarning"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Theme>
+                                                    </TextBlock>
+
+                                                    <!-- Sensor graph -->
+                                                    <controls:OnScreenDisplaySparkline Grid.Column="1"
+                                                                                      Height="18"
+                                                                                      Margin="6,0,8,0"
+                                                                                      VerticalAlignment="Center"
+                                                                                      Stroke="{DynamicResource SystemControlHighlightAccentBrush}"
+                                                                                      HistoryDuration="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).SparklineDuration}"
+                                                                                      Samples="{Binding HistorySamples}"/>
+
+                                                    <!-- Sensor status -->
+                                                    <StackPanel Grid.Column="2"
+                                                                VerticalAlignment="Center"
+                                                                Orientation="Horizontal"
+                                                                Spacing="4">
+                                                        <Image Width="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
+                                                               Height="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
+                                                               IsVisible="{Binding HasAboveWarning}"
+                                                               AutomationProperties.Name="{x:Static language:Resources.SensorWarningAboveStatus}"
+                                                               ToolTip.Tip="{x:Static language:Resources.SensorWarningAboveStatus}"
+                                                               Source="{StaticResource AboveSensorWarningArrowImage}"/>
+                                                        <Image Width="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
+                                                               Height="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
+                                                               IsVisible="{Binding HasBelowWarning}"
+                                                               AutomationProperties.Name="{x:Static language:Resources.SensorWarningBelowStatus}"
+                                                               ToolTip.Tip="{x:Static language:Resources.SensorWarningBelowStatus}"
+                                                               Source="{StaticResource BelowSensorWarningArrowImage}"/>
+                                                        <TextBlock VerticalAlignment="Center"
+                                                                   Foreground="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                                                                   IsVisible="{Binding IsStale}"
+                                                                   MaxWidth="70"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   Text="{x:Static language:Resources.StaleSensorValue}"/>
+                                                    </StackPanel>
+
+                                                    <!-- Sensor value -->
+                                                    <TextBlock Grid.Column="3"
+                                                               VerticalAlignment="Center"
+                                                               HorizontalAlignment="Right"
+                                                               MaxWidth="110"
+                                                               FontSize="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                                                               Text="{Binding ValueText}"
+                                                               TextAlignment="Right"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               ToolTip.Tip="{Binding ValueText}"/>
+
+                                                    <!-- Remove sensor button -->
+                                                    <Button Grid.Column="4"
+                                                            VerticalAlignment="Center"
+                                                            Padding="2,0"
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Command="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).RemoveSensorCommand}"
+                                                            CommandParameter="{Binding}"
+                                                            Content="×"
+                                                            AutomationProperties.Name="{x:Static language:Resources.OnScreenDisplayRemoveSensorHeader}"
+                                                            ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayRemoveSensor}"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- No sensors message -->
+                <TextBlock Foreground="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                           IsVisible="{Binding HasNoSensors}"
+                           Text="{x:Static language:Resources.OnScreenDisplayEmpty}"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- Resize handle for width only -->
+            <Border Width="8"
+                    Grid.Row="1"
+                    HorizontalAlignment="Right"
+                    Background="Transparent"
+                    Cursor="SizeWestEast"
+                    PointerPressed="OnResizePointerPressed"/>
+        </Grid>
+    </Border>
+</Window>

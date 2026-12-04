@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>Připojování</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>Žádná data</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>Akcent</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>Pozadí</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>Barvy</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>Kritické</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>Desetinná místa</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>Zobrazení</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>Zaměření na graf</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>Rozsah grafu</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>Historie (sekundy)</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>Obrátit prahy</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>Rozvržení</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>Nejsou dostupné žádné senzory</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>Hledat</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>Senzor</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>Zobrazit název hardwaru</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>Zobrazit ikonu</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>Zobrazit název senzoru</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>Zobrazit jednotku</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>Podobné výsledky</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>Prahové hodnoty</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>Ponechte prázdné pro zachování uloženého tokenu</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>Hodnota + graf</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>Pouze hodnota</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>Varování</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>Připojeno</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>Chyba</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>Nastaví normální barvu zvýraznění na tlačítku Stream Deck.</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Nastaví barvu pozadí tlačítka Stream Deck.</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>Nastaví barvu použitou při dosažení kritického prahu.</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>Použije kritické barvy na tlačítku Stream Deck, když je dosaženo této prahové hodnoty.</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>Nastaví desetinná místa; -1 zvolí přesnost automaticky.</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>Nastaví horní část rozsahu grafu; prázdné používá automatické škálování.</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>Nastaví spodní část rozsahu grafu; prázdné používá automatické škálování.</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>Nastavuje, kolik sekund hodnot se zobrazí v grafu.</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>Hodnoty na prahu nebo pod ním jsou považovány za varování namísto hodnot nad prahem.</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>Změní jazyk tohoto inspektora vlastnosti.</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>Změní způsob uspořádání hodnoty a grafu na tlačítku Stream Deck.</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>Vybere připojení, které dodává data pro toto tlačítko Stream Deck.</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>Filtruje dostupné senzory podle hardwaru nebo názvu senzoru.</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>Vybírá senzor zobrazený na tomto tlačítku Stream Deck.</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Zobrazuje název hardwaru na tlačítku Stream Deck.</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>Zobrazuje ikonu hardwaru na tlačítku Stream Deck.</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Zobrazuje název senzoru na tlačítku Stream Deck.</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>Zobrazuje jednotku senzoru vedle jeho hodnoty.</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>Nastaví barvu textu na tlačítku Stream Deck.</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>Šifruje připojení k této službě pomocí TLS.</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>Nastaví barvu použitou při dosažení prahu varování.</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>Při dosažení této prahové hodnoty použije varovné barvy na tlačítku Stream Deck.</value>
+  </data>
+</root>

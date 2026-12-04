@@ -1,0 +1,1696 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ApplicationSubtitle" xml:space="preserve">
+    <value>사용 가능한 하드웨어, 실시간 센서 값 및 지원되는 팬 제어</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>MOSAIC</value>
+  </data>
+  <data name="ApplyButton" xml:space="preserve">
+    <value>적용</value>
+  </data>
+  <data name="ApplyManualFanDutyToolTip" xml:space="preserve">
+    <value>선택한 수동 팬 출력을 적용</value>
+  </data>
+  <data name="AutoButton" xml:space="preserve">
+    <value>자동</value>
+  </data>
+  <data name="AutomaticControlFailedFormat" xml:space="preserve">
+    <value>자동 제어 실패: {0}</value>
+  </data>
+  <data name="AutomaticControlRestored" xml:space="preserve">
+    <value>자동 제어가 복원됨</value>
+  </data>
+  <data name="AutomaticControlWriteFailed" xml:space="preserve">
+    <value>자동 제어 쓰기 실패</value>
+  </data>
+  <data name="CheckForUpdatesHeader" xml:space="preserve">
+    <value>업데이트 확인...</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>업데이트 확인 중...</value>
+  </data>
+  <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
+    <value>신뢰할 수 없는 인증서 허용</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
+    <value>토큰</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenRequired" xml:space="preserve">
+    <value>연결 토큰이 필요합니다.</value>
+  </data>
+  <data name="ConnectionGenerateTokenHeader" xml:space="preserve">
+    <value>생성</value>
+  </data>
+  <data name="ConnectionActionsHeader" xml:space="preserve">
+    <value>연결 작업</value>
+  </data>
+  <data name="ConnectionActionsToolTip" xml:space="preserve">
+    <value>이 연결에 사용할 수 있는 작업을 표시합니다.</value>
+  </data>
+  <data name="ScrollTabsLeft" xml:space="preserve">
+    <value>탭 표시줄을 왼쪽으로 스크롤</value>
+  </data>
+  <data name="ScrollTabsRight" xml:space="preserve">
+    <value>탭 표시줄을 오른쪽으로 스크롤</value>
+  </data>
+  <data name="ConnectionHeader" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="ConnectionHideTokenHeader" xml:space="preserve">
+    <value>숨기기</value>
+  </data>
+  <data name="ConnectionHostHeader" xml:space="preserve">
+    <value>호스트</value>
+  </data>
+  <data name="ConnectionHostRequired" xml:space="preserve">
+    <value>연결 호스트가 필요합니다.</value>
+  </data>
+  <data name="ConnectionPortHeader" xml:space="preserve">
+    <value>포트</value>
+  </data>
+  <data name="ConnectionPortInvalid" xml:space="preserve">
+    <value>연결 포트는 1~65535여야 합니다.</value>
+  </data>
+  <data name="ConnectionShowTokenHeader" xml:space="preserve">
+    <value>표시</value>
+  </data>
+  <data name="ConnectionUseTLSHeader" xml:space="preserve">
+    <value>TLS 사용</value>
+  </data>
+  <data name="CurrentDutyFormat" xml:space="preserve">
+    <value>현재 출력: {0:0.#}%</value>
+  </data>
+  <data name="DarkThemeHeader" xml:space="preserve">
+    <value>어둡게</value>
+  </data>
+  <data name="DiscoveringHardware" xml:space="preserve">
+    <value>하드웨어 검색 중...</value>
+  </data>
+  <data name="DriverStatusFormat" xml:space="preserve">
+    <value>드라이버: {0}</value>
+  </data>
+  <data name="ExportACPITablesDescription" xml:space="preserve">
+    <value>선택한 시스템의 원본 ACPI 테이블을 저장합니다.</value>
+  </data>
+  <data name="ExportACPITablesOption" xml:space="preserve">
+    <value>ACPI 테이블</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesDescription" xml:space="preserve">
+    <value>읽기 쉬운 보고서에 모든 SMBIOS 테이블을 포함합니다.</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesOption" xml:space="preserve">
+    <value>보고서에 모든 SMBIOS 테이블 포함</value>
+  </data>
+  <data name="ExportHardwareDataDescription" xml:space="preserve">
+    <value>현재 하드웨어 상태를 재사용 가능한 데이터로 저장합니다.</value>
+  </data>
+  <data name="ExportHardwareDataOption" xml:space="preserve">
+    <value>하드웨어 데이터</value>
+  </data>
+  <data name="ExportNowHeader" xml:space="preserve">
+    <value>내보내기</value>
+  </data>
+  <data name="ExportOptionsDescription" xml:space="preserve">
+    <value>이 연결에서 저장할 항목을 선택하세요.</value>
+  </data>
+  <data name="ExportOptionsHeader" xml:space="preserve">
+    <value>내보내기 옵션</value>
+  </data>
+  <data name="ExportReportDescription" xml:space="preserve">
+    <value>읽기 쉬운 하드웨어 보고서는 항상 포함됩니다.</value>
+  </data>
+  <data name="ExportReportOption" xml:space="preserve">
+    <value>하드웨어 보고서 (필수)</value>
+  </data>
+  <data name="ExportScreenshotDescription" xml:space="preserve">
+    <value>현재 센서 트리의 이미지를 저장합니다.</value>
+  </data>
+  <data name="ExportScreenshotOption" xml:space="preserve">
+    <value>센서 스크린샷</value>
+  </data>
+  <data name="ExportSensorHistoryDescription" xml:space="preserve">
+    <value>이 MOSAIC 연결에서 수집한 최근 센서 값을 별도의 SQLite 데이터베이스에 저장합니다(기본 15분). 서비스의 장기 기록은 서비스 자체 데이터베이스에 유지됩니다.</value>
+  </data>
+  <data name="ExportSensorHistoryOption" xml:space="preserve">
+    <value>최근 센서 기록 내보내기 (SQLite)</value>
+  </data>
+  <data name="ExportFolderDialogTitle" xml:space="preserve">
+    <value>출력 폴더 선택</value>
+  </data>
+  <data name="FanControlModeAutomatic" xml:space="preserve">
+    <value>자동</value>
+  </data>
+  <data name="FanControlModeCurve" xml:space="preserve">
+    <value>곡선</value>
+  </data>
+  <data name="FanControlModeManual" xml:space="preserve">
+    <value>수동</value>
+  </data>
+  <data name="FanControlModeOff" xml:space="preserve">
+    <value>끄기</value>
+  </data>
+  <data name="FanControlModeUnknown" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
+  <data name="FanControlsGroupName" xml:space="preserve">
+    <value>팬 제어</value>
+  </data>
+  <data name="FontFamilyHeader" xml:space="preserve">
+    <value>글꼴 패밀리</value>
+  </data>
+  <data name="FontSizeHeader" xml:space="preserve">
+    <value>글꼴 크기</value>
+  </data>
+  <data name="FontSizeInvalid" xml:space="preserve">
+    <value>글꼴 크기는 0보다 커야 합니다.</value>
+  </data>
+  <data name="HardwareDiscoveryFailedFormat" xml:space="preserve">
+    <value>하드웨어 검색 실패: {0}</value>
+  </data>
+  <data name="HardwareReportAndSensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>하드웨어 보고서 및 센서 스크린샷 저장 실패: {0}</value>
+  </data>
+  <data name="HardwareReportSaveFailedFormat" xml:space="preserve">
+    <value>하드웨어 보고서 저장 실패: {0}</value>
+  </data>
+  <data name="HardwareSelectionAuxiliaryControllersHeader" xml:space="preserve">
+    <value>보조 컨트롤러</value>
+  </data>
+  <data name="HardwareSelectionBatteryHeader" xml:space="preserve">
+    <value>배터리</value>
+  </data>
+  <data name="HardwareSelectionCoolerHeader" xml:space="preserve">
+    <value>쿨러 / AIO</value>
+  </data>
+  <data name="HardwareSelectionCPUHeader" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareSelectionDisplayHeader" xml:space="preserve">
+    <value>디스플레이</value>
+  </data>
+  <data name="HardwareSelectionEmbeddedControllerHeader" xml:space="preserve">
+    <value>내장 컨트롤러</value>
+  </data>
+  <data name="HardwareSelectionGPUHeader" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="HardwareSelectionHeader" xml:space="preserve">
+    <value>하드웨어</value>
+  </data>
+  <data name="HardwareSelectionMemoryHeader" xml:space="preserve">
+    <value>메모리</value>
+  </data>
+  <data name="HardwareSelectionStorageHeader" xml:space="preserve">
+    <value>저장소</value>
+  </data>
+  <data name="HardwareSelectionNetworkHeader" xml:space="preserve">
+    <value>네트워크</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersHeader" xml:space="preserve">
+    <value>숨겨진 네트워크 어댑터 및 필터 인터페이스 제외</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersHeader" xml:space="preserve">
+    <value>비활성 네트워크 어댑터 제외</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersHeader" xml:space="preserve">
+    <value>가상 네트워크 어댑터 제외</value>
+  </data>
+  <data name="SettingsNetworkSensorsCategoryHeader" xml:space="preserve">
+    <value>네트워크 센서</value>
+  </data>
+  <data name="HardwareSelectionPowerMonitorHeader" xml:space="preserve">
+    <value>전력 모니터</value>
+  </data>
+  <data name="HardwareSelectionPSUHeader" xml:space="preserve">
+    <value>전원 공급 장치</value>
+  </data>
+  <data name="HardwareSelectionSMBIOSHeader" xml:space="preserve">
+    <value>SMBIOS</value>
+  </data>
+  <data name="HardwareSelectionSuperIOHeader" xml:space="preserve">
+    <value>Super I/O</value>
+  </data>
+  <data name="HardwareSensorColumnHeader" xml:space="preserve">
+    <value>하드웨어 / 센서</value>
+  </data>
+  <data name="InformationGroupName" xml:space="preserve">
+    <value>정보</value>
+  </data>
+  <data name="InitializingHardwareMonitor" xml:space="preserve">
+    <value>MOSAIC 초기화 중...</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="LanguageRestartFailed" xml:space="preserve">
+    <value>응용 프로그램을 다시 시작할 수 없습니다.</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>나중에</value>
+  </data>
+  <data name="LanguageRestartMessage" xml:space="preserve">
+    <value>새 언어는 응용 프로그램을 다시 시작한 후 적용됩니다. 지금 다시 시작하시겠습니까?</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>지금 다시 시작</value>
+  </data>
+  <data name="RestartRequiredTitle" xml:space="preserve">
+    <value>다시 시작 필요</value>
+  </data>
+  <data name="LanguageToolTip" xml:space="preserve">
+    <value>응용 프로그램 언어를 선택하세요. 설치된 번역만 표시됩니다.</value>
+  </data>
+  <data name="LightThemeHeader" xml:space="preserve">
+    <value>밝게</value>
+  </data>
+  <data name="ManualControlFailedFormat" xml:space="preserve">
+    <value>수동 제어 실패: {0}</value>
+  </data>
+  <data name="ManualControlWriteFailed" xml:space="preserve">
+    <value>수동 제어 쓰기 실패</value>
+  </data>
+  <data name="ManualTargetFormat" xml:space="preserve">
+    <value>수동 목표: {0}%</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdHeader" xml:space="preserve">
+    <value>센서를 제거하기 전 연속 누락 값 수</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdInvalid" xml:space="preserve">
+    <value>누락 센서 제거 임계값은 0 이상이어야 합니다.</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdToolTip" xml:space="preserve">
+    <value>유효한 값을 보고한 센서를 유지하려면 0으로 설정하세요.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdHeader" xml:space="preserve">
+    <value>센서 값을 오래된 값으로 표시하기 전 연속 누락 횟수</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdInvalid" xml:space="preserve">
+    <value>오래된 값 표시 임계값은 0 이상이어야 합니다.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdToolTip" xml:space="preserve">
+    <value>0으로 설정하면 오래된 값 표시가 비활성화됩니다. 센서가 제거될 때까지 마지막 유효 값이 표시됩니다.</value>
+  </data>
+  <data name="ModeFormat" xml:space="preserve">
+    <value>모드: {0}</value>
+  </data>
+  <data name="NoHardwareItemsAvailable" xml:space="preserve">
+    <value>사용 가능한 하드웨어 항목이 없습니다.</value>
+  </data>
+  <data name="NoSensorValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>사용 가능한 업데이트가 없습니다.</value>
+  </data>
+  <data name="OptionsHeader" xml:space="preserve">
+    <value>옵션</value>
+  </data>
+  <data name="RestoreAutomaticFanControlToolTip" xml:space="preserve">
+    <value>팬을 자동 제어로 재설정</value>
+  </data>
+  <data name="SelectedFolderPathUnavailable" xml:space="preserve">
+    <value>선택한 폴더는 로컬 폴더가 아닙니다.</value>
+  </data>
+  <data name="SensorGroupCapacity" xml:space="preserve">
+    <value>용량</value>
+  </data>
+  <data name="SensorGroupClocks" xml:space="preserve">
+    <value>클럭</value>
+  </data>
+  <data name="SensorGroupCurrents" xml:space="preserve">
+    <value>전류</value>
+  </data>
+  <data name="SensorGroupData" xml:space="preserve">
+    <value>데이터</value>
+  </data>
+  <data name="SensorGroupEnergy" xml:space="preserve">
+    <value>에너지</value>
+  </data>
+  <data name="SensorGroupFans" xml:space="preserve">
+    <value>팬</value>
+  </data>
+  <data name="SensorGroupFlow" xml:space="preserve">
+    <value>흐름</value>
+  </data>
+  <data name="SensorGroupHumidity" xml:space="preserve">
+    <value>습도</value>
+  </data>
+  <data name="SensorGroupLevels" xml:space="preserve">
+    <value>수준</value>
+  </data>
+  <data name="SensorGroupLoad" xml:space="preserve">
+    <value>부하</value>
+  </data>
+  <data name="SensorGroupNoise" xml:space="preserve">
+    <value>소음</value>
+  </data>
+  <data name="SensorGroupOther" xml:space="preserve">
+    <value>기타 센서</value>
+  </data>
+  <data name="SensorGroupPower" xml:space="preserve">
+    <value>전력</value>
+  </data>
+  <data name="SensorGroupPressure" xml:space="preserve">
+    <value>압력</value>
+  </data>
+  <data name="SensorGroupTemperatures" xml:space="preserve">
+    <value>온도</value>
+  </data>
+  <data name="SensorGroupThroughput" xml:space="preserve">
+    <value>처리량</value>
+  </data>
+  <data name="SensorGroupTime" xml:space="preserve">
+    <value>시간</value>
+  </data>
+  <data name="SensorGroupVoltages" xml:space="preserve">
+    <value>전압</value>
+  </data>
+  <data name="SensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>센서 스크린샷 저장 실패: {0}</value>
+  </data>
+  <data name="SensorScreenshotScopeAll" xml:space="preserve">
+    <value>모든 하드웨어, 센서, 정보 및 팬 제어</value>
+  </data>
+  <data name="SensorScreenshotScopeWithoutSMBIOS" xml:space="preserve">
+    <value>SMBIOS를 제외한 하드웨어, 센서, 정보 및 팬 제어</value>
+  </data>
+  <data name="SensorScreenshotSubtitleFormat" xml:space="preserve">
+    <value>{0} - {1}개 행 - {2:G}</value>
+  </data>
+  <data name="SensorUpdateFailedFormat" xml:space="preserve">
+    <value>센서 업데이트 실패: {0}</value>
+  </data>
+  <data name="SettingsAppearanceCategoryHeader" xml:space="preserve">
+    <value>모양</value>
+  </data>
+  <data name="SettingsClientPreferencesCategoryHeader" xml:space="preserve">
+    <value>클라이언트 설정</value>
+  </data>
+  <data name="SettingsDiagnosticsCategoryHeader" xml:space="preserve">
+    <value>진단</value>
+  </data>
+  <data name="SettingsHardwareCategoriesHeader" xml:space="preserve">
+    <value>하드웨어 범주</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>설정을 저장할 수 없습니다. 다시 시도해 주세요.</value>
+  </data>
+  <data name="SettingsApplied" xml:space="preserve">
+    <value>설정이 적용됨</value>
+  </data>
+  <data name="SettingsCloseHeader" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="SettingsFolderOpenFailed" xml:space="preserve">
+    <value>설정 폴더를 열 수 없습니다.</value>
+  </data>
+  <data name="SettingsFolderOpenHeader" xml:space="preserve">
+    <value>데이터 폴더 열기</value>
+  </data>
+  <data name="SettingsFolderOpenToolTip" xml:space="preserve">
+    <value>설정과 로그가 있는 HardwareMonitor 폴더를 엽니다.</value>
+  </data>
+  <data name="SettingsGeneralTabHeader" xml:space="preserve">
+    <value>일반</value>
+  </data>
+  <data name="SettingsHeader" xml:space="preserve">
+    <value>설정...</value>
+  </data>
+  <data name="SettingsRevertHeader" xml:space="preserve">
+    <value>되돌리기</value>
+  </data>
+  <data name="SettingsReverted" xml:space="preserve">
+    <value>설정을 되돌림</value>
+  </data>
+  <data name="SettingsSaveHeader" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="SettingsSensorsCategoryHeader" xml:space="preserve">
+    <value>센서</value>
+  </data>
+  <data name="SettingsServerTabHeader" xml:space="preserve">
+    <value>서버</value>
+  </data>
+  <data name="ToggleSettingsCategories" xml:space="preserve">
+    <value>설정 범주 표시 또는 숨기기</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>MOSAIC 설정</value>
+  </data>
+  <data name="ShowHiddenSensorsHeader" xml:space="preserve">
+    <value>숨겨진 센서 표시</value>
+  </data>
+  <data name="StatusDurationFormat" xml:space="preserve">
+    <value> - {0}ms</value>
+  </data>
+  <data name="StatusFormat" xml:space="preserve">
+    <value>하드웨어 장치 {0}개, 센서 {1}개 - 업데이트 {2}{3}</value>
+  </data>
+  <data name="SystemThemeHeader" xml:space="preserve">
+    <value>시스템</value>
+  </data>
+  <data name="ThemeHeader" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="TypeDetailsColumnHeader" xml:space="preserve">
+    <value>유형 / 세부 정보</value>
+  </data>
+  <data name="UpdateCheckFailedFormat" xml:space="preserve">
+    <value>업데이트 확인 실패: {0}</value>
+  </data>
+  <data name="UpdateStarted" xml:space="preserve">
+    <value>업데이트가 시작되었습니다. 응용 프로그램이 지금 종료됩니다.</value>
+  </data>
+  <data name="UpdaterCompleted" xml:space="preserve">
+    <value>업데이트가 완료되었습니다. 다시 시작 중...</value>
+  </data>
+  <data name="UpdaterDownloading" xml:space="preserve">
+    <value>업데이트 다운로드 중...</value>
+  </data>
+  <data name="UpdaterFailedFormat" xml:space="preserve">
+    <value>업데이트 실패: {0}</value>
+  </data>
+  <data name="UpdaterManualStartWarningFormat" xml:space="preserve">
+    <value>업데이터를 수동으로 시작하지 마세요. 명령줄 인수로 선택한 응용 프로그램 디렉터리를 업데이트합니다. 현재 디렉터리: {0}</value>
+  </data>
+  <data name="UpdaterPreparing" xml:space="preserve">
+    <value>업데이터 준비 중...</value>
+  </data>
+  <data name="UpdaterStatus" xml:space="preserve">
+    <value>업데이트 준비 중...</value>
+  </data>
+  <data name="UpdaterTitle" xml:space="preserve">
+    <value>MOSAIC 업데이터</value>
+  </data>
+  <data name="ValueControlColumnHeader" xml:space="preserve">
+    <value>값 / 제어</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalHeader" xml:space="preserve">
+    <value>SMART 업데이트 간격(주기)</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalInvalid" xml:space="preserve">
+    <value>SMART 업데이트 간격은 최소 1주기여야 합니다.</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
+    <value>이 횟수만큼 하드웨어를 업데이트한 후 SMART 데이터를 새로 고칩니다. 1이면 업데이트할 때마다 새로 고칩니다.</value>
+  </data>
+  <data name="HardwareStateGroupName" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="BusyMessage" xml:space="preserve">
+    <value>작업이 진행 중입니다. 잠시 기다려 주세요...</value>
+  </data>
+  <data name="ConnectionNameHeader" xml:space="preserve">
+    <value>시스템 이름</value>
+  </data>
+  <data name="ConnectionNameRequired" xml:space="preserve">
+    <value>시스템 이름이 필요합니다.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierHeader" xml:space="preserve">
+    <value>비활성 탭 업데이트 간격 배수</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierInvalid" xml:space="preserve">
+    <value>비활성 탭 업데이트 간격 배수는 1 이상이어야 합니다.</value>
+  </data>
+  <data name="PingCycleIntervalHeader" xml:space="preserve">
+    <value>Ping 간격 (주기)</value>
+  </data>
+  <data name="PingCycleIntervalInvalid" xml:space="preserve">
+    <value>Ping 간격은 1에서 1000주기 사이여야 합니다.</value>
+  </data>
+  <data name="PingCycleIntervalToolTip" xml:space="preserve">
+    <value>이 수의 하드웨어 업데이트 주기 후에 연결 지연 시간을 측정합니다. 값이 1이면 업데이트할 때마다 Ping을 보냅니다.</value>
+  </data>
+  <data name="AccessRoleHeader" xml:space="preserve">
+    <value>액세스 역할</value>
+  </data>
+  <data name="ServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>서비스 업데이트 간격 (ms)</value>
+  </data>
+  <data name="ServiceUpdateIntervalInvalid" xml:space="preserve">
+    <value>서비스 업데이트 간격은 100에서 300000밀리초 사이여야 합니다.</value>
+  </data>
+  <data name="CloseConnectionConfirmationFormat" xml:space="preserve">
+    <value>'{0}'에 대한 연결을 닫고 해당 탭을 제거하시겠습니까?</value>
+  </data>
+  <data name="StatusPingFormat" xml:space="preserve">
+    <value> - Ping: {0} ms</value>
+  </data>
+  <data name="CredentialsHeader" xml:space="preserve">
+    <value>자격 증명</value>
+  </data>
+  <data name="AddCredentialHeader" xml:space="preserve">
+    <value>자격 증명 추가</value>
+  </data>
+  <data name="RemoveCredentialHeader" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="CredentialNameHeader" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="CredentialRoleHeader" xml:space="preserve">
+    <value>역할</value>
+  </data>
+  <data name="CredentialEnabledHeader" xml:space="preserve">
+    <value>사용</value>
+  </data>
+  <data name="CredentialTokenHeader" xml:space="preserve">
+    <value>새 토큰</value>
+  </data>
+  <data name="CredentialTokenNotice" xml:space="preserve">
+    <value>새 토큰은 여기에서만 표시됩니다. 기존 자격 증명을 변경하지 않으려면 토큰을 비워 두십시오.</value>
+  </data>
+  <data name="LocalRoleHeader" xml:space="preserve">
+    <value>로컬</value>
+  </data>
+  <data name="LocalConnectionProfileName" xml:space="preserve">
+    <value>로컬</value>
+  </data>
+  <data name="AdministratorRoleHeader" xml:space="preserve">
+    <value>관리자</value>
+  </data>
+  <data name="UserRoleHeader" xml:space="preserve">
+    <value>사용자</value>
+  </data>
+  <data name="CredentialConfigurationInvalid" xml:space="preserve">
+    <value>자격 증명 ID와 이름은 필수이며 ID는 고유해야 합니다.</value>
+  </data>
+  <data name="CredentialTokenInvalid" xml:space="preserve">
+    <value>새 자격 증명에는 32자 이상의 토큰이 필요합니다.</value>
+  </data>
+  <data name="AddConnectionTitle" xml:space="preserve">
+    <value>연결 추가</value>
+  </data>
+  <data name="EditConnectionTitle" xml:space="preserve">
+    <value>연결 편집</value>
+  </data>
+  <data name="ConnectHeader" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="CancelHeader" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="EditConnectionHeader" xml:space="preserve">
+    <value>연결 편집</value>
+  </data>
+  <data name="RetryConnectionHeader" xml:space="preserve">
+    <value>연결 다시 시도</value>
+  </data>
+  <data name="ConnectionSecurityHeader" xml:space="preserve">
+    <value>보안</value>
+  </data>
+  <data name="ConnectionSecurityUnencrypted" xml:space="preserve">
+    <value>암호화되지 않음</value>
+  </data>
+  <data name="ConnectionSecurityTLS" xml:space="preserve">
+    <value>인증서 검증을 사용하는 TLS</value>
+  </data>
+  <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
+    <value>신뢰할 수 있는 인증서 검증이 없는 TLS</value>
+  </data>
+  <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
+    <value>서버 인증서를 검증하지 않습니다. 신뢰하는 서버에만 이 옵션을 사용하세요.</value>
+  </data>
+  <data name="ConnectionAdvancedHeader" xml:space="preserve">
+    <value>고급</value>
+  </data>
+  <data name="MaximumConnectionAttemptsHeader" xml:space="preserve">
+    <value>최대 연속 연결 시도 횟수</value>
+  </data>
+  <data name="MaximumConnectionAttemptsInvalid" xml:space="preserve">
+    <value>최대 연결 시도 횟수는 1 이상이어야 합니다.</value>
+  </data>
+  <data name="TestConnectionHeader" xml:space="preserve">
+    <value>연결 테스트</value>
+  </data>
+  <data name="ConnectionTestInProgress" xml:space="preserve">
+    <value>연결을 테스트하는 중...</value>
+  </data>
+  <data name="ConnectionTestSucceeded" xml:space="preserve">
+    <value>연결에 성공했습니다.</value>
+  </data>
+  <data name="ConnectionTestFailedFormat" xml:space="preserve">
+    <value>연결 실패: {0}</value>
+  </data>
+  <data name="ConnectionAttemptStatusFormat" xml:space="preserve">
+    <value>연결 중, {0}/{1}번째 시도...</value>
+  </data>
+  <data name="ConnectionAttemptFailedFormat" xml:space="preserve">
+    <value>연결 시도 {0}/{1} 실패: {2}</value>
+  </data>
+  <data name="ConnectionAttemptsExhaustedFormat" xml:space="preserve">
+    <value>{0}번 시도 후 연결 실패: {1}</value>
+  </data>
+  <data name="ConnectionUpdateIntervalHeader" xml:space="preserve">
+    <value>클라이언트 업데이트 간격 (ms)</value>
+  </data>
+  <data name="ConnectionUpdateIntervalInvalid" xml:space="preserve">
+    <value>클라이언트 업데이트 간격은 100에서 3600000밀리초 사이여야 합니다.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalHeader" xml:space="preserve">
+    <value>재검색 간격 (ms, 0 = 자동)</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>재검색 간격은 자동 모드의 경우 0이거나 클라이언트 업데이트 간격 이상이어야 합니다.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>0을 입력하면 자동 재검색 간격을 사용합니다.</value>
+  </data>
+  <data name="AllowRemoteConnectionsHeader" xml:space="preserve">
+    <value>원격 연결 허용</value>
+  </data>
+  <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
+    <value>소유 애플리케이션이 종료된 후에도 서비스 계속 실행</value>
+  </data>
+  <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
+    <value>로컬 애플리케이션에서 시작한 서비스에 적용됩니다. 이 설정을 변경한 후 서비스를 다시 시작해야 합니다.</value>
+  </data>
+  <data name="ServiceStartupPriorityHeader" xml:space="preserve">
+    <value>서비스 자동 시작 우선순위</value>
+  </data>
+  <data name="ServiceStartupPriorityToolTip" xml:space="preserve">
+    <value>운영 체제와 함께 시작되는 서비스의 CPU 우선순위를 설정합니다.</value>
+  </data>
+  <data name="ServiceStartupPriorityLow" xml:space="preserve">
+    <value>낮음</value>
+  </data>
+  <data name="ServiceStartupPriorityNormal" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="ServiceStartupPriorityHigh" xml:space="preserve">
+    <value>높음</value>
+  </data>
+  <data name="StartWithOperatingSystemHeader" xml:space="preserve">
+    <value>운영 체제와 함께 서비스 시작</value>
+  </data>
+  <data name="StartWithOperatingSystemToolTip" xml:space="preserve">
+    <value>시스템 전체 시작 항목을 등록합니다. 서비스는 사용자 로그인 전에 시작되며 이 애플리케이션과 독립적으로 계속 실행됩니다.</value>
+  </data>
+  <data name="ServerCertificatePathHeader" xml:space="preserve">
+    <value>서버 인증서 경로</value>
+  </data>
+  <data name="ServerCertificatePasswordHeader" xml:space="preserve">
+    <value>서버 인증서 암호</value>
+  </data>
+  <data name="ServerCertificatePathRequired" xml:space="preserve">
+    <value>TLS를 사용하면 서버 인증서 경로가 필요합니다.</value>
+  </data>
+  <data name="ServerHostRequired" xml:space="preserve">
+    <value>서버 수신 호스트가 필요합니다.</value>
+  </data>
+  <data name="ServiceRestartRequiredNotice" xml:space="preserve">
+    <value>언어, 수신기, TLS 및 소유자 종료 동작 변경 사항은 서비스를 다시 시작한 후 적용됩니다.</value>
+  </data>
+  <data name="UpdateModeHeader" xml:space="preserve">
+    <value>업데이트 전송 모드</value>
+  </data>
+  <data name="UpdateModeDeltaHeader" xml:space="preserve">
+    <value>델타 업데이트 (권장)</value>
+  </data>
+  <data name="UpdateModeFullSnapshotHeader" xml:space="preserve">
+    <value>전체 스냅샷</value>
+  </data>
+  <data name="UpdateModeDeltaToolTip" xml:space="preserve">
+    <value>가능하면 이전 업데이트 이후의 변경 사항만 전송하여 네트워크 트래픽을 줄입니다. 필요한 경우 전체 스냅샷이 자동으로 전송됩니다.</value>
+  </data>
+  <data name="UpdateModeFullSnapshotToolTip" xml:space="preserve">
+    <value>업데이트할 때마다 전체 하드웨어 및 센서 상태를 전송합니다. 네트워크 대역폭을 더 많이 사용하지만 이전 업데이트에 의존하지 않습니다.</value>
+  </data>
+  <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
+    <value>Update hardware even when no clients are subscribed</value>
+  </data>
+  <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
+    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+  </data>
+  <data name="RemoteUpdateWindowTitle" xml:space="preserve">
+    <value>Remote service updates</value>
+  </data>
+  <data name="RemoteUpdateDescription" xml:space="preserve">
+    <value>Select the connected administrator services that should update themselves.</value>
+  </data>
+  <data name="SelectAllHeader" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="UpdateSelectedServicesHeader" xml:space="preserve">
+    <value>Update selected services</value>
+  </data>
+  <data name="CloseHeader" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
+    <value>서비스 권한</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change the service update interval</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change monitored hardware</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change service configuration</value>
+  </data>
+  <data name="AllowCredentialChangesHeader" xml:space="preserve">
+    <value>Allow administrators to change credentials</value>
+  </data>
+  <data name="AllowServiceRestartHeader" xml:space="preserve">
+    <value>Allow consumers to restart the service</value>
+  </data>
+  <data name="AllowServiceShutdownHeader" xml:space="preserve">
+    <value>Allow consumers to stop the service</value>
+  </data>
+  <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
+    <value>Allow administrators to update the application package</value>
+  </data>
+  <data name="ForceStorageWakeupHeader" xml:space="preserve">
+    <value>Wake storage devices for sensor updates</value>
+  </data>
+  <data name="ContinueHeader" xml:space="preserve">
+    <value>계속</value>
+  </data>
+  <data name="InitialConnectionMessage" xml:space="preserve">
+    <value>MOSAIC를 처음 시작할 때 연결할 방법을 선택하세요.</value>
+  </data>
+  <data name="InitialLocalConnectionDescription" xml:space="preserve">
+    <value>이 컴퓨터를 모니터링하고 필요할 때 로컬 서비스를 시작합니다.</value>
+  </data>
+  <data name="InitialRemoteConnectionHeader" xml:space="preserve">
+    <value>원격</value>
+  </data>
+  <data name="InitialRemoteConnectionDescription" xml:space="preserve">
+    <value>다른 컴퓨터의 MOSAIC 서비스에 연결합니다.</value>
+  </data>
+  <data name="NoConnectionsTitle" xml:space="preserve">
+    <value>연결 없음</value>
+  </data>
+  <data name="NoConnectionsMessage" xml:space="preserve">
+    <value>모니터링을 시작하려면 로컬 또는 원격 시스템을 추가하세요.</value>
+  </data>
+  <data name="ImportedHardwareDataStatusFormat" xml:space="preserve">
+    <value>가져온 하드웨어 데이터(읽기 전용) - 캡처 시간: {0:G}</value>
+  </data>
+  <data name="TemperatureUnitHeader" xml:space="preserve">
+    <value>온도 단위</value>
+  </data>
+  <data name="TemperatureUnitCelsiusHeader" xml:space="preserve">
+    <value>섭씨 (°C)</value>
+  </data>
+  <data name="TemperatureUnitFahrenheitHeader" xml:space="preserve">
+    <value>화씨 (°F)</value>
+  </data>
+  <data name="TemperatureUnitKelvinHeader" xml:space="preserve">
+    <value>켈빈 (K)</value>
+  </data>
+  <data name="RemoteRepairAvailable" xml:space="preserve">
+    <value>현재 패키지로 애플리케이션을 복구할 수 있습니다.</value>
+  </data>
+  <data name="RemoteUpdateAvailableStatus" xml:space="preserve">
+    <value>업데이트를 사용할 수 있습니다.</value>
+  </data>
+  <data name="RemoteUpdateCanceled" xml:space="preserve">
+    <value>로컬 사용자가 업데이트를 취소했습니다.</value>
+  </data>
+  <data name="RemoteUpdateCountdownFormat" xml:space="preserve">
+    <value>관리자가 업데이트를 요청했습니다. {0}초 후에 시작됩니다.</value>
+  </data>
+  <data name="RemoteUpdateFailed" xml:space="preserve">
+    <value>원격 업데이트에 실패했습니다.</value>
+  </data>
+  <data name="RemoteUpdateWaitingForService" xml:space="preserve">
+    <value>업데이트된 서비스에 연결될 때까지 기다리는 중...</value>
+  </data>
+  <data name="RemoteUpdateWaitingForUser" xml:space="preserve">
+    <value>원격 시스템에서 확인을 기다리는 중...</value>
+  </data>
+  <data name="UpdaterApplying" xml:space="preserve">
+    <value>업데이트 적용 중...</value>
+  </data>
+  <data name="UpdaterExtracting" xml:space="preserve">
+    <value>업데이트 패키지 추출 중...</value>
+  </data>
+  <data name="UpdaterVerifying" xml:space="preserve">
+    <value>업데이트 패키지 확인 중...</value>
+  </data>
+  <data name="HardwareSelectionFirmwareHeader" xml:space="preserve">
+    <value>펌웨어</value>
+  </data>
+  <data name="HardwareSelectionOtherHeader" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="HardwareCategoryPollingIntervalHeader" xml:space="preserve">
+    <value>업데이트 간격 (ms)</value>
+  </data>
+  <data name="HardwareCategoryRediscoveryIntervalHeader" xml:space="preserve">
+    <value>재검색 간격 (ms)</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalsDescription" xml:space="preserve">
+    <value>모니터링할 하드웨어 범주를 활성화하고 필요에 따라 개별 업데이트 간격을 설정합니다. 기본값으로 설정된 범주는 서비스 업데이트 간격을 따릅니다.</value>
+  </data>
+  <data name="UseApplicationLanguage" xml:space="preserve">
+    <value>애플리케이션 언어 사용</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalHeader" xml:space="preserve">
+    <value>기본값 사용</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalInvalid" xml:space="preserve">
+    <value>사용자 지정 하드웨어 업데이트 간격은 100~300000밀리초 사이여야 합니다.</value>
+  </data>
+  <data name="ServiceControlHeader" xml:space="preserve">
+    <value>서비스 제어</value>
+  </data>
+  <data name="RestartServiceHeader" xml:space="preserve">
+    <value>서비스 다시 시작</value>
+  </data>
+  <data name="ShutdownServiceHeader" xml:space="preserve">
+    <value>서비스 중지</value>
+  </data>
+  <data name="RestartServiceConfirmationFormat" xml:space="preserve">
+    <value>"{0}"의 모니터링 서비스를 다시 시작하시겠습니까?</value>
+  </data>
+  <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
+    <value>"{0}"의 모니터링 서비스를 중지하시겠습니까? 수동으로 다시 시도할 때까지 자동 재연결이 일시 중지된 상태로 유지됩니다.</value>
+  </data>
+  <data name="ServiceControlFailedFormat" xml:space="preserve">
+    <value>서비스 작업에 실패했습니다: {0}</value>
+  </data>
+  <data name="ServiceRestartRequestedStatus" xml:space="preserve">
+    <value>모니터링 서비스 다시 시작이 요청되었습니다.</value>
+  </data>
+  <data name="ServiceShutdownStatus" xml:space="preserve">
+    <value>모니터링 서비스가 중지되었습니다. 자동 재연결이 일시 중지되었습니다.</value>
+  </data>
+  <data name="DonationReminderTitle" xml:space="preserve">
+    <value>MOSAIC 개발 후원</value>
+  </data>
+  <data name="DonationReminderGreeting" xml:space="preserve">
+    <value>MOSAIC은 독립적으로 개발됩니다</value>
+  </data>
+  <data name="DonationReminderSubtitle" xml:space="preserve">
+    <value>Blacktempel (Florian)의 짧은 메시지</value>
+  </data>
+  <data name="DonationReminderMessage" xml:space="preserve">
+    <value>신뢰할 수 있는 하드웨어 모니터링을 위해서는 수많은 장치별 특성, 프로토콜 세부 사항 및 장시간의 테스트를 고려해야 합니다. 새로운 하드웨어와 운영 체제 업데이트에서도 MOSAIC의 정확성을 유지하는 작업은 계속됩니다.</value>
+  </data>
+  <data name="DonationReminderOptionalMessage" xml:space="preserve">
+    <value>MOSAIC이 시간을 절약하거나 시스템을 이해하는 데 도움이 된다면 GitHub Sponsors 또는 PayPal을 통해 개발을 후원할 수 있습니다. 후원은 큰 도움이 되며 언제나 선택 사항입니다.</value>
+  </data>
+  <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
+    <value>GitHub Sponsors</value>
+  </data>
+  <data name="DonationPayPalHeader" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="DonationRemindLaterHeader" xml:space="preserve">
+    <value>나중에 알림</value>
+  </data>
+  <data name="DonationLinkOpenFailed" xml:space="preserve">
+    <value>브라우저에서 후원 페이지를 열 수 없습니다.</value>
+  </data>
+  <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
+    <value>USB 저장 장치 제외</value>
+  </data>
+  <data name="ExcludeUsbDevicesToolTip" xml:space="preserve">
+    <value>USB 저장 장치의 검색, 업데이트 및 절전 해제를 건너뜁니다. Windows에서는 간접적인 USB 접근을 방지하기 위해 드라이브 문자 및 여유 공간 매핑, Storage Spaces 볼륨 조회와 대체 검색도 건너뜁니다.</value>
+  </data>
+  <data name="IncludeStorageSpacesHeader" xml:space="preserve">
+    <value>Microsoft Storage Spaces 모니터링</value>
+  </data>
+  <data name="IncludeStorageSpacesToolTip" xml:space="preserve">
+    <value>Windows에서 Storage Spaces 풀과 가상 디스크를 표시합니다. 모든 Spaceport 드라이버 버전에서 테스트되지는 않았습니다.</value>
+  </data>
+  <data name="AddConnectionToolTip" xml:space="preserve">
+    <value>새 로컬 또는 원격 연결 탭을 엽니다.</value>
+  </data>
+  <data name="AllowApplicationUpdatesToolTip" xml:space="preserve">
+    <value>승인된 클라이언트가 애플리케이션 업데이트를 트리거할 수 있도록 허용합니다.</value>
+  </data>
+  <data name="AllowCredentialChangesToolTip" xml:space="preserve">
+    <value>승인된 클라이언트가 서비스 자격 증명을 추가, 변경 또는 제거할 수 있도록 허용합니다.</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesToolTip" xml:space="preserve">
+    <value>인증된 클라이언트가 모니터링되는 하드웨어를 변경할 수 있습니다.</value>
+  </data>
+  <data name="AllowRemoteConnectionsToolTip" xml:space="preserve">
+    <value>이 장치만이 아닌 다른 컴퓨터로부터의 연결을 허용합니다.</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesToolTip" xml:space="preserve">
+    <value>승인된 클라이언트가 서비스 구성을 변경할 수 있도록 허용합니다.</value>
+  </data>
+  <data name="AllowServiceRestartToolTip" xml:space="preserve">
+    <value>승인된 클라이언트가 이 서비스를 다시 시작할 수 있도록 허용합니다.</value>
+  </data>
+  <data name="AllowServiceShutdownToolTip" xml:space="preserve">
+    <value>승인된 클라이언트가 이 서비스를 중지하도록 허용합니다.</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesToolTip" xml:space="preserve">
+    <value>승인된 클라이언트가 서비스 업데이트 간격을 변경할 수 있도록 허용합니다.</value>
+  </data>
+  <data name="CloseConnectionToolTip" xml:space="preserve">
+    <value>이 연결을 닫고 해당 탭을 제거합니다.</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
+    <value>이 서비스를 인증하는 데 사용되는 비밀 토큰입니다.</value>
+  </data>
+  <data name="ConnectionHostToolTip" xml:space="preserve">
+    <value>서비스를 실행하는 컴퓨터의 주소 또는 호스트 이름입니다.</value>
+  </data>
+  <data name="ConnectionNameToolTip" xml:space="preserve">
+    <value>이 연결에 대해 표시되는 이름입니다.</value>
+  </data>
+  <data name="ConnectionPortToolTip" xml:space="preserve">
+    <value>서비스에 연결하는 데 사용되는 네트워크 포트입니다.</value>
+  </data>
+  <data name="ConnectionSecurityModeToolTip" xml:space="preserve">
+    <value>TLS 암호화 및 서버 인증서 유효성 검사를 제어합니다.</value>
+  </data>
+  <data name="ConnectionUpdateIntervalToolTip" xml:space="preserve">
+    <value>이 연결에서 요청한 업데이트 사이의 시간(밀리초)입니다.</value>
+  </data>
+  <data name="CredentialEnabledToolTip" xml:space="preserve">
+    <value>클라이언트가 이 자격 증명으로 인증할 수 있습니다.</value>
+  </data>
+  <data name="CredentialIDToolTip" xml:space="preserve">
+    <value>이 자격 증명의 고유 식별자입니다.</value>
+  </data>
+  <data name="CredentialNameToolTip" xml:space="preserve">
+    <value>이 자격 증명을 설명하는 이름입니다.</value>
+  </data>
+  <data name="CredentialRoleToolTip" xml:space="preserve">
+    <value>이 자격 증명을 사용하여 클라이언트에 부여된 권한입니다.</value>
+  </data>
+  <data name="CredentialTokenToolTip" xml:space="preserve">
+    <value>클라이언트가 인증을 위해 사용하는 비밀 토큰입니다.</value>
+  </data>
+  <data name="EditConnectionToolTip" xml:space="preserve">
+    <value>이 연결에 대한 프로필과 설정을 엽니다.</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersToolTip" xml:space="preserve">
+    <value>숨겨진 네트워크 어댑터와 필터 인터페이스를 모니터링에서 제외합니다.</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersToolTip" xml:space="preserve">
+    <value>현재 비활성 상태인 네트워크 어댑터를 숨깁니다.</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersToolTip" xml:space="preserve">
+    <value>모니터링에서 가상 네트워크 어댑터를 숨깁니다.</value>
+  </data>
+  <data name="FontFamilyToolTip" xml:space="preserve">
+    <value>애플리케이션 전체에서 사용되는 글꼴을 변경합니다.</value>
+  </data>
+  <data name="FontSizeToolTip" xml:space="preserve">
+    <value>애플리케이션 전체에서 텍스트 크기를 변경합니다.</value>
+  </data>
+  <data name="ForceStorageWakeupToolTip" xml:space="preserve">
+    <value>센서 데이터를 읽기 위해 절전 모드인 드라이브를 깨우고 절전을 중단할 수 있습니다.</value>
+  </data>
+  <data name="HardwareCategoryEnabledToolTip" xml:space="preserve">
+    <value>모니터링에 이 하드웨어 범주를 포함합니다.</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalToolTip" xml:space="preserve">
+    <value>이 하드웨어 범주에 대한 업데이트 간격(밀리초)입니다.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierToolTip" xml:space="preserve">
+    <value>비활성 탭의 연결에 대한 업데이트 간격에 이 값을 곱합니다.</value>
+  </data>
+  <data name="ManualFanDutyToolTip" xml:space="preserve">
+    <value>적용 전 수동 팬 속도를 백분율로 설정합니다.</value>
+  </data>
+  <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
+    <value>연결 시도가 여러 번 실패하면 다시 연결을 중지합니다.</value>
+  </data>
+  <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
+    <value>서비스의 TLS 인증서 파일에 대한 비밀번호입니다.</value>
+  </data>
+  <data name="ServerCertificatePathToolTip" xml:space="preserve">
+    <value>TLS용 서비스에서 사용하는 인증서의 경로입니다.</value>
+  </data>
+  <data name="ServerUseTLSToolTip" xml:space="preserve">
+    <value>TLS를 사용하여 이 서비스에 대한 원격 연결을 암호화합니다.</value>
+  </data>
+  <data name="ServiceHostToolTip" xml:space="preserve">
+    <value>서비스가 수신 대기하는 네트워크 주소입니다.</value>
+  </data>
+  <data name="ServiceLanguageToolTip" xml:space="preserve">
+    <value>서비스에서 메시지 및 보고서에 사용하는 언어입니다.</value>
+  </data>
+  <data name="ServicePortToolTip" xml:space="preserve">
+    <value>서비스가 수신 대기하는 네트워크 포트입니다.</value>
+  </data>
+  <data name="ServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>서비스에서 수행하는 하드웨어 새로 고침 사이의 시간(밀리초)입니다.</value>
+  </data>
+  <data name="ShowHiddenSensorsToolTip" xml:space="preserve">
+    <value>일반적으로 숨겨져 있는 센서를 표시합니다.</value>
+  </data>
+  <data name="TemperatureUnitToolTip" xml:space="preserve">
+    <value>온도 값을 표시하는 데 사용되는 단위입니다.</value>
+  </data>
+  <data name="ThemeToolTip" xml:space="preserve">
+    <value>애플리케이션의 밝거나 어두운 모양을 설정합니다.</value>
+  </data>
+  <data name="UpdateModeToolTip" xml:space="preserve">
+    <value>이 연결에 대한 델타 업데이트 또는 전체 스냅샷을 선택합니다.</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalToolTip" xml:space="preserve">
+    <value>이 하드웨어 범주에 대해 서비스의 표준 업데이트 간격을 사용합니다.</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesHeader" xml:space="preserve">
+    <value>모니터 DDC/CI 값 읽기</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesToolTip" xml:space="preserve">
+    <value>DDC/CI를 통해 외부 모니터의 밝기와 전원 모드를 읽습니다. 조회 시 절전 중인 모니터가 켜질 수 있어 기본적으로 꺼져 있습니다.</value>
+  </data>
+  <data name="HardwareSelectionUPSHeader" xml:space="preserve">
+    <value>무정전 전원 장치</value>
+  </data>
+  <data name="HardwareSelectionChipsetHeader" xml:space="preserve">
+    <value>칩셋</value>
+  </data>
+  <data name="HardwareDisplayOrderHeader" xml:space="preserve">
+    <value>하드웨어 순서</value>
+  </data>
+  <data name="HardwareDisplayOrderDescription" xml:space="preserve">
+    <value>범주를 끌거나 화살표를 사용해 이 앱에서 순서를 변경하세요. 서비스 설정은 변경되지 않습니다.</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpToolTip" xml:space="preserve">
+    <value>선택한 범주 위로 이동</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownToolTip" xml:space="preserve">
+    <value>선택한 범주 아래로 이동</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersHeader" xml:space="preserve">
+    <value>알 수 없는 SMBus 컨트롤러에서 메모리 모듈 검사</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersWarning" xml:space="preserve">
+    <value>실험적 기능: 메모리 검색이 검증되지 않은 SMBus 컨트롤러에 접근할 수 있습니다. SPD 읽기와 후속 모니터링은 장치 레지스터를 변경하거나 시스템을 불안정하게 만들 수 있습니다. 위험을 감수할 경우에만 활성화하세요.</value>
+  </data>
+  <data name="UnknownSMBusDialogTitle" xml:space="preserve">
+    <value>알 수 없는 SMBus 컨트롤러 감지</value>
+  </data>
+  <data name="UnknownSMBusDialogMessage" xml:space="preserve">
+    <value>MOSAIC에서 검증된 목록에 없는 PCI SMBus 컨트롤러를 찾았습니다:&#10;{0}&#10;&#10;정보가 미리 입력된 GitHub 이슈를 열까요? 실험적 메모리 검사는 메모리 설정에서 활성화하기 전까지 꺼져 있습니다.</value>
+  </data>
+  <data name="UnknownSMBusDialogOpenIssue" xml:space="preserve">
+    <value>GitHub 이슈 열기</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyLink" xml:space="preserve">
+    <value>이슈 링크 복사</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyFailed" xml:space="preserve">
+    <value>이슈 링크를 클립보드에 복사할 수 없습니다.</value>
+  </data>
+  <data name="UnknownSMBusDialogLater" xml:space="preserve">
+    <value>나중에</value>
+  </data>
+  <data name="UnknownSMBusDialogLaunchFailed" xml:space="preserve">
+    <value>브라우저를 열 수 없습니다. BlackSharp.Driver 이슈 페이지를 직접 여세요.</value>
+  </data>
+  <data name="LoggingLevelHeader" xml:space="preserve">
+    <value>로그 수준</value>
+  </data>
+  <data name="LoggingLevelToolTip" xml:space="preserve">
+    <value>서비스, 드라이버 및 하드웨어의 개별 로그에 기록할 최소 심각도를 설정합니다. 추적은 가장 자세한 내용을 기록하며, 끔은 이러한 로그를 비활성화합니다.</value>
+  </data>
+  <data name="EnableIoctlLoggingHeader" xml:space="preserve">
+    <value>실패한 드라이버 IOCTL 기록</value>
+  </data>
+  <data name="EnableIoctlLoggingToolTip" xml:space="preserve">
+    <value>실패한 드라이버 IOCTL 요청을 모두 별도 파일에 기록합니다. 항목이 많이 생성될 수 있으며 일반 로그 수준과 무관합니다. 진단할 때만 켜세요.</value>
+  </data>
+  <data name="LogLevelDisabled" xml:space="preserve">
+    <value>끔</value>
+  </data>
+  <data name="LogLevelTrace" xml:space="preserve">
+    <value>추적</value>
+  </data>
+  <data name="LogLevelDebug" xml:space="preserve">
+    <value>디버그</value>
+  </data>
+  <data name="LogLevelInfo" xml:space="preserve">
+    <value>정보</value>
+  </data>
+  <data name="LogLevelWarn" xml:space="preserve">
+    <value>경고</value>
+  </data>
+  <data name="LogLevelError" xml:space="preserve">
+    <value>오류</value>
+  </data>
+  <data name="LogLevelFatal" xml:space="preserve">
+    <value>치명적</value>
+  </data>
+  <data name="SensorHistoryHeader" xml:space="preserve">
+    <value>센서 기록</value>
+  </data>
+  <data name="SensorHistoryDurationHeader" xml:space="preserve">
+    <value>센서 기록(분)</value>
+  </data>
+  <data name="SensorHistoryDurationToolTip" xml:space="preserve">
+    <value>실시간 센서 값을 지정한 시간(분) 동안 메모리에 보관합니다. 연결을 닫으면 삭제됩니다.</value>
+  </data>
+  <data name="SensorHistoryDurationInvalid" xml:space="preserve">
+    <value>센서 기록 보관 시간이 허용 범위를 벗어났습니다.</value>
+  </data>
+  <data name="ShowSensorHistoryToolTip" xml:space="preserve">
+    <value>센서 기록 표시</value>
+  </data>
+  <data name="SensorHistoryAutomaticOverviewButton" xml:space="preserve">
+    <value>자동 전체 보기 다시 시작</value>
+  </data>
+  <data name="StaleSensorValue" xml:space="preserve">
+    <value>오래된 값</value>
+  </data>
+  <data name="StaleSensorToolTipFormat" xml:space="preserve">
+    <value>마지막으로 확인된 유효한 값입니다. 최소 {0}회의 업데이트 동안 새 값이 보고되지 않았습니다.</value>
+  </data>
+  <data name="StartServiceHeader" xml:space="preserve">
+    <value>서비스 시작</value>
+  </data>
+  <data name="TrayServiceOnlineHeader" xml:space="preserve">
+    <value>서비스 실행 중</value>
+  </data>
+  <data name="TrayServiceOfflineHeader" xml:space="preserve">
+    <value>서비스를 사용할 수 없음</value>
+  </data>
+  <data name="TraySettingsHeader" xml:space="preserve">
+    <value>서비스 트레이</value>
+  </data>
+  <data name="TraySettingsDescription" xml:space="preserve">
+    <value>트레이 아이콘은 MOSAIC에서 선택한 언어를 사용합니다.</value>
+  </data>
+  <data name="EnableTrayIconHeader" xml:space="preserve">
+    <value>트레이 아이콘 사용</value>
+  </data>
+  <data name="EnableTrayIconToolTip" xml:space="preserve">
+    <value>이 사용자 세션에 서비스 트레이를 표시합니다. 끄면 로그인 시 시작도 해제됩니다.</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownHeader" xml:space="preserve">
+    <value>서비스 종료 시 트레이 닫기</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownToolTip" xml:space="preserve">
+    <value>연결된 서비스가 정상적으로 종료되면 트레이를 닫습니다. 예기치 않게 연결이 끊어져도 트레이는 열린 상태로 유지됩니다.</value>
+  </data>
+  <data name="StartTrayAtLoginHeader" xml:space="preserve">
+    <value>로그인 시 트레이 시작</value>
+  </data>
+  <data name="StartTrayAtLoginToolTip" xml:space="preserve">
+    <value>MOSAIC과 서비스가 실행 중이지 않아도 이 사용자가 로그인하면 트레이를 시작합니다.</value>
+  </data>
+  <data name="TrayStartupFailedFormat" xml:space="preserve">
+    <value>트레이를 시작하거나 등록하지 못했습니다: {0}</value>
+  </data>
+  <data name="FullResetHeader" xml:space="preserve">
+    <value>전체 초기화</value>
+  </data>
+  <data name="FullResetConfirmation" xml:space="preserve">
+    <value>로컬에 저장된 모든 설정, 연결 프로필, 서비스 설정 및 로그가 영구적으로 삭제됩니다. MOSAIC이 즉시 다시 시작됩니다. 계속하시겠습니까?</value>
+  </data>
+  <data name="FullResetFailed" xml:space="preserve">
+    <value>전체 초기화를 완료하지 못했습니다.</value>
+  </data>
+  <data name="ApplicationDataHeader" xml:space="preserve">
+    <value>애플리케이션 데이터</value>
+  </data>
+  <data name="ApplicationDataUnavailableMessage" xml:space="preserve">
+    <value>애플리케이션 데이터를 사용할 수 없습니다</value>
+  </data>
+  <data name="SpecialEffectsCategoryHeader" xml:space="preserve">
+    <value>특수 효과</value>
+  </data>
+  <data name="SpecialEffectsDescription" xml:space="preserve">
+    <value>선택한 이벤트의 장식은 밝은 테마와 어두운 테마에 관계없이 표시됩니다.</value>
+  </data>
+  <data name="SpecialEffectsEnabledHeader" xml:space="preserve">
+    <value>특수 효과 사용</value>
+  </data>
+  <data name="SpecialEffectsEnabledToolTip" xml:space="preserve">
+    <value>클라이언트에 계절 장식을 표시합니다.</value>
+  </data>
+  <data name="SpecialEffectsEventsHeader" xml:space="preserve">
+    <value>이벤트</value>
+  </data>
+  <data name="SpecialEffectsEventToolTip" xml:space="preserve">
+    <value>예정된 기간에 이 장식을 자동으로 표시합니다.</value>
+  </data>
+  <data name="SpecialEffectsOverrideHeader" xml:space="preserve">
+    <value>항상 표시할 장식</value>
+  </data>
+  <data name="SpecialEffectsOverrideToolTip" xml:space="preserve">
+    <value>선택한 장식을 연중 표시합니다. 기본 스위치로 끌 수 있습니다.</value>
+  </data>
+  <data name="SpecialEffectsAutomatic" xml:space="preserve">
+    <value>자동(날짜 기준)</value>
+  </data>
+  <data name="SpecialEffectValentinesDay" xml:space="preserve">
+    <value>발렌타인데이</value>
+  </data>
+  <data name="SpecialEffectEaster" xml:space="preserve">
+    <value>부활절</value>
+  </data>
+  <data name="SpecialEffectHalloween" xml:space="preserve">
+    <value>할로윈</value>
+  </data>
+  <data name="SpecialEffectChristmas" xml:space="preserve">
+    <value>크리스마스</value>
+  </data>
+  <data name="SpecialEffectNewYearsEve" xml:space="preserve">
+    <value>새해 전야</value>
+  </data>
+  <data name="SpecialEffectNewYear" xml:space="preserve">
+    <value>새해</value>
+  </data>
+  <data name="SpecialEffectsMotionHeader" xml:space="preserve">
+    <value>장식 애니메이션</value>
+  </data>
+  <data name="SpecialEffectsMotionToolTip" xml:space="preserve">
+    <value>계절 색상과 기호는 유지하고 움직임만 끕니다.</value>
+  </data>
+  <data name="RecordSensorHistoryHeader" xml:space="preserve">
+    <value>센서 기록 저장</value>
+  </data>
+  <data name="RecordSensorHistoryToolTip" xml:space="preserve">
+    <value>서비스가 나중에 볼 수 있도록 센서 값을 저장합니다. 기록에는 디스크 공간이 사용됩니다.</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>일반 새로 고침 간격 따르기</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>기록에 설정된 서비스 새로 고침 간격을 사용합니다.</value>
+  </data>
+  <data name="RecordingIntervalHeader" xml:space="preserve">
+    <value>사용자 지정 기록 간격(초)</value>
+  </data>
+  <data name="RecordingIntervalToolTip" xml:space="preserve">
+    <value>서비스가 값을 저장하는 빈도입니다. 간격이 짧을수록 디스크 공간을 더 사용합니다.</value>
+  </data>
+  <data name="RecordingRetentionHeader" xml:space="preserve">
+    <value>기록 보관 기간(일)</value>
+  </data>
+  <data name="RecordingRetentionToolTip" xml:space="preserve">
+    <value>지정한 일수가 지난 저장 값을 삭제합니다.</value>
+  </data>
+  <data name="SensorHistoryRecordingSettingsInvalid" xml:space="preserve">
+    <value>기록 간격은 0.1~3600초, 보관 기간은 1~365일로 설정하세요.</value>
+  </data>
+  <data name="RecordedHistoryHeader" xml:space="preserve">
+    <value>저장된 기록</value>
+  </data>
+  <data name="RecordedHistoryToolTip" xml:space="preserve">
+    <value>선택한 기간에 기록된 센서 값을 표시합니다.</value>
+  </data>
+  <data name="RecordedHistoryRangeToolTip" xml:space="preserve">
+    <value>저장된 값을 얼마나 이전까지 표시할지 선택하세요.</value>
+  </data>
+  <data name="HistoryRangeOneHour" xml:space="preserve">
+    <value>1시간</value>
+  </data>
+  <data name="HistoryRangeOneDay" xml:space="preserve">
+    <value>24시간</value>
+  </data>
+  <data name="HistoryRangeOneWeek" xml:space="preserve">
+    <value>7일</value>
+  </data>
+  <data name="HistoryRangeOneMonth" xml:space="preserve">
+    <value>30일</value>
+  </data>
+  <data name="RecordedHistoryEmpty" xml:space="preserve">
+    <value>이 기간에 저장된 값이 없습니다.</value>
+  </data>
+  <data name="RecordedHistoryLoadFailed" xml:space="preserve">
+    <value>저장된 값을 불러오지 못했습니다.</value>
+  </data>
+  <data name="SensorWarningsHeader" xml:space="preserve">
+    <value>센서 경고</value>
+  </data>
+  <data name="SensorWarningAboveHeader" xml:space="preserve">
+    <value>초과</value>
+  </data>
+  <data name="SensorWarningBelowHeader" xml:space="preserve">
+    <value>미만</value>
+  </data>
+  <data name="SensorWarningOpenToolTip" xml:space="preserve">
+    <value>이 센서의 경고 규칙을 보고 편집합니다.</value>
+  </data>
+  <data name="SensorWarningAddToolTip" xml:space="preserve">
+    <value>선택한 센서에 대한 경고 규칙을 만듭니다.</value>
+  </data>
+  <data name="SensorWarningRemoveToolTip" xml:space="preserve">
+    <value>이 경고 규칙을 제거합니다.</value>
+  </data>
+  <data name="SensorWarningEnabledToolTip" xml:space="preserve">
+    <value>새 측정값을 이 규칙과 비교합니다.</value>
+  </data>
+  <data name="SensorWarningDirectionToolTip" xml:space="preserve">
+    <value>한도 초과 또는 미만일 때 경고할지 선택합니다.</value>
+  </data>
+  <data name="SensorWarningThresholdToolTip" xml:space="preserve">
+    <value>센서의 원래 단위로 한도를 설정합니다.</value>
+  </data>
+  <data name="ClearHardwareSearchToolTip" xml:space="preserve">
+    <value>검색 지우기</value>
+  </data>
+  <data name="HardwareSearchNoResults" xml:space="preserve">
+    <value>일치하는 하드웨어 또는 센서를 찾을 수 없습니다.</value>
+  </data>
+  <data name="HardwareSearchPlaceholder" xml:space="preserve">
+    <value>하드웨어 및 센서 검색</value>
+  </data>
+  <data name="HardwareSearchSimilarMatch" xml:space="preserve">
+    <value>유사한 결과</value>
+  </data>
+  <data name="HardwareSearchToolTip" xml:space="preserve">
+    <value>현재 탭에서 하드웨어와 센서를 찾습니다.</value>
+  </data>
+  <data name="SensorHistorySelectSensorsHeader" xml:space="preserve">
+    <value>센서 선택</value>
+  </data>
+  <data name="SensorHistoryFilterSensorsPlaceholder" xml:space="preserve">
+    <value>센서 필터링</value>
+  </data>
+  <data name="DetectionStatusHeader" xml:space="preserve">
+    <value>하드웨어 검색</value>
+  </data>
+  <data name="DetectionStatusToolTip" xml:space="preserve">
+    <value>이 연결의 하드웨어 검색 결과를 표시합니다.</value>
+  </data>
+  <data name="DetectionNoData" xml:space="preserve">
+    <value>검색 · 데이터 없음</value>
+  </data>
+  <data name="DetectionAllClear" xml:space="preserve">
+    <value>검색 · 정상</value>
+  </data>
+  <data name="DetectionWarningCount" xml:space="preserve">
+    <value>검색 · 문제 {0}건</value>
+  </data>
+  <data name="DetectionSkipped" xml:space="preserve">
+    <value>건너뜀</value>
+  </data>
+  <data name="DetectionFailed" xml:space="preserve">
+    <value>실패</value>
+  </data>
+  <data name="DetectionFoundCount" xml:space="preserve">
+    <value>장치 {0}개 발견</value>
+  </data>
+  <data name="DetectionNoDevices" xml:space="preserve">
+    <value>장치를 찾지 못함</value>
+  </data>
+  <data name="DetectionPending" xml:space="preserve">
+    <value>대기 중</value>
+  </data>
+  <data name="DetectionMainboardHeader" xml:space="preserve">
+    <value>메인보드</value>
+  </data>
+  <data name="DetectionMemoryControllerHeader" xml:space="preserve">
+    <value>메모리 컨트롤러</value>
+  </data>
+  <data name="DetectionNetworkThermalHeader" xml:space="preserve">
+    <value>네트워크 온도</value>
+  </data>
+  <data name="DetectionSystemMemoryHeader" xml:space="preserve">
+    <value>시스템 메모리</value>
+  </data>
+  <data name="OnScreenDisplayHeader" xml:space="preserve">
+    <value>화면 표시</value>
+  </data>
+  <data name="OnScreenDisplayPinSensor" xml:space="preserve">
+    <value>이 센서를 화면 표시에 추가합니다.</value>
+  </data>
+  <data name="OnScreenDisplayShow" xml:space="preserve">
+    <value>화면 표시 보이기</value>
+  </data>
+  <data name="OnScreenDisplayClickThrough" xml:space="preserve">
+    <value>마우스 클릭이 화면 표시를 통과하도록 허용</value>
+  </data>
+  <data name="OnScreenDisplayUnavailable" xml:space="preserve">
+    <value>사용할 수 없음</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensor" xml:space="preserve">
+    <value>화면 표시에서 이 센서를 제거합니다.</value>
+  </data>
+  <data name="OnScreenDisplayOpacity" xml:space="preserve">
+    <value>불투명도</value>
+  </data>
+  <data name="OnScreenDisplayFontScale" xml:space="preserve">
+    <value>OSD 텍스트 배율</value>
+  </data>
+  <data name="OnScreenDisplayHide" xml:space="preserve">
+    <value>화면 표시 숨기기</value>
+  </data>
+  <data name="OnScreenDisplayOpacityToolTip" xml:space="preserve">
+    <value>화면 표시의 투명도를 조절합니다.</value>
+  </data>
+  <data name="OnScreenDisplayFontScaleToolTip" xml:space="preserve">
+    <value>OSD 텍스트 크기를 조정합니다. 1.00일 때 텍스트 크기는 12 px입니다.</value>
+  </data>
+  <data name="OnScreenDisplayEmpty" xml:space="preserve">
+    <value>하드웨어 목록의 + 버튼으로 센서를 고정하세요.</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
+    <value>항상 위에 표시</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTopToolTip" xml:space="preserve">
+    <value>화면 표시를 다른 창 위에 유지합니다.</value>
+  </data>
+  <data name="OnScreenDisplayClickThroughToolTip" xml:space="preserve">
+    <value>마우스 클릭이 화면 표시를 통과하도록 합니다.</value>
+  </data>
+  <data name="OnScreenDisplayWindowCategoryHeader" xml:space="preserve">
+    <value>창</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBar" xml:space="preserve">
+    <value>제목 표시줄 숨기기</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBarToolTip" xml:space="preserve">
+    <value>설정 및 닫기 버튼을 숨깁니다. 표시창을 마우스 오른쪽 버튼으로 클릭하면 메뉴가 열립니다.</value>
+  </data>
+  <data name="CloseConnectionHeader" xml:space="preserve">
+    <value>연결 닫기</value>
+  </data>
+  <data name="SensorActionsHeader" xml:space="preserve">
+    <value>센서 작업</value>
+  </data>
+  <data name="SensorStatusFavorite" xml:space="preserve">
+    <value>즐겨찾는 센서</value>
+  </data>
+  <data name="SensorStatusPinnedToOnScreenDisplay" xml:space="preserve">
+    <value>화면 표시(OSD)에 고정됨</value>
+  </data>
+  <data name="SensorStatusWarningConfigured" xml:space="preserve">
+    <value>경고 규칙 설정됨</value>
+  </data>
+  <data name="SensorWarningEditHeader" xml:space="preserve">
+    <value>센서 경고 편집</value>
+  </data>
+  <data name="OnScreenDisplayWidth" xml:space="preserve">
+    <value>너비</value>
+  </data>
+  <data name="OnScreenDisplayWidthToolTip" xml:space="preserve">
+    <value>화면 표시의 너비를 조정합니다.</value>
+  </data>
+  <data name="ClearHardwareSearchHeader" xml:space="preserve">
+    <value>하드웨어 검색 지우기</value>
+  </data>
+  <data name="ShowSensorHistoryHeader" xml:space="preserve">
+    <value>센서 기록 열기</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpHeader" xml:space="preserve">
+    <value>하드웨어 범주 위로 이동</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownHeader" xml:space="preserve">
+    <value>하드웨어 범주 아래로 이동</value>
+  </data>
+  <data name="OnScreenDisplayPinSensorHeader" xml:space="preserve">
+    <value>이 센서를 화면 표시에 추가합니다</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensorHeader" xml:space="preserve">
+    <value>화면 표시에서 이 센서를 제거합니다</value>
+  </data>
+  <data name="SensorWarningAddHeader" xml:space="preserve">
+    <value>선택한 센서에 대한 경고 규칙을 만듭니다</value>
+  </data>
+  <data name="SensorWarningRemoveHeader" xml:space="preserve">
+    <value>이 경고 규칙을 제거합니다</value>
+  </data>
+  <data name="HardwareSearchHeader" xml:space="preserve">
+    <value>하드웨어 검색 열기</value>
+  </data>
+  <data name="SensorWarningAboveStatus" xml:space="preserve">
+    <value>경고 상한 초과</value>
+  </data>
+  <data name="SensorWarningBelowStatus" xml:space="preserve">
+    <value>경고 하한 미만</value>
+  </data>
+  <data name="AccessibilityConnectionConnected" xml:space="preserve">
+    <value>연결되었습니다.</value>
+  </data>
+  <data name="AccessibilityConnectionDisconnected" xml:space="preserve">
+    <value>연결이 끊어졌습니다.</value>
+  </data>
+  <data name="AccessibilityExportCompleted" xml:space="preserve">
+    <value>내보내기가 완료되었습니다.</value>
+  </data>
+  <data name="AccessibilitySensorWarningCleared" xml:space="preserve">
+    <value>센서 경고가 해제되었습니다.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalsHeader" xml:space="preserve">
+    <value>주기적 하드웨어 재검색</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>이 공급자의 주기적 검색 간격입니다. 기본값을 선택하면 전체 재검색 간격이 설정된 경우 해당 간격을 사용하고, 그렇지 않으면 공급자별 간격을 사용합니다.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>공급자의 재검색 간격을 100~86,400,000 ms 사이로 입력하세요.</value>
+  </data>
+  <data name="FavoriteSensorAdd" xml:space="preserve">
+    <value>즐겨찾기에 추가</value>
+  </data>
+  <data name="FavoriteSensorAlias" xml:space="preserve">
+    <value>즐겨찾기 이름 바꾸기</value>
+  </data>
+  <data name="FavoriteSensorDisconnected" xml:space="preserve">
+    <value>연결되지 않음</value>
+  </data>
+  <data name="FavoriteSensorRemove" xml:space="preserve">
+    <value>즐겨찾기에서 제거</value>
+  </data>
+  <data name="FavoriteSensorUnavailable" xml:space="preserve">
+    <value>센서를 사용할 수 없음</value>
+  </data>
+  <data name="FavoritesAllSystems" xml:space="preserve">
+    <value>모든 시스템</value>
+  </data>
+  <data name="FavoritesEmpty" xml:space="preserve">
+    <value>하드웨어 트리에서 센서에 별표를 표시하면 여기에 추가됩니다.</value>
+  </data>
+  <data name="FavoritesHeader" xml:space="preserve">
+    <value>즐겨찾기</value>
+  </data>
+  <data name="FavoritesRecentHistory" xml:space="preserve">
+    <value>최근 5분</value>
+  </data>
+  <data name="FavoritesValue" xml:space="preserve">
+    <value>값</value>
+  </data>
+  <data name="DriveHealthGood" xml:space="preserve">
+    <value>정상</value>
+  </data>
+  <data name="DriveHealthCaution" xml:space="preserve">
+    <value>주의</value>
+  </data>
+  <data name="DriveHealthWarning" xml:space="preserve">
+    <value>경고</value>
+  </data>
+  <data name="DriveHealthBad" xml:space="preserve">
+    <value>위험</value>
+  </data>
+  <data name="DriveHealthUnavailable" xml:space="preserve">
+    <value>SMART 사용 불가</value>
+  </data>
+  <data name="DriveHealthDetails" xml:space="preserve">
+    <value>SMART 세부 정보</value>
+  </data>
+  <data name="SensorRecordingStart" xml:space="preserve">
+    <value>기록 시작</value>
+  </data>
+  <data name="SensorRecordingStop" xml:space="preserve">
+    <value>기록 중지</value>
+  </data>
+  <data name="SensorRecordingActiveFormat" xml:space="preserve">
+    <value>센서 기록 중 · {0}</value>
+  </data>
+  <data name="SensorRecordingSaving" xml:space="preserve">
+    <value>센서 기록을 마무리하는 중…</value>
+  </data>
+  <data name="SensorRecordingSavedFormat" xml:space="preserve">
+    <value>센서 기록 저장됨: {0}</value>
+  </data>
+  <data name="SensorRecordingFailed" xml:space="preserve">
+    <value>센서 기록을 저장하지 못했습니다.</value>
+  </data>
+  <data name="SensorRecordingFolderTitle" xml:space="preserve">
+    <value>센서 기록을 저장할 폴더 선택</value>
+  </data>
+  <data name="SensorRecordingToolTip" xml:space="preserve">
+    <value>이 연결의 센서 측정값을 CSV와 SQLite로 기록합니다.</value>
+  </data>
+  <data name="SensorRecordingTabIndicator" xml:space="preserve">
+    <value>센서 기록 활성화됨</value>
+  </data>
+  <data name="HotKeysHeader" xml:space="preserve">
+    <value>키보드 단축키</value>
+  </data>
+  <data name="HotKeysReadOnlyDescription" xml:space="preserve">
+    <value>현재 이 단축키는 변경할 수 없습니다.</value>
+  </data>
+  <data name="HotKeysTabsHeader" xml:space="preserve">
+    <value>탭</value>
+  </data>
+  <data name="HotKeysNextTab" xml:space="preserve">
+    <value>다음 탭</value>
+  </data>
+  <data name="HotKeysPreviousTab" xml:space="preserve">
+    <value>이전 탭</value>
+  </data>
+  <data name="HotKeysMoveTabLeft" xml:space="preserve">
+    <value>연결 탭을 왼쪽으로 이동</value>
+  </data>
+  <data name="HotKeysMoveTabRight" xml:space="preserve">
+    <value>연결 탭을 오른쪽으로 이동</value>
+  </data>
+  <data name="HotKeysCancelTabSwitch" xml:space="preserve">
+    <value>탭 전환 취소</value>
+  </data>
+  <data name="HotKeysHardwareGridHeader" xml:space="preserve">
+    <value>하드웨어 목록</value>
+  </data>
+  <data name="HotKeysNavigateTree" xml:space="preserve">
+    <value>펼치기, 접기 또는 상위 행 선택</value>
+  </data>
+  <data name="HotKeysSelectRow" xml:space="preserve">
+    <value>행 선택</value>
+  </data>
+  <data name="HotKeysScrollGrid" xml:space="preserve">
+    <value>현재 선택을 유지하며 스크롤.</value>
+  </data>
+  <data name="HotKeysSearchHeader" xml:space="preserve">
+    <value>하드웨어 검색</value>
+  </data>
+  <data name="HotKeysOpenFirstResult" xml:space="preserve">
+    <value>첫 번째 결과 열기</value>
+  </data>
+  <data name="HotKeysFocusResults" xml:space="preserve">
+    <value>검색 결과로 포커스 이동</value>
+  </data>
+  <data name="HotKeysFocusSearchField" xml:space="preserve">
+    <value>검색 필드로 돌아가기</value>
+  </data>
+  <data name="HotKeysNavigateResults" xml:space="preserve">
+    <value>검색 결과 탐색</value>
+  </data>
+  <data name="HotKeysZoomIn" xml:space="preserve">
+    <value>확대</value>
+  </data>
+  <data name="HotKeysZoomOut" xml:space="preserve">
+    <value>축소</value>
+  </data>
+  <data name="HotKeysDialogsHeader" xml:space="preserve">
+    <value>대화 상자</value>
+  </data>
+  <data name="HotKeysDefaultAction" xml:space="preserve">
+    <value>기본 동작 확인</value>
+  </data>
+  <data name="HotKeysCloseOrCancel" xml:space="preserve">
+    <value>닫기 또는 취소</value>
+  </data>
+  <data name="HotKeysCopyMessage" xml:space="preserve">
+    <value>메시지 복사</value>
+  </data>
+  <data name="DriveUsageDiscrepancy" xml:space="preserve">
+    <value>불일치</value>
+  </data>
+  <data name="DriveAuthenticityWarning" xml:space="preserve">
+    <value>위조 의심</value>
+  </data>
+</root>

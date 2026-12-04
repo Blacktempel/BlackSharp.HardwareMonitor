@@ -1,0 +1,44 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                    xmlns:global="using:BlackSharp.HardwareMonitor.UI">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <TabControl Width="480"
+                        Height="220"
+                        Theme="{DynamicResource SettingsTabControlTheme}">
+                <TabItem Header="General"
+                         Theme="{DynamicResource SettingsTabItemTheme}">
+                    <TextBlock Margin="16" Text="General settings preview"/>
+                </TabItem>
+                <TabItem Header="Appearance"
+                         Theme="{DynamicResource SettingsTabItemTheme}">
+                    <TextBlock Margin="16" Text="Appearance settings preview"/>
+                </TabItem>
+            </TabControl>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="SettingsTabControlTheme"
+                  TargetType="TabControl"
+                  BasedOn="{StaticResource {x:Type TabControl}}">
+    </ControlTheme>
+
+    <ControlTheme x:Key="SettingsTabItemTheme"
+                  TargetType="TabItem"
+                  BasedOn="{StaticResource {x:Type TabItem}}">
+        <Setter Property="FontSize" Value="{data:ScaledControlSize 24}"/>
+        <Setter Property="HeaderTemplate">
+            <DataTemplate x:DataType="x:String">
+                <TextBlock FontFamily="{Binding GlobalFontFamily, Converter={StaticResource FontFamilyConverter}, Source={x:Static global:Global.FontManager}}"
+                           FontSize="{data:ScaledControlSize 24}"
+                           FontWeight="SemiBold"
+                           Text="{Binding}"/>
+            </DataTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -1,0 +1,36 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:selection="using:BlackSharp.MVVM.Models"
+                    xmlns:uiControls="using:BlackSharp.UI.Avalonia.Controls">
+
+    <ControlTheme x:Key="{x:Type Window}"
+                  TargetType="Window"
+                  BasedOn="{StaticResource {x:Type Window}}">
+        <Setter Property="Icon" Value="{DynamicResource HardwareMonitorWindowIcon}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="SinglePageSettingsLayoutTheme"
+                  TargetType="uiControls:SettingsLayout"
+                  BasedOn="{StaticResource {x:Type uiControls:SettingsLayout}}">
+        <Setter Property="Padding" Value="0"/>
+        <Style Selector="^ /template/ ItemsPresenter#PART_ItemsPresenter">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+    </ControlTheme>
+
+    <DataTemplate x:Key="SettingsCategoryItemTemplate" x:DataType="selection:SelectionItem">
+        <TextBlock Text="{Binding DisplayName}" TextWrapping="Wrap"/>
+    </DataTemplate>
+
+    <ControlTheme x:Key="SettingsCategoryPanelTheme"
+                  TargetType="uiControls:SettingsCategoryPanel"
+                  BasedOn="{StaticResource {x:Type uiControls:SettingsCategoryPanel}}">
+        <Style Selector="^ /template/ ListBox#PART_CategoryList">
+            <Setter Property="MinWidth" Value="200"/>
+            <Setter Property="MaxWidth" Value="280"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

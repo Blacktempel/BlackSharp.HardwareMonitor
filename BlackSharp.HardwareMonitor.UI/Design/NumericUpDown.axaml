@@ -1,0 +1,32 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Spacing="8">
+                <NumericUpDown Minimum="100"
+                               Maximum="10000"
+                               Increment="100"
+                               Value="1000"/>
+                <NumericUpDown Theme="{DynamicResource FanControlNumericUpDownTheme}"
+                               HorizontalAlignment="Left"
+                               HorizontalContentAlignment="Right"
+                               Minimum="0"
+                               Maximum="100"
+                               Value="40"/>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="FanControlNumericUpDownTheme"
+                  TargetType="NumericUpDown"
+                  BasedOn="{StaticResource {x:Type NumericUpDown}}">
+        <Setter Property="MinHeight" Value="{data:ScaledControlSize 22}"/>
+        <Setter Property="MinWidth" Value="{data:ScaledControlSize 108}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 6,0}"/>
+    </ControlTheme>
+
+</ResourceDictionary>

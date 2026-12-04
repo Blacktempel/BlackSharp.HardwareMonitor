@@ -1,0 +1,32 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Width="260" Spacing="12">
+                <Button Content="Settings button"
+                        Theme="{DynamicResource SettingsButtonTheme}"/>
+                <Button Content="Apply"
+                        Theme="{DynamicResource FanControlButtonTheme}"/>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="SettingsButtonTheme"
+                  TargetType="Button"
+                  BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 14,6}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="FanControlButtonTheme"
+                  TargetType="Button"
+                  BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="MinWidth" Value="{data:ScaledControlSize 52}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 10,1}"/>
+    </ControlTheme>
+
+</ResourceDictionary>

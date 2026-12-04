@@ -1,0 +1,52 @@
+﻿{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": ".NET: Hardware Monitor (Linux)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Linux: Prepare Hardware Monitor debugging",
+      "program": "${workspaceFolder}/BlackSharp.HardwareMonitor/bin/x64/Debug/net10.0/linux-x64/BlackSharp.HardwareMonitor.dll",
+      "cwd": "${workspaceFolder}/BlackSharp.HardwareMonitor/bin/x64/Debug/net10.0/linux-x64",
+      "console": "internalConsole",
+      "justMyCode": true,
+      "stopAtEntry": false
+    },
+    {
+      "name": ".NET: Service as root (Linux)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Linux: Prepare service debugging",
+      "program": "${workspaceFolder}/BlackSharp.HardwareMonitor.Service/bin/x64/Debug/net10.0/linux-x64/BlackSharp.HardwareMonitor.Service.dll",
+      "args": [
+        "--config",
+        "${workspaceFolder}/BlackSharp.HardwareMonitor/bin/x64/Debug/net10.0/linux-x64/service.json"
+      ],
+      "cwd": "${workspaceFolder}/BlackSharp.HardwareMonitor.Service/bin/x64/Debug/net10.0/linux-x64",
+      "console": "internalConsole",
+      "justMyCode": true,
+      "stopAtEntry": false,
+      "pipeTransport": {
+        "pipeProgram": "/bin/sh",
+        "pipeArgs": [
+          "${workspaceFolder}/.vscode/pkexec-with-limited-nofile.sh",
+          "/usr/bin/pkexec",
+          "--keep-cwd",
+          "--disable-internal-agent",
+          "/usr/bin/env",
+          "HOME=${env:HOME}",
+          "XDG_CACHE_HOME=${env:HOME}/.cache",
+          "DOTNET_CLI_HOME=${env:HOME}",
+          "DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1",
+          "DOTNET_CLI_TELEMETRY_OPTOUT=1",
+          "/bin/sh",
+          "-c",
+          "exec ${debuggerCommand}"
+        ],
+        "debuggerPath": "${env:HOME}/.cache/BlackSharp/vsdbg/vsdbg",
+        "pipeCwd": "${workspaceFolder}",
+        "quoteArgs": true
+      }
+    }
+  ]
+}

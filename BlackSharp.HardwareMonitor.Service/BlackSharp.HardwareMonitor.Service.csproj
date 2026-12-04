@@ -1,0 +1,54 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>Resources\app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\Assets\BlackSharp.HardwareMonitor.ico</ApplicationIcon>
+    <RuntimeIdentifiers Condition="'$(RuntimeIdentifiers)' == ''">$(NETCoreSdkPortableRuntimeIdentifier)</RuntimeIdentifiers>
+    <Description>Hardware monitor backend service implementation.</Description>
+    <Copyright>Florian K.</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BlackSharp.Core" Version="1.3.3" />
+    <PackageReference Include="BlackSharp.Platform.Startup" Version="1.3.3" />
+    <PackageReference Include="TaskScheduler" Version="2.12.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BlackSharp.HardwareMonitoring.Backend.BlackSharp" Version="1.0.0" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Backend.BlackSharp\BlackSharp.HardwareMonitoring.Backend.BlackSharp.csproj')" />
+    <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Backend.BlackSharp\BlackSharp.HardwareMonitoring.Backend.BlackSharp.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Backend.BlackSharp\BlackSharp.HardwareMonitoring.Backend.BlackSharp.csproj')" />
+    <ProjectReference Include="..\BlackSharp.HardwareMonitor.Contracts\BlackSharp.HardwareMonitor.Contracts.csproj" />
+    <ProjectReference Include="..\BlackSharp.HardwareMonitor.Localization\BlackSharp.HardwareMonitor.Localization.csproj" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.Contracts" Version="1.0.0" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj')" />
+    <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj')" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.Service" Version="1.0.0" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Service\BlackSharp.HardwareMonitoring.Service.csproj')" />
+    <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Service\BlackSharp.HardwareMonitoring.Service.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Service\BlackSharp.HardwareMonitoring.Service.csproj')" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.ApplicationUpdates" Version="1.0.0" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.ApplicationUpdates\BlackSharp.HardwareMonitoring.ApplicationUpdates.csproj')" />
+    <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.ApplicationUpdates\BlackSharp.HardwareMonitoring.ApplicationUpdates.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.ApplicationUpdates\BlackSharp.HardwareMonitoring.ApplicationUpdates.csproj')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="$(AssemblyName).Tests" />
+  </ItemGroup>
+
+  <!-- Copy build output to network share using native MSBuild tasks (no Exec/robocopy) -->
+  <!--<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <PropertyGroup>
+      <_SolutionDir>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath('$(SolutionDir)'))))</_SolutionDir>
+      <_SolutionName>$([System.IO.Path]::GetFileName($([System.IO.Path]::GetFullPath('$(SolutionDir).'))))</_SolutionName>
+      <_ProjectRelativeDir>$([MSBuild]::EnsureTrailingSlash($([MSBuild]::MakeRelative('$(_SolutionDir)', '$(MSBuildProjectDirectory)\'))))</_ProjectRelativeDir>
+      <_CopyDest>V:\$(_SolutionName)\$(_ProjectRelativeDir)bin\$(ConfigurationName)\$(TargetFramework)\</_CopyDest>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_OutputFiles Include="$(TargetDir)**\*" Exclude="$(TargetDir)ref\**;$(TargetDir)obj\**" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(_OutputFiles)" DestinationFiles="@(_OutputFiles->'$(_CopyDest)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" ContinueOnError="true" />
+  </Target>-->
+
+</Project>

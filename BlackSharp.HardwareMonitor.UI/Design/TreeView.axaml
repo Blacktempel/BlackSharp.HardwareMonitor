@@ -1,0 +1,31 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <TreeView Width="320">
+                <TreeViewItem Header="Linux server"
+                              IsExpanded="True"
+                              Theme="{DynamicResource HardwareTreeViewItemTheme}">
+                    <TreeViewItem Header="AMD Ryzen 9 7950X"
+                                  IsExpanded="True"
+                                  Theme="{DynamicResource HardwareTreeViewItemTheme}">
+                        <TreeViewItem Header="CPU Package  54.2 °C"
+                                      Theme="{DynamicResource HardwareTreeViewItemTheme}"/>
+                        <TreeViewItem Header="CPU Total  27.4 %"
+                                      Theme="{DynamicResource HardwareTreeViewItemTheme}"/>
+                    </TreeViewItem>
+                </TreeViewItem>
+            </TreeView>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="HardwareTreeViewItemTheme"
+                  TargetType="TreeViewItem"
+                  BasedOn="{StaticResource {x:Type TreeViewItem}}">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </ControlTheme>
+
+</ResourceDictionary>

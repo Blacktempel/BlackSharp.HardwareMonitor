@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                    xmlns:tree="using:BlackSharp.UI.Avalonia.TreeDataGrid"
+                    xmlns:parts="using:BlackSharp.UI.Avalonia.TreeDataGrid.Primitives">
+
+    <ControlTheme x:Key="{x:Type tree:TreeDataGrid}"
+                  TargetType="tree:TreeDataGrid"
+                  BasedOn="{StaticResource {x:Type tree:TreeDataGrid}}">
+        <Setter Property="ExpanderChevronHeight" Value="{data:ScaledControlSize 12}"/>
+        <Setter Property="ExpanderChevronWidth" Value="{data:ScaledControlSize 12}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type parts:TreeDataGridColumnHeader}"
+                  TargetType="parts:TreeDataGridColumnHeader"
+                  BasedOn="{StaticResource {x:Type parts:TreeDataGridColumnHeader}}">
+        <Setter Property="MinHeight" Value="{data:ScaledControlSize 25}"/>
+        <Setter Property="Padding" Value="{data:ScaledControlThickness 4,2}"/>
+
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Thumb#PART_Resizer">
+            <Setter Property="Width" Value="{data:ScaledControlSize 5}"/>
+        </Style>
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Path#SortIcon">
+            <Setter Property="Height" Value="{data:ScaledControlSize 12}"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type parts:TreeDataGridExpanderCell}"
+                  TargetType="parts:TreeDataGridExpanderCell"
+                  BasedOn="{StaticResource {x:Type parts:TreeDataGridExpanderCell}}">
+        <Style Selector="^:not(.fixed-template-metrics) /template/ Border#ChevronHost">
+            <Setter Property="Margin" Value="{data:ScaledControlThickness 4,0}"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

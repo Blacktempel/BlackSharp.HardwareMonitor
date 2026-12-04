@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionConnecting" xml:space="preserve">
+    <value>Yhdistetään</value>
+  </data>
+  <data name="ActionNoData" xml:space="preserve">
+    <value>Ei tietoja</value>
+  </data>
+  <data name="ActionOffline" xml:space="preserve">
+    <value>Ei yhteyttä</value>
+  </data>
+  <data name="InspectorAccent" xml:space="preserve">
+    <value>Korostus</value>
+  </data>
+  <data name="InspectorBackground" xml:space="preserve">
+    <value>Tausta</value>
+  </data>
+  <data name="InspectorColors" xml:space="preserve">
+    <value>Värit</value>
+  </data>
+  <data name="InspectorCritical" xml:space="preserve">
+    <value>Kriittinen</value>
+  </data>
+  <data name="InspectorDecimals" xml:space="preserve">
+    <value>Desimaalit</value>
+  </data>
+  <data name="InspectorDisplay" xml:space="preserve">
+    <value>Näyttö</value>
+  </data>
+  <data name="InspectorGraphFocused" xml:space="preserve">
+    <value>Kaavio painotettuna</value>
+  </data>
+  <data name="InspectorGraphRange" xml:space="preserve">
+    <value>Kaavion alue</value>
+  </data>
+  <data name="InspectorHistory" xml:space="preserve">
+    <value>Historia (sekuntia)</value>
+  </data>
+  <data name="InspectorInvertThresholds" xml:space="preserve">
+    <value>Käännä raja-arvot</value>
+  </data>
+  <data name="InspectorLayout" xml:space="preserve">
+    <value>Asettelu</value>
+  </data>
+  <data name="InspectorNoSensors" xml:space="preserve">
+    <value>Antureita ei ole saatavilla</value>
+  </data>
+  <data name="InspectorProfile" xml:space="preserve">
+    <value>Profiili</value>
+  </data>
+  <data name="InspectorSearch" xml:space="preserve">
+    <value>Haku</value>
+  </data>
+  <data name="InspectorSensor" xml:space="preserve">
+    <value>Anturi</value>
+  </data>
+  <data name="InspectorShowHardware" xml:space="preserve">
+    <value>Näytä laitteiston nimi</value>
+  </data>
+  <data name="InspectorShowIcon" xml:space="preserve">
+    <value>Näytä kuvake</value>
+  </data>
+  <data name="InspectorShowSensor" xml:space="preserve">
+    <value>Näytä anturin nimi</value>
+  </data>
+  <data name="InspectorShowUnit" xml:space="preserve">
+    <value>Näytä yksikkö</value>
+  </data>
+  <data name="InspectorSimilarMatches" xml:space="preserve">
+    <value>Samankaltaiset osumat</value>
+  </data>
+  <data name="InspectorThresholds" xml:space="preserve">
+    <value>Raja-arvot</value>
+  </data>
+  <data name="InspectorTokenHint" xml:space="preserve">
+    <value>Jätä tyhjäksi säilyttääksesi tallennetun tunnuksen</value>
+  </data>
+  <data name="InspectorValueGraph" xml:space="preserve">
+    <value>Arvo + kaavio</value>
+  </data>
+  <data name="InspectorValueOnly" xml:space="preserve">
+    <value>Vain arvo</value>
+  </data>
+  <data name="InspectorWarning" xml:space="preserve">
+    <value>Varoitus</value>
+  </data>
+  <data name="InspectorMinimum" xml:space="preserve">
+    <value>Vähimmäisarvo</value>
+  </data>
+  <data name="InspectorMaximum" xml:space="preserve">
+    <value>Enimmäisarvo</value>
+  </data>
+  <data name="InspectorText" xml:space="preserve">
+    <value>Teksti</value>
+  </data>
+  <data name="ConnectionConnected" xml:space="preserve">
+    <value>Yhdistetty</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>Virhe</value>
+  </data>
+  <data name="InspectorAccentColorToolTip" xml:space="preserve">
+    <value>Asettaa normaalin korostusvärin Stream Deck -painikkeeseen.</value>
+  </data>
+  <data name="InspectorBackgroundColorToolTip" xml:space="preserve">
+    <value>Asettaa Stream Deck -painikkeen taustavärin.</value>
+  </data>
+  <data name="InspectorCriticalColorToolTip" xml:space="preserve">
+    <value>Asettaa värin, jota käytetään, kun kriittinen kynnys saavutetaan.</value>
+  </data>
+  <data name="InspectorCriticalThresholdToolTip" xml:space="preserve">
+    <value>Käyttää kriittisiä värejä Stream Deck -painikkeessa, kun tämä kynnys saavutetaan.</value>
+  </data>
+  <data name="InspectorDecimalsToolTip" xml:space="preserve">
+    <value>Asettaa desimaalit; -1 valitsee tarkkuuden automaattisesti.</value>
+  </data>
+  <data name="InspectorGraphMaximumToolTip" xml:space="preserve">
+    <value>Asettaa kaavioalueen yläosan; tyhjä käyttää automaattista skaalausta.</value>
+  </data>
+  <data name="InspectorGraphMinimumToolTip" xml:space="preserve">
+    <value>Asettaa kaavioalueen alaosan; tyhjä käyttää automaattista skaalausta.</value>
+  </data>
+  <data name="InspectorHistoryToolTip" xml:space="preserve">
+    <value>Asettaa kuinka monta sekuntia arvoja näytetään kaaviossa.</value>
+  </data>
+  <data name="InspectorInvertThresholdsToolTip" xml:space="preserve">
+    <value>Käsittelee kynnysarvoa tai sen alapuolella olevia arvoja varoituksina sen yläpuolella olevien arvojen sijaan.</value>
+  </data>
+  <data name="InspectorLanguageToolTip" xml:space="preserve">
+    <value>Muuttaa tämän kiinteistötarkastajan kielen.</value>
+  </data>
+  <data name="InspectorLayoutToolTip" xml:space="preserve">
+    <value>Muuttaa arvon ja kaavion järjestystä Stream Deck -painikkeessa.</value>
+  </data>
+  <data name="InspectorProfileToolTip" xml:space="preserve">
+    <value>Valitsee yhteyden, joka toimittaa tietoja tälle Stream Deck -painikkeelle.</value>
+  </data>
+  <data name="InspectorSensorSearchToolTip" xml:space="preserve">
+    <value>Suodattaa käytettävissä olevat anturit laitteiston tai anturin nimen mukaan.</value>
+  </data>
+  <data name="InspectorSensorSelectionToolTip" xml:space="preserve">
+    <value>Valitsee tässä Stream Deck -näppäimessä näkyvän anturin.</value>
+  </data>
+  <data name="InspectorShowHardwareToolTip" xml:space="preserve">
+    <value>Näyttää laitteiston nimen Stream Deck -painikkeessa.</value>
+  </data>
+  <data name="InspectorShowIconToolTip" xml:space="preserve">
+    <value>Näyttää laitteistokuvakkeen Stream Deck -painikkeessa.</value>
+  </data>
+  <data name="InspectorShowSensorToolTip" xml:space="preserve">
+    <value>Näyttää anturin nimen Stream Deck -painikkeessa.</value>
+  </data>
+  <data name="InspectorShowUnitToolTip" xml:space="preserve">
+    <value>Näyttää anturin yksikön sen arvon vieressä.</value>
+  </data>
+  <data name="InspectorTextColorToolTip" xml:space="preserve">
+    <value>Asettaa Stream Deck -painikkeen tekstin värin.</value>
+  </data>
+  <data name="InspectorUseTLSToolTip" xml:space="preserve">
+    <value>Salaa yhteyden tähän palveluun TLS:llä.</value>
+  </data>
+  <data name="InspectorWarningColorToolTip" xml:space="preserve">
+    <value>Asettaa värin, jota käytetään, kun varoituskynnys saavutetaan.</value>
+  </data>
+  <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
+    <value>Käyttää varoitusvärejä Stream Deck -painikkeessa, kun tämä kynnys saavutetaan.</value>
+  </data>
+</root>

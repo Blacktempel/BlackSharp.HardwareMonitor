@@ -1,0 +1,11 @@
+﻿{
+  "Name": "BlackSharp Sensors",
+  "Description": "ローカルおよびリモートの監視サービスから取得したセンサーの測定値を Stream Deck のキーとダイヤルにリアルタイムで表示します。",
+  "Category": "ハードウェアセンサー",
+  "Actions": {
+    "com.blacksharp.hardwaremonitor.sensor": {
+      "Name": "センサー",
+      "Tooltip": "ハードウェアセンサーの測定値をリアルタイムで表示します。"
+    }
+  }
+}

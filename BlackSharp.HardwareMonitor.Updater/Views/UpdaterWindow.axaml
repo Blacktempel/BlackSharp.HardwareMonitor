@@ -1,0 +1,64 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="BlackSharp.HardwareMonitor.Updater.Views.UpdaterWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
+        xmlns:mockData="using:BlackSharp.HardwareMonitor.Updater.MockData"
+        xmlns:vm="using:BlackSharp.HardwareMonitor.Updater.ViewModels"
+        x:DataType="vm:UpdaterWindowViewModel"
+        Design.DataContext="{x:Static mockData:UpdaterDesignData.Window}"
+        Title="{x:Static language:Resources.UpdaterTitle}"
+        Icon="{DynamicResource HardwareMonitorWindowIcon}"
+        Width="620"
+        Height="300"
+        MinWidth="520"
+        MinHeight="220"
+        WindowStartupLocation="CenterScreen"
+        CanResize="True">
+
+    <Grid Margin="24"
+          RowDefinitions="Auto,Auto,Auto,*">
+        <Grid ColumnDefinitions="40,*">
+            <Image Width="36"
+                   Height="36"
+                   VerticalAlignment="Center"
+                   Source="{DynamicResource HardwareMonitorBrandLogo}"
+                   Stretch="Uniform"/>
+            <TextBlock Grid.Column="1"
+                       Margin="12,0,0,0"
+                       VerticalAlignment="Center"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       Text="{x:Static language:Resources.UpdaterTitle}"/>
+        </Grid>
+        <ScrollViewer Grid.Row="1"
+                      Margin="0,8,0,0"
+                      MaxHeight="150"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <TextBlock Opacity="0.72"
+                       Text="{Binding StatusText}"
+                       TextWrapping="Wrap"/>
+        </ScrollViewer>
+        <ProgressBar Grid.Row="3"
+                     Height="4"
+                     VerticalAlignment="Bottom"
+                     IsIndeterminate="{Binding IsProgressIndeterminate}"
+                     Maximum="100"
+                     Minimum="0"
+                     Value="{Binding Progress}"/>
+        <Button Grid.Row="2"
+                Margin="0,16,0,0"
+                HorizontalAlignment="Right"
+                Command="{Binding CancelCommand}"
+                Content="{x:Static language:Resources.CancelHeader}"
+                IsVisible="{Binding CanCancel}"/>
+        <Button Grid.Row="2"
+                Margin="0,16,0,0"
+                HorizontalAlignment="Right"
+                Command="{Binding CloseCommand}"
+                Content="{x:Static language:Resources.CloseHeader}"
+                IsVisible="{Binding CanClose}"/>
+    </Grid>
+</Window>

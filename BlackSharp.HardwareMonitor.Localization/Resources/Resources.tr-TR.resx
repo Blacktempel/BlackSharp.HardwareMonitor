@@ -1,0 +1,1696 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ApplicationSubtitle" xml:space="preserve">
+    <value>Mevcut donanım, canlı sensör değerleri ve desteklenen fan kontrolleri</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>MOSAIC</value>
+  </data>
+  <data name="ApplyButton" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="ApplyManualFanDutyToolTip" xml:space="preserve">
+    <value>Seçilen manuel fan görevini uygulayın</value>
+  </data>
+  <data name="AutoButton" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="AutomaticControlFailedFormat" xml:space="preserve">
+    <value>Otomatik kontrol başarısız oldu: {0}</value>
+  </data>
+  <data name="AutomaticControlRestored" xml:space="preserve">
+    <value>Otomatik kontrol geri yüklendi</value>
+  </data>
+  <data name="AutomaticControlWriteFailed" xml:space="preserve">
+    <value>Otomatik kontrol yazımı başarısız oldu</value>
+  </data>
+  <data name="CheckForUpdatesHeader" xml:space="preserve">
+    <value>Güncellemeleri kontrol edin...</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Güncellemeler kontrol ediliyor...</value>
+  </data>
+  <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
+    <value>Güvenilmeyen sertifikaya izin ver</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenRequired" xml:space="preserve">
+    <value>Bağlantı tokeni gerekli.</value>
+  </data>
+  <data name="ConnectionGenerateTokenHeader" xml:space="preserve">
+    <value>Oluştur</value>
+  </data>
+  <data name="ConnectionActionsHeader" xml:space="preserve">
+    <value>Bağlantı işlemleri</value>
+  </data>
+  <data name="ConnectionActionsToolTip" xml:space="preserve">
+    <value>Bu bağlantı için kullanılabilecek işlemleri gösterir.</value>
+  </data>
+  <data name="ScrollTabsLeft" xml:space="preserve">
+    <value>Sekme çubuğunu sola kaydır</value>
+  </data>
+  <data name="ScrollTabsRight" xml:space="preserve">
+    <value>Sekme çubuğunu sağa kaydır</value>
+  </data>
+  <data name="ConnectionHeader" xml:space="preserve">
+    <value>Bağlantı</value>
+  </data>
+  <data name="ConnectionHideTokenHeader" xml:space="preserve">
+    <value>Gizle</value>
+  </data>
+  <data name="ConnectionHostHeader" xml:space="preserve">
+    <value>Ana bilgisayar</value>
+  </data>
+  <data name="ConnectionHostRequired" xml:space="preserve">
+    <value>Bağlantı ana bilgisayarı gerekli.</value>
+  </data>
+  <data name="ConnectionPortHeader" xml:space="preserve">
+    <value>Bağlantı noktası</value>
+  </data>
+  <data name="ConnectionPortInvalid" xml:space="preserve">
+    <value>Bağlantı portu 1-65535 olmalıdır.</value>
+  </data>
+  <data name="ConnectionShowTokenHeader" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="ConnectionUseTLSHeader" xml:space="preserve">
+    <value>TLS'yi kullan</value>
+  </data>
+  <data name="CurrentDutyFormat" xml:space="preserve">
+    <value>Mevcut görev: %{0:0.#}</value>
+  </data>
+  <data name="DarkThemeHeader" xml:space="preserve">
+    <value>Karanlık</value>
+  </data>
+  <data name="DiscoveringHardware" xml:space="preserve">
+    <value>Donanımı keşfetmek...</value>
+  </data>
+  <data name="DriverStatusFormat" xml:space="preserve">
+    <value>Sürücü: {0}</value>
+  </data>
+  <data name="ExportACPITablesDescription" xml:space="preserve">
+    <value>Seçilen sistemin ham ACPI tablolarını kaydet.</value>
+  </data>
+  <data name="ExportACPITablesOption" xml:space="preserve">
+    <value>ACPI tabloları</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesDescription" xml:space="preserve">
+    <value>Tüm SMBIOS tablolarını okunabilir rapora ekle.</value>
+  </data>
+  <data name="ExportAllSMBIOSTablesOption" xml:space="preserve">
+    <value>Raporda tüm SMBIOS tabloları</value>
+  </data>
+  <data name="ExportHardwareDataDescription" xml:space="preserve">
+    <value>Geçerli donanım durumunu yeniden kullanılabilir veri olarak kaydet.</value>
+  </data>
+  <data name="ExportHardwareDataOption" xml:space="preserve">
+    <value>Donanım verileri</value>
+  </data>
+  <data name="ExportNowHeader" xml:space="preserve">
+    <value>Dışa aktar</value>
+  </data>
+  <data name="ExportOptionsDescription" xml:space="preserve">
+    <value>Bu bağlantıdan nelerin kaydedileceğini seç.</value>
+  </data>
+  <data name="ExportOptionsHeader" xml:space="preserve">
+    <value>Dışa aktarma seçenekleri</value>
+  </data>
+  <data name="ExportReportDescription" xml:space="preserve">
+    <value>Okunabilir donanım raporu her zaman dahil edilir.</value>
+  </data>
+  <data name="ExportReportOption" xml:space="preserve">
+    <value>Donanım raporu (gerekli)</value>
+  </data>
+  <data name="ExportScreenshotDescription" xml:space="preserve">
+    <value>Geçerli sensör ağacının görüntüsünü kaydet.</value>
+  </data>
+  <data name="ExportScreenshotOption" xml:space="preserve">
+    <value>Sensör ekran görüntüsü</value>
+  </data>
+  <data name="ExportSensorHistoryDescription" xml:space="preserve">
+    <value>Bu MOSAIC bağlantısının topladığı son sensör değerlerini ayrı bir SQLite veritabanına kaydet (varsayılan olarak 15 dakika). Hizmetin uzun süreli kaydı kendi veritabanında kalır.</value>
+  </data>
+  <data name="ExportSensorHistoryOption" xml:space="preserve">
+    <value>Son sensör geçmişini dışa aktar (SQLite)</value>
+  </data>
+  <data name="ExportFolderDialogTitle" xml:space="preserve">
+    <value>Çıktı klasörünü seç</value>
+  </data>
+  <data name="FanControlModeAutomatic" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="FanControlModeCurve" xml:space="preserve">
+    <value>Eğri</value>
+  </data>
+  <data name="FanControlModeManual" xml:space="preserve">
+    <value>Manuel</value>
+  </data>
+  <data name="FanControlModeOff" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="FanControlModeUnknown" xml:space="preserve">
+    <value>Bilinmiyor</value>
+  </data>
+  <data name="FanControlsGroupName" xml:space="preserve">
+    <value>Fan Kontrolleri</value>
+  </data>
+  <data name="FontFamilyHeader" xml:space="preserve">
+    <value>Yazı tipi ailesi</value>
+  </data>
+  <data name="FontSizeHeader" xml:space="preserve">
+    <value>Yazı tipi boyutu</value>
+  </data>
+  <data name="FontSizeInvalid" xml:space="preserve">
+    <value>Yazı tipi boyutu sıfırdan büyük olmalıdır.</value>
+  </data>
+  <data name="HardwareDiscoveryFailedFormat" xml:space="preserve">
+    <value>Donanım keşfi başarısız oldu: {0}</value>
+  </data>
+  <data name="HardwareReportAndSensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Donanım raporu ve sensör ekran görüntüsü kaydetme işlemi başarısız oldu: {0}</value>
+  </data>
+  <data name="HardwareReportSaveFailedFormat" xml:space="preserve">
+    <value>Donanım raporu kaydedilemedi: {0}</value>
+  </data>
+  <data name="HardwareSelectionAuxiliaryControllersHeader" xml:space="preserve">
+    <value>Yardımcı Kontrolörler</value>
+  </data>
+  <data name="HardwareSelectionBatteryHeader" xml:space="preserve">
+    <value>Pil</value>
+  </data>
+  <data name="HardwareSelectionCoolerHeader" xml:space="preserve">
+    <value>Soğutucu / AIO</value>
+  </data>
+  <data name="HardwareSelectionCPUHeader" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareSelectionDisplayHeader" xml:space="preserve">
+    <value>Ekran</value>
+  </data>
+  <data name="HardwareSelectionEmbeddedControllerHeader" xml:space="preserve">
+    <value>Gömülü Denetleyici</value>
+  </data>
+  <data name="HardwareSelectionGPUHeader" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="HardwareSelectionHeader" xml:space="preserve">
+    <value>Donanım</value>
+  </data>
+  <data name="HardwareSelectionMemoryHeader" xml:space="preserve">
+    <value>Bellek</value>
+  </data>
+  <data name="HardwareSelectionStorageHeader" xml:space="preserve">
+    <value>Depolama</value>
+  </data>
+  <data name="HardwareSelectionNetworkHeader" xml:space="preserve">
+    <value>Ağ</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersHeader" xml:space="preserve">
+    <value>Gizli ağ bağdaştırıcılarını ve filtre arayüzlerini hariç tut</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersHeader" xml:space="preserve">
+    <value>Etkin olmayan ağ bağdaştırıcılarını hariç tut</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersHeader" xml:space="preserve">
+    <value>Sanal ağ bağdaştırıcılarını hariç tut</value>
+  </data>
+  <data name="HardwareSelectionPowerMonitorHeader" xml:space="preserve">
+    <value>Güç Monitörü</value>
+  </data>
+  <data name="HardwareSelectionPSUHeader" xml:space="preserve">
+    <value>Güç kaynağı</value>
+  </data>
+  <data name="HardwareSelectionSMBIOSHeader" xml:space="preserve">
+    <value>SMBIOS'lar</value>
+  </data>
+  <data name="HardwareSelectionSuperIOHeader" xml:space="preserve">
+    <value>Süper G/Ç</value>
+  </data>
+  <data name="HardwareSensorColumnHeader" xml:space="preserve">
+    <value>Donanım / Sensör</value>
+  </data>
+  <data name="InformationGroupName" xml:space="preserve">
+    <value>Bilgi</value>
+  </data>
+  <data name="InitializingHardwareMonitor" xml:space="preserve">
+    <value>MOSAIC başlatılıyor...</value>
+  </data>
+  <data name="LanguageHeader" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="LanguageRestartFailed" xml:space="preserve">
+    <value>Uygulama yeniden başlatılamadı.</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>Daha sonra</value>
+  </data>
+  <data name="LanguageRestartMessage" xml:space="preserve">
+    <value>Uygulama yeniden başlatıldıktan sonra yeni dil uygulanacaktır. Şimdi yeniden başlatılsın mı?</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Şimdi yeniden başlat</value>
+  </data>
+  <data name="RestartRequiredTitle" xml:space="preserve">
+    <value>Yeniden başlatma gerekli</value>
+  </data>
+  <data name="LanguageToolTip" xml:space="preserve">
+    <value>Uygulama dilini seç. Yalnızca yüklü çeviriler gösterilir.</value>
+  </data>
+  <data name="LightThemeHeader" xml:space="preserve">
+    <value>Işık</value>
+  </data>
+  <data name="ManualControlFailedFormat" xml:space="preserve">
+    <value>Manuel kontrol başarısız oldu: {0}</value>
+  </data>
+  <data name="ManualControlWriteFailed" xml:space="preserve">
+    <value>Manuel kontrol yazımı başarısız oldu</value>
+  </data>
+  <data name="ManualTargetFormat" xml:space="preserve">
+    <value>Manuel hedef: %{0}</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdHeader" xml:space="preserve">
+    <value>Bir sensörü çıkarmadan önce art arda eksik değerler</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdInvalid" xml:space="preserve">
+    <value>Eksik sensör çıkarma eşiği sıfır veya daha büyük olmalıdır.</value>
+  </data>
+  <data name="MissingSensorValueRemovalThresholdToolTip" xml:space="preserve">
+    <value>Geçerli bir değer bildirdikten sonra sensörleri korumak için 0'a ayarla.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdHeader" xml:space="preserve">
+    <value>Bir sensörün değeri eski olarak işaretlenmeden önce art arda eksik değer sayısı</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdInvalid" xml:space="preserve">
+    <value>Eski sensör değeri eşiği sıfır veya daha büyük olmalıdır.</value>
+  </data>
+  <data name="MissingSensorValueStaleThresholdToolTip" xml:space="preserve">
+    <value>Eski değer işaretlemesini kapatmak için 0'a ayarla. Sensör kaldırılana kadar son geçerli değer görünür.</value>
+  </data>
+  <data name="ModeFormat" xml:space="preserve">
+    <value>Mod: {0}</value>
+  </data>
+  <data name="NoHardwareItemsAvailable" xml:space="preserve">
+    <value>Hiçbir donanım öğesi mevcut değil.</value>
+  </data>
+  <data name="NoSensorValue" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>Güncelleme mevcut değil.</value>
+  </data>
+  <data name="OptionsHeader" xml:space="preserve">
+    <value>Seçenekler</value>
+  </data>
+  <data name="RestoreAutomaticFanControlToolTip" xml:space="preserve">
+    <value>Fanı otomatik kontrole sıfırlayın</value>
+  </data>
+  <data name="SelectedFolderPathUnavailable" xml:space="preserve">
+    <value>Seçilen klasör yerel bir klasör değil.</value>
+  </data>
+  <data name="SensorGroupCapacity" xml:space="preserve">
+    <value>Kapasite</value>
+  </data>
+  <data name="SensorGroupClocks" xml:space="preserve">
+    <value>Saatler</value>
+  </data>
+  <data name="SensorGroupCurrents" xml:space="preserve">
+    <value>Akımlar</value>
+  </data>
+  <data name="SensorGroupData" xml:space="preserve">
+    <value>Veri</value>
+  </data>
+  <data name="SensorGroupEnergy" xml:space="preserve">
+    <value>Enerji</value>
+  </data>
+  <data name="SensorGroupFans" xml:space="preserve">
+    <value>Hayranlar</value>
+  </data>
+  <data name="SensorGroupFlow" xml:space="preserve">
+    <value>Akış</value>
+  </data>
+  <data name="SensorGroupHumidity" xml:space="preserve">
+    <value>Nem</value>
+  </data>
+  <data name="SensorGroupLevels" xml:space="preserve">
+    <value>Seviyeler</value>
+  </data>
+  <data name="SensorGroupLoad" xml:space="preserve">
+    <value>Yük</value>
+  </data>
+  <data name="SensorGroupNoise" xml:space="preserve">
+    <value>Gürültü</value>
+  </data>
+  <data name="SensorGroupOther" xml:space="preserve">
+    <value>Diğer sensörler</value>
+  </data>
+  <data name="SensorGroupPower" xml:space="preserve">
+    <value>Güç</value>
+  </data>
+  <data name="SensorGroupPressure" xml:space="preserve">
+    <value>Basınç</value>
+  </data>
+  <data name="SensorGroupTemperatures" xml:space="preserve">
+    <value>Sıcaklıklar</value>
+  </data>
+  <data name="SensorGroupThroughput" xml:space="preserve">
+    <value>Verim</value>
+  </data>
+  <data name="SensorGroupTime" xml:space="preserve">
+    <value>Zaman</value>
+  </data>
+  <data name="SensorGroupVoltages" xml:space="preserve">
+    <value>Gerilimler</value>
+  </data>
+  <data name="SensorScreenshotSaveFailedFormat" xml:space="preserve">
+    <value>Sensör ekran görüntüsünü kaydetme işlemi başarısız oldu: {0}</value>
+  </data>
+  <data name="SensorScreenshotScopeAll" xml:space="preserve">
+    <value>Tüm donanım, sensörler, bilgiler ve fan kontrolleri</value>
+  </data>
+  <data name="SensorScreenshotScopeWithoutSMBIOS" xml:space="preserve">
+    <value>SMBIOS'suz donanım, sensörler, bilgiler ve fan kontrolleri</value>
+  </data>
+  <data name="SensorScreenshotSubtitleFormat" xml:space="preserve">
+    <value>{0} - {1} satır(lar) - {2:G}</value>
+  </data>
+  <data name="SensorUpdateFailedFormat" xml:space="preserve">
+    <value>Sensör güncellemesi başarısız oldu: {0}</value>
+  </data>
+  <data name="SettingsAppearanceCategoryHeader" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="SettingsClientPreferencesCategoryHeader" xml:space="preserve">
+    <value>İstemci tercihleri</value>
+  </data>
+  <data name="SettingsDiagnosticsCategoryHeader" xml:space="preserve">
+    <value>Tanılama</value>
+  </data>
+  <data name="SettingsHardwareCategoriesHeader" xml:space="preserve">
+    <value>Donanım kategorileri</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>Ayarlar kaydedilemedi. Tekrar dene.</value>
+  </data>
+  <data name="SettingsApplied" xml:space="preserve">
+    <value>Ayarlar uygulandı</value>
+  </data>
+  <data name="SettingsCloseHeader" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="SettingsFolderOpenFailed" xml:space="preserve">
+    <value>Ayarlar klasörü açılamadı.</value>
+  </data>
+  <data name="SettingsFolderOpenHeader" xml:space="preserve">
+    <value>Veri klasörünü aç</value>
+  </data>
+  <data name="SettingsFolderOpenToolTip" xml:space="preserve">
+    <value>Ayarları ve günlükleri içeren HardwareMonitor klasörünü açar.</value>
+  </data>
+  <data name="SettingsGeneralTabHeader" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="SettingsHeader" xml:space="preserve">
+    <value>Ayarlar...</value>
+  </data>
+  <data name="SettingsNetworkSensorsCategoryHeader" xml:space="preserve">
+    <value>Ağ sensörleri</value>
+  </data>
+  <data name="SettingsRevertHeader" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
+  <data name="SettingsReverted" xml:space="preserve">
+    <value>Ayarlar geri alındı</value>
+  </data>
+  <data name="SettingsSaveHeader" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="SettingsSensorsCategoryHeader" xml:space="preserve">
+    <value>Sensörler</value>
+  </data>
+  <data name="SettingsServerTabHeader" xml:space="preserve">
+    <value>Sunucu</value>
+  </data>
+  <data name="ToggleSettingsCategories" xml:space="preserve">
+    <value>Ayar kategorilerini göster veya gizle</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>MOSAIC Ayarları</value>
+  </data>
+  <data name="ShowHiddenSensorsHeader" xml:space="preserve">
+    <value>Gizli sensörleri göster</value>
+  </data>
+  <data name="StatusDurationFormat" xml:space="preserve">
+    <value>- {0} ms</value>
+  </data>
+  <data name="StatusFormat" xml:space="preserve">
+    <value>{0} donanım cihazları, {1} sensörleri - Güncellendi {2}{3}</value>
+  </data>
+  <data name="SystemThemeHeader" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="ThemeHeader" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="TypeDetailsColumnHeader" xml:space="preserve">
+    <value>Tip / Detaylar</value>
+  </data>
+  <data name="UpdateCheckFailedFormat" xml:space="preserve">
+    <value>Güncelleme kontrolü başarısız oldu: {0}</value>
+  </data>
+  <data name="UpdateStarted" xml:space="preserve">
+    <value>Güncelleme başladı. Uygulama şimdi kapanacak.</value>
+  </data>
+  <data name="UpdaterCompleted" xml:space="preserve">
+    <value>Güncelleme tamamlandı. Yeniden başlatılıyor...</value>
+  </data>
+  <data name="UpdaterDownloading" xml:space="preserve">
+    <value>Güncelleme indiriliyor...</value>
+  </data>
+  <data name="UpdaterFailedFormat" xml:space="preserve">
+    <value>Güncelleme başarısız oldu: {0}</value>
+  </data>
+  <data name="UpdaterManualStartWarningFormat" xml:space="preserve">
+    <value>Lütfen güncelleyiciyi manuel olarak başlatma. Komut satırı argümanları tarafından seçilen uygulama dizinini günceller. Geçerli dizin: {0}</value>
+  </data>
+  <data name="UpdaterPreparing" xml:space="preserve">
+    <value>Güncelleyici hazırlanıyor...</value>
+  </data>
+  <data name="UpdaterStatus" xml:space="preserve">
+    <value>Güncelleme hazırlanıyor...</value>
+  </data>
+  <data name="UpdaterTitle" xml:space="preserve">
+    <value>MOSAIC Güncelleyicisi</value>
+  </data>
+  <data name="ValueControlColumnHeader" xml:space="preserve">
+    <value>Değer / Kontrol</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalHeader" xml:space="preserve">
+    <value>SMART güncelleme aralığı (döngüler)</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalInvalid" xml:space="preserve">
+    <value>SMART güncelleme aralığı en az bir döngü olmalıdır.</value>
+  </data>
+  <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
+    <value>Bu kadar çok donanım güncellemesinden sonra SMART verilerini yenileyin. 1 değeri her güncellemede onu yeniler.</value>
+  </data>
+  <data name="HardwareStateGroupName" xml:space="preserve">
+    <value>Eyalet</value>
+  </data>
+  <data name="BusyMessage" xml:space="preserve">
+    <value>İşlem devam ediyor. Lütfen bekle...</value>
+  </data>
+  <data name="ConnectionNameHeader" xml:space="preserve">
+    <value>Sistem adı</value>
+  </data>
+  <data name="ConnectionNameRequired" xml:space="preserve">
+    <value>Bir sistem adı gereklidir.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierHeader" xml:space="preserve">
+    <value>Etkin olmayan sekme güncelleme aralığı çarpanı</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierInvalid" xml:space="preserve">
+    <value>Etkin olmayan sekme güncelleme aralığı çarpanı en az 1 olmalıdır.</value>
+  </data>
+  <data name="PingCycleIntervalHeader" xml:space="preserve">
+    <value>Ping aralığı (döngü)</value>
+  </data>
+  <data name="PingCycleIntervalInvalid" xml:space="preserve">
+    <value>Ping aralığı 1 ile 1000 döngü arasında olmalıdır.</value>
+  </data>
+  <data name="PingCycleIntervalToolTip" xml:space="preserve">
+    <value>Bu sayıda donanım güncelleme döngüsünden sonra bağlantı gecikmesini ölçer. 1 değeri her güncellemede ping gönderir.</value>
+  </data>
+  <data name="AccessRoleHeader" xml:space="preserve">
+    <value>Erişim rolü</value>
+  </data>
+  <data name="ServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Hizmet güncelleme aralığı (ms)</value>
+  </data>
+  <data name="ServiceUpdateIntervalInvalid" xml:space="preserve">
+    <value>Hizmet güncelleme aralığı 100 ile 300000 milisaniye arasında olmalıdır.</value>
+  </data>
+  <data name="CloseConnectionConfirmationFormat" xml:space="preserve">
+    <value>'{0}' bağlantısı kapatılsın ve sekmesi kaldırılsın mı?</value>
+  </data>
+  <data name="StatusPingFormat" xml:space="preserve">
+    <value> - Ping: {0} ms</value>
+  </data>
+  <data name="CredentialsHeader" xml:space="preserve">
+    <value>Kimlik bilgileri</value>
+  </data>
+  <data name="AddCredentialHeader" xml:space="preserve">
+    <value>Kimlik bilgisi ekle</value>
+  </data>
+  <data name="RemoveCredentialHeader" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="CredentialNameHeader" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="CredentialRoleHeader" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="CredentialEnabledHeader" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="CredentialTokenHeader" xml:space="preserve">
+    <value>Yeni token</value>
+  </data>
+  <data name="CredentialTokenNotice" xml:space="preserve">
+    <value>Yeni tokenler yalnızca burada gösterilir. Mevcut kimlik bilgisini değiştirmeden korumak için token alanını boş bırak.</value>
+  </data>
+  <data name="LocalRoleHeader" xml:space="preserve">
+    <value>Yerel</value>
+  </data>
+  <data name="LocalConnectionProfileName" xml:space="preserve">
+    <value>Yerel</value>
+  </data>
+  <data name="AdministratorRoleHeader" xml:space="preserve">
+    <value>Yönetici</value>
+  </data>
+  <data name="UserRoleHeader" xml:space="preserve">
+    <value>Kullanıcı</value>
+  </data>
+  <data name="CredentialConfigurationInvalid" xml:space="preserve">
+    <value>Kimlik bilgisi kimlikleri ve adları gereklidir; kimlikler benzersiz olmalıdır.</value>
+  </data>
+  <data name="CredentialTokenInvalid" xml:space="preserve">
+    <value>Yeni kimlik bilgileri en az 32 karakterlik bir token gerektirir.</value>
+  </data>
+  <data name="AddConnectionTitle" xml:space="preserve">
+    <value>Bağlantı ekle</value>
+  </data>
+  <data name="EditConnectionTitle" xml:space="preserve">
+    <value>Bağlantıyı düzenle</value>
+  </data>
+  <data name="ConnectHeader" xml:space="preserve">
+    <value>Bağlan</value>
+  </data>
+  <data name="CancelHeader" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="EditConnectionHeader" xml:space="preserve">
+    <value>Bağlantıyı düzenle</value>
+  </data>
+  <data name="RetryConnectionHeader" xml:space="preserve">
+    <value>Bağlantıyı yeniden dene</value>
+  </data>
+  <data name="ConnectionSecurityHeader" xml:space="preserve">
+    <value>Güvenlik</value>
+  </data>
+  <data name="ConnectionSecurityUnencrypted" xml:space="preserve">
+    <value>Şifrelenmemiş</value>
+  </data>
+  <data name="ConnectionSecurityTLS" xml:space="preserve">
+    <value>Sertifika doğrulamalı TLS</value>
+  </data>
+  <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
+    <value>Güvenilir sertifika doğrulaması olmadan TLS</value>
+  </data>
+  <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
+    <value>Sunucu sertifikası doğrulanmayacak. Bu seçeneği yalnızca güvendiğin bir sunucuda kullan.</value>
+  </data>
+  <data name="ConnectionAdvancedHeader" xml:space="preserve">
+    <value>Gelişmiş</value>
+  </data>
+  <data name="MaximumConnectionAttemptsHeader" xml:space="preserve">
+    <value>Art arda en fazla bağlantı denemesi</value>
+  </data>
+  <data name="MaximumConnectionAttemptsInvalid" xml:space="preserve">
+    <value>En fazla bağlantı denemesi en az 1 olmalıdır.</value>
+  </data>
+  <data name="TestConnectionHeader" xml:space="preserve">
+    <value>Bağlantıyı test et</value>
+  </data>
+  <data name="ConnectionTestInProgress" xml:space="preserve">
+    <value>Bağlantı test ediliyor...</value>
+  </data>
+  <data name="ConnectionTestSucceeded" xml:space="preserve">
+    <value>Bağlantı başarılı.</value>
+  </data>
+  <data name="ConnectionTestFailedFormat" xml:space="preserve">
+    <value>Bağlantı başarısız: {0}</value>
+  </data>
+  <data name="ConnectionAttemptStatusFormat" xml:space="preserve">
+    <value>Bağlanıyor, {0}/{1}. deneme...</value>
+  </data>
+  <data name="ConnectionAttemptFailedFormat" xml:space="preserve">
+    <value>{0}/{1}. bağlantı denemesi başarısız: {2}</value>
+  </data>
+  <data name="ConnectionAttemptsExhaustedFormat" xml:space="preserve">
+    <value>{0} denemeden sonra bağlantı başarısız: {1}</value>
+  </data>
+  <data name="ConnectionUpdateIntervalHeader" xml:space="preserve">
+    <value>İstemci güncelleme aralığı (ms)</value>
+  </data>
+  <data name="ConnectionUpdateIntervalInvalid" xml:space="preserve">
+    <value>İstemci güncelleme aralığı 100 ile 3600000 milisaniye arasında olmalıdır.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Yeniden algılama aralığı (ms, 0 = otomatik)</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>Yeniden algılama aralığı otomatik mod için 0 veya en az istemci güncelleme aralığı kadar olmalıdır.</value>
+  </data>
+  <data name="ConnectionRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Otomatik yeniden algılama aralıkları için 0 kullan.</value>
+  </data>
+  <data name="AllowRemoteConnectionsHeader" xml:space="preserve">
+    <value>Uzak bağlantılara izin ver</value>
+  </data>
+  <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
+    <value>Sahip uygulama kapandıktan sonra hizmeti çalışır durumda tut</value>
+  </data>
+  <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
+    <value>Yerel uygulama tarafından başlatılan hizmetler için geçerlidir. Bu ayar değiştirildikten sonra hizmet yeniden başlatılmalıdır.</value>
+  </data>
+  <data name="ServiceStartupPriorityHeader" xml:space="preserve">
+    <value>Hizmetin otomatik başlatma önceliği</value>
+  </data>
+  <data name="ServiceStartupPriorityToolTip" xml:space="preserve">
+    <value>İşletim sistemiyle birlikte başlatılan hizmetin CPU önceliğini belirler.</value>
+  </data>
+  <data name="ServiceStartupPriorityLow" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="ServiceStartupPriorityNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="ServiceStartupPriorityHigh" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="StartWithOperatingSystemHeader" xml:space="preserve">
+    <value>Hizmeti işletim sistemiyle birlikte başlat</value>
+  </data>
+  <data name="StartWithOperatingSystemToolTip" xml:space="preserve">
+    <value>Sistem genelinde bir başlangıç girdisi kaydeder. Hizmet, kullanıcı oturum açmadan önce başlar ve bu uygulamadan bağımsız olarak çalışmaya devam eder.</value>
+  </data>
+  <data name="ServerCertificatePathHeader" xml:space="preserve">
+    <value>Sunucu sertifikası yolu</value>
+  </data>
+  <data name="ServerCertificatePasswordHeader" xml:space="preserve">
+    <value>Sunucu sertifikası parolası</value>
+  </data>
+  <data name="ServerCertificatePathRequired" xml:space="preserve">
+    <value>TLS etkinleştirildiğinde sunucu sertifikası yolu gereklidir.</value>
+  </data>
+  <data name="ServerHostRequired" xml:space="preserve">
+    <value>Bir sunucu dinleyici ana bilgisayarı gereklidir.</value>
+  </data>
+  <data name="ServiceRestartRequiredNotice" xml:space="preserve">
+    <value>Dil, dinleyici, TLS ve sahip çıkışı değişiklikleri hizmet yeniden başlatıldıktan sonra geçerli olur.</value>
+  </data>
+  <data name="UpdateModeHeader" xml:space="preserve">
+    <value>Güncelleme aktarım modu</value>
+  </data>
+  <data name="UpdateModeDeltaHeader" xml:space="preserve">
+    <value>Delta güncellemeleri (önerilen)</value>
+  </data>
+  <data name="UpdateModeFullSnapshotHeader" xml:space="preserve">
+    <value>Tam anlık görüntüler</value>
+  </data>
+  <data name="UpdateModeDeltaToolTip" xml:space="preserve">
+    <value>Mümkün olduğunda yalnızca önceki güncellemeden sonraki değişiklikleri aktararak ağ trafiğini azaltır. Gerektiğinde tam anlık görüntü otomatik olarak gönderilir.</value>
+  </data>
+  <data name="UpdateModeFullSnapshotToolTip" xml:space="preserve">
+    <value>Her güncellemede donanımın ve sensörlerin tam durumunu aktarır. Daha fazla ağ bant genişliği kullanır ancak önceki güncellemelere bağlı değildir.</value>
+  </data>
+  <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
+    <value>Update hardware even when no clients are subscribed</value>
+  </data>
+  <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
+    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+  </data>
+  <data name="RemoteUpdateWindowTitle" xml:space="preserve">
+    <value>Remote service updates</value>
+  </data>
+  <data name="RemoteUpdateDescription" xml:space="preserve">
+    <value>Select the connected administrator services that should update themselves.</value>
+  </data>
+  <data name="SelectAllHeader" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="UpdateSelectedServicesHeader" xml:space="preserve">
+    <value>Update selected services</value>
+  </data>
+  <data name="CloseHeader" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
+    <value>Hizmet izinleri</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change the service update interval</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change monitored hardware</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
+    <value>Allow consumers to change service configuration</value>
+  </data>
+  <data name="AllowCredentialChangesHeader" xml:space="preserve">
+    <value>Allow administrators to change credentials</value>
+  </data>
+  <data name="AllowServiceRestartHeader" xml:space="preserve">
+    <value>Allow consumers to restart the service</value>
+  </data>
+  <data name="AllowServiceShutdownHeader" xml:space="preserve">
+    <value>Allow consumers to stop the service</value>
+  </data>
+  <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
+    <value>Allow administrators to update the application package</value>
+  </data>
+  <data name="ForceStorageWakeupHeader" xml:space="preserve">
+    <value>Wake storage devices for sensor updates</value>
+  </data>
+  <data name="ContinueHeader" xml:space="preserve">
+    <value>Devam et</value>
+  </data>
+  <data name="InitialConnectionMessage" xml:space="preserve">
+    <value>MOSAIC'in ilk başlatmada nasıl bağlanacağını seç.</value>
+  </data>
+  <data name="InitialLocalConnectionDescription" xml:space="preserve">
+    <value>Bu bilgisayarı izle ve gerektiğinde yerel hizmetini başlat.</value>
+  </data>
+  <data name="InitialRemoteConnectionHeader" xml:space="preserve">
+    <value>Uzak</value>
+  </data>
+  <data name="InitialRemoteConnectionDescription" xml:space="preserve">
+    <value>Başka bir bilgisayardaki MOSAIC hizmetine bağlan.</value>
+  </data>
+  <data name="NoConnectionsTitle" xml:space="preserve">
+    <value>Bağlantı yok</value>
+  </data>
+  <data name="NoConnectionsMessage" xml:space="preserve">
+    <value>İzlemeye başlamak için yerel veya uzak bir sistem ekle.</value>
+  </data>
+  <data name="ImportedHardwareDataStatusFormat" xml:space="preserve">
+    <value>İçe aktarılan donanım verileri (salt okunur) - Yakalanma zamanı: {0:G}</value>
+  </data>
+  <data name="TemperatureUnitHeader" xml:space="preserve">
+    <value>Sıcaklık birimi</value>
+  </data>
+  <data name="TemperatureUnitCelsiusHeader" xml:space="preserve">
+    <value>Santigrat (°C)</value>
+  </data>
+  <data name="TemperatureUnitFahrenheitHeader" xml:space="preserve">
+    <value>Fahrenhayt (°F)</value>
+  </data>
+  <data name="TemperatureUnitKelvinHeader" xml:space="preserve">
+    <value>Kelvin (K)</value>
+  </data>
+  <data name="RemoteRepairAvailable" xml:space="preserve">
+    <value>Uygulama geçerli paketle onarılabilir.</value>
+  </data>
+  <data name="RemoteUpdateAvailableStatus" xml:space="preserve">
+    <value>Bir güncelleme mevcut.</value>
+  </data>
+  <data name="RemoteUpdateCanceled" xml:space="preserve">
+    <value>Güncelleme yerel bir kullanıcı tarafından iptal edildi.</value>
+  </data>
+  <data name="RemoteUpdateCountdownFormat" xml:space="preserve">
+    <value>Bir yönetici güncelleme istedi. Güncelleme {0} saniye içinde başlayacak.</value>
+  </data>
+  <data name="RemoteUpdateFailed" xml:space="preserve">
+    <value>Uzak güncelleme başarısız oldu.</value>
+  </data>
+  <data name="RemoteUpdateWaitingForService" xml:space="preserve">
+    <value>Güncellenmiş hizmete erişilebilmesi bekleniyor...</value>
+  </data>
+  <data name="RemoteUpdateWaitingForUser" xml:space="preserve">
+    <value>Uzak sistemde onay bekleniyor...</value>
+  </data>
+  <data name="UpdaterApplying" xml:space="preserve">
+    <value>Güncelleme uygulanıyor...</value>
+  </data>
+  <data name="UpdaterExtracting" xml:space="preserve">
+    <value>Güncelleme paketi ayıklanıyor...</value>
+  </data>
+  <data name="UpdaterVerifying" xml:space="preserve">
+    <value>Güncelleme paketi doğrulanıyor...</value>
+  </data>
+  <data name="HardwareSelectionFirmwareHeader" xml:space="preserve">
+    <value>Ürün yazılımı</value>
+  </data>
+  <data name="HardwareSelectionOtherHeader" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="HardwareCategoryPollingIntervalHeader" xml:space="preserve">
+    <value>Güncelleme aralığı (ms)</value>
+  </data>
+  <data name="HardwareCategoryRediscoveryIntervalHeader" xml:space="preserve">
+    <value>Yeniden algılama aralığı (ms)</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalsDescription" xml:space="preserve">
+    <value>İzlemek istediğin donanım kategorilerini etkinleştir ve istersen ayrı bir güncelleme aralığı ata. Varsayılana ayarlanan kategoriler hizmetin güncelleme aralığını kullanır.</value>
+  </data>
+  <data name="UseApplicationLanguage" xml:space="preserve">
+    <value>Uygulamanın dilini kullan</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalHeader" xml:space="preserve">
+    <value>Varsayılanı kullan</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalInvalid" xml:space="preserve">
+    <value>Her özel donanım güncelleme aralığı 100 ile 300000 milisaniye arasında olmalıdır.</value>
+  </data>
+  <data name="ServiceControlHeader" xml:space="preserve">
+    <value>Hizmet denetimi</value>
+  </data>
+  <data name="RestartServiceHeader" xml:space="preserve">
+    <value>Hizmeti yeniden başlat</value>
+  </data>
+  <data name="ShutdownServiceHeader" xml:space="preserve">
+    <value>Hizmeti durdur</value>
+  </data>
+  <data name="RestartServiceConfirmationFormat" xml:space="preserve">
+    <value>"{0}" için izleme hizmetini gerçekten yeniden başlatmak istiyor musunuz?</value>
+  </data>
+  <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
+    <value>"{0}" için izleme hizmetini gerçekten durdurmak istiyor musunuz? Otomatik yeniden bağlantı, el ile yeniden denenene kadar duraklatılmış olarak kalır.</value>
+  </data>
+  <data name="ServiceControlFailedFormat" xml:space="preserve">
+    <value>Hizmet işlemi başarısız oldu: {0}</value>
+  </data>
+  <data name="ServiceRestartRequestedStatus" xml:space="preserve">
+    <value>İzleme hizmetinin yeniden başlatılması istendi.</value>
+  </data>
+  <data name="ServiceShutdownStatus" xml:space="preserve">
+    <value>İzleme hizmeti durduruldu. Otomatik yeniden bağlantı duraklatıldı.</value>
+  </data>
+  <data name="DonationReminderTitle" xml:space="preserve">
+    <value>MOSAIC geliştirmesini destekleyin</value>
+  </data>
+  <data name="DonationReminderGreeting" xml:space="preserve">
+    <value>MOSAIC bağımsız olarak geliştiriliyor</value>
+  </data>
+  <data name="DonationReminderSubtitle" xml:space="preserve">
+    <value>Blacktempel (Florian)'dan kısa bir mesaj</value>
+  </data>
+  <data name="DonationReminderMessage" xml:space="preserve">
+    <value>Güvenilir donanım izleme; sayısız aygıt özelliğinin, protokol ayrıntısının ve uzun test süreçlerinin dikkate alınmasını gerektirir. MOSAIC'i yeni donanım ve işletim sistemi güncellemelerinde doğru tutmak sürekli bir çalışmadır.</value>
+  </data>
+  <data name="DonationReminderOptionalMessage" xml:space="preserve">
+    <value>MOSAIC size zaman kazandırıyor veya sisteminizi anlamanıza yardımcı oluyorsa bu çalışmayı GitHub Sponsors ya da PayPal üzerinden destekleyebilirsiniz. Her destek değerlidir ve her zaman isteğe bağlıdır.</value>
+  </data>
+  <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
+    <value>GitHub Sponsors</value>
+  </data>
+  <data name="DonationPayPalHeader" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="DonationRemindLaterHeader" xml:space="preserve">
+    <value>Daha sonra hatırlat</value>
+  </data>
+  <data name="DonationLinkOpenFailed" xml:space="preserve">
+    <value>Destek sayfası tarayıcınızda açılamadı.</value>
+  </data>
+  <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
+    <value>USB depolama aygıtlarını hariç tut</value>
+  </data>
+  <data name="ExcludeUsbDevicesToolTip" xml:space="preserve">
+    <value>USB depolama aygıtlarının algılanmasını, güncellenmesini ve uyandırılmasını atlar. Windows'ta dolaylı USB erişimini önlemek için sürücü harfi ve boş alan eşlemesi, Storage Spaces birim sorguları ve alternatif taramalar da atlanır.</value>
+  </data>
+  <data name="IncludeStorageSpacesHeader" xml:space="preserve">
+    <value>Microsoft Storage Spaces'i izle</value>
+  </data>
+  <data name="IncludeStorageSpacesToolTip" xml:space="preserve">
+    <value>Windows'ta Storage Spaces havuzlarını ve sanal disklerini gösterir. Spaceport sürücüsünün tüm sürümleriyle test edilmemiştir.</value>
+  </data>
+  <data name="AddConnectionToolTip" xml:space="preserve">
+    <value>Yeni bir yerel veya uzak bağlantı sekmesi açar.</value>
+  </data>
+  <data name="AllowApplicationUpdatesToolTip" xml:space="preserve">
+    <value>Yetkili istemcilerin uygulama güncellemelerini tetiklemesine izin verir.</value>
+  </data>
+  <data name="AllowCredentialChangesToolTip" xml:space="preserve">
+    <value>Yetkili istemcilerin hizmet kimlik bilgilerini eklemesine, değiştirmesine veya kaldırmasına olanak tanır.</value>
+  </data>
+  <data name="AllowHardwareMonitoringChangesToolTip" xml:space="preserve">
+    <value>Yetkili istemcilerin hangi donanımın izleneceğini değiştirmesine olanak tanır.</value>
+  </data>
+  <data name="AllowRemoteConnectionsToolTip" xml:space="preserve">
+    <value>Yalnızca bu aygıt yerine diğer bilgisayarlardan gelen bağlantıları kabul eder.</value>
+  </data>
+  <data name="AllowServiceConfigurationChangesToolTip" xml:space="preserve">
+    <value>Yetkili istemcilerin hizmet yapılandırmasını değiştirmesine olanak tanır.</value>
+  </data>
+  <data name="AllowServiceRestartToolTip" xml:space="preserve">
+    <value>Yetkili istemcilerin bu hizmeti yeniden başlatmasına izin verir.</value>
+  </data>
+  <data name="AllowServiceShutdownToolTip" xml:space="preserve">
+    <value>Yetkili istemcilerin bu hizmeti durdurmasına izin verir.</value>
+  </data>
+  <data name="AllowServiceUpdateIntervalChangesToolTip" xml:space="preserve">
+    <value>Yetkili istemcilerin servis güncelleme aralığını değiştirmesine izin verir.</value>
+  </data>
+  <data name="CloseConnectionToolTip" xml:space="preserve">
+    <value>Bu bağlantıyı kapatır ve sekmesini kaldırır.</value>
+  </data>
+  <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
+    <value>Bu hizmette kimlik doğrulaması yapmak için kullanılan gizli belirteç.</value>
+  </data>
+  <data name="ConnectionHostToolTip" xml:space="preserve">
+    <value>Hizmeti çalıştıran bilgisayarın adresi veya ana bilgisayar adı.</value>
+  </data>
+  <data name="ConnectionNameToolTip" xml:space="preserve">
+    <value>Bu bağlantı için gösterilen ad.</value>
+  </data>
+  <data name="ConnectionPortToolTip" xml:space="preserve">
+    <value>Hizmete bağlanmak için kullanılan ağ bağlantı noktası.</value>
+  </data>
+  <data name="ConnectionSecurityModeToolTip" xml:space="preserve">
+    <value>TLS şifrelemesini ve sunucu sertifikası doğrulamasını kontrol eder.</value>
+  </data>
+  <data name="ConnectionUpdateIntervalToolTip" xml:space="preserve">
+    <value>Bu bağlantı tarafından talep edilen güncellemeler arasındaki milisaniye cinsinden süre.</value>
+  </data>
+  <data name="CredentialEnabledToolTip" xml:space="preserve">
+    <value>İstemcilerin bu kimlik bilgileriyle kimlik doğrulaması yapmasına olanak tanır.</value>
+  </data>
+  <data name="CredentialIDToolTip" xml:space="preserve">
+    <value>Bu kimlik bilgisi için benzersiz tanımlayıcı.</value>
+  </data>
+  <data name="CredentialNameToolTip" xml:space="preserve">
+    <value>Bu kimlik bilgisi için açıklayıcı ad.</value>
+  </data>
+  <data name="CredentialRoleToolTip" xml:space="preserve">
+    <value>Bu kimlik bilgisini kullanan istemcilere verilen izinler.</value>
+  </data>
+  <data name="CredentialTokenToolTip" xml:space="preserve">
+    <value>İstemcilerin kimlik doğrulaması için kullandığı gizli belirteç.</value>
+  </data>
+  <data name="EditConnectionToolTip" xml:space="preserve">
+    <value>Bu bağlantının profilini ve ayarlarını açar.</value>
+  </data>
+  <data name="ExcludeHiddenOrFilterNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Gizli ağ bağdaştırıcılarını ve filtre arayüzlerini izlemeden hariç tutar.</value>
+  </data>
+  <data name="ExcludeInactiveNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Şu anda etkin olmayan ağ bağdaştırıcılarını gizler.</value>
+  </data>
+  <data name="ExcludeVirtualNetworkAdaptersToolTip" xml:space="preserve">
+    <value>Sanal ağ bağdaştırıcılarını izlemeden gizler.</value>
+  </data>
+  <data name="FontFamilyToolTip" xml:space="preserve">
+    <value>Uygulama genelinde kullanılan yazı tipini değiştirir.</value>
+  </data>
+  <data name="FontSizeToolTip" xml:space="preserve">
+    <value>Uygulama genelinde metnin boyutunu değiştirir.</value>
+  </data>
+  <data name="ForceStorageWakeupToolTip" xml:space="preserve">
+    <value>Sensör verilerini okumak için uyuyan sürücüleri uyandırır ve güç tasarrufunu kesintiye uğratabilir.</value>
+  </data>
+  <data name="HardwareCategoryEnabledToolTip" xml:space="preserve">
+    <value>Bu donanım kategorisini izlemeye dahil eder.</value>
+  </data>
+  <data name="HardwareCategoryUpdateIntervalToolTip" xml:space="preserve">
+    <value>Bu donanım kategorisi için güncellemeler arasındaki milisaniye cinsinden süre.</value>
+  </data>
+  <data name="InactiveTabUpdateIntervalMultiplierToolTip" xml:space="preserve">
+    <value>Etkin olmayan sekmelerdeki bağlantıların güncelleme aralığını bu değerle çarpar.</value>
+  </data>
+  <data name="ManualFanDutyToolTip" xml:space="preserve">
+    <value>Manüel fan hızını uygulanmadan önce yüzde olarak ayarlar.</value>
+  </data>
+  <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
+    <value>Bu kadar çok sayıda başarısız bağlantı denemesinden sonra yeniden bağlanmayı durdurur.</value>
+  </data>
+  <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
+    <value>Hizmetin TLS sertifika dosyasının şifresi.</value>
+  </data>
+  <data name="ServerCertificatePathToolTip" xml:space="preserve">
+    <value>Hizmet tarafından TLS için kullanılan sertifikanın yolu.</value>
+  </data>
+  <data name="ServerUseTLSToolTip" xml:space="preserve">
+    <value>Bu hizmete yapılan uzak bağlantıları TLS ile şifreler.</value>
+  </data>
+  <data name="ServiceHostToolTip" xml:space="preserve">
+    <value>Hizmetin dinlediği ağ adresi.</value>
+  </data>
+  <data name="ServiceLanguageToolTip" xml:space="preserve">
+    <value>Hizmetin mesajlar ve raporlar için kullandığı dil.</value>
+  </data>
+  <data name="ServicePortToolTip" xml:space="preserve">
+    <value>Hizmetin dinlediği ağ bağlantı noktası.</value>
+  </data>
+  <data name="ServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Hizmet tarafından gerçekleştirilen donanım yenilemeleri arasındaki milisaniye cinsinden süre.</value>
+  </data>
+  <data name="ShowHiddenSensorsToolTip" xml:space="preserve">
+    <value>Normalde gizlenecek sensörleri görüntüler.</value>
+  </data>
+  <data name="TemperatureUnitToolTip" xml:space="preserve">
+    <value>Sıcaklık değerlerini görüntülemek için kullanılan birim.</value>
+  </data>
+  <data name="ThemeToolTip" xml:space="preserve">
+    <value>Uygulamanın açık veya koyu görünümünü ayarlar.</value>
+  </data>
+  <data name="UpdateModeToolTip" xml:space="preserve">
+    <value>Bu bağlantı için delta güncellemelerini veya tam anlık görüntüleri seçer.</value>
+  </data>
+  <data name="UseDefaultUpdateIntervalToolTip" xml:space="preserve">
+    <value>Bu donanım kategorisi için hizmetin standart güncelleme aralığını kullanır.</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesHeader" xml:space="preserve">
+    <value>Monitör DDC/CI değerlerini oku</value>
+  </data>
+  <data name="IncludeDisplayVCPValuesToolTip" xml:space="preserve">
+    <value>Harici monitörlerin parlaklığını ve güç modunu DDC/CI üzerinden okur. Sorgu uyuyan monitörü uyandırabileceği için varsayılan olarak kapalıdır.</value>
+  </data>
+  <data name="HardwareSelectionUPSHeader" xml:space="preserve">
+    <value>Kesintisiz güç kaynakları</value>
+  </data>
+  <data name="HardwareSelectionChipsetHeader" xml:space="preserve">
+    <value>Yonga seti</value>
+  </data>
+  <data name="HardwareDisplayOrderHeader" xml:space="preserve">
+    <value>Donanım sırası</value>
+  </data>
+  <data name="HardwareDisplayOrderDescription" xml:space="preserve">
+    <value>Bu uygulamadaki sıralarını değiştirmek için kategorileri sürükle veya okları kullan. Hizmet ayarları değişmez.</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpToolTip" xml:space="preserve">
+    <value>Seçili kategoriyi yukarı taşı</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownToolTip" xml:space="preserve">
+    <value>Seçili kategoriyi aşağı taşı</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersHeader" xml:space="preserve">
+    <value>Bilinmeyen SMBus denetleyicilerinde bellek modüllerini ara</value>
+  </data>
+  <data name="ProbeUnknownMemorySMBusControllersWarning" xml:space="preserve">
+    <value>Deneysel: bellek algılama doğrulanmamış SMBus denetleyicilerine erişebilir. SPD okumaları ve sonraki izleme aygıt kayıtlarını değiştirebilir veya sistemi kararsızlaştırabilir. Bunu yalnızca riski kabul ediyorsan etkinleştir.</value>
+  </data>
+  <data name="UnknownSMBusDialogTitle" xml:space="preserve">
+    <value>Bilinmeyen SMBus denetleyicisi algılandı</value>
+  </data>
+  <data name="UnknownSMBusDialogMessage" xml:space="preserve">
+    <value>MOSAIC, doğrulanmış listede olmayan PCI SMBus denetleyicileri buldu:&#10;{0}&#10;&#10;Önceden doldurulmuş bir GitHub sorunu açılsın mı? Deneysel bellek taraması, bellek ayarlarından etkinleştirene kadar kapalı kalır.</value>
+  </data>
+  <data name="UnknownSMBusDialogOpenIssue" xml:space="preserve">
+    <value>GitHub sorununu aç</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyLink" xml:space="preserve">
+    <value>Sorun bağlantısını kopyala</value>
+  </data>
+  <data name="UnknownSMBusDialogCopyFailed" xml:space="preserve">
+    <value>Sorun bağlantısı panoya kopyalanamadı.</value>
+  </data>
+  <data name="UnknownSMBusDialogLater" xml:space="preserve">
+    <value>Şimdi değil</value>
+  </data>
+  <data name="UnknownSMBusDialogLaunchFailed" xml:space="preserve">
+    <value>Tarayıcı açılamadı. BlackSharp.Driver sorunlar sayfasını el ile aç.</value>
+  </data>
+  <data name="LoggingLevelHeader" xml:space="preserve">
+    <value>Günlük düzeyi</value>
+  </data>
+  <data name="LoggingLevelToolTip" xml:space="preserve">
+    <value>Hizmet, sürücü ve donanım için ayrı günlüklerde kaydedilecek en düşük önem düzeyini belirler. İzleme en fazla ayrıntıyı sağlar; Kapalı bu günlükleri devre dışı bırakır.</value>
+  </data>
+  <data name="EnableIoctlLoggingHeader" xml:space="preserve">
+    <value>Başarısız sürücü IOCTL isteklerini günlüğe kaydet</value>
+  </data>
+  <data name="EnableIoctlLoggingToolTip" xml:space="preserve">
+    <value>Başarısız olan her sürücü IOCTL isteğini ayrı bir dosyaya yazar. Çok sayıda kayıt oluşturabilir ve genel günlük düzeyinden bağımsızdır; yalnızca tanılama için etkinleştir.</value>
+  </data>
+  <data name="LogLevelDisabled" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="LogLevelTrace" xml:space="preserve">
+    <value>İzleme</value>
+  </data>
+  <data name="LogLevelDebug" xml:space="preserve">
+    <value>Hata ayıklama</value>
+  </data>
+  <data name="LogLevelInfo" xml:space="preserve">
+    <value>Bilgi</value>
+  </data>
+  <data name="LogLevelWarn" xml:space="preserve">
+    <value>Uyarı</value>
+  </data>
+  <data name="LogLevelError" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="LogLevelFatal" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="SensorHistoryHeader" xml:space="preserve">
+    <value>Sensör geçmişi</value>
+  </data>
+  <data name="SensorHistoryDurationHeader" xml:space="preserve">
+    <value>Sensör geçmişi (dakika)</value>
+  </data>
+  <data name="SensorHistoryDurationToolTip" xml:space="preserve">
+    <value>Canlı sensör değerlerini bu kadar dakika bellekte tut. Bağlantı kapatıldığında değerler silinir.</value>
+  </data>
+  <data name="SensorHistoryDurationInvalid" xml:space="preserve">
+    <value>Sensör geçmişi süresi izin verilen aralığın dışında.</value>
+  </data>
+  <data name="ShowSensorHistoryToolTip" xml:space="preserve">
+    <value>Sensör geçmişini göster</value>
+  </data>
+  <data name="SensorHistoryAutomaticOverviewButton" xml:space="preserve">
+    <value>Otomatik genel görünüme dön</value>
+  </data>
+  <data name="StaleSensorValue" xml:space="preserve">
+    <value>Güncel değil</value>
+  </data>
+  <data name="StaleSensorToolTipFormat" xml:space="preserve">
+    <value>Son geçerli okuma. En az {0} yenilemedir yeni bir değer bildirilmedi.</value>
+  </data>
+  <data name="StartServiceHeader" xml:space="preserve">
+    <value>Hizmeti başlat</value>
+  </data>
+  <data name="TrayServiceOnlineHeader" xml:space="preserve">
+    <value>Hizmet çalışıyor</value>
+  </data>
+  <data name="TrayServiceOfflineHeader" xml:space="preserve">
+    <value>Hizmete ulaşılamıyor</value>
+  </data>
+  <data name="TraySettingsHeader" xml:space="preserve">
+    <value>Hizmet tepsi simgesi</value>
+  </data>
+  <data name="TraySettingsDescription" xml:space="preserve">
+    <value>Tepsi simgesi MOSAIC'te seçilen dili kullanır.</value>
+  </data>
+  <data name="EnableTrayIconHeader" xml:space="preserve">
+    <value>Tepsi simgesini kullan</value>
+  </data>
+  <data name="EnableTrayIconToolTip" xml:space="preserve">
+    <value>Hizmet simgesini bu kullanıcı oturumunda göster. Kapatmak oturum açılışındaki başlatmayı da kaldırır.</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownHeader" xml:space="preserve">
+    <value>Servis durduğunda simgeyi kapat</value>
+  </data>
+  <data name="CloseTrayOnServiceShutdownToolTip" xml:space="preserve">
+    <value>İlgili servis normal şekilde durduğunda simgeyi kapatır. Beklenmeyen bağlantı kesintilerinde simge açık kalır.</value>
+  </data>
+  <data name="StartTrayAtLoginHeader" xml:space="preserve">
+    <value>Oturum açınca simgeyi başlat</value>
+  </data>
+  <data name="StartTrayAtLoginToolTip" xml:space="preserve">
+    <value>MOSAIC ve hizmet çalışmasa bile bu kullanıcı oturum açtığında simgeyi başlat.</value>
+  </data>
+  <data name="TrayStartupFailedFormat" xml:space="preserve">
+    <value>Simge başlatılamadı veya kaydedilemedi: {0}</value>
+  </data>
+  <data name="FullResetHeader" xml:space="preserve">
+    <value>Tam sıfırlama</value>
+  </data>
+  <data name="FullResetConfirmation" xml:space="preserve">
+    <value>Yerel olarak kaydedilen tüm ayarlar, bağlantı profilleri, hizmet ayarları ve günlükler kalıcı olarak silinecek. MOSAIC hemen yeniden başlatılacak. Devam etmek istiyor musun?</value>
+  </data>
+  <data name="FullResetFailed" xml:space="preserve">
+    <value>Tam sıfırlama tamamlanamadı.</value>
+  </data>
+  <data name="ApplicationDataHeader" xml:space="preserve">
+    <value>Uygulama verileri</value>
+  </data>
+  <data name="ApplicationDataUnavailableMessage" xml:space="preserve">
+    <value>Uygulama verileri kullanılamıyor</value>
+  </data>
+  <data name="SpecialEffectsCategoryHeader" xml:space="preserve">
+    <value>Özel efektler</value>
+  </data>
+  <data name="SpecialEffectsDescription" xml:space="preserve">
+    <value>İsteğe bağlı süslemeler, açık veya koyu temadan bağımsız olarak seçilen etkinliklerde görünür.</value>
+  </data>
+  <data name="SpecialEffectsEnabledHeader" xml:space="preserve">
+    <value>Özel efektleri etkinleştir</value>
+  </data>
+  <data name="SpecialEffectsEnabledToolTip" xml:space="preserve">
+    <value>İstemcide mevsimlik süslemeleri göster.</value>
+  </data>
+  <data name="SpecialEffectsEventsHeader" xml:space="preserve">
+    <value>Etkinlikler</value>
+  </data>
+  <data name="SpecialEffectsEventToolTip" xml:space="preserve">
+    <value>Bu süslemeyi planlanan tarihlerde otomatik olarak göster.</value>
+  </data>
+  <data name="SpecialEffectsOverrideHeader" xml:space="preserve">
+    <value>Kalıcı süsleme</value>
+  </data>
+  <data name="SpecialEffectsOverrideToolTip" xml:space="preserve">
+    <value>Bir süslemeyi yıl boyunca etkin tut. Ana anahtar yine de kapatabilir.</value>
+  </data>
+  <data name="SpecialEffectsAutomatic" xml:space="preserve">
+    <value>Otomatik (tarihe göre)</value>
+  </data>
+  <data name="SpecialEffectValentinesDay" xml:space="preserve">
+    <value>Sevgililer Günü</value>
+  </data>
+  <data name="SpecialEffectEaster" xml:space="preserve">
+    <value>Paskalya</value>
+  </data>
+  <data name="SpecialEffectHalloween" xml:space="preserve">
+    <value>Cadılar Bayramı</value>
+  </data>
+  <data name="SpecialEffectChristmas" xml:space="preserve">
+    <value>Noel</value>
+  </data>
+  <data name="SpecialEffectNewYearsEve" xml:space="preserve">
+    <value>Yılbaşı Gecesi</value>
+  </data>
+  <data name="SpecialEffectNewYear" xml:space="preserve">
+    <value>Yeni Yıl</value>
+  </data>
+  <data name="SpecialEffectsMotionHeader" xml:space="preserve">
+    <value>Süslemeleri canlandır</value>
+  </data>
+  <data name="SpecialEffectsMotionToolTip" xml:space="preserve">
+    <value>Mevsimlik renkleri ve simgeleri koruyarak hareketi kapat.</value>
+  </data>
+  <data name="RecordSensorHistoryHeader" xml:space="preserve">
+    <value>Sensör geçmişini kaydet</value>
+  </data>
+  <data name="RecordSensorHistoryToolTip" xml:space="preserve">
+    <value>Hizmet, sensör değerlerini daha sonra görüntülemek üzere kaydeder. Kayıt disk alanı kullanır.</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalHeader" xml:space="preserve">
+    <value>Normal yenileme aralığını izle</value>
+  </data>
+  <data name="FollowServiceUpdateIntervalToolTip" xml:space="preserve">
+    <value>Kayıt için hizmetin yapılandırılmış yenileme aralığını kullanır.</value>
+  </data>
+  <data name="RecordingIntervalHeader" xml:space="preserve">
+    <value>Özel kayıt aralığı (saniye)</value>
+  </data>
+  <data name="RecordingIntervalToolTip" xml:space="preserve">
+    <value>Hizmetin değerleri ne sıklıkla kaydettiği. Kısa aralıklar daha fazla disk alanı kullanır.</value>
+  </data>
+  <data name="RecordingRetentionHeader" xml:space="preserve">
+    <value>Kayıtları saklama süresi (gün)</value>
+  </data>
+  <data name="RecordingRetentionToolTip" xml:space="preserve">
+    <value>Kaydedilen değerleri bu gün sayısından sonra siler.</value>
+  </data>
+  <data name="SensorHistoryRecordingSettingsInvalid" xml:space="preserve">
+    <value>0,1 ile 3600 saniye arasında bir aralık ve 1 ile 365 gün arasında saklama süresi seç.</value>
+  </data>
+  <data name="RecordedHistoryHeader" xml:space="preserve">
+    <value>Kaydedilmiş geçmiş</value>
+  </data>
+  <data name="RecordedHistoryToolTip" xml:space="preserve">
+    <value>Seçilen zaman aralığında kaydedilen sensör değerlerini gösterir.</value>
+  </data>
+  <data name="RecordedHistoryRangeToolTip" xml:space="preserve">
+    <value>Kaydedilmiş değerlerin ne kadar geriye dönük gösterileceğini seç.</value>
+  </data>
+  <data name="HistoryRangeOneHour" xml:space="preserve">
+    <value>1 saat</value>
+  </data>
+  <data name="HistoryRangeOneDay" xml:space="preserve">
+    <value>24 saat</value>
+  </data>
+  <data name="HistoryRangeOneWeek" xml:space="preserve">
+    <value>7 gün</value>
+  </data>
+  <data name="HistoryRangeOneMonth" xml:space="preserve">
+    <value>30 gün</value>
+  </data>
+  <data name="RecordedHistoryEmpty" xml:space="preserve">
+    <value>Bu dönem için kaydedilmiş değer yok.</value>
+  </data>
+  <data name="RecordedHistoryLoadFailed" xml:space="preserve">
+    <value>Kaydedilmiş değerler yüklenemedi.</value>
+  </data>
+  <data name="SensorWarningsHeader" xml:space="preserve">
+    <value>Sensör uyarıları</value>
+  </data>
+  <data name="SensorWarningAboveHeader" xml:space="preserve">
+    <value>Üstünde</value>
+  </data>
+  <data name="SensorWarningBelowHeader" xml:space="preserve">
+    <value>Altında</value>
+  </data>
+  <data name="SensorWarningOpenToolTip" xml:space="preserve">
+    <value>Bu sensörün uyarı kurallarını görüntüle ve düzenle.</value>
+  </data>
+  <data name="SensorWarningAddToolTip" xml:space="preserve">
+    <value>Seçilen sensör için uyarı kuralı oluştur.</value>
+  </data>
+  <data name="SensorWarningRemoveToolTip" xml:space="preserve">
+    <value>Bu uyarı kuralını kaldır.</value>
+  </data>
+  <data name="SensorWarningEnabledToolTip" xml:space="preserve">
+    <value>Yeni ölçümleri bu kurala göre denetle.</value>
+  </data>
+  <data name="SensorWarningDirectionToolTip" xml:space="preserve">
+    <value>Sınırın üstündeki veya altındaki değerlerin uyarı verip vermeyeceğini seç.</value>
+  </data>
+  <data name="SensorWarningThresholdToolTip" xml:space="preserve">
+    <value>Sınırı sensörün biriminde ayarla.</value>
+  </data>
+  <data name="ClearHardwareSearchToolTip" xml:space="preserve">
+    <value>Aramayı temizle</value>
+  </data>
+  <data name="HardwareSearchNoResults" xml:space="preserve">
+    <value>Eşleşen donanım veya sensör bulunamadı.</value>
+  </data>
+  <data name="HardwareSearchPlaceholder" xml:space="preserve">
+    <value>Donanım ve sensör ara</value>
+  </data>
+  <data name="HardwareSearchSimilarMatch" xml:space="preserve">
+    <value>Benzer sonuç</value>
+  </data>
+  <data name="HardwareSearchToolTip" xml:space="preserve">
+    <value>Geçerli sekmede donanım ve sensörleri bul.</value>
+  </data>
+  <data name="SensorHistorySelectSensorsHeader" xml:space="preserve">
+    <value>Sensörleri seç</value>
+  </data>
+  <data name="SensorHistoryFilterSensorsPlaceholder" xml:space="preserve">
+    <value>Sensörleri filtrele</value>
+  </data>
+  <data name="DetectionStatusHeader" xml:space="preserve">
+    <value>Donanım algılama</value>
+  </data>
+  <data name="DetectionStatusToolTip" xml:space="preserve">
+    <value>Bu bağlantının donanım algılama sonuçlarını göster.</value>
+  </data>
+  <data name="DetectionNoData" xml:space="preserve">
+    <value>Algılama · Veri yok</value>
+  </data>
+  <data name="DetectionAllClear" xml:space="preserve">
+    <value>Algılama · Tamam</value>
+  </data>
+  <data name="DetectionWarningCount" xml:space="preserve">
+    <value>Algılama · {0} sorun</value>
+  </data>
+  <data name="DetectionSkipped" xml:space="preserve">
+    <value>Atlandı</value>
+  </data>
+  <data name="DetectionFailed" xml:space="preserve">
+    <value>Başarısız</value>
+  </data>
+  <data name="DetectionFoundCount" xml:space="preserve">
+    <value>{0} aygıt bulundu</value>
+  </data>
+  <data name="DetectionNoDevices" xml:space="preserve">
+    <value>Aygıt bulunamadı</value>
+  </data>
+  <data name="DetectionPending" xml:space="preserve">
+    <value>Bekliyor</value>
+  </data>
+  <data name="DetectionMainboardHeader" xml:space="preserve">
+    <value>Anakart</value>
+  </data>
+  <data name="DetectionMemoryControllerHeader" xml:space="preserve">
+    <value>Bellek denetleyicisi</value>
+  </data>
+  <data name="DetectionNetworkThermalHeader" xml:space="preserve">
+    <value>Ağ sıcaklığı</value>
+  </data>
+  <data name="DetectionSystemMemoryHeader" xml:space="preserve">
+    <value>Sistem belleği</value>
+  </data>
+  <data name="OnScreenDisplayHeader" xml:space="preserve">
+    <value>Ekran üstü gösterim</value>
+  </data>
+  <data name="OnScreenDisplayPinSensor" xml:space="preserve">
+    <value>Bu sensörü ekran üstü gösterimde göster.</value>
+  </data>
+  <data name="OnScreenDisplayShow" xml:space="preserve">
+    <value>Ekran üstü gösterimi göster</value>
+  </data>
+  <data name="OnScreenDisplayClickThrough" xml:space="preserve">
+    <value>Fare tıklamalarını ekran üstü gösterimden geçir</value>
+  </data>
+  <data name="OnScreenDisplayUnavailable" xml:space="preserve">
+    <value>Kullanılamıyor</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensor" xml:space="preserve">
+    <value>Bu sensörü ekran üstü gösterimden kaldır.</value>
+  </data>
+  <data name="OnScreenDisplayOpacity" xml:space="preserve">
+    <value>Opaklık</value>
+  </data>
+  <data name="OnScreenDisplayFontScale" xml:space="preserve">
+    <value>OSD metin ölçeği</value>
+  </data>
+  <data name="OnScreenDisplayHide" xml:space="preserve">
+    <value>Ekran üstü gösterimi gizle</value>
+  </data>
+  <data name="OnScreenDisplayOpacityToolTip" xml:space="preserve">
+    <value>Ekran üstü gösterimin saydamlığını ayarla.</value>
+  </data>
+  <data name="OnScreenDisplayFontScaleToolTip" xml:space="preserve">
+    <value>OSD metninin boyutunu ayarlar. 1,00 değerinde metin 12 px boyutundadır.</value>
+  </data>
+  <data name="OnScreenDisplayEmpty" xml:space="preserve">
+    <value>Donanım listesindeki + düğmesiyle bir sensörü sabitle.</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
+    <value>Her zaman üstte</value>
+  </data>
+  <data name="OnScreenDisplayAlwaysOnTopToolTip" xml:space="preserve">
+    <value>Ekran görüntüsünü diğer pencerelerin üzerinde tut.</value>
+  </data>
+  <data name="OnScreenDisplayClickThroughToolTip" xml:space="preserve">
+    <value>Fare tıklamalarının ekran görüntüsünden geçmesine izin ver.</value>
+  </data>
+  <data name="OnScreenDisplayWindowCategoryHeader" xml:space="preserve">
+    <value>Pencere</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBar" xml:space="preserve">
+    <value>Başlık çubuğunu gizle</value>
+  </data>
+  <data name="OnScreenDisplayHideTitleBarToolTip" xml:space="preserve">
+    <value>Ayarlar ve kapat düğmelerini gizle. Menüyü açmak için gösterime sağ tıkla.</value>
+  </data>
+  <data name="CloseConnectionHeader" xml:space="preserve">
+    <value>Bağlantıyı kapat</value>
+  </data>
+  <data name="SensorActionsHeader" xml:space="preserve">
+    <value>Sensör işlemleri</value>
+  </data>
+  <data name="SensorStatusFavorite" xml:space="preserve">
+    <value>Favori sensör</value>
+  </data>
+  <data name="SensorStatusPinnedToOnScreenDisplay" xml:space="preserve">
+    <value>Ekran üstü gösterime sabitlendi</value>
+  </data>
+  <data name="SensorStatusWarningConfigured" xml:space="preserve">
+    <value>Uyarı kuralı yapılandırıldı</value>
+  </data>
+  <data name="SensorWarningEditHeader" xml:space="preserve">
+    <value>Sensör uyarılarını düzenle</value>
+  </data>
+  <data name="OnScreenDisplayWidth" xml:space="preserve">
+    <value>Genişlik</value>
+  </data>
+  <data name="OnScreenDisplayWidthToolTip" xml:space="preserve">
+    <value>Ekran üstü gösterimin genişliğini ayarla.</value>
+  </data>
+  <data name="ClearHardwareSearchHeader" xml:space="preserve">
+    <value>Donanım aramasını temizle</value>
+  </data>
+  <data name="ShowSensorHistoryHeader" xml:space="preserve">
+    <value>Sensör geçmişini aç</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveUpHeader" xml:space="preserve">
+    <value>Donanım kategorisini yukarı taşı</value>
+  </data>
+  <data name="HardwareDisplayOrderMoveDownHeader" xml:space="preserve">
+    <value>Donanım kategorisini aşağı taşı</value>
+  </data>
+  <data name="OnScreenDisplayPinSensorHeader" xml:space="preserve">
+    <value>Bu sensörü ekran üstü gösterimde göster</value>
+  </data>
+  <data name="OnScreenDisplayRemoveSensorHeader" xml:space="preserve">
+    <value>Bu sensörü ekran üstü gösterimden kaldır</value>
+  </data>
+  <data name="SensorWarningAddHeader" xml:space="preserve">
+    <value>Seçilen sensör için uyarı kuralı oluştur</value>
+  </data>
+  <data name="SensorWarningRemoveHeader" xml:space="preserve">
+    <value>Bu uyarı kuralını kaldır</value>
+  </data>
+  <data name="HardwareSearchHeader" xml:space="preserve">
+    <value>Donanım aramasını aç</value>
+  </data>
+  <data name="SensorWarningAboveStatus" xml:space="preserve">
+    <value>Uyarı sınırının üstünde</value>
+  </data>
+  <data name="SensorWarningBelowStatus" xml:space="preserve">
+    <value>Uyarı sınırının altında</value>
+  </data>
+  <data name="AccessibilityConnectionConnected" xml:space="preserve">
+    <value>Bağlantı kuruldu.</value>
+  </data>
+  <data name="AccessibilityConnectionDisconnected" xml:space="preserve">
+    <value>Bağlantı kesildi.</value>
+  </data>
+  <data name="AccessibilityExportCompleted" xml:space="preserve">
+    <value>Dışa aktarma tamamlandı.</value>
+  </data>
+  <data name="AccessibilitySensorWarningCleared" xml:space="preserve">
+    <value>Sensör uyarısı kaldırıldı.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalsHeader" xml:space="preserve">
+    <value>Düzenli donanım yeniden keşfi</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalToolTip" xml:space="preserve">
+    <value>Bu sağlayıcının düzenli taramaları arasındaki süre. Varsayılan ayar, genel aralık belirlenmişse onu, aksi takdirde sağlayıcının kendi aralığını kullanır.</value>
+  </data>
+  <data name="HardwareProviderRediscoveryIntervalInvalid" xml:space="preserve">
+    <value>100 ile 86.400.000 ms arasında bir sağlayıcı yeniden keşif aralığı gir.</value>
+  </data>
+  <data name="FavoriteSensorAdd" xml:space="preserve">
+    <value>Favorilere ekle</value>
+  </data>
+  <data name="FavoriteSensorAlias" xml:space="preserve">
+    <value>Favoriyi yeniden adlandır</value>
+  </data>
+  <data name="FavoriteSensorDisconnected" xml:space="preserve">
+    <value>Bağlı değil</value>
+  </data>
+  <data name="FavoriteSensorRemove" xml:space="preserve">
+    <value>Favorilerden kaldır</value>
+  </data>
+  <data name="FavoriteSensorUnavailable" xml:space="preserve">
+    <value>Sensör kullanılamıyor</value>
+  </data>
+  <data name="FavoritesAllSystems" xml:space="preserve">
+    <value>Tüm sistemler</value>
+  </data>
+  <data name="FavoritesEmpty" xml:space="preserve">
+    <value>Sensörleri buraya eklemek için donanım ağacında yıldızla işaretle.</value>
+  </data>
+  <data name="FavoritesHeader" xml:space="preserve">
+    <value>Favoriler</value>
+  </data>
+  <data name="FavoritesRecentHistory" xml:space="preserve">
+    <value>Son 5 dakika</value>
+  </data>
+  <data name="FavoritesValue" xml:space="preserve">
+    <value>Değer</value>
+  </data>
+  <data name="DriveHealthGood" xml:space="preserve">
+    <value>Sağlıklı</value>
+  </data>
+  <data name="DriveHealthCaution" xml:space="preserve">
+    <value>Dikkat</value>
+  </data>
+  <data name="DriveHealthWarning" xml:space="preserve">
+    <value>Uyarı</value>
+  </data>
+  <data name="DriveHealthBad" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="DriveHealthUnavailable" xml:space="preserve">
+    <value>SMART kullanılamıyor</value>
+  </data>
+  <data name="DriveHealthDetails" xml:space="preserve">
+    <value>SMART ayrıntıları</value>
+  </data>
+  <data name="SensorRecordingStart" xml:space="preserve">
+    <value>Kaydı başlat</value>
+  </data>
+  <data name="SensorRecordingStop" xml:space="preserve">
+    <value>Kaydı durdur</value>
+  </data>
+  <data name="SensorRecordingActiveFormat" xml:space="preserve">
+    <value>Sensörler kaydediliyor · {0}</value>
+  </data>
+  <data name="SensorRecordingSaving" xml:space="preserve">
+    <value>Sensör kaydı tamamlanıyor…</value>
+  </data>
+  <data name="SensorRecordingSavedFormat" xml:space="preserve">
+    <value>Sensör kaydı kaydedildi: {0}</value>
+  </data>
+  <data name="SensorRecordingFailed" xml:space="preserve">
+    <value>Sensör kaydı kaydedilemedi.</value>
+  </data>
+  <data name="SensorRecordingFolderTitle" xml:space="preserve">
+    <value>Sensör kaydı için bir klasör seç</value>
+  </data>
+  <data name="SensorRecordingToolTip" xml:space="preserve">
+    <value>Bu bağlantının sensör değerlerini CSV ve SQLite biçiminde kaydet.</value>
+  </data>
+  <data name="SensorRecordingTabIndicator" xml:space="preserve">
+    <value>Sensör kaydı etkin</value>
+  </data>
+  <data name="HotKeysHeader" xml:space="preserve">
+    <value>Klavye kısayolları</value>
+  </data>
+  <data name="HotKeysReadOnlyDescription" xml:space="preserve">
+    <value>Bu kısayollar şu anda değiştirilemez.</value>
+  </data>
+  <data name="HotKeysTabsHeader" xml:space="preserve">
+    <value>Sekmeler</value>
+  </data>
+  <data name="HotKeysNextTab" xml:space="preserve">
+    <value>Sonraki sekme</value>
+  </data>
+  <data name="HotKeysPreviousTab" xml:space="preserve">
+    <value>Önceki sekme</value>
+  </data>
+  <data name="HotKeysMoveTabLeft" xml:space="preserve">
+    <value>Bağlantı sekmesini sola taşı</value>
+  </data>
+  <data name="HotKeysMoveTabRight" xml:space="preserve">
+    <value>Bağlantı sekmesini sağa taşı</value>
+  </data>
+  <data name="HotKeysCancelTabSwitch" xml:space="preserve">
+    <value>Sekme değiştirmeyi iptal et</value>
+  </data>
+  <data name="HotKeysHardwareGridHeader" xml:space="preserve">
+    <value>Donanım tablosu</value>
+  </data>
+  <data name="HotKeysNavigateTree" xml:space="preserve">
+    <value>Genişlet, daralt veya üst satırı seç</value>
+  </data>
+  <data name="HotKeysSelectRow" xml:space="preserve">
+    <value>Bir satır seç</value>
+  </data>
+  <data name="HotKeysScrollGrid" xml:space="preserve">
+    <value>Kaydır ve mevcut seçimi koru.</value>
+  </data>
+  <data name="HotKeysSearchHeader" xml:space="preserve">
+    <value>Donanım arama</value>
+  </data>
+  <data name="HotKeysOpenFirstResult" xml:space="preserve">
+    <value>İlk sonucu aç</value>
+  </data>
+  <data name="HotKeysFocusResults" xml:space="preserve">
+    <value>Odağı sonuçlara taşı</value>
+  </data>
+  <data name="HotKeysFocusSearchField" xml:space="preserve">
+    <value>Arama alanına dön</value>
+  </data>
+  <data name="HotKeysNavigateResults" xml:space="preserve">
+    <value>Sonuçlar arasında gezin</value>
+  </data>
+  <data name="HotKeysZoomIn" xml:space="preserve">
+    <value>Yakınlaştır</value>
+  </data>
+  <data name="HotKeysZoomOut" xml:space="preserve">
+    <value>Uzaklaştır</value>
+  </data>
+  <data name="HotKeysDialogsHeader" xml:space="preserve">
+    <value>İletişim kutuları</value>
+  </data>
+  <data name="HotKeysDefaultAction" xml:space="preserve">
+    <value>Varsayılan işlemi onayla</value>
+  </data>
+  <data name="HotKeysCloseOrCancel" xml:space="preserve">
+    <value>Kapat veya iptal et</value>
+  </data>
+  <data name="HotKeysCopyMessage" xml:space="preserve">
+    <value>Mesajı kopyala</value>
+  </data>
+  <data name="DriveUsageDiscrepancy" xml:space="preserve">
+    <value>Tutarsızlık</value>
+  </data>
+  <data name="DriveAuthenticityWarning" xml:space="preserve">
+    <value>Şüpheli sürücü</value>
+  </data>
+</root>

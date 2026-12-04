@@ -1,0 +1,162 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Border Padding="20" Background="#202127">
+            <WrapPanel Width="720">
+                <StackPanel Width="112" Margin="4,8" Spacing="6" HorizontalAlignment="Center">
+                    <Image Width="36" Height="36" HorizontalAlignment="Center"
+                           Source="{DynamicResource ValentinesDayEffectImage}" Stretch="Uniform"/>
+                    <TextBlock HorizontalAlignment="Center" Foreground="White" Text="Valentine's Day"/>
+                </StackPanel>
+                <StackPanel Width="112" Margin="4,8" Spacing="6" HorizontalAlignment="Center">
+                    <Image Width="36" Height="36" HorizontalAlignment="Center"
+                           Source="{DynamicResource EasterEffectImage}" Stretch="Uniform"/>
+                    <TextBlock HorizontalAlignment="Center" Foreground="White" Text="Easter"/>
+                </StackPanel>
+                <StackPanel Width="112" Margin="4,8" Spacing="6" HorizontalAlignment="Center">
+                    <Image Width="36" Height="36" HorizontalAlignment="Center"
+                           Source="{DynamicResource HalloweenPumpkinImage}" Stretch="Uniform"/>
+                    <TextBlock HorizontalAlignment="Center" Foreground="White" Text="Halloween"/>
+                </StackPanel>
+                <StackPanel Width="112" Margin="4,8" Spacing="6" HorizontalAlignment="Center">
+                    <Image Width="36" Height="36" HorizontalAlignment="Center"
+                           Source="{DynamicResource ChristmasEffectImage}" Stretch="Uniform"/>
+                    <TextBlock HorizontalAlignment="Center" Foreground="White" Text="Christmas"/>
+                </StackPanel>
+                <StackPanel Width="112" Margin="4,8" Spacing="6" HorizontalAlignment="Center">
+                    <Image Width="36" Height="36" HorizontalAlignment="Center"
+                           Source="{DynamicResource NewYearsEveEffectImage}" Stretch="Uniform"/>
+                    <TextBlock HorizontalAlignment="Center" Foreground="White" Text="New Year's Eve"/>
+                </StackPanel>
+                <StackPanel Width="112" Margin="4,8" Spacing="6" HorizontalAlignment="Center">
+                    <Image Width="36" Height="36" HorizontalAlignment="Center"
+                           Source="{DynamicResource NewYearEffectImage}" Stretch="Uniform"/>
+                    <TextBlock HorizontalAlignment="Center" Foreground="White" Text="New Year"/>
+                </StackPanel>
+            </WrapPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <Geometry x:Key="SpecialEffectIconBoundsGeometry">M 0,0 L 64,0 L 64,64 L 0,64 Z</Geometry>
+    <Geometry x:Key="ValentinesDayHeartOutlineGeometry">M 32,57 C 26,52 7,40 7,26 C 7,15 19,10 28,17 L 32,21 L 36,17 C 45,10 57,15 57,26 C 57,40 38,52 32,57 Z</Geometry>
+    <Geometry x:Key="ValentinesDayHeartFillGeometry">M 32,53 C 26,48 11,38 11,26 C 11,18 20,15 27,21 L 32,26 L 37,21 C 44,15 53,18 53,26 C 53,38 38,48 32,53 Z</Geometry>
+    <Geometry x:Key="ValentinesDayHeartHighlightGeometry">M 17,23 C 20,17 25,19 28,23 C 21,22 18,28 18,34 C 15,31 15,27 17,23 Z</Geometry>
+    <Geometry x:Key="ValentinesDaySparklesGeometry">M 51,5 L 53,10 L 58,12 L 53,14 L 51,19 L 49,14 L 44,12 L 49,10 Z M 10,42 L 11,45 L 14,46 L 11,47 L 10,50 L 9,47 L 6,46 L 9,45 Z</Geometry>
+    <Geometry x:Key="EasterGrassGeometry">M 5,55 C 12,46 21,50 27,58 C 19,55 12,57 5,60 Z M 36,58 C 43,47 54,46 60,56 L 60,61 C 52,55 44,57 36,60 Z</Geometry>
+    <Geometry x:Key="EasterLargeEggOutlineGeometry">M 29,5 C 19,5 12,27 12,42 C 12,54 19,60 29,60 C 39,60 46,54 46,42 C 46,27 39,5 29,5 Z</Geometry>
+    <Geometry x:Key="EasterLargeEggFillGeometry">M 29,9 C 23,9 17,28 17,41 C 17,50 21,55 29,55 C 37,55 41,50 41,41 C 41,28 35,9 29,9 Z</Geometry>
+    <Geometry x:Key="EasterLargeEggStripeGeometry">M 17,35 C 24,31 34,31 41,35 L 42,43 C 34,39 24,39 16,43 Z</Geometry>
+    <Geometry x:Key="EasterLargeEggPatternGeometry">M 20,28 L 24,24 L 28,28 L 32,24 L 36,28 L 40,24 L 41,29 L 36,33 L 32,29 L 28,33 L 24,29 L 19,33 Z</Geometry>
+    <Geometry x:Key="EasterSmallEggGeometry">M 48,31 C 41,31 37,46 37,53 C 37,60 42,63 48,63 C 54,63 59,60 59,53 C 59,46 55,31 48,31 Z</Geometry>
+    <Geometry x:Key="EasterSmallEggPatternGeometry">M 42,47 C 46,44 51,44 55,47 L 55,50 C 51,48 45,48 41,50 Z M 45,55 C 47,53 49,53 51,55 C 49,57 47,57 45,55 Z</Geometry>
+    <Geometry x:Key="HalloweenPumpkinStemGeometry">M 29,20 C 27,14 28,7 36,5 C 34,9 34,13 38,18 L 34,20 Z</Geometry>
+    <Geometry x:Key="HalloweenPumpkinBodyGeometry">M 32,19 C 27,15 22,15 18,19 C 11,17 6,24 5,34 C 3,46 10,55 21,58 C 28,60 36,60 43,58 C 54,55 61,46 59,34 C 58,24 53,17 46,19 C 42,15 37,15 32,19 Z</Geometry>
+    <Geometry x:Key="HalloweenPumpkinOuterRibsGeometry">M 18,19 C 11,25 10,49 21,58 C 24,59 28,60 32,60 C 25,53 25,26 32,19 C 27,15 22,15 18,19 Z M 46,19 C 53,25 54,49 43,58 C 40,59 36,60 32,60 C 39,53 39,26 32,19 C 37,15 42,15 46,19 Z</Geometry>
+    <Geometry x:Key="HalloweenPumpkinCenterRibGeometry">M 32,19 C 25,20 22,51 28,59 C 30,60 34,60 36,59 C 42,51 39,20 32,19 Z</Geometry>
+    <Geometry x:Key="HalloweenPumpkinFaceGeometry">M 16,35 L 26,30 L 26,39 Z M 48,35 L 38,30 L 38,39 Z M 32,38 L 29,43 L 35,43 Z M 16,45 C 24,51 40,51 48,45 L 45,51 L 40,53 L 36,51 L 32,54 L 28,51 L 24,53 L 19,51 Z</Geometry>
+    <Geometry x:Key="ChristmasTrunkGeometry">M 28,49 L 36,49 L 36,60 L 28,60 Z</Geometry>
+    <Geometry x:Key="ChristmasTreeGeometry">M 32,11 L 17,34 L 23,34 L 9,52 L 55,52 L 41,34 L 47,34 Z</Geometry>
+    <Geometry x:Key="ChristmasTreeHighlightGeometry">M 32,11 L 47,34 L 41,34 L 55,52 L 32,52 Z</Geometry>
+    <Geometry x:Key="ChristmasStarGeometry">M 32,2 L 34,8 L 40,8 L 35,12 L 37,18 L 32,14 L 27,18 L 29,12 L 24,8 L 30,8 Z</Geometry>
+    <Geometry x:Key="ChristmasRedOrnamentsGeometry">M 24,36 C 21,36 21,41 24,41 C 27,41 27,36 24,36 Z M 40,44 C 37,44 37,49 40,49 C 43,49 43,44 40,44 Z</Geometry>
+    <Geometry x:Key="ChristmasGoldOrnamentsGeometry">M 37,29 C 34,29 34,34 37,34 C 40,34 40,29 37,29 Z M 29,45 C 26,45 26,50 29,50 C 32,50 32,45 29,45 Z</Geometry>
+    <Geometry x:Key="ChristmasSparklesGeometry">M 13,14 L 14,17 L 17,18 L 14,19 L 13,22 L 12,19 L 9,18 L 12,17 Z M 54,26 L 55,29 L 58,30 L 55,31 L 54,34 L 53,31 L 50,30 L 53,29 Z</Geometry>
+    <Geometry x:Key="NewYearsEveOuterBurstGeometry">M 32,7 L 35,23 L 49,14 L 41,28 L 58,31 L 41,34 L 50,49 L 35,40 L 32,58 L 29,40 L 14,49 L 23,34 L 6,31 L 23,28 L 15,14 L 29,23 Z</Geometry>
+    <Geometry x:Key="NewYearsEveInnerBurstGeometry">M 32,15 L 34,26 L 44,20 L 38,29 L 49,31 L 38,33 L 44,42 L 34,36 L 32,48 L 30,36 L 20,42 L 26,33 L 15,31 L 26,29 L 20,20 L 30,26 Z</Geometry>
+    <Geometry x:Key="NewYearsEveBurstHighlightsGeometry">M 32,25 C 24,25 24,37 32,37 C 40,37 40,25 32,25 Z M 51,5 L 52,9 L 56,10 L 52,11 L 51,15 L 50,11 L 46,10 L 50,9 Z</Geometry>
+    <Geometry x:Key="NewYearsEveCoralConfettiGeometry">M 7,8 L 11,6 L 13,10 L 9,12 Z M 52,51 L 57,49 L 59,54 L 54,56 Z M 4,44 L 8,42 L 10,46 L 6,48 Z</Geometry>
+    <Geometry x:Key="NewYearsEveBlueConfettiGeometry">M 54,20 L 58,18 L 60,22 L 56,24 Z M 12,53 L 15,51 L 17,55 L 14,57 Z</Geometry>
+    <Geometry x:Key="NewYearUpperWaveGeometry">M 6,43 C 19,37 45,37 58,43 L 58,52 C 45,46 19,46 6,52 Z</Geometry>
+    <Geometry x:Key="NewYearLowerWaveGeometry">M 7,52 C 22,46 42,46 57,52 L 57,58 C 41,53 23,53 7,58 Z</Geometry>
+    <Geometry x:Key="NewYearSunRaysGeometry">M 32,7 L 35,17 L 44,12 L 39,21 L 49,22 L 40,27 L 47,34 L 37,32 L 32,41 L 27,32 L 17,34 L 24,27 L 15,22 L 25,21 L 20,12 L 29,17 Z</Geometry>
+    <Geometry x:Key="NewYearSunGeometry">M 32,17 C 24,17 19,23 19,30 C 19,37 24,42 32,42 C 40,42 45,37 45,30 C 45,23 40,17 32,17 Z</Geometry>
+    <Geometry x:Key="NewYearHorizonGlowGeometry">M 19,39 C 27,35 37,35 45,39 L 49,43 C 39,39 25,39 15,43 Z</Geometry>
+    <Geometry x:Key="NewYearSparklesGeometry">M 51,8 L 52,11 L 55,12 L 52,13 L 51,16 L 50,13 L 47,12 L 50,11 Z M 10,25 L 11,28 L 14,29 L 11,30 L 10,33 L 9,30 L 6,29 L 9,28 Z</Geometry>
+
+    <!-- Layered illustrations share a fixed drawing space for consistent scaling. -->
+    <DrawingImage x:Key="ValentinesDayEffectImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="{StaticResource SpecialEffectIconBoundsGeometry}"/>
+                <GeometryDrawing Brush="#B83268"     Geometry="{StaticResource ValentinesDayHeartOutlineGeometry}"/>
+                <GeometryDrawing Brush="#FF6C9A"     Geometry="{StaticResource ValentinesDayHeartFillGeometry}"/>
+                <GeometryDrawing Brush="#FFB9D0"     Geometry="{StaticResource ValentinesDayHeartHighlightGeometry}"/>
+                <GeometryDrawing Brush="#FFD48A"     Geometry="{StaticResource ValentinesDaySparklesGeometry}"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="EasterEffectImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="{StaticResource SpecialEffectIconBoundsGeometry}"/>
+                <GeometryDrawing Brush="#67B88D"     Geometry="{StaticResource EasterGrassGeometry}"/>
+                <GeometryDrawing Brush="#9A77DA"     Geometry="{StaticResource EasterLargeEggOutlineGeometry}"/>
+                <GeometryDrawing Brush="#CDB8F5"     Geometry="{StaticResource EasterLargeEggFillGeometry}"/>
+                <GeometryDrawing Brush="#71D1B6"     Geometry="{StaticResource EasterLargeEggStripeGeometry}"/>
+                <GeometryDrawing Brush="#FFF5BF"     Geometry="{StaticResource EasterLargeEggPatternGeometry}"/>
+                <GeometryDrawing Brush="#FFD35C"     Geometry="{StaticResource EasterSmallEggGeometry}"/>
+                <GeometryDrawing Brush="#FFFFFF"     Geometry="{StaticResource EasterSmallEggPatternGeometry}"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- Every layer shares the same 64-pixel drawing space before the image is scaled. -->
+    <DrawingImage x:Key="HalloweenPumpkinImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="{StaticResource SpecialEffectIconBoundsGeometry}"/>
+                <GeometryDrawing Brush="#607A38"     Geometry="{StaticResource HalloweenPumpkinStemGeometry}"/>
+                <GeometryDrawing Brush="#C7631B"     Geometry="{StaticResource HalloweenPumpkinBodyGeometry}"/>
+                <GeometryDrawing Brush="#E27A22"     Geometry="{StaticResource HalloweenPumpkinOuterRibsGeometry}"/>
+                <GeometryDrawing Brush="#F39735"     Geometry="{StaticResource HalloweenPumpkinCenterRibGeometry}"/>
+                <GeometryDrawing Brush="#3D2519"     Geometry="{StaticResource HalloweenPumpkinFaceGeometry}"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="ChristmasEffectImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="{StaticResource SpecialEffectIconBoundsGeometry}"/>
+                <GeometryDrawing Brush="#8B5D3B"     Geometry="{StaticResource ChristmasTrunkGeometry}"/>
+                <GeometryDrawing Brush="#126A52"     Geometry="{StaticResource ChristmasTreeGeometry}"/>
+                <GeometryDrawing Brush="#2EB882"     Geometry="{StaticResource ChristmasTreeHighlightGeometry}"/>
+                <GeometryDrawing Brush="#FFCF5E"     Geometry="{StaticResource ChristmasStarGeometry}"/>
+                <GeometryDrawing Brush="#EA586A"     Geometry="{StaticResource ChristmasRedOrnamentsGeometry}"/>
+                <GeometryDrawing Brush="#F3D976"     Geometry="{StaticResource ChristmasGoldOrnamentsGeometry}"/>
+                <GeometryDrawing Brush="#C7F6E0"     Geometry="{StaticResource ChristmasSparklesGeometry}"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="NewYearsEveEffectImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="{StaticResource SpecialEffectIconBoundsGeometry}"/>
+                <GeometryDrawing Brush="#4E79D8"     Geometry="{StaticResource NewYearsEveOuterBurstGeometry}"/>
+                <GeometryDrawing Brush="#FFD16A"     Geometry="{StaticResource NewYearsEveInnerBurstGeometry}"/>
+                <GeometryDrawing Brush="#FFF4C3"     Geometry="{StaticResource NewYearsEveBurstHighlightsGeometry}"/>
+                <GeometryDrawing Brush="#F08A7A"     Geometry="{StaticResource NewYearsEveCoralConfettiGeometry}"/>
+                <GeometryDrawing Brush="#79D7E7"     Geometry="{StaticResource NewYearsEveBlueConfettiGeometry}"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="NewYearEffectImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="{StaticResource SpecialEffectIconBoundsGeometry}"/>
+                <GeometryDrawing Brush="#79BDD4"     Geometry="{StaticResource NewYearUpperWaveGeometry}"/>
+                <GeometryDrawing Brush="#3F93B6"     Geometry="{StaticResource NewYearLowerWaveGeometry}"/>
+                <GeometryDrawing Brush="#FFC85E"     Geometry="{StaticResource NewYearSunRaysGeometry}"/>
+                <GeometryDrawing Brush="#FFF2B0"     Geometry="{StaticResource NewYearSunGeometry}"/>
+                <GeometryDrawing Brush="#F6A967"     Geometry="{StaticResource NewYearHorizonGlowGeometry}"/>
+                <GeometryDrawing Brush="#FFF9DD"     Geometry="{StaticResource NewYearSparklesGeometry}"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>

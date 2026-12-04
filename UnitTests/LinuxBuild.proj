@@ -1,0 +1,10 @@
+<Project>
+  <ItemGroup>
+    <LinuxProject Include="../BlackSharp.HardwareMonitor/BlackSharp.HardwareMonitor.csproj" />
+    <LinuxProject Include="**/*.Tests.csproj" Exclude="BlackSharp.HardwareMonitor.StreamDeck.Tests/*.csproj" />
+  </ItemGroup>
+
+  <Target Name="Build">
+    <MSBuild Projects="@(LinuxProject)" Targets="Build" BuildInParallel="true" />
+  </Target>
+</Project>

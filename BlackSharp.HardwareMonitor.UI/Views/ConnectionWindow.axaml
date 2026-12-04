@@ -1,0 +1,1059 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<controls:HardwareMonitorWindow x:Class="BlackSharp.HardwareMonitor.UI.Views.ConnectionWindow"
+                                xmlns="https://github.com/avaloniaui"
+                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                xmlns:controls="using:BlackSharp.HardwareMonitor.UI.Controls"
+                                xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
+                                xmlns:global="using:BlackSharp.HardwareMonitor.UI"
+                                xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
+                                xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
+                                xmlns:models="using:BlackSharp.HardwareMonitor.MVVM.Models"
+                                xmlns:selection="using:BlackSharp.MVVM.Models"
+                                xmlns:uiControls="using:BlackSharp.UI.Avalonia.Controls"
+                                xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
+                                x:DataType="vm:ConnectionWindowViewModel"
+                                Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.ConnectionWindow}"
+                                Title="{Binding Title}"
+                                Width="960" Height="700"
+                                MinWidth="720" MinHeight="540"
+                                CanResize="True"
+                                ShowInTaskbar="False"
+                                WindowStartupLocation="CenterOwner">
+
+    <controls:HardwareMonitorWindow.Resources>
+        <!-- Template for one hardware category -->
+        <DataTemplate x:Key="HardwareCategoryIntervalEditor" x:DataType="vm:HardwareCategoryIntervalSettingsViewModel">
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="{data:ScaledControlSize 6}">
+                <CheckBox VerticalAlignment="Center"
+                          AutomationProperties.Name="{Binding UseDefaultIntervalToolTip}"
+                          IsChecked="{Binding UseDefaultInterval, Mode=TwoWay}"
+                          IsEnabled="{Binding CanChangeInterval}"
+                          ToolTip.Tip="{Binding UseDefaultIntervalToolTip}"
+                          Theme="{StaticResource SettingsCheckBoxTheme}"/>
+                <NumericUpDown Grid.Column="1"
+                               MinWidth="{data:ScaledControlSize 112}"
+                               AutomationProperties.Name="{Binding IntervalToolTip}"
+                               Minimum="{Binding MinimumMilliseconds}"
+                               Maximum="{Binding MaximumMilliseconds}"
+                               Increment="100"
+                               IsEnabled="{Binding CanEditCustomInterval}"
+                               ToolTip.Tip="{Binding IntervalToolTip}"
+                               Value="{Binding IntervalMilliseconds, Mode=TwoWay}"/>
+            </Grid>
+        </DataTemplate>
+    </controls:HardwareMonitorWindow.Resources>
+
+    <controls:HardwareMonitorWindow.Styles>
+        <Style Selector="TextBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </controls:HardwareMonitorWindow.Styles>
+
+    <uiControls:SettingsLayout Margin="14,14,14,0"
+                               SaveButtonContent="{Binding PrimaryActionHeader}"
+                               SaveButtonCommand="{Binding AcceptCommand}"
+                               IsSaveButtonDefault="True"
+                               CloseButtonContent="{x:Static language:Resources.CancelHeader}"
+                               CloseButtonCommand="{Binding CancelCommand}"
+                               IsCloseButtonCancel="True">
+        <uiControls:SettingsLayout.FooterLeadingContent>
+            <Button Command="{Binding TestConnectionCommand}"
+                    IsVisible="{Binding IsFullConnectionEditor}"
+                    Content="{x:Static language:Resources.TestConnectionHeader}"
+                    Theme="{StaticResource SettingsButtonTheme}"/>
+        </uiControls:SettingsLayout.FooterLeadingContent>
+
+        <uiControls:SettingsLayout.FooterStatusContent>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Opacity="0.8"
+                           Text="{Binding StatusText}"
+                           TextTrimming="CharacterEllipsis"/>
+                <ProgressBar Width="{data:ScaledControlSize 100}"
+                             Height="{data:ScaledControlSize 4}"
+                             HorizontalAlignment="Left"
+                             IsIndeterminate="True"
+                             IsVisible="{Binding IsBusy}"/>
+            </StackPanel>
+        </uiControls:SettingsLayout.FooterStatusContent>
+
+        <uiControls:SettingsLayout.Items>
+            <!-- Connection Settings Tab -->
+            <TabItem Header="{x:Static language:Resources.ConnectionHeader}"
+                     IsVisible="{Binding IsFullConnectionEditor}"
+                     Theme="{StaticResource SettingsTabItemTheme}">
+                <uiControls:SettingsCategoryPanel Margin="0,4,0,0"
+                                                  Theme="{StaticResource SettingsCategoryPanelTheme}"
+                                                  CategoryPaneWidth="{data:ScaledControlSize 60, FixedSize=140}"
+                                                  CategoryTemplate="{StaticResource SettingsCategoryItemTemplate}"
+                                                  CategoryItemContainerTheme="{StaticResource SettingsCategoryListItemTheme}"
+                                                  CategoryToggleToolTip="{x:Static language:Resources.ToggleSettingsCategories}"
+                                                  Categories="{Binding ConnectionCategories}"
+                                                  SelectedCategory="{Binding SelectedConnectionCategory, Mode=TwoWay}">
+                    <!-- Settings -->
+                    <ScrollViewer Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <Border Padding="22,18"
+                                Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+                            <Grid>
+                                <!-- Connection Category -->
+                                <StackPanel IsVisible="{Binding IsConnectionCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.ConnectionHeader}"/>
+
+                                    <uiControls:GridEx ColumnDefinitions="Auto,*"
+                                                       RowDefinitions="Auto,Auto,Auto">
+                                        <!-- Connection Name -->
+                                        <TextBlock Grid.Row="0"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ConnectionNameHeader}"/>
+                                        <TextBox Grid.Row="0"
+                                                 Grid.Column="1"
+                                                 Theme="{StaticResource SettingsTextBoxTheme}"
+                                                 ToolTip.Tip="{x:Static language:Resources.ConnectionNameToolTip}"
+                                                 Text="{Binding Name, Mode=TwoWay}"/>
+
+                                        <!-- Connection Host -->
+                                        <TextBlock Grid.Row="1"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ConnectionHostHeader}"/>
+                                        <TextBox Grid.Row="1"
+                                                 Grid.Column="1"
+                                                 Theme="{StaticResource SettingsTextBoxTheme}"
+                                                 ToolTip.Tip="{x:Static language:Resources.ConnectionHostToolTip}"
+                                                 Text="{Binding Host, Mode=TwoWay}"/>
+
+                                        <!-- Connection Port -->
+                                        <TextBlock Grid.Row="2"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ConnectionPortHeader}"/>
+                                        <NumericUpDown Grid.Row="2"
+                                                       Grid.Column="1"
+                                                       HorizontalAlignment="Left"
+                                                       Minimum="1"
+                                                       Maximum="65535"
+                                                       Increment="1"
+                                                       ToolTip.Tip="{x:Static language:Resources.ConnectionPortToolTip}"
+                                                       Value="{Binding Port, Mode=TwoWay}"/>
+                                    </uiControls:GridEx>
+                                </StackPanel>
+
+                                <!-- Security Category -->
+                                <StackPanel IsVisible="{Binding IsSecurityCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.ConnectionSecurityHeader}"/>
+
+                                    <uiControls:GridEx ColumnDefinitions="Auto,*"
+                                                       RowDefinitions="Auto,Auto,Auto">
+                                        <!-- Connection Authentication Token -->
+                                        <TextBlock Grid.Row="0"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ConnectionAuthenticationTokenHeader}"/>
+                                        <uiControls:GridEx Grid.Row="0"
+                                                           Grid.Column="1"
+                                                           ColumnDefinitions="*,Auto">
+                                            <TextBox PasswordChar="*"
+                                                     RevealPassword="{Binding IsAuthenticationTokenVisible}"
+                                                     Theme="{StaticResource SettingsTextBoxTheme}"
+                                                     ToolTip.Tip="{x:Static language:Resources.ConnectionAuthenticationTokenToolTip}"
+                                                     Text="{Binding AuthenticationToken, Mode=TwoWay}"/>
+                                            <Button Grid.Column="1"
+                                                    Margin="8,0,0,0"
+                                                    Command="{Binding ToggleAuthenticationTokenVisibilityCommand}"
+                                                    Content="{Binding AuthenticationTokenVisibilityHeader}"
+                                                    Theme="{StaticResource SettingsButtonTheme}"/>
+                                        </uiControls:GridEx>
+
+                                        <!-- Connection Security Mode -->
+                                        <TextBlock Grid.Row="1"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ConnectionSecurityHeader}"/>
+                                        <ComboBox Grid.Row="1"
+                                                  Grid.Column="1"
+                                                  Theme="{StaticResource SettingsComboBoxTheme}"
+                                                  ItemsSource="{Binding SecurityModes}"
+                                                  ToolTip.Tip="{x:Static language:Resources.ConnectionSecurityModeToolTip}"
+                                                  SelectedItem="{Binding SelectedSecurityMode, Mode=TwoWay}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="selection:SelectionItem">
+                                                    <TextBlock Text="{Binding DisplayName}"/>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <TextBlock Grid.Row="2" Grid.Column="1"
+                                                   Foreground="#D97706"
+                                                   IsVisible="{Binding IsUntrustedCertificateWarningVisible}"
+                                                   Text="{x:Static language:Resources.ConnectionSecurityUntrustedWarning}"
+                                                   TextWrapping="Wrap"/>
+                                    </uiControls:GridEx>
+                                </StackPanel>
+
+                                <!-- Advanced Category -->
+                                <StackPanel IsVisible="{Binding IsAdvancedCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.ConnectionAdvancedHeader}"/>
+
+                                    <uiControls:GridEx ColumnDefinitions="Auto,*"
+                                                       RowDefinitions="Auto,Auto,Auto,Auto">
+                                        <!-- Maximum Connection Attempts -->
+                                        <TextBlock Grid.Row="0"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.MaximumConnectionAttemptsHeader}"
+                                                   TextWrapping="Wrap"/>
+                                        <NumericUpDown Grid.Row="0"
+                                                       Grid.Column="1"
+                                                       Minimum="1"
+                                                       Maximum="2147483647"
+                                                       Increment="1"
+                                                       ToolTip.Tip="{x:Static language:Resources.MaximumConnectionAttemptsToolTip}"
+                                                       Value="{Binding MaximumConnectionAttempts, Mode=TwoWay}"/>
+
+                                        <!-- Connection Update Interval -->
+                                        <TextBlock Grid.Row="1"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ConnectionUpdateIntervalHeader}"
+                                                   TextWrapping="Wrap"/>
+                                        <NumericUpDown Grid.Row="1"
+                                                       Grid.Column="1"
+                                                       Minimum="100"
+                                                       Maximum="3600000"
+                                                       Increment="100"
+                                                       ToolTip.Tip="{x:Static language:Resources.ConnectionUpdateIntervalToolTip}"
+                                                       Value="{Binding UpdateIntervalMilliseconds, Mode=TwoWay}"/>
+
+                                        <!-- Connection Rediscovery Interval -->
+                                        <TextBlock Grid.Row="2"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ConnectionRediscoveryIntervalHeader}"
+                                                   TextWrapping="Wrap"
+                                                   ToolTip.Tip="{x:Static language:Resources.ConnectionRediscoveryIntervalToolTip}"/>
+                                        <NumericUpDown Grid.Row="2"
+                                                       Grid.Column="1"
+                                                       Minimum="0"
+                                                       Maximum="4294967294"
+                                                       Increment="100"
+                                                       ToolTip.Tip="{x:Static language:Resources.ConnectionRediscoveryIntervalToolTip}"
+                                                       Value="{Binding RediscoveryIntervalMilliseconds, Mode=TwoWay}"/>
+
+                                        <!-- Connection Update Mode -->
+                                        <TextBlock Grid.Row="3"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.UpdateModeHeader}"
+                                                   TextWrapping="Wrap"/>
+                                        <ComboBox Grid.Row="3"
+                                                  Grid.Column="1"
+                                                  Theme="{StaticResource SettingsComboBoxTheme}"
+                                                  ItemsSource="{Binding UpdateModes}"
+                                                  ToolTip.Tip="{x:Static language:Resources.UpdateModeToolTip}"
+                                                  SelectedItem="{Binding SelectedUpdateMode, Mode=TwoWay}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="selection:SelectionItem">
+                                                    <TextBlock Text="{Binding DisplayName}"
+                                                               ToolTip.Tip="{Binding ToolTip}"/>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </uiControls:GridEx>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </ScrollViewer>
+                </uiControls:SettingsCategoryPanel>
+            </TabItem>
+
+            <!-- Hardware Settings Tab -->
+            <TabItem Header="{x:Static language:Resources.HardwareSelectionHeader}"
+                     IsEnabled="{Binding CanConfigureHardwareSettings}"
+                     Theme="{StaticResource SettingsTabItemTheme}">
+                <uiControls:SettingsCategoryPanel Margin="0,4,0,0"
+                                                  Theme="{StaticResource SettingsCategoryPanelTheme}"
+                                                  CategoryPaneWidth="{data:ScaledControlSize 60, FixedSize=140}"
+                                                  CategoryTemplate="{StaticResource SettingsCategoryItemTemplate}"
+                                                  CategoryItemContainerTheme="{StaticResource SettingsCategoryListItemTheme}"
+                                                  CategoryToggleToolTip="{x:Static language:Resources.ToggleSettingsCategories}"
+                                                  Categories="{Binding HardwareCategories}"
+                                                  SelectedCategory="{Binding SelectedHardwareCategory, Mode=TwoWay}">
+                    <!-- Settings -->
+                    <ScrollViewer Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                                  VerticalScrollBarVisibility="Auto">
+                        <Border Padding="22,18"
+                                Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+                            <Grid>
+                                <!-- Hardware Categories Category -->
+                                <StackPanel IsVisible="{Binding IsHardwareCategoriesCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.SettingsHardwareCategoriesHeader}"/>
+                                    <TextBlock Opacity="0.75"
+                                               Theme="{StaticResource SettingsTextBlockTheme}"
+                                               Text="{x:Static language:Resources.HardwareCategoryUpdateIntervalsDescription}"
+                                               TextWrapping="Wrap"/>
+
+                                    <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                                  VerticalScrollBarVisibility="Disabled">
+                                        <StackPanel Grid.IsSharedSizeScope="True"
+                                                    Spacing="{data:ScaledControlSize 4}">
+                                            <Grid ColumnSpacing="{data:ScaledControlSize 12}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" MinWidth="100"/>
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="CategoryPolling"/>
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="CategoryRediscovery"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Theme="{StaticResource SettingsTextBlockTheme}"
+                                                           FontWeight="SemiBold"
+                                                           Text="{x:Static language:Resources.HardwareSelectionHeader}"/>
+                                                <TextBlock Grid.Column="1"
+                                                           Theme="{StaticResource SettingsTextBlockTheme}"
+                                                           FontWeight="SemiBold"
+                                                           Text="{x:Static language:Resources.HardwareCategoryPollingIntervalHeader}"/>
+                                                <TextBlock Grid.Column="2"
+                                                           Theme="{StaticResource SettingsTextBlockTheme}"
+                                                           FontWeight="SemiBold"
+                                                           Text="{x:Static language:Resources.HardwareCategoryRediscoveryIntervalHeader}"/>
+                                            </Grid>
+
+                                            <!-- Combined Hardware Selection, Update Intervals and Rediscovery Intervals -->
+                                            <ItemsControl ItemsSource="{Binding HardwareCategorySettings}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:HardwareCategorySettingsViewModel">
+                                                        <Grid Margin="{data:ScaledControlThickness 0,4}"
+                                                              ColumnSpacing="{data:ScaledControlSize 12}">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" MinWidth="100"/>
+                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="CategoryPolling"/>
+                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="CategoryRediscovery"/>
+                                                            </Grid.ColumnDefinitions>
+
+                                                            <!-- Hardware icon and name -->
+                                                            <Grid ColumnDefinitions="Auto,*">
+                                                                <Image Margin="{data:ScaledControlThickness 0,0,8,0}"
+                                                                       Theme="{StaticResource HardwareCategoryIconImageTheme}"
+                                                                       Source="{Binding HardwareKind, Converter={StaticResource HardwareIconImageConverter}}"/>
+                                                                <CheckBox Grid.Column="1"
+                                                                          VerticalAlignment="Center"
+                                                                          Content="{Binding DisplayName}"
+                                                                          IsChecked="{Binding IsHardwareEnabled, Mode=TwoWay}"
+                                                                          IsEnabled="{Binding CanChangeHardwareSelection}"
+                                                                          ToolTip.Tip="{x:Static language:Resources.HardwareCategoryEnabledToolTip}"
+                                                                          Theme="{StaticResource SettingsCheckBoxTheme}"/>
+                                                            </Grid>
+
+                                                            <!-- Hardware polling interval -->
+                                                            <ContentControl Grid.Column="1"
+                                                                            HorizontalContentAlignment="Stretch"
+                                                                            Content="{Binding Polling}"
+                                                                            ContentTemplate="{StaticResource HardwareCategoryIntervalEditor}"/>
+
+                                                            <!-- Hardware rediscovery interval -->
+                                                            <ContentControl Grid.Column="2"
+                                                                            HorizontalContentAlignment="Stretch"
+                                                                            IsVisible="{Binding HasRediscovery}"
+                                                                            Content="{Binding Rediscovery}"
+                                                                            ContentTemplate="{StaticResource HardwareCategoryIntervalEditor}"/>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </StackPanel>
+
+                                <!-- Sensors Category -->
+                                <StackPanel IsVisible="{Binding IsSensorCategorySelected}"
+                                            Spacing="18">
+                                    <!-- Show Hidden Sensors -->
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.SettingsSensorsCategoryHeader}"/>
+
+                                    <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
+                                              Content="{x:Static language:Resources.ShowHiddenSensorsHeader}"
+                                              IsEnabled="{Binding CanConfigureHardware}"
+                                              ToolTip.Tip="{x:Static language:Resources.ShowHiddenSensorsToolTip}"
+                                              IsChecked="{Binding ShowHiddenSensors, Mode=TwoWay}"/>
+
+                                    <uiControls:GridEx ColumnDefinitions="Auto,*"
+                                                       RowDefinitions="Auto,Auto"
+                                                       IsEnabled="{Binding CanConfigureHardware}">
+                                        <!-- Missing Sensor Value Removal Threshold -->
+                                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   TextWrapping="Wrap"
+                                                   ToolTip.Tip="{x:Static language:Resources.MissingSensorValueRemovalThresholdToolTip}"
+                                                   Text="{x:Static language:Resources.MissingSensorValueRemovalThresholdHeader}"/>
+                                        <NumericUpDown Grid.Row="0" Grid.Column="1"
+                                                       Minimum="0"
+                                                       Maximum="1000"
+                                                       Increment="1"
+                                                       ToolTip.Tip="{x:Static language:Resources.MissingSensorValueRemovalThresholdToolTip}"
+                                                       Value="{Binding MissingSensorValueRemovalThreshold, Mode=TwoWay}"/>
+
+                                        <!-- Missing Sensor Value Stale Threshold -->
+                                        <TextBlock Grid.Row="1" Grid.Column="0"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   TextWrapping="Wrap"
+                                                   ToolTip.Tip="{x:Static language:Resources.MissingSensorValueStaleThresholdToolTip}"
+                                                   Text="{x:Static language:Resources.MissingSensorValueStaleThresholdHeader}"/>
+                                        <NumericUpDown Grid.Row="1" Grid.Column="1"
+                                                       Minimum="0"
+                                                       Maximum="1000"
+                                                       Increment="1"
+                                                       ToolTip.Tip="{x:Static language:Resources.MissingSensorValueStaleThresholdToolTip}"
+                                                       Value="{Binding MissingSensorValueStaleThreshold, Mode=TwoWay}"/>
+                                    </uiControls:GridEx>
+                                </StackPanel>
+
+                                <!-- Memory Category -->
+                                <StackPanel IsVisible="{Binding IsMemoryCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.HardwareSelectionMemoryHeader}"/>
+                                    <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
+                                              Content="{x:Static language:Resources.ProbeUnknownMemorySMBusControllersHeader}"
+                                              IsEnabled="{Binding CanConfigureHardware}"
+                                              ToolTip.Tip="{x:Static language:Resources.ProbeUnknownMemorySMBusControllersWarning}"
+                                              IsChecked="{Binding ProbeUnknownMemorySMBusControllers, Mode=TwoWay}"/>
+                                    <TextBlock Theme="{StaticResource SettingsTextBlockTheme}"
+                                               Opacity="0.75"
+                                               Text="{x:Static language:Resources.ProbeUnknownMemorySMBusControllersWarning}"
+                                               TextWrapping="Wrap"/>
+                                </StackPanel>
+
+                                <!-- Storage Category -->
+                                <StackPanel IsVisible="{Binding IsStorageCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.HardwareSelectionStorageHeader}"/>
+
+                                    <!-- Smart Update Cycle Interval -->
+                                    <uiControls:GridEx ColumnDefinitions="Auto,*">
+                                        <TextBlock VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   TextWrapping="Wrap"
+                                                   ToolTip.Tip="{x:Static language:Resources.SmartUpdateCycleIntervalToolTip}"
+                                                   Text="{x:Static language:Resources.SmartUpdateCycleIntervalHeader}"/>
+                                        <NumericUpDown Grid.Column="1"
+                                                       Minimum="1"
+                                                       Maximum="1000000"
+                                                       Increment="1"
+                                                       ToolTip.Tip="{x:Static language:Resources.SmartUpdateCycleIntervalToolTip}"
+                                                       Value="{Binding SmartUpdateCycleInterval, Mode=TwoWay}"/>
+                                    </uiControls:GridEx>
+
+                                    <!-- Exclude USB Storage Devices -->
+                                    <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
+                                              Content="{x:Static language:Resources.ExcludeUsbDevicesHeader}"
+                                              ToolTip.Tip="{x:Static language:Resources.ExcludeUsbDevicesToolTip}"
+                                              IsEnabled="{Binding CanConfigureHardware}"
+                                              IsChecked="{Binding ExcludeUsbDevices, Mode=TwoWay}"/>
+
+                                    <!-- Force Storage Wakeup -->
+                                    <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
+                                              Content="{x:Static language:Resources.ForceStorageWakeupHeader}"
+                                              ToolTip.Tip="{x:Static language:Resources.ForceStorageWakeupToolTip}"
+                                              IsChecked="{Binding ForceStorageWakeup, Mode=TwoWay}"/>
+
+                                    <!-- Microsoft Storage Spaces -->
+                                    <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
+                                              Content="{x:Static language:Resources.IncludeStorageSpacesHeader}"
+                                              ToolTip.Tip="{x:Static language:Resources.IncludeStorageSpacesToolTip}"
+                                              IsChecked="{Binding IncludeStorageSpaces, Mode=TwoWay}"/>
+                                </StackPanel>
+
+                                <!-- Display Category -->
+                                <StackPanel IsVisible="{Binding IsDisplayCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.HardwareSelectionDisplayHeader}"/>
+
+                                    <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
+                                              Content="{x:Static language:Resources.IncludeDisplayVCPValuesHeader}"
+                                              ToolTip.Tip="{x:Static language:Resources.IncludeDisplayVCPValuesToolTip}"
+                                              IsChecked="{Binding IncludeDisplayVCPValues, Mode=TwoWay}"/>
+                                </StackPanel>
+
+                                <!-- Network Category -->
+                                <StackPanel IsVisible="{Binding IsNetworkCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.SettingsNetworkSensorsCategoryHeader}"/>
+
+                                    <!-- Exclude Inactive Network Adapters -->
+                                    <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
+                                              Content="{x:Static language:Resources.ExcludeInactiveNetworkAdaptersHeader}"
+                                              IsChecked="{Binding ExcludeInactiveNetworkAdapters, Mode=TwoWay}"
+                                              ToolTip.Tip="{x:Static language:Resources.ExcludeInactiveNetworkAdaptersToolTip}"
+                                              IsEnabled="{Binding CanConfigureNetworkFilters}"/>
+
+                                    <!-- Exclude Virtual Network Adapters -->
+                                    <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
+                                              Content="{x:Static language:Resources.ExcludeVirtualNetworkAdaptersHeader}"
+                                              IsChecked="{Binding ExcludeVirtualNetworkAdapters, Mode=TwoWay}"
+                                              ToolTip.Tip="{x:Static language:Resources.ExcludeVirtualNetworkAdaptersToolTip}"
+                                              IsEnabled="{Binding CanConfigureNetworkFilters}"/>
+
+                                    <!-- Filter Useless Network Adapters -->
+                                    <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
+                                              Content="{x:Static language:Resources.ExcludeHiddenOrFilterNetworkAdaptersHeader}"
+                                              IsChecked="{Binding ExcludeHiddenOrFilterNetworkAdapters, Mode=TwoWay}"
+                                              ToolTip.Tip="{x:Static language:Resources.ExcludeHiddenOrFilterNetworkAdaptersToolTip}"
+                                              IsEnabled="{Binding CanConfigureNetworkFilters}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </ScrollViewer>
+                </uiControls:SettingsCategoryPanel>
+            </TabItem>
+
+            <!-- Server Settings Tab -->
+            <TabItem Header="{x:Static language:Resources.SettingsServerTabHeader}"
+                     IsEnabled="{Binding IsServerSettingsAvailable}"
+                     IsSelected="{Binding IsServiceOnly, Mode=OneTime}"
+                     Theme="{StaticResource SettingsTabItemTheme}">
+                <uiControls:SettingsCategoryPanel Margin="0,4,0,0"
+                                                  Theme="{StaticResource SettingsCategoryPanelTheme}"
+                                                  CategoryPaneWidth="{data:ScaledControlSize 60, FixedSize=140}"
+                                                  CategoryTemplate="{StaticResource SettingsCategoryItemTemplate}"
+                                                  CategoryToggleToolTip="{x:Static language:Resources.ToggleSettingsCategories}"
+                                                  Categories="{Binding ServerCategories}"
+                                                  SelectedCategory="{Binding SelectedServerCategory, Mode=TwoWay}">
+                    <uiControls:SettingsCategoryPanel.CategoryItemContainerTheme>
+                        <ControlTheme TargetType="ListBoxItem"
+                                      BasedOn="{StaticResource SettingsCategoryListItemTheme}">
+                            <Setter Property="IsEnabled"
+                                    Value="{Binding IsEnabled, DataType={x:Type selection:SelectionItem}}"/>
+                        </ControlTheme>
+                    </uiControls:SettingsCategoryPanel.CategoryItemContainerTheme>
+
+                    <!-- Settings -->
+                    <ScrollViewer Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                                  VerticalScrollBarVisibility="Auto">
+                        <Border Padding="22,18"
+                                Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+                            <Grid>
+                                <!-- General Category -->
+                                <StackPanel IsVisible="{Binding IsServerGeneralCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.SettingsGeneralTabHeader}"/>
+
+                                    <uiControls:GridEx ColumnDefinitions="Auto,*"
+                                                       RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                                        <!-- Access Role -->
+                                        <TextBlock Grid.Row="0"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.AccessRoleHeader}"/>
+                                        <TextBox Grid.Row="0"
+                                                 Grid.Column="1"
+                                                 VerticalAlignment="Center"
+                                                 Theme="{StaticResource SettingsTextBoxTheme}"
+                                                 BorderThickness="0"
+                                                 IsReadOnly="True"
+                                                 Text="{Binding AccessRole}"/>
+
+                                        <!-- Language -->
+                                        <StackPanel Grid.Row="1"
+                                                    Orientation="Horizontal"
+                                                    VerticalAlignment="Center"
+                                                    Spacing="{data:ScaledControlSize 8}"
+                                                    ToolTip.Tip="{x:Static language:Resources.ServiceLanguageToolTip}">
+                                            <Image Theme="{StaticResource SettingsIconImageTheme}"
+                                                   Source="{StaticResource LanguageSettingsIconImage}"/>
+                                            <TextBlock VerticalAlignment="Center"
+                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                       Text="{x:Static language:Resources.LanguageHeader}"/>
+                                        </StackPanel>
+                                        <ComboBox Grid.Row="1"
+                                                  Grid.Column="1"
+                                                  MinWidth="240"
+                                                  IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                  Theme="{StaticResource SettingsComboBoxTheme}"
+                                                  ItemsSource="{Binding ServiceLanguages}"
+                                                  ItemTemplate="{StaticResource CultureItemTemplate}"
+                                                  ToolTip.Tip="{x:Static language:Resources.ServiceLanguageToolTip}"
+                                                  SelectedItem="{Binding SelectedServiceLanguage, Mode=TwoWay}"/>
+
+                                        <!-- Service Update Interval -->
+                                        <TextBlock Grid.Row="2"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ServiceUpdateIntervalHeader}"/>
+                                        <NumericUpDown Grid.Row="2"
+                                                       Grid.Column="1"
+                                                       Minimum="100"
+                                                       Maximum="300000"
+                                                       Increment="100"
+                                                       IsEnabled="{Binding CanConfigureServiceUpdate}"
+                                                       ToolTip.Tip="{x:Static language:Resources.ServiceUpdateIntervalToolTip}"
+                                                       Value="{Binding ServiceUpdateIntervalMilliseconds, Mode=TwoWay}"/>
+
+                                <!-- Service Rediscovery Interval -->
+                                        <TextBlock Grid.Row="3"
+                                                   IsVisible="{Binding IsServiceOnly}"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ConnectionRediscoveryIntervalHeader}"
+                                                   TextWrapping="Wrap"
+                                                   ToolTip.Tip="{x:Static language:Resources.ConnectionRediscoveryIntervalToolTip}"/>
+                                        <NumericUpDown Grid.Row="3"
+                                                       Grid.Column="1"
+                                                       IsVisible="{Binding IsServiceOnly}"
+                                                       IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                       Minimum="0"
+                                                       Maximum="4294967294"
+                                                       Increment="100"
+                                                       ToolTip.Tip="{x:Static language:Resources.ConnectionRediscoveryIntervalToolTip}"
+                                                       Value="{Binding RediscoveryIntervalMilliseconds, Mode=TwoWay}"/>
+
+                                        <!-- Keep Service Running On Exit -->
+                                        <CheckBox Grid.Row="4"
+                                                  Grid.ColumnSpan="2"
+                                                  IsChecked="{Binding KeepServiceRunningOnExit, Mode=TwoWay}"
+                                                  IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.KeepServiceRunningOnExitToolTip}"
+                                                  Content="{x:Static language:Resources.KeepServiceRunningOnExitHeader}"/>
+
+                                        <!-- Start With Operating System -->
+                                        <CheckBox Grid.Row="5"
+                                                  Grid.ColumnSpan="2"
+                                                  IsChecked="{Binding StartWithOperatingSystem, Mode=TwoWay}"
+                                                  IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.StartWithOperatingSystemToolTip}"
+                                                  Content="{x:Static language:Resources.StartWithOperatingSystemHeader}"/>
+
+                                        <!-- Service Startup Priority -->
+                                        <TextBlock Grid.Row="6"
+                                                   IsVisible="{Binding IsServiceStartupPriorityAvailable}"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ServiceStartupPriorityHeader}"
+                                                   TextWrapping="Wrap"
+                                                   ToolTip.Tip="{x:Static language:Resources.ServiceStartupPriorityToolTip}"/>
+                                        <ComboBox Grid.Row="6"
+                                                  Grid.Column="1"
+                                                  IsVisible="{Binding IsServiceStartupPriorityAvailable}"
+                                                  MinWidth="240"
+                                                  IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                  Theme="{StaticResource SettingsComboBoxTheme}"
+                                                  ItemsSource="{Binding ServiceStartupPriorities}"
+                                                  SelectedItem="{Binding SelectedServiceStartupPriority, Mode=TwoWay}"
+                                                  ToolTip.Tip="{x:Static language:Resources.ServiceStartupPriorityToolTip}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding DisplayName}"/>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+
+                                        <!-- Update Without Subscribers -->
+                                        <CheckBox Grid.Row="7"
+                                                  Grid.ColumnSpan="2"
+                                                  IsChecked="{Binding UpdateWithoutSubscribers, Mode=TwoWay}"
+                                                  IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.UpdateWithoutSubscribersToolTip}"
+                                                  Content="{x:Static language:Resources.UpdateWithoutSubscribersHeader}"/>
+                                    </uiControls:GridEx>
+
+                                    <TextBlock Opacity="0.7"
+                                               Theme="{StaticResource SettingsTextBlockTheme}"
+                                               Text="{x:Static language:Resources.ServiceRestartRequiredNotice}"
+                                               TextWrapping="Wrap"/>
+                                </StackPanel>
+
+                                <!-- Sensor History Category -->
+                                <StackPanel IsVisible="{Binding IsServerSensorHistoryCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.SensorHistoryHeader}"/>
+
+                                    <CheckBox IsChecked="{Binding RecordSensorHistory, Mode=TwoWay}"
+                                              IsEnabled="{Binding CanManageServiceConfiguration}"
+                                              Theme="{StaticResource SettingsCheckBoxTheme}"
+                                              ToolTip.Tip="{x:Static language:Resources.RecordSensorHistoryToolTip}"
+                                              Content="{x:Static language:Resources.RecordSensorHistoryHeader}"/>
+
+                                    <CheckBox IsChecked="{Binding FollowServiceUpdateInterval, Mode=TwoWay}"
+                                              IsEnabled="{Binding CanManageServiceConfiguration}"
+                                              Theme="{StaticResource SettingsCheckBoxTheme}"
+                                              ToolTip.Tip="{x:Static language:Resources.FollowServiceUpdateIntervalToolTip}"
+                                              Content="{x:Static language:Resources.FollowServiceUpdateIntervalHeader}"/>
+
+                                    <uiControls:GridEx ColumnDefinitions="Auto,*"
+                                                       RowDefinitions="Auto,Auto">
+                                        <TextBlock Grid.Row="0"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.RecordingIntervalHeader}"
+                                                   ToolTip.Tip="{x:Static language:Resources.RecordingIntervalToolTip}"/>
+                                        <NumericUpDown Grid.Row="0"
+                                                       Grid.Column="1"
+                                                       Minimum="0.1"
+                                                       Maximum="3600"
+                                                       Increment="1"
+                                                       IsEnabled="{Binding CanSetRecordingInterval}"
+                                                       ToolTip.Tip="{x:Static language:Resources.RecordingIntervalToolTip}"
+                                                       Value="{Binding RecordingIntervalSeconds, Mode=TwoWay}"/>
+
+                                        <TextBlock Grid.Row="1"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.RecordingRetentionHeader}"
+                                                   ToolTip.Tip="{x:Static language:Resources.RecordingRetentionToolTip}"/>
+                                        <NumericUpDown Grid.Row="1"
+                                                       Grid.Column="1"
+                                                       Minimum="1"
+                                                       Maximum="365"
+                                                       Increment="1"
+                                                       IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                       ToolTip.Tip="{x:Static language:Resources.RecordingRetentionToolTip}"
+                                                       Value="{Binding RecordingRetentionDays, Mode=TwoWay}"/>
+                                    </uiControls:GridEx>
+                                </StackPanel>
+
+                                <!-- Diagnostics Category -->
+                                <StackPanel IsVisible="{Binding IsServerDiagnosticsCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.SettingsDiagnosticsCategoryHeader}"/>
+
+                                    <uiControls:GridEx ColumnDefinitions="Auto,*"
+                                                       RowDefinitions="Auto,Auto">
+                                        <!-- Logging severity for the service, driver and hardware assemblies. -->
+                                        <TextBlock Grid.Row="0"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.LoggingLevelHeader}"
+                                                   ToolTip.Tip="{x:Static language:Resources.LoggingLevelToolTip}"/>
+                                        <ComboBox Grid.Row="0"
+                                                  Grid.Column="1"
+                                                  MinWidth="240"
+                                                  IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                  Theme="{StaticResource SettingsComboBoxTheme}"
+                                                  ItemsSource="{Binding LogLevels}"
+                                                  SelectedItem="{Binding SelectedLogLevel, Mode=TwoWay}"
+                                                  ToolTip.Tip="{x:Static language:Resources.LoggingLevelToolTip}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding DisplayName}"/>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+
+                                        <!-- Opt-in log for individual failed driver I/O control requests. -->
+                                        <CheckBox Grid.Row="1"
+                                                  Grid.ColumnSpan="2"
+                                                  IsChecked="{Binding EnableIoctlLogging, Mode=TwoWay}"
+                                                  IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.EnableIoctlLoggingToolTip}"
+                                                  Content="{x:Static language:Resources.EnableIoctlLoggingHeader}"/>
+                                    </uiControls:GridEx>
+                                </StackPanel>
+
+                                <!-- Service Permissions Category -->
+                                <StackPanel IsVisible="{Binding IsServerServicePermissionsCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.SettingsServicePermissionsCategoryHeader}"/>
+
+                                    <StackPanel IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                Spacing="8">
+                                        <!-- Allow Service Update Interval Changes -->
+                                        <CheckBox IsChecked="{Binding AllowServiceUpdateIntervalChanges, Mode=TwoWay}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.AllowServiceUpdateIntervalChangesToolTip}"
+                                                  Content="{x:Static language:Resources.AllowServiceUpdateIntervalChangesHeader}"/>
+
+                                        <!-- Allow Hardware Monitoring Changes -->
+                                        <CheckBox IsChecked="{Binding AllowHardwareMonitoringChanges, Mode=TwoWay}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.AllowHardwareMonitoringChangesToolTip}"
+                                                  Content="{x:Static language:Resources.AllowHardwareMonitoringChangesHeader}"/>
+
+                                        <!-- Allow Service Configuration Changes -->
+                                        <CheckBox IsChecked="{Binding AllowServiceConfigurationChanges, Mode=TwoWay}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.AllowServiceConfigurationChangesToolTip}"
+                                                  Content="{x:Static language:Resources.AllowServiceConfigurationChangesHeader}"/>
+
+                                        <!-- Allow Service Restart -->
+                                        <CheckBox IsChecked="{Binding AllowServiceRestart, Mode=TwoWay}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.AllowServiceRestartToolTip}"
+                                                  Content="{x:Static language:Resources.AllowServiceRestartHeader}"/>
+
+                                        <!-- Allow Service Shutdown -->
+                                        <CheckBox IsChecked="{Binding AllowServiceShutdown, Mode=TwoWay}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.AllowServiceShutdownToolTip}"
+                                                  Content="{x:Static language:Resources.AllowServiceShutdownHeader}"/>
+
+                                        <!-- Allow Credential Changes -->
+                                        <CheckBox IsChecked="{Binding AllowCredentialChanges, Mode=TwoWay}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.AllowCredentialChangesToolTip}"
+                                                  Content="{x:Static language:Resources.AllowCredentialChangesHeader}"/>
+
+                                        <!-- Allow Application Updates -->
+                                        <CheckBox IsChecked="{Binding AllowApplicationUpdates, Mode=TwoWay}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.AllowApplicationUpdatesToolTip}"
+                                                  Content="{x:Static language:Resources.AllowApplicationUpdatesHeader}"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Network Category -->
+                                <StackPanel IsVisible="{Binding IsServerNetworkCategorySelected}"
+                                            Spacing="18">
+                                    <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                               FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                               Text="{x:Static language:Resources.HardwareSelectionNetworkHeader}"/>
+
+                                    <uiControls:GridEx ColumnDefinitions="Auto,*"
+                                                       RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                                        <!-- Connection Host -->
+                                        <TextBlock Grid.Row="0"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ConnectionHostHeader}"/>
+                                        <TextBox Grid.Row="0"
+                                                 Grid.Column="1"
+                                                 IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                 Theme="{StaticResource SettingsTextBoxTheme}"
+                                                 ToolTip.Tip="{x:Static language:Resources.ServiceHostToolTip}"
+                                                 Text="{Binding ServiceHost, Mode=TwoWay}"/>
+
+                                        <!-- Service Port -->
+                                        <TextBlock Grid.Row="1"
+                                                   VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ConnectionPortHeader}"/>
+                                        <NumericUpDown Grid.Row="1"
+                                                       Grid.Column="1"
+                                                       HorizontalAlignment="Left"
+                                                       Minimum="1"
+                                                       Maximum="65535"
+                                                       Increment="1"
+                                                       IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                       ToolTip.Tip="{x:Static language:Resources.ServicePortToolTip}"
+                                                       Value="{Binding ServicePort, Mode=TwoWay}"/>
+
+                                        <!-- Allow Remote Connections -->
+                                        <CheckBox Grid.Row="2"
+                                                  Grid.ColumnSpan="2"
+                                                  IsChecked="{Binding AllowRemoteConnections, Mode=TwoWay}"
+                                                  IsEnabled="{Binding CanConfigureRemoteConnections}"
+                                                  IsVisible="{Binding CanConfigureRemoteConnections}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.AllowRemoteConnectionsToolTip}"
+                                                  Content="{x:Static language:Resources.AllowRemoteConnectionsHeader}"/>
+
+                                        <!-- Use TLS -->
+                                        <CheckBox Grid.Row="3"
+                                                  Grid.ColumnSpan="2"
+                                                  IsChecked="{Binding ServerUseTLS, Mode=TwoWay}"
+                                                  IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                  Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                  ToolTip.Tip="{x:Static language:Resources.ServerUseTLSToolTip}"
+                                                  Content="{x:Static language:Resources.ConnectionUseTLSHeader}"/>
+
+                                        <!-- Server Certificate Path -->
+                                        <TextBlock Grid.Row="4"
+                                                   VerticalAlignment="Center"
+                                                   IsVisible="{Binding IsServerTLSConfigurationVisible}"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ServerCertificatePathHeader}"/>
+                                        <TextBox Grid.Row="4"
+                                                 Grid.Column="1"
+                                                 IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                 IsVisible="{Binding IsServerTLSConfigurationVisible}"
+                                                 Theme="{StaticResource SettingsTextBoxTheme}"
+                                                 ToolTip.Tip="{x:Static language:Resources.ServerCertificatePathToolTip}"
+                                                 Text="{Binding ServerCertificatePath, Mode=TwoWay}"/>
+
+                                        <!-- Server Certificate Password -->
+                                        <TextBlock Grid.Row="5"
+                                                   VerticalAlignment="Center"
+                                                   IsVisible="{Binding IsServerTLSConfigurationVisible}"
+                                                   Theme="{StaticResource SettingsTextBlockTheme}"
+                                                   Text="{x:Static language:Resources.ServerCertificatePasswordHeader}"/>
+                                        <TextBox Grid.Row="5"
+                                                 Grid.Column="1"
+                                                 IsEnabled="{Binding CanManageServiceConfiguration}"
+                                                 IsVisible="{Binding IsServerTLSConfigurationVisible}"
+                                                 PasswordChar="*"
+                                                 Theme="{StaticResource SettingsTextBoxTheme}"
+                                                 ToolTip.Tip="{x:Static language:Resources.ServerCertificatePasswordToolTip}"
+                                                 Text="{Binding ServerCertificatePassword, Mode=TwoWay}"/>
+                                    </uiControls:GridEx>
+
+                                    <TextBlock Opacity="0.7"
+                                               Theme="{StaticResource SettingsTextBlockTheme}"
+                                               Text="{x:Static language:Resources.ServiceRestartRequiredNotice}"
+                                               TextWrapping="Wrap"/>
+                                </StackPanel>
+
+                                <!-- Credentials Category -->
+                                <StackPanel Grid.IsSharedSizeScope="True"
+                                            IsVisible="{Binding IsServerCredentialsCategorySelected}"
+                                            Spacing="16">
+                                    <!-- Add Credential -->
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock VerticalAlignment="Center"
+                                                   Theme="{StaticResource SettingsHeaderTextBlockTheme}"
+                                                   FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
+                                                   Text="{x:Static language:Resources.CredentialsHeader}"/>
+                                        <Button Grid.Column="1"
+                                                Command="{Binding AddCredentialCommand}"
+                                                Content="{x:Static language:Resources.AddCredentialHeader}"
+                                                Theme="{StaticResource SettingsButtonTheme}"/>
+                                    </Grid>
+
+                                    <TextBlock Opacity="0.7"
+                                               Theme="{StaticResource SettingsTextBlockTheme}"
+                                               TextWrapping="Wrap"
+                                               Text="{x:Static language:Resources.CredentialTokenNotice}"/>
+
+                                    <!-- Service Credentials -->
+                                    <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                                  VerticalScrollBarVisibility="Disabled">
+                                        <ItemsControl ItemsSource="{Binding ServiceCredentials}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:HardwareMonitorCredentialEditorViewModel">
+                                                    <Border Margin="0,0,0,12"
+                                                            Padding="10"
+                                                            BorderBrush="{DynamicResource ThemeBorderLowBrush}"
+                                                            BorderThickness="1"
+                                                            CornerRadius="4">
+                                                        <Grid RowDefinitions="Auto,Auto">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="1.2*" SharedSizeGroup="CredentialID"/>
+                                                                <ColumnDefinition Width="1.5*" SharedSizeGroup="CredentialName"/>
+                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="CredentialRole"/>
+                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="CredentialEnabled"/>
+                                                                <ColumnDefinition Width="2*"   SharedSizeGroup="CredentialToken"/>
+                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="CredentialGenerate"/>
+                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="CredentialRemove"/>
+                                                            </Grid.ColumnDefinitions>
+
+                                                            <TextBlock Grid.Row="0" Grid.Column="0"
+                                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                                       Text="ID"/>
+                                                            <TextBlock Grid.Row="0" Grid.Column="1"
+                                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                                       Text="{x:Static language:Resources.CredentialNameHeader}"/>
+                                                            <TextBlock Grid.Row="0" Grid.Column="2"
+                                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                                       Text="{x:Static language:Resources.CredentialRoleHeader}"/>
+                                                            <TextBlock Grid.Row="0" Grid.Column="3"
+                                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                                       Text="{x:Static language:Resources.CredentialEnabledHeader}"/>
+                                                            <TextBlock Grid.Row="0" Grid.Column="4"
+                                                                       Theme="{StaticResource SettingsTextBlockTheme}"
+                                                                       Text="{x:Static language:Resources.CredentialTokenHeader}"/>
+
+                                                            <!-- Credential ID -->
+                                                            <TextBox Grid.Row="1" Grid.Column="0"
+                                                                     Margin="0,4,6,0"
+                                                                     IsEnabled="{Binding CanEditID}"
+                                                                     Theme="{StaticResource SettingsTextBoxTheme}"
+                                                                     ToolTip.Tip="{x:Static language:Resources.CredentialIDToolTip}"
+                                                                     Text="{Binding ID, Mode=TwoWay}"/>
+
+                                                            <!-- Credential Name -->
+                                                            <TextBox Grid.Row="1" Grid.Column="1"
+                                                                     Margin="0,4,6,0"
+                                                                     Theme="{StaticResource SettingsTextBoxTheme}"
+                                                                     ToolTip.Tip="{x:Static language:Resources.CredentialNameToolTip}"
+                                                                     Text="{Binding Name, Mode=TwoWay}"/>
+
+                                                            <!-- Credential Role -->
+                                                            <ComboBox Grid.Row="1" Grid.Column="2"
+                                                                      Margin="0,4,6,0"
+                                                                      Theme="{StaticResource SettingsComboBoxTheme}"
+                                                                      ItemsSource="{Binding Roles}"
+                                                                      ToolTip.Tip="{x:Static language:Resources.CredentialRoleToolTip}"
+                                                                      SelectedItem="{Binding SelectedRole, Mode=TwoWay}">
+                                                                <ComboBox.ItemTemplate>
+                                                                    <DataTemplate x:DataType="selection:SelectionItem">
+                                                                        <TextBlock Text="{Binding DisplayName}"/>
+                                                                    </DataTemplate>
+                                                                </ComboBox.ItemTemplate>
+                                                            </ComboBox>
+
+                                                            <!-- Credential Enabled -->
+                                                            <CheckBox Grid.Row="1" Grid.Column="3"
+                                                                      Margin="8,4,12,0"
+                                                                      VerticalAlignment="Center"
+                                                                      Theme="{StaticResource SettingsCheckBoxTheme}"
+                                                                      ToolTip.Tip="{x:Static language:Resources.CredentialEnabledToolTip}"
+                                                                      IsChecked="{Binding Enabled, Mode=TwoWay}"/>
+
+                                                            <!-- Credential Authentication Token -->
+                                                            <TextBox Grid.Row="1" Grid.Column="4"
+                                                                     Margin="0,4,6,0"
+                                                                     Theme="{StaticResource SettingsTextBoxTheme}"
+                                                                     ToolTip.Tip="{x:Static language:Resources.CredentialTokenToolTip}"
+                                                                     Text="{Binding AuthenticationToken, Mode=TwoWay}"/>
+
+                                                            <!-- Generate Credential Authentication Token Button -->
+                                                            <Button Grid.Row="1" Grid.Column="5"
+                                                                    Margin="0,4,6,0"
+                                                                    Command="{Binding GenerateTokenCommand}"
+                                                                    Content="{x:Static language:Resources.ConnectionGenerateTokenHeader}"
+                                                                    Theme="{StaticResource SettingsButtonTheme}"/>
+
+                                                            <!-- Remove Credential Button -->
+                                                            <Button Grid.Row="1" Grid.Column="6"
+                                                                    Margin="0,4,0,0"
+                                                                    Command="{Binding RemoveCommand}"
+                                                                    Content="{x:Static language:Resources.RemoveCredentialHeader}"
+                                                                    Theme="{StaticResource SettingsButtonTheme}"/>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </ScrollViewer>
+                </uiControls:SettingsCategoryPanel>
+            </TabItem>
+        </uiControls:SettingsLayout.Items>
+    </uiControls:SettingsLayout>
+
+</controls:HardwareMonitorWindow>
