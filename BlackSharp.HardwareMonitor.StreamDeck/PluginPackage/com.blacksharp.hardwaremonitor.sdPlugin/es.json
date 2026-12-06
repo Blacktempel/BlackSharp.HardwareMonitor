@@ -1,5 +1,5 @@
 ﻿{
-  "Name": "BlackSharp Sensors",
+  "Name": "MOSAIC",
   "Description": "Muestra lecturas en directo de servicios de monitorización locales y remotos en las teclas y los diales de Stream Deck.",
   "Category": "Sensores de hardware",
   "Actions": {

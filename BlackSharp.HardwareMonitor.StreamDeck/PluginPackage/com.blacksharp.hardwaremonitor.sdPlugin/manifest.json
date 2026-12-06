@@ -32,7 +32,7 @@
   "CodePath": "bin/BlackSharp.HardwareMonitor.StreamDeck.exe",
   "Description": "Displays live readings from local and remote monitoring services on Stream Deck keys and dials.",
   "Icon": "imgs/plugin/icon",
-  "Name": "Hardware Sensors",
+  "Name": "MOSAIC",
   "OS": [
     {
       "MinimumVersion": "10",

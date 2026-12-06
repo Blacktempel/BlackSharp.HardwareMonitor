@@ -1,5 +1,5 @@
 ﻿{
-  "Name": "BlackSharp Sensors",
+  "Name": "MOSAIC",
   "Description": "Zeigt aktuelle Sensorwerte von lokalen und entfernten Diensten auf Stream-Deck-Tasten und Drehreglern.",
   "Category": "Hardware-Sensoren",
   "Actions": {

@@ -1,5 +1,5 @@
 ﻿{
-  "Name": "BlackSharp Sensors",
+  "Name": "MOSAIC",
   "Description": "로컬 및 원격 모니터링 서비스의 센서 측정값을 Stream Deck 키와 다이얼에 실시간으로 표시합니다.",
   "Category": "하드웨어 센서",
   "Actions": {

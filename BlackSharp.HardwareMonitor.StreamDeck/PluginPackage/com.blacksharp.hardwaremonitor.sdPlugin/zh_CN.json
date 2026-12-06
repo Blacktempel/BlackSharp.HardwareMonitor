@@ -1,5 +1,5 @@
 ﻿{
-  "Name": "BlackSharp Sensors",
+  "Name": "MOSAIC",
   "Description": "在 Stream Deck 按键和旋钮上显示来自本地和远程监控服务的实时传感器读数。",
   "Category": "硬件传感器",
   "Actions": {
