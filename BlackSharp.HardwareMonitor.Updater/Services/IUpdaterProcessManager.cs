@@ -10,12 +10,13 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         #region Public
 
         /// <summary>
-        /// Stops running application processes from the specified installation.
+        /// Stops the application processes from the specified installation and waits for the local service to exit.
         /// </summary>
         /// <param name="sourceDirectory">The installation directory.</param>
         /// <param name="callingProcessID">The optional process that requested the update.</param>
-        /// <returns>A task that completes when the applicable processes are stopped.</returns>
-        Task StopApplicationProcessesAsync(string sourceDirectory, int? callingProcessID);
+        /// <param name="remoteUpdateStatusPath">The optional remote status file beside the service configuration.</param>
+        /// <returns>A task that completes when the processes are stopped.</returns>
+        Task StopApplicationProcessesAsync(string sourceDirectory, int? callingProcessID, string remoteUpdateStatusPath);
 
         /// <summary>
         /// Starts the installed application and checks that it remains running.

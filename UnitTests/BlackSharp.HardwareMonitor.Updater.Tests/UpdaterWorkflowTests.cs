@@ -87,6 +87,108 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
         }
 
         /// <summary>
+        /// Verifies that a shutdown timeout leaves the installation untouched and reports the timeout.
+        /// </summary>
+        [TestMethod]
+        public async Task ShutdownTimeoutDoesNotApplyOrRestartTheInstallation()
+        {
+            // Arrange
+            const string stopFailure = "The application did not exit within the shutdown timeout.";
+
+            using var installation = new InstallationFixture();
+            using var http          = new HttpClient(new FixtureReleaseHandler());
+            using var releases      = new GitHubReleaseClient("fixture", "updates", http);
+
+            var processes = new RecordingProcessManager(0, Task.FromException(new TimeoutException(stopFailure)));
+
+            var viewModel = new UpdaterWindowViewModel(
+                new UpdaterArguments
+                {
+                    CallingApplicationPath = installation.ApplicationPath,
+                    CallingProcessID       = 9876,
+                    Mode                   = UpdaterLaunchMode.StartSelfUpdate,
+                    RemoteUpdateJobID      = "shutdown-timeout",
+                    RemoteUpdateStatusPath = installation.StatusPath,
+                    SkipUserOptOut         = true,
+                    SourceDirectory        = installation.ApplicationDirectory,
+                }, processes, releases);
+
+            // Act
+            var exitCode = await viewModel.StartAsync();
+
+            // Assert
+            var status = await ReadStatusAsync(installation.StatusPath);
+            Assert.AreEqual(1, exitCode);
+            Assert.AreEqual(RemoteUpdateJobState.Failed, status.State);
+
+            StringAssert.Contains(status.Message, stopFailure);
+            Assert.DoesNotContain("restored", status.Message, StringComparison.OrdinalIgnoreCase);
+
+            CollectionAssert.AreEqual(new int?[] { 9876 }, processes.Stops.ToArray());
+            Assert.AreEqual(installation.StatusPath, processes.StopStatusPath);
+
+            Assert.IsEmpty(processes.RestartedContents);
+            Assert.IsEmpty(processes.CleanupDirectories);
+
+            Assert.AreEqual("old application", File.ReadAllText(installation.ApplicationPath));
+            Assert.AreEqual("private settings", File.ReadAllText(installation.ConfigurationPath));
+
+            Assert.IsFalse(File.Exists(Path.Combine(installation.ApplicationDirectory, HardwareMonitorUpdateDefaults.ApplicationAssemblyName)));
+
+            Assert.IsEmpty(Directory.GetDirectories(
+                Path.GetDirectoryName(installation.ApplicationDirectory),
+                Path.GetFileName(installation.ApplicationDirectory) + ".backup-*"));
+        }
+
+        /// <summary>
+        /// Verifies that the updater replaces the installation after the stop operation completes.
+        /// </summary>
+        [TestMethod]
+        public async Task UpdateWaitsForShutdownBeforeReplacingFiles()
+        {
+            // Arrange
+            using var installation = new InstallationFixture();
+            using var http          = new HttpClient(new FixtureReleaseHandler());
+            using var releases      = new GitHubReleaseClient("fixture", "updates", http);
+
+            var allowStop = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var processes = new RecordingProcessManager(0, allowStop.Task);
+
+            var viewModel = new UpdaterWindowViewModel(
+                new UpdaterArguments
+                {
+                    CallingApplicationPath = installation.ApplicationPath,
+                    Mode                   = UpdaterLaunchMode.StartSelfUpdate,
+                    SourceDirectory        = installation.ApplicationDirectory,
+                }, processes, releases);
+
+            // Act
+            var update = viewModel.StartAsync();
+
+            try
+            {
+                await processes.StopStarted.WaitAsync(TimeSpan.FromSeconds(10));
+
+                // Assert
+                Assert.IsFalse(update.IsCompleted);
+                Assert.AreEqual("old application", File.ReadAllText(installation.ApplicationPath));
+                Assert.IsEmpty(processes.RestartedContents);
+            }
+            finally
+            {
+                // Complete the simulated shutdown and wait for the update to release the fixture's files.
+                allowStop.TrySetResult();
+                await update.WaitAsync(TimeSpan.FromSeconds(10));
+            }
+
+            // Assert
+            Assert.AreEqual(0, await update);
+            Assert.AreEqual("new application", File.ReadAllText(installation.ApplicationPath));
+
+            CollectionAssert.AreEqual(new[] { "new application" }, processes.RestartedContents.ToArray());
+        }
+
+        /// <summary>
         /// Verifies that a package whose hash differs from its release checksum never replaces files or stops the application.
         /// </summary>
         [TestMethod]
@@ -484,12 +586,14 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
         private sealed class RecordingProcessManager : IUpdaterProcessManager
         {
             /// <summary>
-            /// Initializes the recorder with a count of restart attempts to fail.
+            /// Initializes the recorder with simulated stop and restart outcomes.
             /// </summary>
             /// <param name="failedRestarts">The number of initial restart attempts that throw.</param>
-            public RecordingProcessManager(int failedRestarts = 0)
+            /// <param name="stopTask">The stop operation to return, or null for a successful stop.</param>
+            public RecordingProcessManager(int failedRestarts = 0, Task stopTask = null)
             {
                 _failedRestarts = failedRestarts;
+                _stopTask       = stopTask ?? Task.CompletedTask;
             }
 
             /// <summary>
@@ -498,9 +602,29 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
             private readonly int _failedRestarts;
 
             /// <summary>
+            /// Stores the task that represents the simulated stop operation.
+            /// </summary>
+            private readonly Task _stopTask;
+
+            /// <summary>
+            /// Signals that the recording process manager received a stop request.
+            /// </summary>
+            private readonly TaskCompletionSource _stopStarted = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            /// <summary>
             /// Gets the calling process IDs received by the stop operation.
             /// </summary>
             public List<int?> Stops { get; } = new();
+
+            /// <summary>
+            /// Gets the status path received in the latest stop request.
+            /// </summary>
+            public string StopStatusPath { get; private set; }
+
+            /// <summary>
+            /// Gets a task that completes when the process manager receives a stop request.
+            /// </summary>
+            public Task StopStarted => _stopStarted.Task;
 
             /// <summary>
             /// Gets the contents found at the executable path during each restart.
@@ -518,11 +642,14 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
             public IReadOnlyList<string> LaunchedArguments { get; private set; }
 
             /// <inheritdoc/>
-            public Task StopApplicationProcessesAsync(string sourceDirectory, int? callingProcessID)
+            public Task StopApplicationProcessesAsync(string sourceDirectory, int? callingProcessID, string remoteUpdateStatusPath)
             {
                 Stops.Add(callingProcessID);
 
-                return Task.CompletedTask;
+                StopStatusPath = remoteUpdateStatusPath;
+                _stopStarted.TrySetResult();
+
+                return _stopTask;
             }
 
             /// <inheritdoc/>

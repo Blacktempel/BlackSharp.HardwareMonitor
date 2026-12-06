@@ -22,18 +22,22 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         private static readonly TimeSpan s_restartValidationDuration = TimeSpan.FromSeconds(5);
 
         /// <summary>
+        /// Limits the exit wait after the updater terminates a desktop process.
+        /// </summary>
+        private static readonly TimeSpan s_forcedExitTimeout = TimeSpan.FromSeconds(5);
+
+        /// <summary>
         /// Specifies the service's configuration command-line argument.
         /// </summary>
         private const string ServiceConfigurationArgument = "--config";
 
         /// <summary>
-        /// Contains the application, service and tray process names.
+        /// Contains the application and tray process names.
         /// </summary>
         private static readonly string[] s_processNames =
         [
-            Path.GetFileNameWithoutExtension(HardwareMonitorUpdateDefaults.ApplicationExecutableName),
-            Path.GetFileNameWithoutExtension(HardwareMonitorUpdateDefaults.ServiceExecutableName    ),
-            Path.GetFileNameWithoutExtension(HardwareMonitorUpdateDefaults.TrayExecutableName       ),
+            HardwareMonitorUpdateDefaults.ApplicationExecutableBaseName,
+            HardwareMonitorUpdateDefaults.TrayExecutableBaseName,
         ];
 
         #endregion
@@ -41,7 +45,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         #region Public
 
         /// <inheritdoc/>
-        public async Task StopApplicationProcessesAsync(string sourceDirectory, int? callingProcessID)
+        public async Task StopApplicationProcessesAsync(string sourceDirectory, int? callingProcessID, string remoteUpdateStatusPath)
         {
             if (callingProcessID.HasValue)
             {
@@ -50,12 +54,16 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
                     .ConfigureAwait(false);
             }
 
-            // Inspect every known product process name and stop the matching running instances.
+            // Stop the UI and tray instances that belong to this installation.
             foreach (var processName in s_processNames)
             {
                 await StopMatchingProcessesAsync(Process.GetProcessesByName(processName), sourceDirectory)
                     .ConfigureAwait(false);
             }
+
+            var configurationDirectory = ResolveConfigurationDirectory(sourceDirectory, remoteUpdateStatusPath);
+
+            await UpdaterServiceShutdown.StopAsync(sourceDirectory, configurationDirectory).ConfigureAwait(false);
         }
 
         /// <inheritdoc/>
@@ -234,9 +242,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
             if (string.Equals(applicationName, HardwareMonitorUpdateDefaults.ServiceExecutableName, StringComparison.OrdinalIgnoreCase)
              || string.Equals(applicationName, HardwareMonitorUpdateDefaults.ServiceAssemblyName, StringComparison.OrdinalIgnoreCase))
             {
-                var configurationDirectory = string.IsNullOrWhiteSpace(remoteUpdateStatusPath)
-                    ? HardwareMonitorStoragePaths.GetConfigurationDirectory(Path.GetDirectoryName(Path.GetFullPath(applicationPath)))
-                    : Path.GetDirectoryName(Path.GetFullPath(remoteUpdateStatusPath));
+                var configurationDirectory = ResolveConfigurationDirectory(sourceDirectory, remoteUpdateStatusPath);
 
                 startInfo.ArgumentList.Add(ServiceConfigurationArgument);
                 startInfo.ArgumentList.Add(HardwareMonitorConfigurationPaths.GetServiceSettingsPath(configurationDirectory));
@@ -271,7 +277,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
             try
             {
                 // Request a window close and wait up to three seconds if the request succeeds.
-                // Kill the process tree if the process is still running.
+                // Terminate only this process if the window did not close it.
                 if (process.HasExited)
                 {
                     return;
@@ -285,13 +291,15 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
 
                 if (!process.HasExited)
                 {
-                    process.Kill(true);
+                    process.Kill();
 
-                    await process.WaitForExitAsync()
-                        .ConfigureAwait(false);
+                    if (!await WaitForProcessExitAsync(process, s_forcedExitTimeout).ConfigureAwait(false))
+                    {
+                        throw new TimeoutException($"Process {process.Id} did not exit.");
+                    }
                 }
             }
-            catch (InvalidOperationException)
+            catch (InvalidOperationException) when (process.HasExited)
             {
             }
         }
@@ -321,6 +329,19 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         #endregion
 
         #region Private
+
+        /// <summary>
+        /// Resolves the service configuration directory from the installation or remote job.
+        /// </summary>
+        /// <param name="sourceDirectory">The installation directory.</param>
+        /// <param name="remoteUpdateStatusPath">The optional remote status file beside the service configuration.</param>
+        /// <returns>The absolute configuration directory.</returns>
+        private static string ResolveConfigurationDirectory(string sourceDirectory, string remoteUpdateStatusPath)
+        {
+            return string.IsNullOrWhiteSpace(remoteUpdateStatusPath)
+                 ? HardwareMonitorStoragePaths.GetConfigurationDirectory(sourceDirectory)
+                 : Path.GetDirectoryName(Path.GetFullPath(remoteUpdateStatusPath));
+        }
 
         /// <summary>
         /// Reads the random suffix of a directory named for a temporary updater copy.
@@ -353,15 +374,18 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         }
 
         /// <summary>
-        /// Checks whether another process has an executable within the installation.
+        /// Checks whether a process is an installed application that can be closed directly.
         /// </summary>
         /// <param name="process">The candidate application process.</param>
         /// <param name="sourceDirectory">The installation directory.</param>
-        /// <returns>Whether the process executable is inside the directory.</returns>
+        /// <returns>Whether the executable is installed here and is not the monitoring service.</returns>
         private static bool IsInstalledApplicationProcess(Process process, string sourceDirectory)
         {
+            var path = GetProcessPath(process);
+
             return process.Id != Environment.ProcessId
-                && PathUtilities.IsUnderDirectory(GetProcessPath(process), sourceDirectory);
+                && PathUtilities.IsUnderDirectory(path, sourceDirectory)
+                && !string.Equals(Path.GetFileName(path), HardwareMonitorUpdateDefaults.ServiceExecutableName, StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>
@@ -372,10 +396,18 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         /// <returns>Whether the process exited before the timeout.</returns>
         private static async Task<bool> WaitForProcessExitAsync(Process process, TimeSpan timeout)
         {
-            var waitTask    = process.WaitForExitAsync();
-            var timeoutTask = Task.Delay(timeout);
+            using var timeoutSource = new CancellationTokenSource(timeout);
 
-            return await Task.WhenAny(waitTask, timeoutTask).ConfigureAwait(false) == waitTask;
+            try
+            {
+                await process.WaitForExitAsync(timeoutSource.Token).ConfigureAwait(false);
+
+                return true;
+            }
+            catch (OperationCanceledException) when (timeoutSource.IsCancellationRequested)
+            {
+                return process.HasExited;
+            }
         }
 
         #endregion

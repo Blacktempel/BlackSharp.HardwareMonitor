@@ -354,12 +354,13 @@ namespace BlackSharp.HardwareMonitor.Updater.ViewModels
             StatusText = LanguageResources.UpdaterApplying;
             _remoteStatusWriter.Write(RemoteUpdateJobState.Applying, StatusText, 100);
 
+            // A shutdown failure leaves the installation untouched.
+            await _processManager
+                .StopApplicationProcessesAsync(sourceDirectory, _args.CallingProcessID, _args.RemoteUpdateStatusPath)
+                .ConfigureAwait(false);
+
             try
             {
-                await _processManager
-                    .StopApplicationProcessesAsync(sourceDirectory, _args.CallingProcessID)
-                    .ConfigureAwait(false);
-
                 preparedPackage.Apply(progress);
 
                 _remoteStatusWriter.Write(
@@ -380,7 +381,7 @@ namespace BlackSharp.HardwareMonitor.Updater.ViewModels
                 try
                 {
                     await _processManager
-                        .StopApplicationProcessesAsync(sourceDirectory, null)
+                        .StopApplicationProcessesAsync(sourceDirectory, null, _args.RemoteUpdateStatusPath)
                         .ConfigureAwait(false);
 
                     preparedPackage.Rollback(progress);
