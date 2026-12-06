@@ -1,6 +1,8 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
+using BlackSharp.HardwareMonitor.Localization;
 using BlackSharp.HardwareMonitor.MVVM.Enums;
+using BlackSharp.HardwareMonitor.MVVM.Models;
 using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitoring.Client.History;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
@@ -29,13 +31,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             _session = session ?? throw new ArgumentNullException(nameof(session));
             _sensor  = sensor  ?? throw new ArgumentNullException(nameof(sensor));
 
-            HistoryRanges =
-            [
-                new(SensorHistoryRange.OneHour , LanguageResources.HistoryRangeOneHour ),
-                new(SensorHistoryRange.OneDay  , LanguageResources.HistoryRangeOneDay  ),
-                new(SensorHistoryRange.OneWeek , LanguageResources.HistoryRangeOneWeek ),
-                new(SensorHistoryRange.OneMonth, LanguageResources.HistoryRangeOneMonth),
-            ];
+            HistoryRanges = CreateHistoryRanges();
 
             _selectedHistoryRange      = HistoryRanges[1];
             _canReadRecordedHistory    = session.CanReadRecordedHistory;
@@ -107,6 +103,16 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// Stores the current loading or result message.
         /// </summary>
         private string _statusText = string.Empty;
+
+        /// <summary>
+        /// Holds the resource key for the current recorded-history message.
+        /// </summary>
+        private LocalizedMessage _statusMessage;
+
+        /// <summary>
+        /// Guards history range selection against writes during translation refresh.
+        /// </summary>
+        private bool _refreshingHistoryRanges;
 
         /// <summary>
         /// Stores the text used to filter available sensors.
@@ -241,7 +247,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
                 _recordedLoadCancellation?.Cancel();
 
-                StatusText = string.Empty;
+                SetStatusMessage(null);
 
                 UpdateViewerRegistration();
 
@@ -257,7 +263,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Gets the translated choices for the recorded-history period.
         /// </summary>
-        public IReadOnlyList<SelectionItem<SensorHistoryRange>> HistoryRanges { get; }
+        public IReadOnlyList<SelectionItem<SensorHistoryRange>> HistoryRanges { get; private set; }
 
         /// <summary>
         /// Gets or sets the selected recorded-history period.
@@ -267,7 +273,9 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             get => _selectedHistoryRange;
             set
             {
-                if (SetField(ref _selectedHistoryRange, value ?? HistoryRanges[1]) && IsRecordedHistorySelected)
+                if (!_refreshingHistoryRanges
+                 && SetField(ref _selectedHistoryRange, value ?? HistoryRanges[1])
+                 && IsRecordedHistorySelected)
                 {
                     _ = LoadRecordedHistoryAsync();
                 }
@@ -328,6 +336,9 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             _started = true;
 
+            _session.LocalizationRefreshed += OnSessionLocalizationRefreshed;
+            _sensor.PropertyChanged += OnSensorPropertyChanged;
+
             CanReadRecordedHistory = _session.CanReadRecordedHistory;
             UpdateViewerRegistration();
 
@@ -384,6 +395,10 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             }
 
             _disposed = true;
+
+            _session.LocalizationRefreshed -= OnSessionLocalizationRefreshed;
+            _sensor.PropertyChanged -= OnSensorPropertyChanged;
+
             _recordedLoadCancellation?.Cancel();
 
             // Release subscriptions held by the sensor selector.
@@ -404,13 +419,74 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         #region Private
 
         /// <summary>
+        /// Presents the current name of the chart's anchor sensor.
+        /// </summary>
+        /// <param name="sender">The sensor node.</param>
+        /// <param name="e">The changed property.</param>
+        private void OnSensorPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(HardwareTreeNodeViewModel.Name))
+            {
+                OnPropertyChanged(nameof(SensorName));
+            }
+        }
+
+        /// <summary>
+        /// Creates the recorded-history periods with the current labels.
+        /// </summary>
+        /// <returns>The selectable history periods.</returns>
+        private static SelectionItem<SensorHistoryRange>[] CreateHistoryRanges() =>
+        [
+            new(SensorHistoryRange.OneHour , LanguageResources.HistoryRangeOneHour ),
+            new(SensorHistoryRange.OneDay  , LanguageResources.HistoryRangeOneDay  ),
+            new(SensorHistoryRange.OneWeek , LanguageResources.HistoryRangeOneWeek ),
+            new(SensorHistoryRange.OneMonth, LanguageResources.HistoryRangeOneMonth),
+        ];
+
+        /// <summary>
+        /// Refreshes the history range labels, series paths and status text.
+        /// </summary>
+        /// <param name="sender">The session whose text changed.</param>
+        /// <param name="e">The event arguments.</param>
+        private void OnSessionLocalizationRefreshed(object sender, EventArgs e)
+        {
+            var range = SelectedHistoryRange.Value;
+            _refreshingHistoryRanges = true;
+
+            try
+            {
+                HistoryRanges         = CreateHistoryRanges();
+                _selectedHistoryRange = HistoryRanges.First(item => item.Value == range);
+
+                OnPropertyChanged(nameof(HistoryRanges       ));
+                OnPropertyChanged(nameof(SelectedHistoryRange));
+            }
+            finally
+            {
+                _refreshingHistoryRanges = false;
+            }
+
+            StatusText = _statusMessage?.Text ?? string.Empty;
+
+            RefreshAvailableSensors();
+            OnPropertyChanged(nameof(SensorName));
+        }
+
+        /// <summary>
         /// Updates the selectable sensor entries from the current hardware tree.
         /// </summary>
         private void RefreshAvailableSensors()
         {
-            if (_sensorTreeRevision >= 0 && IsSensorTopologyCurrent())
+            if (_sensorTreeRevision >= 0 && TryRefreshSeriesLabels(out bool labelsChanged))
             {
                 _sensorTreeRevision = _session.HardwareTreeRevision;
+
+                if (labelsChanged)
+                {
+                    UpdateSensorMatches();
+                    OnPropertyChanged(nameof(SelectedSensors));
+                }
+
                 return;
             }
 
@@ -454,18 +530,21 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         }
 
         /// <summary>
-        /// Checks whether the selector already represents the current hardware and sensor names.
+        /// Updates the labels of existing sensor series.
         /// </summary>
+        /// <param name="labelsChanged">Whether any displayed sensor path changed.</param>
         /// <returns><see langword="true"/> when the selectable sensor topology is unchanged.</returns>
-        private bool IsSensorTopologyCurrent()
+        private bool TryRefreshSeriesLabels(out bool labelsChanged)
         {
+            labelsChanged = false;
+
             var available = AvailableSensors.ToDictionary(series => new SensorIdentity(series.Sensor.SensorHardwareID, series.Sensor.SensorID));
             var knownIDs  = new HashSet<SensorIdentity>();
 
-            // Compare the current node instances and displayed paths for every hardware branch.
+            // Match the sensor entries in each hardware branch and update their path labels.
             foreach (var hardware in _session.Hardware)
             {
-                if (!IsSensorBranchCurrent(hardware, hardware.Name, available, knownIDs))
+                if (!TryRefreshSensorBranch(hardware, hardware.Name, available, knownIDs, ref labelsChanged))
                 {
                     return false;
                 }
@@ -475,9 +554,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             var openingID = new SensorIdentity(_sensor.SensorHardwareID, _sensor.SensorID);
 
             if (knownIDs.Add(openingID)
-             && (!available.TryGetValue(openingID, out var openingSeries)
-              || !ReferenceEquals(openingSeries.Sensor, _sensor)
-              || !string.Equals(openingSeries.DisplayName, _sensor.Name, StringComparison.Ordinal)))
+             && !TryUpdateSeriesLabel(_sensor, _sensor.Name, openingID, available, ref labelsChanged))
             {
                 return false;
             }
@@ -486,36 +563,66 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         }
 
         /// <summary>
-        /// Compares the selectable sensors in one hardware branch with the current selector.
+        /// Matches the selectable sensors in one hardware branch and updates their path labels.
         /// </summary>
         /// <param name="node">The current hardware or group node.</param>
         /// <param name="path">The displayed path to the node.</param>
         /// <param name="available">The sensor series currently shown in the selector.</param>
         /// <param name="knownIDs">The sensor identities already compared.</param>
-        /// <returns><see langword="true"/> when the branch has not changed.</returns>
-        private bool IsSensorBranchCurrent(
+        /// <param name="labelsChanged">Accumulates whether any displayed sensor path changed.</param>
+        /// <returns><see langword="true"/> when the branch's selectable sensors are unchanged.</returns>
+        private static bool TryRefreshSensorBranch(
             HardwareTreeNodeViewModel node,
             string path,
             IReadOnlyDictionary<SensorIdentity, SensorHistorySeriesViewModel> available,
-            HashSet<SensorIdentity> knownIDs)
+            HashSet<SensorIdentity> knownIDs,
+            ref bool labelsChanged)
         {
             var id = new SensorIdentity(node.SensorHardwareID, node.SensorID);
 
             if (node.CanShowSensorHistory && knownIDs.Add(id)
-             && (!available.TryGetValue(id, out var series)
-              || !ReferenceEquals(series.Sensor, node)
-              || !string.Equals(series.DisplayName, path, StringComparison.Ordinal)))
+             && !TryUpdateSeriesLabel(node, path, id, available, ref labelsChanged))
             {
                 return false;
             }
 
-            // Compare each child node and its descendants with the current sensor entries.
+            // Match sensor entries and update their path labels in each descendant branch.
             foreach (var child in node.Children)
             {
-                if (!IsSensorBranchCurrent(child, $"{path} / {child.Name}", available, knownIDs))
+                if (!TryRefreshSensorBranch(child, $"{path} / {child.Name}", available, knownIDs, ref labelsChanged))
                 {
                     return false;
                 }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Updates the path label of the series for an existing sensor node.
+        /// </summary>
+        /// <param name="sensor">The sensor node.</param>
+        /// <param name="path">The path displayed for the sensor.</param>
+        /// <param name="id">The stable sensor identity.</param>
+        /// <param name="available">The current series keyed by sensor identity.</param>
+        /// <param name="labelsChanged">Accumulates whether any displayed sensor path changed.</param>
+        /// <returns><see langword="true"/> when the series refers to the current sensor node.</returns>
+        private static bool TryUpdateSeriesLabel(
+            HardwareTreeNodeViewModel sensor,
+            string path,
+            SensorIdentity id,
+            IReadOnlyDictionary<SensorIdentity, SensorHistorySeriesViewModel> available,
+            ref bool labelsChanged)
+        {
+            if (!available.TryGetValue(id, out var series) || !ReferenceEquals(series.Sensor, sensor))
+            {
+                return false;
+            }
+
+            if (!string.Equals(series.DisplayName, path, StringComparison.Ordinal))
+            {
+                series.DisplayName = path;
+                labelsChanged      = true;
             }
 
             return true;
@@ -615,7 +722,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             var ordered = ranked
                 .OrderBy(match => match.Rank)
-                .ThenBy(match => match.Series.DisplayName, StringComparer.CurrentCultureIgnoreCase)
+                .ThenBy(match => match.Series.DisplayName, StringComparer.Create(Culture.GetCurrent(), true))
                 .ToArray();
 
             DirectSensorMatches  = ordered.Where(match => match.Rank <= 2).Select(match => match.Series).ToArray();
@@ -645,6 +752,16 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         }
 
         /// <summary>
+        /// Sets the localized history status for the current operation.
+        /// </summary>
+        /// <param name="resourceKey">The message resource key, or <see langword="null"/> to clear the status.</param>
+        private void SetStatusMessage(string resourceKey)
+        {
+            _statusMessage = resourceKey is null ? null : new LocalizedMessage(resourceKey);
+            StatusText     = _statusMessage?.Text ?? string.Empty;
+        }
+
+        /// <summary>
         /// Loads the selected recorded period and publishes its observations.
         /// </summary>
         /// <returns>A task that completes when the query has finished.</returns>
@@ -660,7 +777,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             var cancellation = new CancellationTokenSource();
             _recordedLoadCancellation = cancellation;
 
-            StatusText = LanguageResources.BusyMessage;
+            SetStatusMessage(nameof(LanguageResources.BusyMessage));
 
             var duration = SelectedHistoryRange.Value switch
             {
@@ -697,9 +814,9 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
                 _lastRecordedLoadUtc = DateTime.UtcNow;
 
-                StatusText = SelectedSensors.Count > 0 && SelectedSensors.All(series => series.RecordedSamples.Count == 0)
-                    ? LanguageResources.RecordedHistoryEmpty
-                    : string.Empty;
+                SetStatusMessage(SelectedSensors.Count > 0 && SelectedSensors.All(series => series.RecordedSamples.Count == 0)
+                    ? nameof(LanguageResources.RecordedHistoryEmpty)
+                    : null);
 
                 OnPropertyChanged(nameof(SelectedSensors));
             }
@@ -710,7 +827,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             {
                 if (!_disposed && ReferenceEquals(cancellation, _recordedLoadCancellation))
                 {
-                    StatusText = LanguageResources.RecordedHistoryLoadFailed;
+                    SetStatusMessage(nameof(LanguageResources.RecordedHistoryLoadFailed));
                     _lastRecordedLoadUtc = DateTime.UtcNow;
                 }
             }

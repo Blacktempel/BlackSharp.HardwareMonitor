@@ -244,21 +244,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>ภาษา</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>ไม่สามารถรีสตาร์ทแอปพลิเคชันได้</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>ต่อมา</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>ภาษาใหม่จะถูกนำไปใช้หลังจากที่แอปพลิเคชันรีสตาร์ท รีสตาร์ทเลยไหม?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>เริ่มต้นใหม่ตอนนี้</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>จำเป็นต้องรีสตาร์ท</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>เลือกภาษาของแอปพลิเคชัน แสดงเฉพาะคำแปลที่ติดตั้งไว้เท่านั้น</value>
   </data>
@@ -704,7 +689,7 @@
     <value>ต้องระบุโฮสต์ที่เซิร์ฟเวอร์ใช้รับฟัง</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>การเปลี่ยนภาษา ตัวรับฟัง TLS และการทำงานเมื่อเจ้าของปิดจะมีผลหลังจากเริ่มบริการใหม่</value>
+    <value>การเปลี่ยนตัวรับฟัง TLS และการทำงานเมื่อเจ้าของปิดจะมีผลหลังจากเริ่มบริการใหม่</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>โหมดการส่งข้อมูลอัปเดต</value>

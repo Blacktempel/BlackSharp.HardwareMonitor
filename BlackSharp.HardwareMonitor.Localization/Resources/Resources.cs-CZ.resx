@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Jazyk</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Aplikaci se nepodařilo restartovat.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Později</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Nový jazyk se použije po restartování aplikace. Restartovat nyní?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Restartovat nyní</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Je vyžadován restart</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Vyber jazyk aplikace. Zobrazují se pouze nainstalované překlady.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Je vyžadován hostitel naslouchání serveru.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Změny jazyka, naslouchání, TLS a ukončení vlastníka se projeví po restartování služby.</value>
+    <value>Změny naslouchání, TLS a ukončení vlastníka se projeví po restartování služby.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Režim přenosu aktualizací</value>

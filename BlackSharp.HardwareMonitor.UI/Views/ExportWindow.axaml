@@ -4,11 +4,10 @@
                           xmlns="https://github.com/avaloniaui"
                           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                           xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
-                          xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
                           xmlns:ui="using:BlackSharp.HardwareMonitor.UI.Controls"
                           xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
                           x:DataType="vm:ExportWindowViewModel"
-                          Title="{x:Static language:Resources.ExportOptionsHeader}"
+                          Title="{DynamicResource ExportOptionsHeader}"
                           Width="590"
                           MaxHeight="760"
                           SizeToContent="Height"
@@ -21,9 +20,9 @@
         <StackPanel Spacing="6">
             <TextBlock FontSize="{data:ScaledControlSize 22}"
                        FontWeight="SemiBold"
-                       Text="{x:Static language:Resources.ExportOptionsHeader}"/>
+                       Text="{DynamicResource ExportOptionsHeader}"/>
             <TextBlock Opacity="0.7"
-                       Text="{x:Static language:Resources.ExportOptionsDescription}"
+                       Text="{DynamicResource ExportOptionsDescription}"
                        TextWrapping="Wrap"/>
         </StackPanel>
 
@@ -36,31 +35,31 @@
                 <StackPanel Spacing="6">
                     <CheckBox IsChecked="{Binding IncludeReport}"
                               IsEnabled="False"
-                              Content="{x:Static language:Resources.ExportReportOption}"
-                              ToolTip.Tip="{x:Static language:Resources.ExportReportDescription}"/>
+                              Content="{DynamicResource ExportReportOption}"
+                              ToolTip.Tip="{DynamicResource ExportReportDescription}"/>
 
                     <CheckBox x:Name="IncludeAllSMBIOSTablesCheckBox"
                               Margin="24,0,0,0"
                               IsChecked="{Binding IncludeAllSMBIOSTables, Mode=TwoWay}"
-                              Content="{x:Static language:Resources.ExportAllSMBIOSTablesOption}"
-                              ToolTip.Tip="{x:Static language:Resources.ExportAllSMBIOSTablesDescription}"/>
+                              Content="{DynamicResource ExportAllSMBIOSTablesOption}"
+                              ToolTip.Tip="{DynamicResource ExportAllSMBIOSTablesDescription}"/>
 
                     <CheckBox IsChecked="{Binding IncludeHardwareData, Mode=TwoWay}"
-                              Content="{x:Static language:Resources.ExportHardwareDataOption}"
-                              ToolTip.Tip="{x:Static language:Resources.ExportHardwareDataDescription}"/>
+                              Content="{DynamicResource ExportHardwareDataOption}"
+                              ToolTip.Tip="{DynamicResource ExportHardwareDataDescription}"/>
 
                     <CheckBox Margin="24,0,0,0"
                               IsChecked="{Binding IncludeSensorHistory, Mode=TwoWay}"
-                              Content="{x:Static language:Resources.ExportSensorHistoryOption}"
-                              ToolTip.Tip="{x:Static language:Resources.ExportSensorHistoryDescription}"/>
+                              Content="{DynamicResource ExportSensorHistoryOption}"
+                              ToolTip.Tip="{DynamicResource ExportSensorHistoryDescription}"/>
 
                     <CheckBox IsChecked="{Binding IncludeScreenshot, Mode=TwoWay}"
-                              Content="{x:Static language:Resources.ExportScreenshotOption}"
-                              ToolTip.Tip="{x:Static language:Resources.ExportScreenshotDescription}"/>
+                              Content="{DynamicResource ExportScreenshotOption}"
+                              ToolTip.Tip="{DynamicResource ExportScreenshotDescription}"/>
 
                     <CheckBox IsChecked="{Binding IncludeACPITables, Mode=TwoWay}"
-                              Content="{x:Static language:Resources.ExportACPITablesOption}"
-                              ToolTip.Tip="{x:Static language:Resources.ExportACPITablesDescription}"/>
+                              Content="{DynamicResource ExportACPITablesOption}"
+                              ToolTip.Tip="{DynamicResource ExportACPITablesDescription}"/>
                 </StackPanel>
             </Border>
         </ScrollViewer>
@@ -72,11 +71,11 @@
                     Spacing="10">
             <Button MinWidth="110"
                     Command="{Binding ExportCommand}"
-                    Content="{x:Static language:Resources.ExportNowHeader}"
+                    Content="{DynamicResource ExportNowHeader}"
                     IsDefault="True"/>
             <Button MinWidth="100"
                     Command="{Binding CancelCommand}"
-                    Content="{x:Static language:Resources.CancelHeader}"
+                    Content="{DynamicResource CancelHeader}"
                     IsCancel="True"/>
         </StackPanel>
     </Grid>

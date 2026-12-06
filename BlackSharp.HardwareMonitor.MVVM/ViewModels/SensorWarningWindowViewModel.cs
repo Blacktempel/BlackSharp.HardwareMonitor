@@ -2,6 +2,7 @@
 
 using BlackSharp.Core.Collections;
 using BlackSharp.HardwareMonitor.MVVM.Models;
+using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitoring.Contracts.Configuration;
 using BlackSharp.MVVM.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -12,7 +13,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
     /// <summary>
     /// Edits service-owned warning rules for one selected live sensor.
     /// </summary>
-    public sealed class SensorWarningWindowViewModel : ViewModelBase
+    public sealed class SensorWarningWindowViewModel : ViewModelBase, ILocalizedViewModel
     {
         #region Constructor
 
@@ -36,6 +37,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             LoadCommand       = new AsyncRelayCommand(LoadAsync);
             SaveCommand       = new AsyncRelayCommand(SaveAndCloseAsync);
             CancelCommand     = new RelayCommand(() => CloseRequested?.Invoke(this, EventArgs.Empty));
+
+            LocalizedViewModelSubscriptions.Register(this);
         }
 
         #endregion
@@ -238,6 +241,15 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         #endregion
 
         #region Private
+
+        /// <summary>
+        /// Updates the localized warning dialog title.
+        /// </summary>
+        void ILocalizedViewModel.RefreshLocalization()
+        {
+            OnPropertyChanged(nameof(SensorName));
+            OnPropertyChanged(nameof(Title     ));
+        }
 
         /// <summary>
         /// Adds an enabled rule initialized from the latest sensor reading.

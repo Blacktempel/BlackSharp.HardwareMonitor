@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Język</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Nie można ponownie uruchomić aplikacji.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Później</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Nowy język zostanie zastosowany po ponownym uruchomieniu aplikacji. Uruchomić ponownie teraz?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Uruchom ponownie teraz</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Wymagane ponowne uruchomienie</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Wybierz język aplikacji. Wyświetlane są tylko zainstalowane tłumaczenia.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Wymagany jest host nasłuchujący serwera.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Zmiany języka, nasłuchiwania, TLS i zachowania po zamknięciu właściciela zaczną obowiązywać po ponownym uruchomieniu usługi.</value>
+    <value>Zmiany nasłuchiwania, TLS i zachowania po zamknięciu właściciela zaczną obowiązywać po ponownym uruchomieniu usługi.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Tryb przesyłania aktualizacji</value>

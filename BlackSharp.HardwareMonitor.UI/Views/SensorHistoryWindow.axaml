@@ -6,10 +6,10 @@
                                 xmlns:controls="using:BlackSharp.HardwareMonitor.UI.Controls"
                                 xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
                                 xmlns:global="using:BlackSharp.HardwareMonitor.UI"
-                                xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
                                 xmlns:selection="using:BlackSharp.MVVM.Models"
                                 xmlns:viewModels="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
                                 x:DataType="viewModels:SensorHistoryWindowViewModel"
+                                Title="{DynamicResource SensorHistoryHeader}"
                                 Width="800"
                                 Height="480"
                                 MinWidth="480"
@@ -28,7 +28,7 @@
                     <TextBlock FontSize="{data:ScaledControlSize 11}"
                                Foreground="{DynamicResource SystemControlHighlightAccentBrush}"
                                IsVisible="{Binding IsSimilarMatch}"
-                               Text="{x:Static language:Resources.HardwareSearchSimilarMatch}"/>
+                               Text="{DynamicResource HardwareSearchSimilarMatch}"/>
                 </StackPanel>
             </CheckBox>
         </DataTemplate>
@@ -49,8 +49,8 @@
             <CheckBox
                       Grid.Column="1"
                       VerticalAlignment="Center"
-                      Content="{x:Static language:Resources.RecordedHistoryHeader}"
-                      ToolTip.Tip="{x:Static language:Resources.RecordedHistoryToolTip}"
+                      Content="{DynamicResource RecordedHistoryHeader}"
+                      ToolTip.Tip="{DynamicResource RecordedHistoryToolTip}"
                       IsChecked="{Binding IsRecordedHistorySelected, Mode=TwoWay}"
                       IsEnabled="{Binding CanReadRecordedHistory}"/>
 
@@ -60,7 +60,7 @@
                       ItemsSource="{Binding HistoryRanges}"
                       SelectedItem="{Binding SelectedHistoryRange, Mode=TwoWay}"
                       IsVisible="{Binding IsRecordedHistorySelected}"
-                      ToolTip.Tip="{x:Static language:Resources.RecordedHistoryRangeToolTip}">
+                      ToolTip.Tip="{DynamicResource RecordedHistoryRangeToolTip}">
                 <ComboBox.ItemTemplate>
                     <DataTemplate x:DataType="selection:SelectionItem">
                         <TextBlock Text="{Binding DisplayName}"/>
@@ -70,15 +70,15 @@
 
             <ToggleButton Grid.Column="3"
                           VerticalAlignment="Center"
-                          Content="{x:Static language:Resources.SensorHistorySelectSensorsHeader}"
-                          ToolTip.Tip="{x:Static language:Resources.SensorHistorySelectSensorsHeader}"
+                          Content="{DynamicResource SensorHistorySelectSensorsHeader}"
+                          ToolTip.Tip="{DynamicResource SensorHistorySelectSensorsHeader}"
                           IsChecked="{Binding IsSensorSelectorOpen, Mode=TwoWay}"/>
 
             <Button x:Name="AutoOverviewButton"
                     Grid.Column="4"
                     VerticalAlignment="Center"
-                    Content="{x:Static language:Resources.SensorHistoryAutomaticOverviewButton}"
-                    ToolTip.Tip="{x:Static language:Resources.SensorHistoryAutomaticOverviewButton}"
+                    Content="{DynamicResource SensorHistoryAutomaticOverviewButton}"
+                    ToolTip.Tip="{DynamicResource SensorHistoryAutomaticOverviewButton}"
                     Click="AutoOverviewButtonClick"
                     IsEnabled="False"/>
         </Grid>
@@ -97,7 +97,7 @@
                         CornerRadius="6">
                     <controls:SensorHistoryPlot x:Name="HistoryPlot"
                                                 Focusable="True"
-                                                AutomationProperties.Name="{x:Static language:Resources.SensorHistoryHeader}"/>
+                                                AutomationProperties.Name="{DynamicResource SensorHistoryHeader}"/>
                 </Border>
 
                 <ScrollViewer x:Name="SeriesLegend"
@@ -140,8 +140,8 @@
                     CornerRadius="6"
                     IsVisible="{Binding IsSensorSelectorOpen}">
                 <Grid RowDefinitions="Auto,*" RowSpacing="10">
-                    <TextBox PlaceholderText="{x:Static language:Resources.SensorHistoryFilterSensorsPlaceholder}"
-                             ToolTip.Tip="{x:Static language:Resources.SensorHistoryFilterSensorsPlaceholder}"
+                    <TextBox PlaceholderText="{DynamicResource SensorHistoryFilterSensorsPlaceholder}"
+                             ToolTip.Tip="{DynamicResource SensorHistoryFilterSensorsPlaceholder}"
                              Text="{Binding SensorFilter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
                     <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
@@ -149,7 +149,7 @@
                             <TextBlock Margin="0,6"
                                        Opacity="0.7"
                                        IsVisible="{Binding HasNoSensorMatches}"
-                                       Text="{x:Static language:Resources.HardwareSearchNoResults}"
+                                       Text="{DynamicResource HardwareSearchNoResults}"
                                        TextWrapping="Wrap"/>
 
                             <ItemsControl ItemsSource="{Binding DirectSensorMatches}"

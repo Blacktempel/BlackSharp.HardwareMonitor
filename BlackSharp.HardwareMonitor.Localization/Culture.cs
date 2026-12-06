@@ -162,11 +162,17 @@ namespace BlackSharp.HardwareMonitor.Localization
                 : supportedName;
 
             var culture = CultureInfo.GetCultureInfo(resourceName);
+            var changed = !Equals(GetCurrent(), culture);
 
             LanguageResources   .Culture = culture;
             HardwareLocalization.Culture = culture;
 
             CultureUtilities.SetCurrent(culture);
+
+            if (changed)
+            {
+                Changed?.Invoke(null, EventArgs.Empty);
+            }
         }
 
         #endregion
@@ -212,6 +218,15 @@ namespace BlackSharp.HardwareMonitor.Localization
                 || name.EndsWith("-MO", StringComparison.OrdinalIgnoreCase)
                 || name.EndsWith("-TW", StringComparison.OrdinalIgnoreCase);
         }
+
+        #endregion
+
+        #region Events
+
+        /// <summary>
+        /// Occurs when the effective resource culture changes.
+        /// </summary>
+        public static event EventHandler Changed;
 
         #endregion
     }

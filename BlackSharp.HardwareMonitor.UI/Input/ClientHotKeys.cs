@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using Avalonia.Input;
+using BlackSharp.MVVM.ComponentModel;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
 
 namespace BlackSharp.HardwareMonitor.UI.Input
@@ -8,7 +9,7 @@ namespace BlackSharp.HardwareMonitor.UI.Input
     /// <summary>
     /// Provides client key gestures and the localized settings catalog.
     /// </summary>
-    public sealed class ClientHotKeys
+    public sealed class ClientHotKeys : ViewModelBase
     {
         #region Fields
 
@@ -150,6 +151,18 @@ namespace BlackSharp.HardwareMonitor.UI.Input
                 new($"{LanguageResources.CloseHeader}: {LanguageResources.SettingsWindowTitle}, {LanguageResources.OnScreenDisplayHeader}, {LanguageResources.SensorWarningsHeader}", Dismiss),
                 new(LanguageResources.HotKeysCopyMessage, new ClientHotKeyGesture(Key.C, KeyModifiers.Control))),
         ]);
+
+        #endregion
+
+        #region Internal
+
+        /// <summary>
+        /// Notifies bindings that the localized shortcut catalog changed.
+        /// </summary>
+        internal void RefreshLocalization()
+        {
+            OnPropertyChanged(nameof(Groups));
+        }
 
         #endregion
     }

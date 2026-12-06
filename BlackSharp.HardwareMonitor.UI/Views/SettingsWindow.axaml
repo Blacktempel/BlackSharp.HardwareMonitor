@@ -10,7 +10,6 @@
                                 xmlns:global="using:BlackSharp.HardwareMonitor.UI"
                                 xmlns:input="using:BlackSharp.HardwareMonitor.UI.Input"
                                 xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
-                                xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
                                 xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
                                 xmlns:models="using:BlackSharp.HardwareMonitor.MVVM.Models"
                                 xmlns:selection="using:BlackSharp.MVVM.Models"
@@ -19,7 +18,7 @@
                                 xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
                                 x:DataType="vm:SettingsWindowViewModel"
                                 Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.SettingsWindow}"
-                                Title="{x:Static language:Resources.SettingsWindowTitle}"
+                                Title="{DynamicResource SettingsWindowTitle}"
                                 Width="900"
                                 Height="640"
                                 MinWidth="650"
@@ -37,19 +36,19 @@
     </controls:HardwareMonitorWindow.KeyBindings>
 
     <uiControls:SettingsLayout Margin="14,14,14,0"
-                               SaveButtonContent="{x:Static language:Resources.SettingsSaveHeader}"
+                               SaveButtonContent="{DynamicResource SettingsSaveHeader}"
                                SaveButtonCommand="{Binding SaveSettingsCommand}"
-                               ApplyButtonContent="{x:Static language:Resources.ApplyButton}"
+                               ApplyButtonContent="{DynamicResource ApplyButton}"
                                ApplyButtonCommand="{Binding ApplySettingsCommand}"
-                               RevertButtonContent="{x:Static language:Resources.SettingsRevertHeader}"
+                               RevertButtonContent="{DynamicResource SettingsRevertHeader}"
                                RevertButtonCommand="{Binding RevertSettingsCommand}"
-                               CloseButtonContent="{x:Static language:Resources.SettingsCloseHeader}"
+                               CloseButtonContent="{DynamicResource SettingsCloseHeader}"
                                CloseButtonCommand="{Binding CloseSettingsCommand}">
         <uiControls:SettingsLayout.FooterLeadingContent>
             <Button Command="{Binding OpenSettingsDirectoryCommand}"
-                    Content="{x:Static language:Resources.SettingsFolderOpenHeader}"
+                    Content="{DynamicResource SettingsFolderOpenHeader}"
                     Theme="{StaticResource SettingsButtonTheme}"
-                    ToolTip.Tip="{x:Static language:Resources.SettingsFolderOpenToolTip}"/>
+                    ToolTip.Tip="{DynamicResource SettingsFolderOpenToolTip}"/>
         </uiControls:SettingsLayout.FooterLeadingContent>
 
         <uiControls:SettingsLayout.FooterStatusContent>
@@ -60,14 +59,14 @@
                        TextTrimming="CharacterEllipsis"/>
         </uiControls:SettingsLayout.FooterStatusContent>
 
-        <TabItem Header="{x:Static language:Resources.SettingsGeneralTabHeader}"
+        <TabItem Header="{DynamicResource SettingsGeneralTabHeader}"
                  Theme="{StaticResource SettingsTabItemTheme}">
             <uiControls:SettingsCategoryPanel Margin="0,4,0,0"
                                               Theme="{StaticResource SettingsCategoryPanelTheme}"
                                               CategoryPaneWidth="{data:ScaledControlSize 60, FixedSize=140}"
                                               CategoryTemplate="{StaticResource SettingsCategoryItemTemplate}"
                                               CategoryItemContainerTheme="{StaticResource SettingsCategoryListItemTheme}"
-                                              CategoryToggleToolTip="{x:Static language:Resources.ToggleSettingsCategories}"
+                                              CategoryToggleToolTip="{DynamicResource ToggleSettingsCategories}"
                                               Categories="{Binding GeneralSettingsCategories}"
                                               SelectedCategory="{Binding SelectedGeneralSettingsCategory, Mode=TwoWay}">
                 <Grid>
@@ -95,11 +94,11 @@
                                             Spacing="{data:ScaledControlSize 12}">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.HardwareDisplayOrderHeader}"
+                                               Text="{DynamicResource HardwareDisplayOrderHeader}"
                                                TextWrapping="Wrap"/>
                                     <TextBlock Opacity="0.75"
                                                Theme="{StaticResource SettingsTextBlockTheme}"
-                                               Text="{x:Static language:Resources.HardwareDisplayOrderDescription}"
+                                               Text="{DynamicResource HardwareDisplayOrderDescription}"
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
 
@@ -149,8 +148,8 @@
                                                 Command="{Binding MoveHardwareDisplayOrderUpCommand}"
                                                 CommandParameter="{Binding SelectedItem, ElementName=HardwareDisplayOrderList}"
                                                 Theme="{StaticResource SettingsButtonTheme}"
-                                                ToolTip.Tip="{x:Static language:Resources.HardwareDisplayOrderMoveUpToolTip}"
-                                                AutomationProperties.Name="{x:Static language:Resources.HardwareDisplayOrderMoveUpHeader}">
+                                                ToolTip.Tip="{DynamicResource HardwareDisplayOrderMoveUpToolTip}"
+                                                AutomationProperties.Name="{DynamicResource HardwareDisplayOrderMoveUpHeader}">
                                             <PathIcon Width="{data:ScaledControlSize 24}"
                                                       Height="{data:ScaledControlSize 24}"
                                                       Data="M12 3L2 13L4.1 15.1L10.5 8.7V21H13.5V8.7L19.9 15.1L22 13Z"/>
@@ -163,8 +162,8 @@
                                                 Command="{Binding MoveHardwareDisplayOrderDownCommand}"
                                                 CommandParameter="{Binding SelectedItem, ElementName=HardwareDisplayOrderList}"
                                                 Theme="{StaticResource SettingsButtonTheme}"
-                                                ToolTip.Tip="{x:Static language:Resources.HardwareDisplayOrderMoveDownToolTip}"
-                                                AutomationProperties.Name="{x:Static language:Resources.HardwareDisplayOrderMoveDownHeader}">
+                                                ToolTip.Tip="{DynamicResource HardwareDisplayOrderMoveDownToolTip}"
+                                                AutomationProperties.Name="{DynamicResource HardwareDisplayOrderMoveDownHeader}">
                                             <PathIcon Width="{data:ScaledControlSize 24}"
                                                       Height="{data:ScaledControlSize 24}"
                                                       Data="M10.5 3V15.3L4.1 8.9L2 11L12 21L22 11L19.9 8.9L13.5 15.3V3Z"/>
@@ -186,7 +185,7 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.SettingsClientPreferencesCategoryHeader}"/>
+                                               Text="{DynamicResource SettingsClientPreferencesCategoryHeader}"/>
 
                                     <!-- Client preferences category -->
                                     <ScrollViewer x:Name="ClientPreferencesScrollViewer"
@@ -200,20 +199,20 @@
                                             <!-- Theme -->
                                             <Image Grid.Row="0"
                                                    Theme="{StaticResource SettingsIconImageTheme}"
-                                                   ToolTip.Tip="{x:Static language:Resources.ThemeToolTip}"
+                                                   ToolTip.Tip="{DynamicResource ThemeToolTip}"
                                                    Source="{StaticResource ThemeSettingsIconImage}"/>
                                             <TextBlock Grid.Row="0"
                                                        Grid.Column="1"
                                                        VerticalAlignment="Center"
                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                       Text="{x:Static language:Resources.ThemeHeader}"
+                                                       Text="{DynamicResource ThemeHeader}"
                                                        TextWrapping="Wrap"
-                                                       ToolTip.Tip="{x:Static language:Resources.ThemeToolTip}"/>
+                                                       ToolTip.Tip="{DynamicResource ThemeToolTip}"/>
                                             <ComboBox Grid.Row="0"
                                                       Grid.Column="2"
                                                       Theme="{StaticResource SettingsComboBoxTheme}"
                                                       ItemsSource="{Binding ThemeModes}"
-                                                      ToolTip.Tip="{x:Static language:Resources.ThemeToolTip}"
+                                                      ToolTip.Tip="{DynamicResource ThemeToolTip}"
                                                       SelectedItem="{Binding SelectedThemeMode, Mode=TwoWay}">
                                                 <ComboBox.ItemTemplate>
                                                     <DataTemplate x:DataType="selection:SelectionItem">
@@ -225,15 +224,15 @@
                                             <!-- Font Size -->
                                             <Image Grid.Row="1"
                                                    Theme="{StaticResource SettingsIconImageTheme}"
-                                                   ToolTip.Tip="{x:Static language:Resources.FontSizeToolTip}"
+                                                   ToolTip.Tip="{DynamicResource FontSizeToolTip}"
                                                    Source="{StaticResource FontSizeSettingsIconImage}"/>
                                             <TextBlock Grid.Row="1"
                                                        Grid.Column="1"
                                                        VerticalAlignment="Center"
                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                       Text="{x:Static language:Resources.FontSizeHeader}"
+                                                       Text="{DynamicResource FontSizeHeader}"
                                                        TextWrapping="Wrap"
-                                                       ToolTip.Tip="{x:Static language:Resources.FontSizeToolTip}"/>
+                                                       ToolTip.Tip="{DynamicResource FontSizeToolTip}"/>
                                             <uiControls:GridEx Grid.Row="1"
                                                                Grid.Column="2"
                                                                ColumnDefinitions="*,Auto">
@@ -242,35 +241,35 @@
                                                         Maximum="28"
                                                         TickFrequency="1"
                                                         IsSnapToTickEnabled="True"
-                                                        ToolTip.Tip="{x:Static language:Resources.FontSizeToolTip}"
+                                                        ToolTip.Tip="{DynamicResource FontSizeToolTip}"
                                                         Value="{Binding FontSize, Mode=TwoWay}"/>
                                                 <NumericUpDown Grid.Column="1"
                                                                MinWidth="{data:ScaledControlSize 100}"
                                                                Minimum="8"
                                                                Maximum="28"
                                                                Increment="1"
-                                                               ToolTip.Tip="{x:Static language:Resources.FontSizeToolTip}"
+                                                               ToolTip.Tip="{DynamicResource FontSizeToolTip}"
                                                                Value="{Binding FontSize, Mode=TwoWay}"/>
                                             </uiControls:GridEx>
 
                                             <!-- Font Family -->
                                             <Image Grid.Row="2"
                                                    Theme="{StaticResource SettingsIconImageTheme}"
-                                                   ToolTip.Tip="{x:Static language:Resources.FontFamilyToolTip}"
+                                                   ToolTip.Tip="{DynamicResource FontFamilyToolTip}"
                                                    Source="{StaticResource FontFamilySettingsIconImage}"/>
                                             <TextBlock Grid.Row="2"
                                                        Grid.Column="1"
                                                        VerticalAlignment="Center"
                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                       Text="{x:Static language:Resources.FontFamilyHeader}"
+                                                       Text="{DynamicResource FontFamilyHeader}"
                                                        TextWrapping="Wrap"
-                                                       ToolTip.Tip="{x:Static language:Resources.FontFamilyToolTip}"/>
+                                                       ToolTip.Tip="{DynamicResource FontFamilyToolTip}"/>
                                             <ComboBox Grid.Row="2"
                                                       Grid.Column="2"
                                                       Grid.IsSharedSizeScope="True"
                                                       Theme="{StaticResource SettingsComboBoxTheme}"
                                                       ItemsSource="{Binding FontFamilies}"
-                                                      ToolTip.Tip="{x:Static language:Resources.FontFamilyToolTip}"
+                                                      ToolTip.Tip="{DynamicResource FontFamilyToolTip}"
                                                       SelectedItem="{Binding FontFamily, Mode=TwoWay}">
                                                 <ComboBox.ItemTemplate>
                                                     <DataTemplate x:DataType="sys:String">
@@ -295,40 +294,40 @@
                                             <!-- Language -->
                                             <Image Grid.Row="3"
                                                    Theme="{StaticResource SettingsIconImageTheme}"
-                                                   ToolTip.Tip="{x:Static language:Resources.LanguageToolTip}"
+                                                   ToolTip.Tip="{DynamicResource LanguageToolTip}"
                                                    Source="{StaticResource LanguageSettingsIconImage}"/>
                                             <TextBlock Grid.Row="3"
                                                        Grid.Column="1"
                                                        VerticalAlignment="Center"
                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                       Text="{x:Static language:Resources.LanguageHeader}"
+                                                       Text="{DynamicResource LanguageHeader}"
                                                        TextWrapping="Wrap"
-                                                       ToolTip.Tip="{x:Static language:Resources.LanguageToolTip}"/>
+                                                       ToolTip.Tip="{DynamicResource LanguageToolTip}"/>
                                             <ComboBox Grid.Row="3"
                                                       Grid.Column="2"
                                                       Theme="{StaticResource SettingsComboBoxTheme}"
                                                       ItemsSource="{Binding SupportedLanguages}"
                                                       ItemTemplate="{StaticResource CultureItemTemplate}"
                                                       SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
-                                                      ToolTip.Tip="{x:Static language:Resources.LanguageToolTip}"/>
+                                                      ToolTip.Tip="{DynamicResource LanguageToolTip}"/>
 
                                             <!-- Temperature Unit -->
                                             <Image Grid.Row="4"
                                                    Theme="{StaticResource SettingsIconImageTheme}"
-                                                   ToolTip.Tip="{x:Static language:Resources.TemperatureUnitToolTip}"
+                                                   ToolTip.Tip="{DynamicResource TemperatureUnitToolTip}"
                                                    Source="{StaticResource TemperatureUnitSettingsIconImage}"/>
                                             <TextBlock Grid.Row="4"
                                                        Grid.Column="1"
                                                        VerticalAlignment="Center"
                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                       Text="{x:Static language:Resources.TemperatureUnitHeader}"
+                                                       Text="{DynamicResource TemperatureUnitHeader}"
                                                        TextWrapping="Wrap"
-                                                       ToolTip.Tip="{x:Static language:Resources.TemperatureUnitToolTip}"/>
+                                                       ToolTip.Tip="{DynamicResource TemperatureUnitToolTip}"/>
                                             <ComboBox Grid.Row="4"
                                                       Grid.Column="2"
                                                       Theme="{StaticResource SettingsComboBoxTheme}"
                                                       ItemsSource="{Binding TemperatureUnits}"
-                                                      ToolTip.Tip="{x:Static language:Resources.TemperatureUnitToolTip}"
+                                                      ToolTip.Tip="{DynamicResource TemperatureUnitToolTip}"
                                                       SelectedItem="{Binding SelectedTemperatureUnit, Mode=TwoWay}">
                                                 <ComboBox.ItemTemplate>
                                                     <DataTemplate x:DataType="selection:SelectionItem">
@@ -340,61 +339,61 @@
                                             <!-- Inactive Tab Update Interval Multiplier -->
                                             <Image Grid.Row="5"
                                                    Theme="{StaticResource SettingsIconImageTheme}"
-                                                   ToolTip.Tip="{x:Static language:Resources.InactiveTabUpdateIntervalMultiplierToolTip}"
+                                                   ToolTip.Tip="{DynamicResource InactiveTabUpdateIntervalMultiplierToolTip}"
                                                    Source="{StaticResource InactiveTabUpdateIntervalMultiplierSettingsIconImage}"/>
                                             <TextBlock Grid.Row="5"
                                                        Grid.Column="1"
                                                        VerticalAlignment="Center"
                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                       Text="{x:Static language:Resources.InactiveTabUpdateIntervalMultiplierHeader}"
+                                                       Text="{DynamicResource InactiveTabUpdateIntervalMultiplierHeader}"
                                                        TextWrapping="Wrap"
-                                                       ToolTip.Tip="{x:Static language:Resources.InactiveTabUpdateIntervalMultiplierToolTip}"/>
+                                                       ToolTip.Tip="{DynamicResource InactiveTabUpdateIntervalMultiplierToolTip}"/>
                                             <NumericUpDown Grid.Row="5"
                                                            Grid.Column="2"
                                                            Minimum="1"
                                                            Maximum="100"
                                                            Increment="1"
-                                                           ToolTip.Tip="{x:Static language:Resources.InactiveTabUpdateIntervalMultiplierToolTip}"
+                                                           ToolTip.Tip="{DynamicResource InactiveTabUpdateIntervalMultiplierToolTip}"
                                                            Value="{Binding InactiveTabUpdateIntervalMultiplier, Mode=TwoWay}"/>
 
                                             <!-- Ping Cycle Interval -->
                                             <Image Grid.Row="6"
                                                    Theme="{StaticResource SettingsIconImageTheme}"
-                                                   ToolTip.Tip="{x:Static language:Resources.PingCycleIntervalToolTip}"
+                                                   ToolTip.Tip="{DynamicResource PingCycleIntervalToolTip}"
                                                    Source="{StaticResource PingCycleIntervalSettingsIconImage}"/>
                                             <TextBlock Grid.Row="6"
                                                        Grid.Column="1"
                                                        VerticalAlignment="Center"
                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                       Text="{x:Static language:Resources.PingCycleIntervalHeader}"
+                                                       Text="{DynamicResource PingCycleIntervalHeader}"
                                                        TextWrapping="Wrap"
-                                                       ToolTip.Tip="{x:Static language:Resources.PingCycleIntervalToolTip}"/>
+                                                       ToolTip.Tip="{DynamicResource PingCycleIntervalToolTip}"/>
                                             <NumericUpDown Grid.Row="6"
                                                            Grid.Column="2"
                                                            Minimum="1"
                                                            Maximum="1000"
                                                            Increment="1"
-                                                           ToolTip.Tip="{x:Static language:Resources.PingCycleIntervalToolTip}"
+                                                           ToolTip.Tip="{DynamicResource PingCycleIntervalToolTip}"
                                                            Value="{Binding PingCycleInterval, Mode=TwoWay}"/>
 
                                             <!-- Local sensor history retention -->
                                             <Image Grid.Row="7"
                                                    Theme="{StaticResource SettingsIconImageTheme}"
-                                                   ToolTip.Tip="{x:Static language:Resources.SensorHistoryDurationToolTip}"
+                                                   ToolTip.Tip="{DynamicResource SensorHistoryDurationToolTip}"
                                                    Source="{StaticResource SensorHistoryIconImage}"/>
                                             <TextBlock Grid.Row="7"
                                                        Grid.Column="1"
                                                        VerticalAlignment="Center"
                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                       Text="{x:Static language:Resources.SensorHistoryDurationHeader}"
+                                                       Text="{DynamicResource SensorHistoryDurationHeader}"
                                                        TextWrapping="Wrap"
-                                                       ToolTip.Tip="{x:Static language:Resources.SensorHistoryDurationToolTip}"/>
+                                                       ToolTip.Tip="{DynamicResource SensorHistoryDurationToolTip}"/>
                                             <NumericUpDown Grid.Row="7"
                                                            Grid.Column="2"
                                                            Minimum="1"
                                                            Maximum="{Binding MaximumSensorHistoryDurationMinutes}"
                                                            Increment="1"
-                                                           ToolTip.Tip="{x:Static language:Resources.SensorHistoryDurationToolTip}"
+                                                           ToolTip.Tip="{DynamicResource SensorHistoryDurationToolTip}"
                                                            Value="{Binding SensorHistoryDurationMinutes, Mode=TwoWay}"/>
                                         </uiControls:GridEx>
                                     </ScrollViewer>
@@ -405,21 +404,21 @@
                                             Spacing="14">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.TraySettingsHeader}"/>
+                                               Text="{DynamicResource TraySettingsHeader}"/>
                                     <TextBlock Opacity="0.75"
-                                               Text="{x:Static language:Resources.TraySettingsDescription}"
+                                               Text="{DynamicResource TraySettingsDescription}"
                                                TextWrapping="Wrap"/>
-                                    <CheckBox Content="{x:Static language:Resources.EnableTrayIconHeader}"
+                                    <CheckBox Content="{DynamicResource EnableTrayIconHeader}"
                                               IsChecked="{Binding EnableTrayIcon, Mode=TwoWay}"
-                                              ToolTip.Tip="{x:Static language:Resources.EnableTrayIconToolTip}"/>
-                                    <CheckBox Content="{x:Static language:Resources.CloseTrayOnServiceShutdownHeader}"
+                                              ToolTip.Tip="{DynamicResource EnableTrayIconToolTip}"/>
+                                    <CheckBox Content="{DynamicResource CloseTrayOnServiceShutdownHeader}"
                                               IsChecked="{Binding CloseTrayOnServiceShutdown, Mode=TwoWay}"
                                               IsEnabled="{Binding EnableTrayIcon}"
-                                              ToolTip.Tip="{x:Static language:Resources.CloseTrayOnServiceShutdownToolTip}"/>
-                                    <CheckBox Content="{x:Static language:Resources.StartTrayAtLoginHeader}"
+                                              ToolTip.Tip="{DynamicResource CloseTrayOnServiceShutdownToolTip}"/>
+                                    <CheckBox Content="{DynamicResource StartTrayAtLoginHeader}"
                                               IsChecked="{Binding StartTrayAtLogin, Mode=TwoWay}"
                                               IsEnabled="{Binding EnableTrayIcon}"
-                                              ToolTip.Tip="{x:Static language:Resources.StartTrayAtLoginToolTip}"/>
+                                              ToolTip.Tip="{DynamicResource StartTrayAtLoginToolTip}"/>
                                 </StackPanel>
 
                                 <!-- Seasonal decorations -->
@@ -427,20 +426,20 @@
                                             Spacing="16">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.SpecialEffectsCategoryHeader}"/>
+                                               Text="{DynamicResource SpecialEffectsCategoryHeader}"/>
                                     <TextBlock Opacity="0.75"
-                                               Text="{x:Static language:Resources.SpecialEffectsDescription}"
+                                               Text="{DynamicResource SpecialEffectsDescription}"
                                                TextWrapping="Wrap"/>
-                                    <CheckBox Content="{x:Static language:Resources.SpecialEffectsEnabledHeader}"
+                                    <CheckBox Content="{DynamicResource SpecialEffectsEnabledHeader}"
                                               IsChecked="{Binding SpecialEffectsEnabled, Mode=TwoWay}"
-                                              ToolTip.Tip="{x:Static language:Resources.SpecialEffectsEnabledToolTip}"/>
-                                    <CheckBox Content="{x:Static language:Resources.SpecialEffectsMotionHeader}"
+                                              ToolTip.Tip="{DynamicResource SpecialEffectsEnabledToolTip}"/>
+                                    <CheckBox Content="{DynamicResource SpecialEffectsMotionHeader}"
                                               IsChecked="{Binding AnimateSpecialEffects, Mode=TwoWay}"
                                               IsEnabled="{Binding SpecialEffectsEnabled}"
-                                              ToolTip.Tip="{x:Static language:Resources.SpecialEffectsMotionToolTip}"/>
+                                              ToolTip.Tip="{DynamicResource SpecialEffectsMotionToolTip}"/>
 
                                     <TextBlock FontWeight="SemiBold"
-                                               Text="{x:Static language:Resources.SpecialEffectsEventsHeader}"/>
+                                               Text="{DynamicResource SpecialEffectsEventsHeader}"/>
                                     <ItemsControl ItemsSource="{Binding SpecialEffectItems}"
                                                   IsEnabled="{Binding SpecialEffectsEnabled}">
                                         <ItemsControl.ItemTemplate>
@@ -448,19 +447,19 @@
                                                 <CheckBox Margin="0,3"
                                                           Content="{Binding DisplayName}"
                                                           IsChecked="{Binding IsEnabled, Mode=TwoWay}"
-                                                          ToolTip.Tip="{x:Static language:Resources.SpecialEffectsEventToolTip}"/>
+                                                          ToolTip.Tip="{DynamicResource SpecialEffectsEventToolTip}"/>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
 
                                     <TextBlock FontWeight="SemiBold"
-                                               Text="{x:Static language:Resources.SpecialEffectsOverrideHeader}"
-                                               ToolTip.Tip="{x:Static language:Resources.SpecialEffectsOverrideToolTip}"/>
+                                               Text="{DynamicResource SpecialEffectsOverrideHeader}"
+                                               ToolTip.Tip="{DynamicResource SpecialEffectsOverrideToolTip}"/>
                                     <ComboBox Theme="{StaticResource SettingsComboBoxTheme}"
                                               ItemsSource="{Binding ForcedSpecialEffects}"
                                               IsEnabled="{Binding SpecialEffectsEnabled}"
                                               SelectedItem="{Binding SelectedForcedSpecialEffect, Mode=TwoWay}"
-                                              ToolTip.Tip="{x:Static language:Resources.SpecialEffectsOverrideToolTip}">
+                                              ToolTip.Tip="{DynamicResource SpecialEffectsOverrideToolTip}">
                                         <ComboBox.ItemTemplate>
                                             <DataTemplate x:DataType="selection:SelectionItem">
                                                 <TextBlock Text="{Binding DisplayName}"/>
@@ -474,9 +473,9 @@
                                             Spacing="{data:ScaledControlSize 12}">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.HotKeysHeader}"/>
+                                               Text="{DynamicResource HotKeysHeader}"/>
                                     <TextBlock Opacity="0.75"
-                                               Text="{x:Static language:Resources.HotKeysReadOnlyDescription}"
+                                               Text="{DynamicResource HotKeysReadOnlyDescription}"
                                                TextWrapping="Wrap"/>
 
                                     <!-- HotKey groups -->
@@ -532,12 +531,12 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.ApplicationDataHeader}"/>
+                                               Text="{DynamicResource ApplicationDataHeader}"/>
                                     <Button HorizontalAlignment="Left"
                                             Command="{Binding FullResetCommand}"
-                                            Content="{x:Static language:Resources.FullResetHeader}"
+                                            Content="{DynamicResource FullResetHeader}"
                                             Theme="{StaticResource SettingsButtonTheme}"
-                                            ToolTip.Tip="{x:Static language:Resources.FullResetConfirmation}"/>
+                                            ToolTip.Tip="{DynamicResource FullResetConfirmation}"/>
                                 </StackPanel>
                             </Grid>
                         </Border>

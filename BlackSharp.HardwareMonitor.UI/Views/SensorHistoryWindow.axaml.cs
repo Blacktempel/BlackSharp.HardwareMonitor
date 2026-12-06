@@ -30,7 +30,6 @@ namespace BlackSharp.HardwareMonitor.UI.Views
         {
             InitializeComponent();
 
-            Title = LanguageResources.SensorHistoryHeader;
             HistoryPlot.Plot.HideLegend();
 
             _refreshTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
@@ -61,7 +60,7 @@ namespace BlackSharp.HardwareMonitor.UI.Views
 
             DataContext = _viewModel;
 
-            Title = $"{LanguageResources.SensorHistoryHeader} - {sensor.Name}";
+            Title = $"{LanguageResources.SensorHistoryHeader} - {_viewModel.SensorName}";
 
             HistoryPlot.Plot.Axes.DateTimeTicksBottom();
             HistoryPlot.Plot.YLabel(sensor.SensorHistoryUnit);
@@ -262,13 +261,20 @@ namespace BlackSharp.HardwareMonitor.UI.Views
         }
 
         /// <summary>
-        /// Clears the cached render signature when the selected-series property changes.
+        /// Clears the render signature when series labels or selection change.
+        /// Updates the window title when the sensor label changes.
         /// </summary>
         /// <param name="sender">The event source.</param>
         /// <param name="e">The changed property.</param>
         private void OnHistoryPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(SensorHistoryWindowViewModel.SelectedSensors))
+            if (e.PropertyName == nameof(SensorHistoryWindowViewModel.SensorName))
+            {
+                Title = $"{LanguageResources.SensorHistoryHeader} - {_viewModel.SensorName}";
+
+                _lastRenderedSignature = null;
+            }
+            else if (e.PropertyName == nameof(SensorHistoryWindowViewModel.SelectedSensors))
             {
                 _lastRenderedSignature = null;
             }

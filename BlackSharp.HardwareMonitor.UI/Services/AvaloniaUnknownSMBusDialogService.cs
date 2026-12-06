@@ -4,12 +4,12 @@ using Avalonia.Controls;
 using Avalonia.Input.Platform;
 using Avalonia.Platform.Storage;
 using BlackSharp.HardwareMonitor.Contracts.Updates;
+using BlackSharp.HardwareMonitor.Localization;
 using BlackSharp.HardwareMonitor.MVVM.Models;
 using BlackSharp.MVVM.Dialogs;
 using BlackSharp.MVVM.Dialogs.Enums;
 using BlackSharp.UI.Avalonia.Windows.Dialogs;
 using BlackSharp.UI.Avalonia.Windows.Dialogs.Enums;
-using System.Globalization;
 using System.Reflection;
 using System.Text;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
@@ -97,7 +97,7 @@ namespace BlackSharp.HardwareMonitor.UI.Services
             laterButton.IsDefault = true;
 
             var message = string.Format(
-                CultureInfo.CurrentCulture,
+                Culture.GetCurrent(),
                 LanguageResources.UnknownSMBusDialogMessage,
                 details);
 

@@ -5,12 +5,11 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
         xmlns:global="using:BlackSharp.HardwareMonitor.UI"
-        xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
         xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
         xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
         x:DataType="vm:RemoteUpdateWindowViewModel"
         Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.RemoteUpdateWindow}"
-        Title="{x:Static language:Resources.RemoteUpdateWindowTitle}"
+        Title="{DynamicResource RemoteUpdateWindowTitle}"
         Width="560"
         Height="460"
         MinWidth="460"
@@ -20,11 +19,11 @@
     <Grid Margin="24" RowDefinitions="Auto,Auto,*,Auto">
         <TextBlock FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.8, Source={x:Static global:Global.FontManager}}"
                    FontWeight="SemiBold"
-                   Text="{x:Static language:Resources.RemoteUpdateWindowTitle}"/>
+                   Text="{DynamicResource RemoteUpdateWindowTitle}"/>
         <TextBlock Grid.Row="1"
                    Margin="0,8,0,16"
                    Opacity="0.72"
-                   Text="{x:Static language:Resources.RemoteUpdateDescription}"
+                   Text="{DynamicResource RemoteUpdateDescription}"
                    TextWrapping="Wrap"/>
 
         <Border Grid.Row="2"
@@ -35,9 +34,9 @@
             <ScrollViewer>
                 <StackPanel Spacing="10">
                     <!-- Select All -->
-                    <CheckBox Content="{x:Static language:Resources.SelectAllHeader}"
+                    <CheckBox Content="{DynamicResource SelectAllHeader}"
                               FontWeight="SemiBold"
-                              ToolTip.Tip="{x:Static language:Resources.RemoteUpdateDescription}"
+                              ToolTip.Tip="{DynamicResource RemoteUpdateDescription}"
                               IsChecked="{Binding AllSelected, Mode=TwoWay}"/>
 
                     <Separator/>
@@ -50,7 +49,7 @@
                                     <CheckBox Grid.RowSpan="3"
                                               Margin="0,0,10,0"
                                               IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                              ToolTip.Tip="{x:Static language:Resources.RemoteUpdateDescription}"
+                                              ToolTip.Tip="{DynamicResource RemoteUpdateDescription}"
                                               IsEnabled="{Binding IsEligible}"/>
                                     <TextBlock Grid.Column="1"
                                                FontWeight="SemiBold"
@@ -82,13 +81,13 @@
                     Orientation="Horizontal"
                     Spacing="8">
             <Button Command="{Binding CancelCommand}"
-                    Content="{x:Static language:Resources.CancelHeader}"
+                    Content="{DynamicResource CancelHeader}"
                     IsVisible="{Binding !IsCompleted}"/>
             <Button Command="{Binding StartCommand}"
-                    Content="{x:Static language:Resources.UpdateSelectedServicesHeader}"
+                    Content="{DynamicResource UpdateSelectedServicesHeader}"
                     IsVisible="{Binding !IsCompleted}"/>
             <Button Command="{Binding CloseCommand}"
-                    Content="{x:Static language:Resources.CloseHeader}"
+                    Content="{DynamicResource CloseHeader}"
                     IsVisible="{Binding IsCompleted}"/>
         </StackPanel>
     </Grid>

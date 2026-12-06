@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using BlackSharp.Core.Collections;
+using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
 using BlackSharp.MVVM.ComponentModel;
 using BlackSharp.MVVM.Models;
@@ -12,7 +13,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
     /// <summary>
     /// Edits a TCP credential's metadata and authentication token.
     /// </summary>
-    public sealed class HardwareMonitorCredentialEditorViewModel : ViewModelBase
+    public sealed class HardwareMonitorCredentialEditorViewModel : ViewModelBase, ILocalizedViewModel
     {
         #region Constructor
 
@@ -46,6 +47,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             GenerateTokenCommand = new RelayCommand(() => AuthenticationToken = HardwareMonitorAuthenticationToken.Create());
             RemoveCommand        = new RelayCommand(() => RemoveRequested?.Invoke(this, EventArgs.Empty));
+
+            LocalizedViewModelSubscriptions.Register(this);
         }
 
         #endregion
@@ -76,12 +79,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Gets the roles available to TCP credentials.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<HardwareMonitorAccessRole>> Roles { get; } =
-            new()
-            {
-                new(HardwareMonitorAccessRole.Administrator, LanguageResources.AdministratorRoleHeader),
-                new(HardwareMonitorAccessRole.User         , LanguageResources.UserRoleHeader         ),
-            };
+        public ObservableCollectionEx<SelectionItem<HardwareMonitorAccessRole>> Roles { get; } = new(CreateRoles());
 
         /// <summary>
         /// Gets the can edit identifier.
@@ -208,6 +206,28 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         public void MarkPersisted()
         {
             IsNew = false;
+        }
+
+        #endregion
+
+        #region Private
+
+        /// <summary>
+        /// Creates the access roles with the current labels.
+        /// </summary>
+        /// <returns>The translated roles.</returns>
+        private static SelectionItem<HardwareMonitorAccessRole>[] CreateRoles() =>
+        [
+            new(HardwareMonitorAccessRole.Administrator, LanguageResources.AdministratorRoleHeader),
+            new(HardwareMonitorAccessRole.User         , LanguageResources.UserRoleHeader         ),
+        ];
+
+        /// <summary>
+        /// Updates the role labels and retains the selected role.
+        /// </summary>
+        void ILocalizedViewModel.RefreshLocalization()
+        {
+            SelectedRole = LocalizedChoices.Refresh(Roles, SelectedRole, CreateRoles());
         }
 
         #endregion

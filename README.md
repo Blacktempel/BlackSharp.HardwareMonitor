@@ -47,7 +47,7 @@ systems from Windows, or Windows systems from Linux**, using the same interface.
 - **Integrated updates and repair** with package verification and preservation
   of application data
 - **Localized interface** that defaults to the supported system language
-  and applies language changes on restart
+  and applies language changes dynamically
 - **Accessibility features** with keyboard navigation, scalable text,
   screen-reader names and status announcements
 - **Optional Stream Deck integration** for live sensor values and graphs on

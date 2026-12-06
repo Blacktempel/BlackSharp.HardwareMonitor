@@ -2,6 +2,7 @@
 
 using BlackSharp.HardwareMonitoring.Contracts.Telemetry;
 using BlackSharp.MVVM.ComponentModel;
+using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
 
 namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 {
@@ -42,6 +43,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
         #region Fields
 
+        private string _displayName;
+
         /// <summary>
         /// Stores whether discovery of this hardware category is enabled.
         /// </summary>
@@ -59,7 +62,11 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Gets the localized category name.
         /// </summary>
-        public string DisplayName { get; }
+        public string DisplayName
+        {
+            get => _displayName;
+            private set => SetField(ref _displayName, value);
+        }
 
         /// <summary>
         /// Gets the hardware category represented by this row.
@@ -89,6 +96,27 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// Gets the rediscovery interval editor for periodic providers.
         /// </summary>
         public HardwareCategoryIntervalSettingsViewModel Rediscovery { get; }
+
+        #endregion
+
+        #region Internal
+
+        /// <summary>
+        /// Updates the category name and its interval tooltips.
+        /// </summary>
+        /// <param name="displayName">The translated category name.</param>
+        internal void RefreshLocalization(string displayName)
+        {
+            DisplayName = displayName;
+
+            Polling.RefreshLocalization(
+                LanguageResources.UseDefaultUpdateIntervalToolTip,
+                LanguageResources.HardwareCategoryUpdateIntervalToolTip);
+
+            Rediscovery?.RefreshLocalization(
+                LanguageResources.HardwareProviderRediscoveryIntervalToolTip,
+                LanguageResources.HardwareProviderRediscoveryIntervalToolTip);
+        }
 
         #endregion
     }

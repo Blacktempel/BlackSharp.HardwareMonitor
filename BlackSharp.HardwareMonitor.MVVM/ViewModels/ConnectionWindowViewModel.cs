@@ -5,6 +5,7 @@ using BlackSharp.Core.Logging;
 using BlackSharp.Core.Network;
 using BlackSharp.HardwareMonitor.Localization;
 using BlackSharp.HardwareMonitor.MVVM.Enums;
+using BlackSharp.HardwareMonitor.MVVM.Models;
 using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitoring.Contracts.Configuration;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
@@ -22,7 +23,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
     /// <summary>
     /// Provides presentation state and commands for connection window.
     /// </summary>
-    public sealed class ConnectionWindowViewModel : ViewModelBase, IDisposable
+    public sealed class ConnectionWindowViewModel : ViewModelBase, IDisposable, ILocalizedViewModel
     {
         #region Constructor
 
@@ -54,6 +55,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             _clientFactory          = clientFactory;
             _localConnectionOptions = localConnectionOptions?.Clone();
 
+            _isNew        = isNew;
             IsServiceOnly = serviceOnly;
 
             var connectionOptions   = profile.ConnectionOptions   ?? new HardwareMonitorConnectionOptions();
@@ -127,21 +129,13 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             SelectedSecurityMode = SecurityModes.First(item => item.Value == securityMode);
 
-            Title = serviceOnly
-                ? LanguageResources.SettingsServerTabHeader
-                : isNew
-                    ? LanguageResources.AddConnectionTitle
-                    : LanguageResources.EditConnectionTitle;
-
-            PrimaryActionHeader = isNew && !serviceOnly
-                ? LanguageResources.ConnectHeader
-                : LanguageResources.SettingsSaveHeader;
-
             AcceptCommand                              = new AsyncRelayCommand(AcceptAsync, () => !IsBusy && (!IsServiceOnly || _serviceConfigurationLoaded));
             AddCredentialCommand                       = new RelayCommand(AddCredential, () => CanManageCredentials && !IsBusy);
             CancelCommand                              = new RelayCommand(Cancel, () => !IsBusy);
             TestConnectionCommand                      = new AsyncRelayCommand(TestConnectionAsync, () => !IsBusy && _clientFactory != null);
             ToggleAuthenticationTokenVisibilityCommand = new RelayCommand(ToggleAuthenticationTokenVisibility);
+
+            LocalizedViewModelSubscriptions.Register(this);
 
             // Load service capabilities after commands exist so their availability updates as capabilities arrive.
             _ = LoadServiceConfigurationAsync();
@@ -177,6 +171,11 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         private readonly IHardwareMonitorClientFactory    _clientFactory;
 
         /// <summary>
+        /// Records whether the editor is creating a profile.
+        /// </summary>
+        private readonly bool _isNew;
+
+        /// <summary>
         /// Cancels connection probes when the editor closes.
         /// </summary>
         private readonly CancellationTokenSource _cancellationTokenSource = new();
@@ -196,6 +195,11 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// Records whether the service editor offers the inherited language selection.
         /// </summary>
         private bool _offersApplicationLanguage;
+
+        /// <summary>
+        /// Stores the last editor status backed by a translation resource.
+        /// </summary>
+        private LocalizedMessage _statusMessage;
 
         private bool        _allowRemoteConnections;
         private string      _authenticationToken = string.Empty;
@@ -333,104 +337,60 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Gets the connection setting categories available for selection.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<ConnectionSettingsCategory>> ConnectionCategories { get; } =
-            new()
-            {
-                new(ConnectionSettingsCategory.Connection, LanguageResources.ConnectionHeader        ),
-                new(ConnectionSettingsCategory.Security  , LanguageResources.ConnectionSecurityHeader),
-                new(ConnectionSettingsCategory.Advanced  , LanguageResources.ConnectionAdvancedHeader),
-            };
+        public ObservableCollectionEx<SelectionItem<ConnectionSettingsCategory>> ConnectionCategories { get; } = new(CreateConnectionCategories());
 
         /// <summary>
         /// Gets the hardware setting categories available for selection.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<HardwareSettingsCategory>> HardwareCategories { get; } =
-            new()
-            {
-                new(HardwareSettingsCategory.HardwareCategories, LanguageResources.SettingsHardwareCategoriesHeader    ),
-                new(HardwareSettingsCategory.Sensors           , LanguageResources.SettingsSensorsCategoryHeader       ),
-                new(HardwareSettingsCategory.Memory            , LanguageResources.HardwareSelectionMemoryHeader       ),
-                new(HardwareSettingsCategory.Storage           , LanguageResources.HardwareSelectionStorageHeader      ),
-                new(HardwareSettingsCategory.Display           , LanguageResources.HardwareSelectionDisplayHeader      ),
-                new(HardwareSettingsCategory.Network           , LanguageResources.SettingsNetworkSensorsCategoryHeader),
-            };
+        public ObservableCollectionEx<SelectionItem<HardwareSettingsCategory>> HardwareCategories { get; } = new(CreateHardwareCategories());
 
         /// <summary>
         /// Gets the connection security modes available for selection.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<ConnectionSecurityMode>> SecurityModes { get; } =
-            new()
-            {
-                new(ConnectionSecurityMode.Unencrypted                 , LanguageResources.ConnectionSecurityUnencrypted ),
-                new(ConnectionSecurityMode.TLS                         , LanguageResources.ConnectionSecurityTLS         ),
-                new(ConnectionSecurityMode.TLSAllowUntrustedCertificate, LanguageResources.ConnectionSecurityTLSUntrusted),
-            };
+        public ObservableCollectionEx<SelectionItem<ConnectionSecurityMode>> SecurityModes { get; } = new(CreateSecurityModes());
 
         /// <summary>
         /// Gets the server setting categories available for selection.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<ServerSettingsCategory>> ServerCategories { get; } =
-            new()
-            {
-                new(ServerSettingsCategory.General           , LanguageResources.SettingsGeneralTabHeader                ),
-                new(ServerSettingsCategory.SensorHistory     , LanguageResources.SensorHistoryHeader                     ),
-                new(ServerSettingsCategory.Diagnostics       , LanguageResources.SettingsDiagnosticsCategoryHeader       ),
-                new(ServerSettingsCategory.ServicePermissions, LanguageResources.SettingsServicePermissionsCategoryHeader),
-                new(ServerSettingsCategory.Network           , LanguageResources.HardwareSelectionNetworkHeader          ),
-                new(ServerSettingsCategory.Credentials       , LanguageResources.CredentialsHeader                       ),
-            };
+        public ObservableCollectionEx<SelectionItem<ServerSettingsCategory>> ServerCategories { get; } = new(CreateServerCategories());
 
         /// <summary>
         /// Gets the translated diagnostic severities available for service, driver, and hardware logging.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<LogLevel>> LogLevels { get; } =
-            new()
-            {
-                new(LogLevel.Disabled, LanguageResources.LogLevelDisabled),
-                new(LogLevel.Trace   , LanguageResources.LogLevelTrace   ),
-                new(LogLevel.Debug   , LanguageResources.LogLevelDebug   ),
-                new(LogLevel.Info    , LanguageResources.LogLevelInfo    ),
-                new(LogLevel.Warn    , LanguageResources.LogLevelWarn    ),
-                new(LogLevel.Error   , LanguageResources.LogLevelError   ),
-                new(LogLevel.Fatal   , LanguageResources.LogLevelFatal   ),
-            };
+        public ObservableCollectionEx<SelectionItem<LogLevel>> LogLevels { get; } = new(CreateLogLevels());
 
         /// <summary>
         /// Gets the priority levels available for service autostart.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<HardwareMonitorServiceStartupPriority>> ServiceStartupPriorities { get; } =
-            new()
-            {
-                new(HardwareMonitorServiceStartupPriority.Low   , LanguageResources.ServiceStartupPriorityLow   ),
-                new(HardwareMonitorServiceStartupPriority.Normal, LanguageResources.ServiceStartupPriorityNormal),
-                new(HardwareMonitorServiceStartupPriority.High  , LanguageResources.ServiceStartupPriorityHigh  ),
-            };
+        public ObservableCollectionEx<SelectionItem<HardwareMonitorServiceStartupPriority>> ServiceStartupPriorities { get; } = new(CreateServiceStartupPriorities());
 
         /// <summary>
         /// Gets the hardware monitor update modes available for selection.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<HardwareMonitorUpdateMode>> UpdateModes { get; } =
-            new()
-            {
-                new(
-                    HardwareMonitorUpdateMode.Delta,
-                    LanguageResources.UpdateModeDeltaHeader,
-                    LanguageResources.UpdateModeDeltaToolTip),
-                new(
-                    HardwareMonitorUpdateMode.FullSnapshot,
-                    LanguageResources.UpdateModeFullSnapshotHeader,
-                    LanguageResources.UpdateModeFullSnapshotToolTip),
-            };
+        public ObservableCollectionEx<SelectionItem<HardwareMonitorUpdateMode>> UpdateModes { get; } = new(CreateUpdateModes());
 
         /// <summary>
         /// Gets the primary action header.
         /// </summary>
-        public string PrimaryActionHeader { get; }
+        public string PrimaryActionHeader => _isNew && !IsServiceOnly
+            ? LanguageResources.ConnectHeader
+            : LanguageResources.SettingsSaveHeader;
 
         /// <summary>
         /// Gets the heading shown in the connection editor.
         /// </summary>
-        public string Title { get; }
+        public string Title
+        {
+            get
+            {
+                if (IsServiceOnly)
+                {
+                    return LanguageResources.SettingsServerTabHeader;
+                }
+
+                return _isNew ? LanguageResources.AddConnectionTitle : LanguageResources.EditConnectionTitle;
+            }
+        }
 
         /// <summary>
         /// Gets whether the dialog edits shared service settings from the tray.
@@ -1150,7 +1110,11 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         public string StatusText
         {
             get => _statusText;
-            private set => SetField(ref _statusText, value ?? string.Empty);
+            private set
+            {
+                _statusMessage = null;
+                SetField(ref _statusText, value ?? string.Empty);
+            }
         }
 
         /// <summary>
@@ -1178,6 +1142,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <inheritdoc/>
         public void Dispose()
         {
+            LocalizedViewModelSubscriptions.Unregister(this);
+
             _cancellationTokenSource.Cancel();
 
             foreach (var item in HardwareCategorySettings)
@@ -1192,6 +1158,138 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         #endregion
 
         #region Private
+
+        /// <summary>
+        /// Creates the available connection setting categories with the current labels.
+        /// </summary>
+        /// <returns>The translated choices.</returns>
+        private static SelectionItem<ConnectionSettingsCategory>[] CreateConnectionCategories() =>
+        [
+            new(ConnectionSettingsCategory.Connection, LanguageResources.ConnectionHeader        ),
+            new(ConnectionSettingsCategory.Security  , LanguageResources.ConnectionSecurityHeader),
+            new(ConnectionSettingsCategory.Advanced  , LanguageResources.ConnectionAdvancedHeader),
+        ];
+
+        /// <summary>
+        /// Creates the available hardware setting categories with the current labels.
+        /// </summary>
+        /// <returns>The translated choices.</returns>
+        private static SelectionItem<HardwareSettingsCategory>[] CreateHardwareCategories() =>
+        [
+            new(HardwareSettingsCategory.HardwareCategories, LanguageResources.SettingsHardwareCategoriesHeader    ),
+            new(HardwareSettingsCategory.Sensors           , LanguageResources.SettingsSensorsCategoryHeader       ),
+            new(HardwareSettingsCategory.Memory            , LanguageResources.HardwareSelectionMemoryHeader       ),
+            new(HardwareSettingsCategory.Storage           , LanguageResources.HardwareSelectionStorageHeader      ),
+            new(HardwareSettingsCategory.Display           , LanguageResources.HardwareSelectionDisplayHeader      ),
+            new(HardwareSettingsCategory.Network           , LanguageResources.SettingsNetworkSensorsCategoryHeader),
+        ];
+
+        /// <summary>
+        /// Creates the available connection security modes with the current labels.
+        /// </summary>
+        /// <returns>The translated choices.</returns>
+        private static SelectionItem<ConnectionSecurityMode>[] CreateSecurityModes() =>
+        [
+            new(ConnectionSecurityMode.Unencrypted                 , LanguageResources.ConnectionSecurityUnencrypted ),
+            new(ConnectionSecurityMode.TLS                         , LanguageResources.ConnectionSecurityTLS         ),
+            new(ConnectionSecurityMode.TLSAllowUntrustedCertificate, LanguageResources.ConnectionSecurityTLSUntrusted),
+        ];
+
+        /// <summary>
+        /// Creates the available server setting categories with the current labels.
+        /// </summary>
+        /// <returns>The translated choices.</returns>
+        private static SelectionItem<ServerSettingsCategory>[] CreateServerCategories() =>
+        [
+            new(ServerSettingsCategory.General           , LanguageResources.SettingsGeneralTabHeader                ),
+            new(ServerSettingsCategory.SensorHistory     , LanguageResources.SensorHistoryHeader                     ),
+            new(ServerSettingsCategory.Diagnostics       , LanguageResources.SettingsDiagnosticsCategoryHeader       ),
+            new(ServerSettingsCategory.ServicePermissions, LanguageResources.SettingsServicePermissionsCategoryHeader),
+            new(ServerSettingsCategory.Network           , LanguageResources.HardwareSelectionNetworkHeader          ),
+            new(ServerSettingsCategory.Credentials       , LanguageResources.CredentialsHeader                       ),
+        ];
+
+        /// <summary>
+        /// Creates the available log severities with the current labels.
+        /// </summary>
+        /// <returns>The translated choices.</returns>
+        private static SelectionItem<LogLevel>[] CreateLogLevels() =>
+        [
+            new(LogLevel.Disabled, LanguageResources.LogLevelDisabled),
+            new(LogLevel.Trace   , LanguageResources.LogLevelTrace   ),
+            new(LogLevel.Debug   , LanguageResources.LogLevelDebug   ),
+            new(LogLevel.Info    , LanguageResources.LogLevelInfo    ),
+            new(LogLevel.Warn    , LanguageResources.LogLevelWarn    ),
+            new(LogLevel.Error   , LanguageResources.LogLevelError   ),
+            new(LogLevel.Fatal   , LanguageResources.LogLevelFatal   ),
+        ];
+
+        /// <summary>
+        /// Creates the available service startup priorities with the current labels.
+        /// </summary>
+        /// <returns>The translated choices.</returns>
+        private static SelectionItem<HardwareMonitorServiceStartupPriority>[] CreateServiceStartupPriorities() =>
+        [
+            new(HardwareMonitorServiceStartupPriority.Low   , LanguageResources.ServiceStartupPriorityLow   ),
+            new(HardwareMonitorServiceStartupPriority.Normal, LanguageResources.ServiceStartupPriorityNormal),
+            new(HardwareMonitorServiceStartupPriority.High  , LanguageResources.ServiceStartupPriorityHigh  ),
+        ];
+
+        /// <summary>
+        /// Creates the available update transmission modes with the current labels.
+        /// </summary>
+        /// <returns>The translated choices.</returns>
+        private static SelectionItem<HardwareMonitorUpdateMode>[] CreateUpdateModes() =>
+        [
+            new(HardwareMonitorUpdateMode.Delta,
+                LanguageResources.UpdateModeDeltaHeader,
+                LanguageResources.UpdateModeDeltaToolTip),
+            new(HardwareMonitorUpdateMode.FullSnapshot,
+                LanguageResources.UpdateModeFullSnapshotHeader,
+                LanguageResources.UpdateModeFullSnapshotToolTip),
+        ];
+
+        /// <summary>
+        /// Updates editor labels and retains the current option selections.
+        /// </summary>
+        void ILocalizedViewModel.RefreshLocalization()
+        {
+            SelectedConnectionCategory     = LocalizedChoices.Refresh(ConnectionCategories    , SelectedConnectionCategory    , CreateConnectionCategories    ());
+            SelectedHardwareCategory       = LocalizedChoices.Refresh(HardwareCategories      , SelectedHardwareCategory      , CreateHardwareCategories      ());
+            SelectedSecurityMode           = LocalizedChoices.Refresh(SecurityModes           , SelectedSecurityMode          , CreateSecurityModes           ());
+            SelectedServerCategory         = LocalizedChoices.Refresh(ServerCategories        , SelectedServerCategory        , CreateServerCategories        ());
+            SelectedLogLevel               = LocalizedChoices.Refresh(LogLevels               , SelectedLogLevel              , CreateLogLevels               ());
+            SelectedServiceStartupPriority = LocalizedChoices.Refresh(ServiceStartupPriorities, SelectedServiceStartupPriority, CreateServiceStartupPriorities());
+            SelectedUpdateMode             = LocalizedChoices.Refresh(UpdateModes             , SelectedUpdateMode            , CreateUpdateModes             ());
+
+            // Update the hardware rows without replacing their editable settings.
+            foreach (var category in HardwareCategorySettings)
+            {
+                category.RefreshLocalization(HardwareMonitorTranslation.GetHardwareKindName(category.HardwareKind));
+            }
+
+            if (_statusMessage is not null)
+            {
+                SetField(ref _statusText, _statusMessage.Text, nameof(StatusText));
+            }
+
+            OnPropertyChanged(nameof(AccessRole                         ));
+            OnPropertyChanged(nameof(AuthenticationTokenVisibilityHeader));
+            OnPropertyChanged(nameof(PrimaryActionHeader                ));
+            OnPropertyChanged(nameof(Title                              ));
+        }
+
+        /// <summary>
+        /// Updates the editor status from a translation resource.
+        /// </summary>
+        /// <param name="resourceKey">The message resource key.</param>
+        /// <param name="arguments">The values placed into the message.</param>
+        private void SetStatusMessage(string resourceKey, params object[] arguments)
+        {
+            _statusMessage = new LocalizedMessage(resourceKey, arguments);
+
+            SetField(ref _statusText, _statusMessage.Text, nameof(StatusText));
+        }
 
         /// <summary>
         /// Validates the edited profile and applies authorized service changes.
@@ -1976,8 +2074,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 return;
             }
 
-            IsBusy     = true;
-            StatusText = LanguageResources.ConnectionTestInProgress;
+            IsBusy = true;
+            SetStatusMessage(nameof(LanguageResources.ConnectionTestInProgress));
 
             try
             {
@@ -1987,7 +2085,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
                 await client.DiscoverHardwareAsync(_cancellationTokenSource.Token).ConfigureAwait(true);
 
-                StatusText = LanguageResources.ConnectionTestSucceeded;
+                SetStatusMessage(nameof(LanguageResources.ConnectionTestSucceeded));
             }
             catch (OperationCanceledException) when (_cancellationTokenSource.IsCancellationRequested)
             {
@@ -1995,7 +2093,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             }
             catch (Exception ex)
             {
-                StatusText = HardwareMonitorTranslation.ConnectionTestFailed(ex.GetBaseException().Message);
+                SetStatusMessage(nameof(LanguageResources.ConnectionTestFailedFormat), ex.GetBaseException().Message);
             }
             finally
             {
@@ -2048,14 +2146,14 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             // Validate in UI order so the first reported error points to the first field the user can correct.
             if (string.IsNullOrWhiteSpace(Name))
             {
-                StatusText = LanguageResources.ConnectionNameRequired;
+                SetStatusMessage(nameof(LanguageResources.ConnectionNameRequired));
 
                 return false;
             }
 
             if (string.IsNullOrWhiteSpace(Host))
             {
-                StatusText = LanguageResources.ConnectionHostRequired;
+                SetStatusMessage(nameof(LanguageResources.ConnectionHostRequired));
 
                 return false;
             }
@@ -2064,14 +2162,14 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             if (!PortValidation.IsValid(Port))
             {
-                StatusText = LanguageResources.ConnectionPortInvalid;
+                SetStatusMessage(nameof(LanguageResources.ConnectionPortInvalid));
 
                 return false;
             }
 
             if (string.IsNullOrWhiteSpace(AuthenticationToken) && !UsesLocalTransport())
             {
-                StatusText = LanguageResources.ConnectionAuthenticationTokenRequired;
+                SetStatusMessage(nameof(LanguageResources.ConnectionAuthenticationTokenRequired));
 
                 return false;
             }
@@ -2079,7 +2177,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             if (MaximumConnectionAttempts < 1
              || MaximumConnectionAttempts > int.MaxValue)
             {
-                StatusText = LanguageResources.MaximumConnectionAttemptsInvalid;
+                SetStatusMessage(nameof(LanguageResources.MaximumConnectionAttemptsInvalid));
 
                 return false;
             }
@@ -2097,7 +2195,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             if (UpdateIntervalMilliseconds < minimumUpdateInterval
              || UpdateIntervalMilliseconds > maximumDeliveryInterval)
             {
-                StatusText = LanguageResources.ConnectionUpdateIntervalInvalid;
+                SetStatusMessage(nameof(LanguageResources.ConnectionUpdateIntervalInvalid));
 
                 return false;
             }
@@ -2107,7 +2205,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
               && RediscoveryIntervalMilliseconds < minimumRediscoveryInterval)
              || RediscoveryIntervalMilliseconds > maximumRediscoveryInterval)
             {
-                StatusText = LanguageResources.ConnectionRediscoveryIntervalInvalid;
+                SetStatusMessage(nameof(LanguageResources.ConnectionRediscoveryIntervalInvalid));
 
                 return false;
             }
@@ -2119,21 +2217,21 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             if (MissingSensorValueRemovalThreshold < 0)
             {
-                StatusText = LanguageResources.MissingSensorValueRemovalThresholdInvalid;
+                SetStatusMessage(nameof(LanguageResources.MissingSensorValueRemovalThresholdInvalid));
 
                 return false;
             }
 
             if (MissingSensorValueStaleThreshold < 0)
             {
-                StatusText = LanguageResources.MissingSensorValueStaleThresholdInvalid;
+                SetStatusMessage(nameof(LanguageResources.MissingSensorValueStaleThresholdInvalid));
 
                 return false;
             }
 
             if (SmartUpdateCycleInterval < 1)
             {
-                StatusText = LanguageResources.SmartUpdateCycleIntervalInvalid;
+                SetStatusMessage(nameof(LanguageResources.SmartUpdateCycleIntervalInvalid));
 
                 return false;
             }
@@ -2202,21 +2300,21 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                  || RecordingRetentionDays < minimumRecordingRetentionDays
                  || RecordingRetentionDays > maximumRecordingRetentionDays)
                 {
-                    StatusText = LanguageResources.SensorHistoryRecordingSettingsInvalid;
+                    SetStatusMessage(nameof(LanguageResources.SensorHistoryRecordingSettingsInvalid));
 
                     return false;
                 }
 
                 if (string.IsNullOrWhiteSpace(ServiceHost))
                 {
-                    StatusText = LanguageResources.ServerHostRequired;
+                    SetStatusMessage(nameof(LanguageResources.ServerHostRequired));
 
                     return false;
                 }
 
                 if (!PortValidation.IsValid(ServicePort))
                 {
-                    StatusText = LanguageResources.ConnectionPortInvalid;
+                    SetStatusMessage(nameof(LanguageResources.ConnectionPortInvalid));
 
                     return false;
                 }
@@ -2224,7 +2322,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 if (ServerUseTLS
                  && string.IsNullOrWhiteSpace(ServerCertificatePath))
                 {
-                    StatusText = LanguageResources.ServerCertificatePathRequired;
+                    SetStatusMessage(nameof(LanguageResources.ServerCertificatePathRequired));
 
                     return false;
                 }
@@ -2238,14 +2336,14 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 if (ServiceUpdateIntervalMilliseconds < minimumServiceInterval
                  || ServiceUpdateIntervalMilliseconds > maximumServiceInterval)
                 {
-                    StatusText = LanguageResources.ServiceUpdateIntervalInvalid;
+                    SetStatusMessage(nameof(LanguageResources.ServiceUpdateIntervalInvalid));
 
                     return false;
                 }
 
                 if (HardwareCategorySettings.Contains(item => !item.Polling.IsIntervalValid))
                 {
-                    StatusText = LanguageResources.HardwareCategoryUpdateIntervalInvalid;
+                    SetStatusMessage(nameof(LanguageResources.HardwareCategoryUpdateIntervalInvalid));
 
                     return false;
                 }
@@ -2262,7 +2360,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         {
             if (HardwareCategorySettings.Contains(item => item.Rediscovery is { IsIntervalValid: false }))
             {
-                StatusText = LanguageResources.HardwareProviderRediscoveryIntervalInvalid;
+                SetStatusMessage(nameof(LanguageResources.HardwareProviderRediscoveryIntervalInvalid));
 
                 return false;
             }
@@ -2291,7 +2389,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
              || updates.Select(item => item.ID)
                     .Distinct(StringComparer.OrdinalIgnoreCase).Count() != updates.Length)
             {
-                StatusText = LanguageResources.CredentialConfigurationInvalid;
+                SetStatusMessage(nameof(LanguageResources.CredentialConfigurationInvalid));
 
                 return false;
             }
@@ -2299,7 +2397,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             if (ServiceCredentials.Contains(item =>
                     item.IsNew && item.AuthenticationToken.Trim().Length < 32))
             {
-                StatusText = LanguageResources.CredentialTokenInvalid;
+                SetStatusMessage(nameof(LanguageResources.CredentialTokenInvalid));
 
                 return false;
             }

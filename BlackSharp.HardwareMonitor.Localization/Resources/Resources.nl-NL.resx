@@ -244,21 +244,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Taal</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>De applicatie kon niet opnieuw worden gestart.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Later</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>De nieuwe taal wordt toegepast nadat de applicatie opnieuw is opgestart. Nu opnieuw opstarten?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Start nu opnieuw op</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Opnieuw opstarten vereist</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Selecteer de applicatietaal. Alleen geïnstalleerde vertalingen worden getoond.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Een host voor de serverlistener is vereist.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Wijzigingen aan taal, listener, TLS en het afsluiten van de eigenaar worden actief nadat de service opnieuw is gestart.</value>
+    <value>Wijzigingen aan listener, TLS en het afsluiten van de eigenaar worden actief nadat de service opnieuw is gestart.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Overdrachtsmodus voor updates</value>

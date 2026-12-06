@@ -244,21 +244,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Мова</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Програму не вдалося перезапустити.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Пізніше</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Нова мова буде застосована після перезапуску програми. Перезапустити зараз?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Перезапусти зараз</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Потрібен перезапуск</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Вибери мову програми. Відображаються лише встановлені переклади.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Потрібен вузол прослуховування сервера.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Зміни мови, прослуховування, TLS і поведінки після завершення власника набудуть чинності після перезапуску служби.</value>
+    <value>Зміни прослуховування, TLS і поведінки після завершення власника набудуть чинності після перезапуску служби.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Режим передавання оновлень</value>

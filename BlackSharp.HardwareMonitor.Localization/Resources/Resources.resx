@@ -250,21 +250,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Language</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>The application could not be restarted.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Later</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>The new language will be applied after the application restarts. Restart now?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Restart now</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Restart required</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Select the application language. Only installed translations are shown.</value>
   </data>
@@ -731,7 +716,7 @@
     <value>A server listener host is required.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Language, listener, TLS and owner-exit changes take effect after the service is restarted.</value>
+    <value>Listener, TLS and owner-exit changes take effect after the service is restarted.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Update transmission mode</value>

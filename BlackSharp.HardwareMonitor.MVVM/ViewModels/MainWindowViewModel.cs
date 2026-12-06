@@ -173,6 +173,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             SelectedSession = Sessions.Find(session => string.Equals(session.ID, _settings.SelectedConnectionProfileID, StringComparison.OrdinalIgnoreCase))
                            ?? Sessions.FirstOrDefault();
+
+            Culture.Changed += OnCultureChanged;
         }
 
         #endregion
@@ -939,7 +941,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         }
 
         /// <summary>
-        /// Saves the selected client language and updates language bindings.
+        /// Saves the selected client language and applies the corresponding culture.
         /// </summary>
         /// <param name="cultureName">The requested culture name.</param>
         /// <returns>
@@ -949,14 +951,26 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         {
             var normalized = Culture.Normalize(cultureName);
 
-            if (string.Equals(normalized, _settings.Language, StringComparison.OrdinalIgnoreCase))
+            var previousLanguage = _settings.Language;
+
+            if (string.Equals(normalized, previousLanguage, StringComparison.OrdinalIgnoreCase))
             {
                 return false;
             }
 
             _settings.Language = normalized;
 
-            SaveSettings();
+            try
+            {
+                SaveSettings();
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                _settings.Language = previousLanguage;
+                throw;
+            }
+
+            Culture.SetCurrent(normalized);
             OnPropertyChanged(nameof(Language));
 
             return true;
@@ -1282,6 +1296,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             _disposed = true;
 
+            Culture.Changed -= OnCultureChanged;
+
             Favorites.SaveRequested -= OnFavoriteSaveRequested;
             _favoriteSaveScheduler.Dispose();
             _favoriteSaveScheduler.SaveRequested -= SaveChangedFavorites;
@@ -1308,6 +1324,30 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         #endregion
 
         #region Private
+
+        /// <summary>
+        /// Refreshes localized session labels, search results and client status properties.
+        /// </summary>
+        /// <param name="sender">The culture event source.</param>
+        /// <param name="e">The culture change event.</param>
+        private void OnCultureChanged(object sender, EventArgs e)
+        {
+            // Refresh the localized labels and values in each current connection.
+            foreach (var session in Sessions)
+            {
+                session.RefreshLocalization();
+            }
+
+            Favorites.RefreshConnections();
+            OnScreenDisplay.RefreshRows();
+            Search.Refresh();
+
+            OnPropertyChanged(nameof(BusyMessage              ));
+            OnPropertyChanged(nameof(DetectionStatusText      ));
+            OnPropertyChanged(nameof(SensorRecordingButtonText));
+            OnPropertyChanged(nameof(StatusText               ));
+            OnPropertyChanged(nameof(StatusBarText            ));
+        }
 
         /// <summary>
         /// Schedules a save for the latest favorite edit.

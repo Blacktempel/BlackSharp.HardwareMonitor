@@ -101,13 +101,10 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
         }
 
         /// <summary>
-        /// Verifies that restart retains the original paths and adds reset data only for a full reset.
+        /// Verifies that a reset restart retains the original arguments and adds the reset marker.
         /// </summary>
-        /// <param name="reset">Whether to request a full reset.</param>
         [TestMethod]
-        [DataRow(false)]
-        [DataRow(true)]
-        public void ReplacementCommandKeepsOriginalArgumentsAndConditionallyAddsTheResetMarker(bool reset)
+        public void ReplacementCommandKeepsOriginalArgumentsAndAddsTheResetMarker()
         {
             // Arrange
             var directory  = Path.Combine(Path.GetTempPath(), "Example App");
@@ -116,15 +113,13 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
 
             // Act
             var command = AvaloniaApplicationRestartService.BuildReplacementStartInfo(
-                executable, directory, 23451, [executable, "--hardware-data", report], reset);
+                executable, directory, 23451, [executable, "--hardware-data", report]);
 
             // Assert
             Assert.AreEqual(executable, command.FileName);
             Assert.AreEqual(directory, command.WorkingDirectory);
             Assert.IsTrue(command.UseShellExecute);
-            CollectionAssert.AreEqual(reset
-                ? new[] { HardwareMonitorFullReset.ResetParentProcessArgument, "23451", "--hardware-data", report }
-                : new[] { "--hardware-data", report },
+            CollectionAssert.AreEqual(new[] { HardwareMonitorFullReset.ResetParentProcessArgument, "23451", "--hardware-data", report },
                 command.ArgumentList.ToArray());
         }
 

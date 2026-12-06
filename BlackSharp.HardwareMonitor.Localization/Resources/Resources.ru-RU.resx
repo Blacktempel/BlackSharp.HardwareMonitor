@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Язык</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Не удалось перезапустить приложение.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Позже</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Новый язык будет применён после перезапуска приложения. Перезапустить сейчас?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Перезапустить сейчас</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Требуется перезапуск</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Выбери язык приложения. Отображаются только установленные переводы.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Требуется узел прослушивания сервера.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Изменения языка, прослушивания, TLS и поведения при завершении владельца вступают в силу после перезапуска службы.</value>
+    <value>Изменения прослушивания, TLS и поведения при завершении владельца вступают в силу после перезапуска службы.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Режим передачи обновлений</value>

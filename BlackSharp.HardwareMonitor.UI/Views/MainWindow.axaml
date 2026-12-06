@@ -12,7 +12,6 @@
                                 xmlns:events="using:Avalonia.Xaml.Interactions.Events"
                                 xmlns:global="using:BlackSharp.HardwareMonitor.UI"
                                 xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
-                                xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
                                 xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
                                 xmlns:models="using:BlackSharp.HardwareMonitor.MVVM.Models"
                                 xmlns:seasonal="using:BlackSharp.HardwareMonitor.UI.Controls.Seasonal"
@@ -21,7 +20,7 @@
                                 xmlns:ui="using:BlackSharp.UI.Avalonia.Controls"
                                 xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
                                 x:DataType="vm:MainWindowViewModel"
-                                Title="{x:Static language:Resources.ApplicationTitle}"
+                                Title="{DynamicResource ApplicationTitle}"
                                 Icon="{DynamicResource HardwareMonitorWindowIcon}"
                                 Width="1100"
                                 Height="720"
@@ -146,7 +145,7 @@
                      Closed="OnConnectionActionsMenuClosed">
             <MenuItem Command="{Binding Session.EditConnectionCommand}"
                       CommandParameter="{Binding Session}"
-                      Header="{x:Static language:Resources.EditConnectionHeader}"
+                      Header="{DynamicResource EditConnectionHeader}"
                       IsVisible="{Binding Session.IsLive}">
                 <MenuItem.Icon>
                     <Image Width="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
@@ -156,7 +155,7 @@
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem Command="{Binding Session.RetryConnectionCommand}"
-                      Header="{x:Static language:Resources.RetryConnectionHeader}"
+                      Header="{DynamicResource RetryConnectionHeader}"
                       IsVisible="{Binding Session.IsLive}">
                 <MenuItem.Icon>
                     <Image Width="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
@@ -167,7 +166,7 @@
             </MenuItem>
             <MenuItem Command="{Binding ViewModel.ExportCommand}"
                       CommandParameter="{Binding Session}"
-                      Header="{x:Static language:Resources.ExportNowHeader}"
+                      Header="{DynamicResource ExportNowHeader}"
                       IsVisible="{Binding Session.IsLive}">
                 <MenuItem.Icon>
                     <Image Width="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
@@ -179,7 +178,7 @@
             <Separator IsVisible="{Binding Session.IsLive}"/>
             <MenuItem Command="{Binding Session.CloseSessionCommand}"
                       CommandParameter="{Binding Session}"
-                      Header="{x:Static language:Resources.CloseConnectionHeader}">
+                      Header="{DynamicResource CloseConnectionHeader}">
                 <MenuItem.Icon>
                     <Image Width="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                            Height="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
@@ -196,7 +195,7 @@
             <!-- Show sensor history -->
             <MenuItem Command="{Binding ViewModel.ShowSensorHistoryCommand}"
                       CommandParameter="{Binding Sensor}"
-                      Header="{x:Static language:Resources.ShowSensorHistoryHeader}"
+                      Header="{DynamicResource ShowSensorHistoryHeader}"
                       IsVisible="{Binding CanShowHistory}">
                 <MenuItem.Icon>
                     <Image Width="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
@@ -209,7 +208,7 @@
             <!-- Show sensor warnings -->
             <MenuItem Command="{Binding ViewModel.ShowSensorWarningsCommand}"
                       CommandParameter="{Binding Sensor}"
-                      Header="{x:Static language:Resources.SensorWarningEditHeader}"
+                      Header="{DynamicResource SensorWarningEditHeader}"
                       IsVisible="{Binding CanShowWarnings}">
                 <MenuItem.Icon>
                     <Grid>
@@ -236,7 +235,7 @@
             <!-- Pin sensor on screen display -->
             <MenuItem Command="{Binding ViewModel.OnScreenDisplay.PinSensorCommand}"
                       CommandParameter="{Binding Sensor}"
-                      Header="{x:Static language:Resources.OnScreenDisplayPinSensorHeader}"
+                      Header="{DynamicResource OnScreenDisplayPinSensorHeader}"
                       IsVisible="{Binding CanPinOnScreenDisplay}">
                 <MenuItem.Icon>
                     <Image Width="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
@@ -478,20 +477,20 @@
     <controls:HardwareMonitorWindow.TitleBarMenu>
         <Menu Background="Transparent"
               Theme="{StaticResource HardwareMonitorMenuTheme}">
-            <MenuItem Header="{x:Static language:Resources.OptionsHeader}">
+            <MenuItem Header="{DynamicResource OptionsHeader}">
                 <MenuItem Command="{Binding OpenSettingsCommand}"
-                          Header="{x:Static language:Resources.SettingsHeader}"/>
+                          Header="{DynamicResource SettingsHeader}"/>
                 <MenuItem Command="{Binding CheckForUpdatesCommand}"
-                          Header="{x:Static language:Resources.CheckForUpdatesHeader}"/>
+                          Header="{DynamicResource CheckForUpdatesHeader}"/>
                 <Separator/>
                 <MenuItem Command="{Binding OpenDonationReminderCommand}"
-                          Header="{x:Static language:Resources.DonationReminderTitle}"/>
+                          Header="{DynamicResource DonationReminderTitle}"/>
             </MenuItem>
-            <MenuItem Header="{x:Static language:Resources.OnScreenDisplayHeader}">
+            <MenuItem Header="{DynamicResource OnScreenDisplayHeader}">
                 <MenuItem Command="{Binding OnScreenDisplay.OpenSettingsCommand}"
-                          Header="{x:Static language:Resources.SettingsHeader}"/>
+                          Header="{DynamicResource SettingsHeader}"/>
                 <Separator/>
-                <MenuItem Header="{x:Static language:Resources.OnScreenDisplayShow}"
+                <MenuItem Header="{DynamicResource OnScreenDisplayShow}"
                           ToggleType="CheckBox"
                           IsChecked="{Binding OnScreenDisplay.IsEnabled, Mode=TwoWay}"/>
             </MenuItem>
@@ -565,10 +564,10 @@
                                 Spacing="2">
                         <TextBlock FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=2, Source={x:Static global:Global.FontManager}}"
                                    FontWeight="SemiBold"
-                                   Text="{x:Static language:Resources.ApplicationTitle}"/>
+                                   Text="{DynamicResource ApplicationTitle}"/>
                         <TextBlock Opacity="0.65"
                                    TextTrimming="CharacterEllipsis"
-                                   Text="{x:Static language:Resources.ApplicationSubtitle}"/>
+                                   Text="{DynamicResource ApplicationSubtitle}"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="2"
@@ -596,8 +595,8 @@
                                                 IsSingleLine="True"
                                                 ItemsSource="{Binding Sessions}"
                                                 ReorderCommand="{Binding ReorderSessionCommand}"
-                                                ScrollTabsLeftText="{x:Static language:Resources.ScrollTabsLeft}"
-                                                ScrollTabsRightText="{x:Static language:Resources.ScrollTabsRight}"
+                                                ScrollTabsLeftText="{DynamicResource ScrollTabsLeft}"
+                                                ScrollTabsRightText="{DynamicResource ScrollTabsRight}"
                                                 SelectedItem="{Binding SelectedSession, Mode=TwoWay}">
                     <ui:KeyboardSwitchingTabControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -740,19 +739,19 @@
                                         <Ellipse Width="{data:ScaledControlSize 7}"
                                                  Height="{data:ScaledControlSize 7}"
                                                  VerticalAlignment="Center"
-                                                 AutomationProperties.Name="{x:Static language:Resources.SensorRecordingTabIndicator}"
+                                                 AutomationProperties.Name="{DynamicResource SensorRecordingTabIndicator}"
                                                  Classes.recording="{Binding IsSensorRecording}"
                                                  IsVisible="{Binding IsSensorRecording}"
                                                  Theme="{StaticResource SensorRecordingIndicatorTheme}"
-                                                 ToolTip.Tip="{x:Static language:Resources.SensorRecordingTabIndicator}"/>
+                                                 ToolTip.Tip="{DynamicResource SensorRecordingTabIndicator}"/>
                                     </StackPanel>
                                 </Grid>
 
                                 <Button Grid.Column="1"
                                         Theme="{StaticResource ConnectionActionsButtonTheme}"
                                         Click="OnConnectionActionsClick"
-                                        AutomationProperties.Name="{x:Static language:Resources.ConnectionActionsHeader}"
-                                        ToolTip.Tip="{x:Static language:Resources.ConnectionActionsToolTip}">
+                                        AutomationProperties.Name="{DynamicResource ConnectionActionsHeader}"
+                                        ToolTip.Tip="{DynamicResource ConnectionActionsToolTip}">
                                     <Image Width="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                            Height="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                            HorizontalAlignment="Center"
@@ -776,8 +775,8 @@
                         Margin="8,0,0,0"
                         Command="{Binding AddSystemCommand}"
                         Content="+"
-                        AutomationProperties.Name="{x:Static language:Resources.AddConnectionTitle}"
-                        ToolTip.Tip="{x:Static language:Resources.AddConnectionToolTip}"/>
+                        AutomationProperties.Name="{DynamicResource AddConnectionTitle}"
+                        ToolTip.Tip="{DynamicResource AddConnectionToolTip}"/>
 
                 <!-- Operating System Description of Selected Session -->
                 <StackPanel Grid.Row="1"
@@ -822,8 +821,8 @@
                                  MinHeight="{data:ScaledControlSize 30}"
                                  Padding="{data:ScaledControlThickness 10,4,34,4}"
                                  Text="{Binding Search.Query, Mode=TwoWay, Delay=180}"
-                                 PlaceholderText="{x:Static language:Resources.HardwareSearchPlaceholder}"
-                                 ToolTip.Tip="{x:Static language:Resources.HardwareSearchToolTip}"/>
+                                 PlaceholderText="{DynamicResource HardwareSearchPlaceholder}"
+                                 ToolTip.Tip="{DynamicResource HardwareSearchToolTip}"/>
                         <Button x:Name="HardwareSearchClearButton"
                                 Margin="{data:ScaledControlThickness 0,0,4,0}"
                                 Padding="{data:ScaledControlThickness 4}"
@@ -833,8 +832,8 @@
                                 BorderThickness="0"
                                 IsVisible="{Binding Search.HasQuery}"
                                 Command="{Binding Search.ClearCommand}"
-                                AutomationProperties.Name="{x:Static language:Resources.ClearHardwareSearchHeader}"
-                                ToolTip.Tip="{x:Static language:Resources.ClearHardwareSearchToolTip}">
+                                AutomationProperties.Name="{DynamicResource ClearHardwareSearchHeader}"
+                                ToolTip.Tip="{DynamicResource ClearHardwareSearchToolTip}">
                             <Image Width="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                    Height="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                    HorizontalAlignment="Center"
@@ -851,8 +850,8 @@
                             Background="Transparent"
                             BorderThickness="0"
                             Command="{Binding Search.ToggleCommand}"
-                            AutomationProperties.Name="{x:Static language:Resources.HardwareSearchHeader}"
-                            ToolTip.Tip="{x:Static language:Resources.HardwareSearchToolTip}">
+                            AutomationProperties.Name="{DynamicResource HardwareSearchHeader}"
+                            ToolTip.Tip="{DynamicResource HardwareSearchToolTip}">
                         <Image Width="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                Height="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                HorizontalAlignment="Center"
@@ -870,7 +869,7 @@
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         IsVisible="{Binding HasConnections}"
-                        ToolTip.Tip="{x:Static language:Resources.DetectionStatusToolTip}">
+                        ToolTip.Tip="{DynamicResource DetectionStatusToolTip}">
                     <StackPanel Orientation="Horizontal" Spacing="{data:ScaledControlSize 7}">
                         <Ellipse Width="{data:ScaledControlSize 8}"
                                  Height="{data:ScaledControlSize 8}"
@@ -902,9 +901,9 @@
                                     CornerRadius="8">
                                 <StackPanel Spacing="10">
                                     <TextBlock FontWeight="SemiBold"
-                                               Text="{x:Static language:Resources.DetectionStatusHeader}"/>
+                                               Text="{DynamicResource DetectionStatusHeader}"/>
                                     <TextBlock IsVisible="{Binding HasNoProviderDetectionData}"
-                                               Text="{x:Static language:Resources.DetectionNoData}"/>
+                                               Text="{DynamicResource DetectionNoData}"/>
                                     <ScrollViewer MaxHeight="320"
                                                   HorizontalScrollBarVisibility="Disabled"
                                                   VerticalScrollBarVisibility="Auto">
@@ -964,7 +963,7 @@
                 <StackPanel Orientation="Horizontal" Spacing="4">
                     <RadioButton GroupName="MainWorkspace"
                                  Theme="{StaticResource WorkspaceSelectorTheme}"
-                                 AutomationProperties.Name="{x:Static language:Resources.HardwareSelectionHeader}"
+                                 AutomationProperties.Name="{DynamicResource HardwareSelectionHeader}"
                                  Command="{Binding Favorites.ShowHardwareCommand}"
                                  IsChecked="{Binding !Favorites.IsVisible, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="5">
@@ -972,12 +971,12 @@
                                    Height="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                    VerticalAlignment="Center"
                                    Source="{StaticResource HardwareWorkspaceImage}"/>
-                            <TextBlock Text="{x:Static language:Resources.HardwareSelectionHeader}"/>
+                            <TextBlock Text="{DynamicResource HardwareSelectionHeader}"/>
                         </StackPanel>
                     </RadioButton>
                     <RadioButton GroupName="MainWorkspace"
                                  Theme="{StaticResource WorkspaceSelectorTheme}"
-                                 AutomationProperties.Name="{x:Static language:Resources.FavoritesHeader}"
+                                 AutomationProperties.Name="{DynamicResource FavoritesHeader}"
                                  Command="{Binding Favorites.ShowFavoritesCommand}"
                                  IsChecked="{Binding Favorites.IsVisible, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="5">
@@ -987,7 +986,7 @@
                                 <Image IsVisible="{Binding !Favorites.IsVisible}" Source="{StaticResource FavoriteStarOutlineImage}"/>
                                 <Image IsVisible="{Binding Favorites.IsVisible}" Source="{StaticResource FavoriteStarFilledImage}"/>
                             </Grid>
-                            <TextBlock Text="{x:Static language:Resources.FavoritesHeader}"/>
+                            <TextBlock Text="{DynamicResource FavoritesHeader}"/>
                         </StackPanel>
                     </RadioButton>
                 </StackPanel>
@@ -995,14 +994,14 @@
                     <TextBlock VerticalAlignment="Center"
                                IsVisible="{Binding Favorites.IsVisible}"
                                Opacity="0.75"
-                               Text="{x:Static language:Resources.FavoritesAllSystems}"/>
+                               Text="{DynamicResource FavoritesAllSystems}"/>
                     <!-- Sensor Recording Button -->
                     <Button x:Name="SensorRecordingButton"
                             Classes.recording="{Binding IsSensorRecording}"
                             Command="{Binding ToggleSensorRecordingCommand}"
                             IsVisible="{Binding ShowSensorRecording}"
                             Theme="{StaticResource SensorRecordingButtonTheme}"
-                            ToolTip.Tip="{x:Static language:Resources.SensorRecordingToolTip}">
+                            ToolTip.Tip="{DynamicResource SensorRecordingToolTip}">
                         <StackPanel Orientation="Horizontal" Spacing="{data:ScaledControlSize 6}">
                             <Ellipse Width="{data:ScaledControlSize 8}"
                                      Height="{data:ScaledControlSize 8}"
@@ -1037,11 +1036,11 @@
                     <Button Grid.Column="1"
                             Margin="14,0,0,0"
                             Command="{Binding RetryConnectionCommand}"
-                            Content="{x:Static language:Resources.RetryConnectionHeader}"/>
+                            Content="{DynamicResource RetryConnectionHeader}"/>
                     <Button Grid.Column="2"
                             Margin="8,0,0,0"
                             Command="{Binding EditConnectionCommand}"
-                            Content="{x:Static language:Resources.EditConnectionHeader}"/>
+                            Content="{DynamicResource EditConnectionHeader}"/>
                 </Grid>
             </Border>
 
@@ -1102,7 +1101,7 @@
 
                     <!-- Hardware Sensor Column -->
                     <tree:TreeDataGridHierarchicalExpanderColumn x:DataType="vm:HardwareTreeNodeViewModel"
-                                                                 Header="{x:Static language:Resources.HardwareSensorColumnHeader}"
+                                                                 Header="{DynamicResource HardwareSensorColumnHeader}"
                                                                  Width="7*"
                                                                  MinWidth="260"
                                                                  ChildrenBinding="{CompiledBinding Children}"
@@ -1129,7 +1128,7 @@
                     </tree:TreeDataGridHierarchicalExpanderColumn>
 
                     <!-- Type Details Column -->
-                    <tree:TreeDataGridTemplateColumn Header="{x:Static language:Resources.TypeDetailsColumnHeader}"
+                    <tree:TreeDataGridTemplateColumn Header="{DynamicResource TypeDetailsColumnHeader}"
                                                      Width="6*"
                                                      MinWidth="240">
                         <tree:TreeDataGridTemplateColumn.CellTemplate>
@@ -1144,7 +1143,7 @@
                     </tree:TreeDataGridTemplateColumn>
 
                     <!-- Value Control Column -->
-                    <tree:TreeDataGridTemplateColumn Header="{x:Static language:Resources.ValueControlColumnHeader}"
+                    <tree:TreeDataGridTemplateColumn Header="{DynamicResource ValueControlColumnHeader}"
                                                      Width="300"
                                                      MinWidth="240">
                         <tree:TreeDataGridTemplateColumn.CellTemplate>
@@ -1183,7 +1182,7 @@
                                                        Stretch="Uniform"
                                                        Source="{StaticResource StaleSensorClockImage}"/>
                                                 <TextBlock VerticalAlignment="Center"
-                                                           Text="{x:Static language:Resources.StaleSensorValue}"/>
+                                                           Text="{DynamicResource StaleSensorValue}"/>
                                             </StackPanel>
                                         </Border>
                                     </StackPanel>
@@ -1193,14 +1192,14 @@
                                                ItemSpacing="{data:ScaledControlSize 4}"
                                                LineSpacing="{data:ScaledControlSize 2}">
                                         <ContentControl VerticalAlignment="Center"
-                                                        AutomationProperties.Name="{x:Static language:Resources.DriveAuthenticityWarning}"
-                                                        Content="{x:Static language:Resources.DriveAuthenticityWarning}"
+                                                        AutomationProperties.Name="{DynamicResource DriveAuthenticityWarning}"
+                                                        Content="{DynamicResource DriveAuthenticityWarning}"
                                                         IsVisible="{Binding HasDriveAuthenticityWarning}"
                                                         Theme="{StaticResource DriveAuthenticityBadgeTheme}"
                                                         ToolTip.Tip="{Binding DriveAuthenticityToolTip}"/>
                                         <ContentControl VerticalAlignment="Center"
-                                                        AutomationProperties.Name="{x:Static language:Resources.DriveUsageDiscrepancy}"
-                                                        Content="{x:Static language:Resources.DriveUsageDiscrepancy}"
+                                                        AutomationProperties.Name="{DynamicResource DriveUsageDiscrepancy}"
+                                                        Content="{DynamicResource DriveUsageDiscrepancy}"
                                                         IsVisible="{Binding HasDriveUsageDiscrepancy}"
                                                         Theme="{StaticResource DriveUsageDiscrepancyBadgeTheme}"
                                                         ToolTip.Tip="{Binding DriveUsageToolTip}"/>
@@ -1243,7 +1242,7 @@
                                                        Value="{Binding ManualDutyPercent, Mode=TwoWay}">
                                             <ToolTip.Tip>
                                                 <StackPanel Spacing="4">
-                                                    <TextBlock Text="{x:Static language:Resources.ManualFanDutyToolTip}"/>
+                                                    <TextBlock Text="{DynamicResource ManualFanDutyToolTip}"/>
                                                     <TextBlock Text="{Binding ControlSafetyNote}"
                                                                TextWrapping="Wrap"/>
                                                 </StackPanel>
@@ -1255,18 +1254,18 @@
                                                    Text="%"/>
 
                                         <Button Command="{Binding ApplyManualFanDutyCommand}"
-                                                Content="{x:Static language:Resources.ApplyButton}"
+                                                Content="{DynamicResource ApplyButton}"
                                                 IsEnabled="{Binding CanSetManualDuty}"
                                                 IsVisible="{Binding SupportsManualDuty}"
                                                 Theme="{StaticResource FanControlButtonTheme}"
-                                                ToolTip.Tip="{x:Static language:Resources.ApplyManualFanDutyToolTip}"/>
+                                                ToolTip.Tip="{DynamicResource ApplyManualFanDutyToolTip}"/>
 
                                         <Button Command="{Binding RestoreAutomaticFanControlCommand}"
-                                                Content="{x:Static language:Resources.AutoButton}"
+                                                Content="{DynamicResource AutoButton}"
                                                 IsEnabled="{Binding CanSetAutomaticMode}"
                                                 IsVisible="{Binding SupportsAutomaticMode}"
                                                 Theme="{StaticResource FanControlButtonTheme}"
-                                                ToolTip.Tip="{x:Static language:Resources.RestoreAutomaticFanControlToolTip}"/>
+                                                ToolTip.Tip="{DynamicResource RestoreAutomaticFanControlToolTip}"/>
                                     </StackPanel>
                                 </Grid>
                             </DataTemplate>
@@ -1288,7 +1287,7 @@
                                         BorderThickness="0"
                                         Click="OnSensorActionsClick"
                                         IsVisible="{Binding HasSensorActions}"
-                                        AutomationProperties.Name="{x:Static language:Resources.SensorActionsHeader}"
+                                        AutomationProperties.Name="{DynamicResource SensorActionsHeader}"
                                         AutomationProperties.HelpText="{Binding SensorActionsToolTip}"
                                         ToolTip.Tip="{Binding SensorActionsToolTip}">
                                     <Grid Height="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
@@ -1322,7 +1321,7 @@
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"
                                IsVisible="{Binding Favorites.IsEmpty}"
-                               Text="{x:Static language:Resources.FavoritesEmpty}"
+                               Text="{DynamicResource FavoritesEmpty}"
                                TextAlignment="Center"
                                TextWrapping="Wrap"/>
                     <ScrollViewer HorizontalScrollBarVisibility="Disabled"
@@ -1342,10 +1341,10 @@
                                         <ColumnDefinition Width="Auto" SharedSizeGroup="FavoriteActions"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <TextBlock Text="{x:Static language:Resources.HardwareSensorColumnHeader}" TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock Grid.Column="1" Text="{x:Static language:Resources.ConnectionHeader}" TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock Grid.Column="2" Text="{x:Static language:Resources.FavoritesRecentHistory}" TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock Grid.Column="3" HorizontalAlignment="Right" Text="{x:Static language:Resources.FavoritesValue}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{DynamicResource HardwareSensorColumnHeader}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="1" Text="{DynamicResource ConnectionHeader}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="2" Text="{DynamicResource FavoritesRecentHistory}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="3" HorizontalAlignment="Right" Text="{DynamicResource FavoritesValue}" TextTrimming="CharacterEllipsis"/>
                                 </Grid>
                             </Border>
 
@@ -1408,8 +1407,8 @@
                                                             Command="{Binding $parent[controls:HardwareMonitorWindow].((vm:MainWindowViewModel)DataContext).Favorites.OpenHistoryCommand}"
                                                             CommandParameter="{Binding}"
                                                             IsEnabled="{Binding HasLiveSensor}"
-                                                            AutomationProperties.Name="{x:Static language:Resources.ShowSensorHistoryHeader}"
-                                                            ToolTip.Tip="{x:Static language:Resources.ShowSensorHistoryToolTip}">
+                                                            AutomationProperties.Name="{DynamicResource ShowSensorHistoryHeader}"
+                                                            ToolTip.Tip="{DynamicResource ShowSensorHistoryToolTip}">
                                                         <Image Width="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                                                Height="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                                                Source="{StaticResource SensorHistoryIconImage}"/>
@@ -1424,8 +1423,8 @@
                                                 <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="4">
                                                     <!-- Rename -->
                                                     <Button Theme="{StaticResource SensorIconButtonTheme}"
-                                                            AutomationProperties.Name="{x:Static language:Resources.FavoriteSensorAlias}"
-                                                            ToolTip.Tip="{x:Static language:Resources.FavoriteSensorAlias}">
+                                                            AutomationProperties.Name="{DynamicResource FavoriteSensorAlias}"
+                                                            ToolTip.Tip="{DynamicResource FavoriteSensorAlias}">
                                                         <Image Width="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                                                Height="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                                                Source="{StaticResource EditSessionIconImage}"/>
@@ -1435,10 +1434,10 @@
                                                                             Spacing="{data:ScaledControlSize 6}"
                                                                             x:DataType="vm:FavoriteSensorRowViewModel"
                                                                             KeyDown="OnFavoriteAliasKeyDown">
-                                                                    <TextBlock Text="{x:Static language:Resources.FavoriteSensorAlias}"/>
+                                                                    <TextBlock Text="{DynamicResource FavoriteSensorAlias}"/>
                                                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{data:ScaledControlSize 6}">
                                                                         <TextBox Text="{Binding AliasDraft, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                                                 AutomationProperties.Name="{x:Static language:Resources.FavoriteSensorAlias}"
+                                                                                 AutomationProperties.Name="{DynamicResource FavoriteSensorAlias}"
                                                                                  PlaceholderText="{Binding SensorName}">
                                                                             <TextBox.KeyBindings>
                                                                                 <KeyBinding Gesture="{Binding Accept.Gesture, Mode=OneWay, Source={x:Static global:Global.HotKeys}}" Command="{Binding ConfirmAliasCommand}"/>
@@ -1447,8 +1446,8 @@
                                                                         <Button Grid.Column="1"
                                                                                 VerticalAlignment="Stretch"
                                                                                 Command="{Binding ConfirmAliasCommand}"
-                                                                                AutomationProperties.Name="{x:Static language:Resources.ApplyButton}"
-                                                                                ToolTip.Tip="{x:Static language:Resources.ApplyButton}">
+                                                                                AutomationProperties.Name="{DynamicResource ApplyButton}"
+                                                                                ToolTip.Tip="{DynamicResource ApplyButton}">
                                                                             <Image Width="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                                                                    Height="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                                                                    Source="{StaticResource ConfirmIconImage}"/>
@@ -1463,8 +1462,8 @@
                                                     <Button Theme="{StaticResource SensorIconButtonTheme}"
                                                             Command="{Binding $parent[controls:HardwareMonitorWindow].((vm:MainWindowViewModel)DataContext).Favorites.RemoveFavoriteCommand}"
                                                             CommandParameter="{Binding}"
-                                                            AutomationProperties.Name="{x:Static language:Resources.FavoriteSensorRemove}"
-                                                            ToolTip.Tip="{x:Static language:Resources.FavoriteSensorRemove}">
+                                                            AutomationProperties.Name="{DynamicResource FavoriteSensorRemove}"
+                                                            ToolTip.Tip="{DynamicResource FavoriteSensorRemove}">
                                                         <Image Width="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                                                Height="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                                                Source="{StaticResource FavoriteStarFilledImage}"/>
@@ -1494,12 +1493,12 @@
                     <Button Grid.Column="1"
                             Margin="16,0,0,0"
                             Command="{Binding RestartServiceCommand}"
-                            Content="{x:Static language:Resources.RestartServiceHeader}"
+                            Content="{DynamicResource RestartServiceHeader}"
                             IsVisible="{Binding CanRestartSelectedService}"/>
                     <Button Grid.Column="2"
                             Margin="8,0,0,0"
                             Command="{Binding ShutdownServiceCommand}"
-                            Content="{x:Static language:Resources.ShutdownServiceHeader}"
+                            Content="{DynamicResource ShutdownServiceHeader}"
                             IsVisible="{Binding CanShutdownSelectedService}"/>
 
                     <ProgressBar Grid.Column="3"
@@ -1554,17 +1553,17 @@
                     <TextBlock HorizontalAlignment="Center"
                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.5, Source={x:Static global:Global.FontManager}}"
                                FontWeight="SemiBold"
-                               Text="{x:Static language:Resources.NoConnectionsTitle}"/>
+                               Text="{DynamicResource NoConnectionsTitle}"/>
                     <TextBlock MaxWidth="380"
                                HorizontalAlignment="Center"
                                Opacity="0.7"
-                               Text="{x:Static language:Resources.NoConnectionsMessage}"
+                               Text="{DynamicResource NoConnectionsMessage}"
                                TextAlignment="Center"
                                TextWrapping="Wrap"/>
                     <Button Margin="0,8,0,0"
                             HorizontalAlignment="Center"
                             Command="{Binding AddSystemCommand}"
-                            Content="{x:Static language:Resources.AddConnectionTitle}"/>
+                            Content="{DynamicResource AddConnectionTitle}"/>
                 </StackPanel>
             </Border>
 
@@ -1596,7 +1595,7 @@
                         <TextBlock Margin="8,6"
                                    IsVisible="{Binding Search.HasNoResults}"
                                    Opacity="0.7"
-                                   Text="{x:Static language:Resources.HardwareSearchNoResults}"/>
+                                   Text="{DynamicResource HardwareSearchNoResults}"/>
                         <ItemsControl x:Name="HardwareSearchResultsList"
                                       HorizontalAlignment="Stretch"
                                       ItemsSource="{Binding Search.Results}">
@@ -1623,7 +1622,7 @@
                                                 <TextBlock FontSize="{data:ScaledControlSize 11}"
                                                            Foreground="{DynamicResource SystemControlHighlightAccentBrush}"
                                                            IsVisible="{Binding IsSimilarMatch}"
-                                                           Text="{x:Static language:Resources.HardwareSearchSimilarMatch}"/>
+                                                           Text="{DynamicResource HardwareSearchSimilarMatch}"/>
                                             </StackPanel>
                                         </Button>
 

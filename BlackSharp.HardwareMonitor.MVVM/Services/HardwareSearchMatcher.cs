@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using BlackSharp.Core.Text;
+using BlackSharp.HardwareMonitor.Localization;
 using System.Globalization;
 using System.Text;
 
@@ -112,7 +113,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Services
                 }
             }
 
-            return builder.ToString().Trim().ToLower(CultureInfo.CurrentCulture);
+            return builder.ToString().Trim().ToLower(Culture.GetCurrent());
         }
 
         #endregion

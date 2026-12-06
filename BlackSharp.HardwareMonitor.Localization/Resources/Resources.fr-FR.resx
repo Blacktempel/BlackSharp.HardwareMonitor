@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Langue</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>L'application n'a pas pu être redémarrée.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Plus tard</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>La nouvelle langue sera appliquée après le redémarrage de l'application. Redémarrer maintenant ?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Redémarrer maintenant</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Redémarrage requis</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Sélectionne la langue de l'application. Seules les traductions installées sont affichées.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Un hôte d'écoute du serveur est requis.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Les modifications de la langue, de l'écoute, de TLS et de la fermeture du propriétaire prennent effet après le redémarrage du service.</value>
+    <value>Les modifications de l'écoute, de TLS et de la fermeture du propriétaire prennent effet après le redémarrage du service.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Mode de transmission des mises à jour</value>

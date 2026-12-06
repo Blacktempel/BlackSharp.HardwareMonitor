@@ -244,21 +244,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Ngôn ngữ</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Ứng dụng không thể khởi động lại được.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>sau này</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Ngôn ngữ mới sẽ được áp dụng sau khi ứng dụng khởi động lại. Khởi động lại bây giờ?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Khởi động lại ngay bây giờ</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Yêu cầu khởi động lại</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Chọn ngôn ngữ ứng dụng. Chỉ các bản dịch đã cài đặt mới được hiển thị.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Cần có máy chủ lắng nghe của dịch vụ.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Các thay đổi về ngôn ngữ, trình lắng nghe, TLS và hành vi khi ứng dụng sở hữu thoát sẽ có hiệu lực sau khi khởi động lại dịch vụ.</value>
+    <value>Các thay đổi về trình lắng nghe, TLS và hành vi khi ứng dụng sở hữu thoát sẽ có hiệu lực sau khi khởi động lại dịch vụ.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Chế độ truyền bản cập nhật</value>

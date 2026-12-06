@@ -32,21 +32,6 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests
         public double GlobalFontSize { get; set; } = HardwareMonitorSettings.DefaultFontSize;
 
         /// <summary>
-        /// Gets or sets whether restart confirmation is accepted.
-        /// </summary>
-        public bool ConfirmRestartResult { get; set; }
-
-        /// <summary>
-        /// Gets or sets whether restarting succeeds.
-        /// </summary>
-        public bool TryRestartResult { get; set; } = true;
-
-        /// <summary>
-        /// Gets the number of application restart attempts.
-        /// </summary>
-        public int RestartCount { get; private set; }
-
-        /// <summary>
         /// Gets or sets whether full-reset confirmation is accepted.
         /// </summary>
         public bool ConfirmFullResetResult { get; set; }
@@ -89,12 +74,6 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests
         #endregion
 
         #region Public
-
-        /// <inheritdoc/>
-        public Task<bool> ConfirmRestartAsync()
-        {
-            return Task.FromResult(ConfirmRestartResult);
-        }
 
         /// <inheritdoc/>
         public Task<bool> ConfirmFullResetAsync()
@@ -173,14 +152,6 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests
         /// <inheritdoc/>
         public void StartUpdate()
         {
-        }
-
-        /// <inheritdoc/>
-        public bool TryRestart()
-        {
-            ++RestartCount;
-
-            return TryRestartResult;
         }
 
         /// <inheritdoc/>

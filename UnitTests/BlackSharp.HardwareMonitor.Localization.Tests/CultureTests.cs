@@ -36,6 +36,45 @@ namespace BlackSharp.HardwareMonitor.Localization.Tests
         }
 
         /// <summary>
+        /// Verifies that an effective language switch notifies observers once with the new resource culture.
+        /// </summary>
+        [TestMethod]
+        public void SetCurrentNotifiesOnlyOnEffectiveCultureChanges()
+        {
+            // Arrange
+            var original = ApplicationCulture.GetCurrent();
+            ApplicationCulture.SetCurrent("en-US");
+
+            int notifications = 0;
+            CultureInfo observed = null;
+
+            void RecordCulture(object sender, EventArgs e)
+            {
+                ++notifications;
+                observed = ApplicationCulture.GetCurrent();
+            }
+
+            ApplicationCulture.Changed += RecordCulture;
+
+            try
+            {
+                // Act
+                ApplicationCulture.SetCurrent("de-DE");
+                ApplicationCulture.SetCurrent("de-de");
+
+                // Assert
+                Assert.AreEqual(1, notifications);
+                Assert.AreEqual("de-DE", observed?.Name);
+                Assert.AreEqual("de-DE", HardwareLocalization.Culture?.Name);
+            }
+            finally
+            {
+                ApplicationCulture.Changed -= RecordCulture;
+                ApplicationCulture.SetCurrent(original.Name);
+            }
+        }
+
+        /// <summary>
         /// Verifies that the system default uses a supported operating system language and otherwise falls back to
         /// English.
         /// </summary>

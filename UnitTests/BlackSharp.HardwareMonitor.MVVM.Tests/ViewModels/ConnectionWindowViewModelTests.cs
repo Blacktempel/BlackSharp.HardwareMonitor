@@ -49,6 +49,59 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
         }
 
         /// <summary>
+        /// Verifies that an open connection editor translates options and retains edits.
+        /// </summary>
+        [TestMethod]
+        public void LanguageChangeRefreshesOpenEditorAndRetainsDraft()
+        {
+            var originalCulture = Culture.GetCurrent();
+
+            try
+            {
+                // Arrange
+                Culture.SetCurrent("en-US");
+
+                using var viewModel = new ConnectionWindowViewModel(
+                    CreateProfile(),
+                    false,
+                    null);
+
+                viewModel.SelectedHardwareCategory = viewModel.HardwareCategories.First(
+                    item => item.Value == HardwareSettingsCategory.Memory);
+
+                viewModel.SelectedUpdateMode = viewModel.UpdateModes.First(
+                    item => item.Value == HardwareMonitorUpdateMode.FullSnapshot);
+
+                var row = viewModel.HardwareCategorySettings.Single(item => item.HardwareKind == HardwareKind.Memory);
+                row.Polling.UseDefaultInterval    = false;
+                row.Polling.IntervalMilliseconds = 250m;
+
+                var originalTitle = viewModel.Title;
+                var originalMode  = viewModel.SelectedUpdateMode.DisplayName;
+
+                // Act
+                Culture.SetCurrent("de-DE");
+
+                // Assert
+                Assert.AreEqual(LanguageResources.EditConnectionTitle, viewModel.Title);
+                Assert.AreNotEqual(originalTitle, viewModel.Title);
+                Assert.AreEqual(HardwareSettingsCategory.Memory, viewModel.SelectedHardwareCategory.Value);
+                Assert.AreEqual(HardwareMonitorUpdateMode.FullSnapshot, viewModel.SelectedUpdateMode.Value);
+                Assert.AreEqual(LanguageResources.UpdateModeFullSnapshotHeader, viewModel.SelectedUpdateMode.DisplayName);
+                Assert.AreNotEqual(originalMode, viewModel.SelectedUpdateMode.DisplayName);
+
+                Assert.AreSame(row, viewModel.HardwareCategorySettings.Single(item => item.HardwareKind == HardwareKind.Memory));
+
+                Assert.AreEqual(250m, row.Polling.IntervalMilliseconds);
+                Assert.AreEqual(LanguageResources.UseDefaultUpdateIntervalToolTip, row.Polling.UseDefaultIntervalToolTip);
+            }
+            finally
+            {
+                Culture.SetCurrent(originalCulture.Name);
+            }
+        }
+
+        /// <summary>
         /// Verifies that service settings become editable after authorized configuration is loaded.
         /// </summary>
         [TestMethod]

@@ -26,6 +26,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Models
         {
             Node      = node      ?? throw new ArgumentNullException(nameof(node));
             Ancestors = ancestors ?? throw new ArgumentNullException(nameof(ancestors));
+            Name      = Node.Name;
             Context   = context   ?? string.Empty;
             Rank      = rank;
         }
@@ -47,7 +48,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Models
         /// <summary>
         /// Gets the displayed name of the matching node.
         /// </summary>
-        public string Name => Node.Name;
+        public string Name { get; }
 
         /// <summary>
         /// Gets the parent path or details displayed below the matching name.

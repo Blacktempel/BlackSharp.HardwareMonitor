@@ -6,13 +6,12 @@
         xmlns:controls="using:BlackSharp.HardwareMonitor.UI.Controls"
         xmlns:converters="using:BlackSharp.HardwareMonitor.UI.Converters"
         xmlns:frameworkConverters="using:BlackSharp.UI.Avalonia.Converter"
-        xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
         xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
         xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
         xmlns:models="using:BlackSharp.HardwareMonitor.MVVM.Models"
         x:DataType="vm:OnScreenDisplayViewModel"
         Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.OnScreenDisplay}"
-        Title="{x:Static language:Resources.OnScreenDisplayHeader}"
+        Title="{DynamicResource OnScreenDisplayHeader}"
         Width="{Binding Width, Mode=OneWay}"
         MinWidth="{x:Static models:OnScreenDisplaySettings.MinimumWidth}"
         MaxWidth="{x:Static models:OnScreenDisplaySettings.MaximumWidth}"
@@ -70,13 +69,13 @@
             PointerPressed="OnDisplayPointerPressed">
         <Border.ContextMenu>
             <ContextMenu>
-                <MenuItem Header="{x:Static language:Resources.SettingsHeader}"
+                <MenuItem Header="{DynamicResource SettingsHeader}"
                           Command="{Binding OpenSettingsCommand}"/>
-                <MenuItem Header="{x:Static language:Resources.OnScreenDisplayHideTitleBar}"
+                <MenuItem Header="{DynamicResource OnScreenDisplayHideTitleBar}"
                           ToggleType="CheckBox"
                           IsChecked="{Binding HideTitleBar, Mode=TwoWay}"/>
                 <Separator/>
-                <MenuItem Header="{x:Static language:Resources.OnScreenDisplayHide}"
+                <MenuItem Header="{DynamicResource OnScreenDisplayHide}"
                           Command="{Binding ToggleVisibilityCommand}"/>
             </ContextMenu>
         </Border.ContextMenu>
@@ -99,8 +98,8 @@
                         BorderThickness="0"
                         Command="{Binding OpenSettingsCommand}"
                         Content="⚙"
-                        AutomationProperties.Name="{x:Static language:Resources.SettingsHeader}"
-                        ToolTip.Tip="{x:Static language:Resources.SettingsHeader}"/>
+                        AutomationProperties.Name="{DynamicResource SettingsHeader}"
+                        ToolTip.Tip="{DynamicResource SettingsHeader}"/>
                 <Button Width="{Binding #TitleBarGrid.Height}"
                         Height="{Binding #TitleBarGrid.Height}"
                         FontSize="{Binding TextFontSize}"
@@ -109,8 +108,8 @@
                         Theme="{StaticResource OnScreenDisplayCloseButtonTheme}"
                         Command="{Binding ToggleVisibilityCommand}"
                         Content="×"
-                        AutomationProperties.Name="{x:Static language:Resources.OnScreenDisplayHide}"
-                        ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayHide}"/>
+                        AutomationProperties.Name="{DynamicResource OnScreenDisplayHide}"
+                        ToolTip.Tip="{DynamicResource OnScreenDisplayHide}"/>
             </Grid>
 
             <StackPanel Grid.Row="1" Margin="12,2,12,12" Spacing="8">
@@ -183,21 +182,21 @@
                                                         <Image Width="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
                                                                Height="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
                                                                IsVisible="{Binding HasAboveWarning}"
-                                                               AutomationProperties.Name="{x:Static language:Resources.SensorWarningAboveStatus}"
-                                                               ToolTip.Tip="{x:Static language:Resources.SensorWarningAboveStatus}"
+                                                               AutomationProperties.Name="{DynamicResource SensorWarningAboveStatus}"
+                                                               ToolTip.Tip="{DynamicResource SensorWarningAboveStatus}"
                                                                Source="{StaticResource AboveSensorWarningArrowImage}"/>
                                                         <Image Width="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
                                                                Height="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).TextFontSize}"
                                                                IsVisible="{Binding HasBelowWarning}"
-                                                               AutomationProperties.Name="{x:Static language:Resources.SensorWarningBelowStatus}"
-                                                               ToolTip.Tip="{x:Static language:Resources.SensorWarningBelowStatus}"
+                                                               AutomationProperties.Name="{DynamicResource SensorWarningBelowStatus}"
+                                                               ToolTip.Tip="{DynamicResource SensorWarningBelowStatus}"
                                                                Source="{StaticResource BelowSensorWarningArrowImage}"/>
                                                         <TextBlock VerticalAlignment="Center"
                                                                    Foreground="{DynamicResource SystemControlForegroundBaseLowBrush}"
                                                                    IsVisible="{Binding IsStale}"
                                                                    MaxWidth="70"
                                                                    TextTrimming="CharacterEllipsis"
-                                                                   Text="{x:Static language:Resources.StaleSensorValue}"/>
+                                                                   Text="{DynamicResource StaleSensorValue}"/>
                                                     </StackPanel>
 
                                                     <!-- Sensor value -->
@@ -222,8 +221,8 @@
                                                             Command="{Binding $parent[Window].((vm:OnScreenDisplayViewModel)DataContext).RemoveSensorCommand}"
                                                             CommandParameter="{Binding}"
                                                             Content="×"
-                                                            AutomationProperties.Name="{x:Static language:Resources.OnScreenDisplayRemoveSensorHeader}"
-                                                            ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayRemoveSensor}"/>
+                                                            AutomationProperties.Name="{DynamicResource OnScreenDisplayRemoveSensorHeader}"
+                                                            ToolTip.Tip="{DynamicResource OnScreenDisplayRemoveSensor}"/>
                                                 </Grid>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
@@ -237,7 +236,7 @@
                 <!-- No sensors message -->
                 <TextBlock Foreground="{DynamicResource SystemControlForegroundBaseLowBrush}"
                            IsVisible="{Binding HasNoSensors}"
-                           Text="{x:Static language:Resources.OnScreenDisplayEmpty}"
+                           Text="{DynamicResource OnScreenDisplayEmpty}"
                            TextWrapping="Wrap"/>
             </StackPanel>
 

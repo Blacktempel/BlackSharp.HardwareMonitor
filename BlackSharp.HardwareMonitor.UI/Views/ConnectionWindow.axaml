@@ -6,7 +6,6 @@
                                 xmlns:controls="using:BlackSharp.HardwareMonitor.UI.Controls"
                                 xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
                                 xmlns:global="using:BlackSharp.HardwareMonitor.UI"
-                                xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
                                 xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
                                 xmlns:models="using:BlackSharp.HardwareMonitor.MVVM.Models"
                                 xmlns:selection="using:BlackSharp.MVVM.Models"
@@ -55,13 +54,13 @@
                                SaveButtonContent="{Binding PrimaryActionHeader}"
                                SaveButtonCommand="{Binding AcceptCommand}"
                                IsSaveButtonDefault="True"
-                               CloseButtonContent="{x:Static language:Resources.CancelHeader}"
+                               CloseButtonContent="{DynamicResource CancelHeader}"
                                CloseButtonCommand="{Binding CancelCommand}"
                                IsCloseButtonCancel="True">
         <uiControls:SettingsLayout.FooterLeadingContent>
             <Button Command="{Binding TestConnectionCommand}"
                     IsVisible="{Binding IsFullConnectionEditor}"
-                    Content="{x:Static language:Resources.TestConnectionHeader}"
+                    Content="{DynamicResource TestConnectionHeader}"
                     Theme="{StaticResource SettingsButtonTheme}"/>
         </uiControls:SettingsLayout.FooterLeadingContent>
 
@@ -80,7 +79,7 @@
 
         <uiControls:SettingsLayout.Items>
             <!-- Connection Settings Tab -->
-            <TabItem Header="{x:Static language:Resources.ConnectionHeader}"
+            <TabItem Header="{DynamicResource ConnectionHeader}"
                      IsVisible="{Binding IsFullConnectionEditor}"
                      Theme="{StaticResource SettingsTabItemTheme}">
                 <uiControls:SettingsCategoryPanel Margin="0,4,0,0"
@@ -88,7 +87,7 @@
                                                   CategoryPaneWidth="{data:ScaledControlSize 60, FixedSize=140}"
                                                   CategoryTemplate="{StaticResource SettingsCategoryItemTemplate}"
                                                   CategoryItemContainerTheme="{StaticResource SettingsCategoryListItemTheme}"
-                                                  CategoryToggleToolTip="{x:Static language:Resources.ToggleSettingsCategories}"
+                                                  CategoryToggleToolTip="{DynamicResource ToggleSettingsCategories}"
                                                   Categories="{Binding ConnectionCategories}"
                                                   SelectedCategory="{Binding SelectedConnectionCategory, Mode=TwoWay}">
                     <!-- Settings -->
@@ -103,7 +102,7 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.ConnectionHeader}"/>
+                                               Text="{DynamicResource ConnectionHeader}"/>
 
                                     <uiControls:GridEx ColumnDefinitions="Auto,*"
                                                        RowDefinitions="Auto,Auto,Auto">
@@ -111,36 +110,36 @@
                                         <TextBlock Grid.Row="0"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ConnectionNameHeader}"/>
+                                                   Text="{DynamicResource ConnectionNameHeader}"/>
                                         <TextBox Grid.Row="0"
                                                  Grid.Column="1"
                                                  Theme="{StaticResource SettingsTextBoxTheme}"
-                                                 ToolTip.Tip="{x:Static language:Resources.ConnectionNameToolTip}"
+                                                 ToolTip.Tip="{DynamicResource ConnectionNameToolTip}"
                                                  Text="{Binding Name, Mode=TwoWay}"/>
 
                                         <!-- Connection Host -->
                                         <TextBlock Grid.Row="1"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ConnectionHostHeader}"/>
+                                                   Text="{DynamicResource ConnectionHostHeader}"/>
                                         <TextBox Grid.Row="1"
                                                  Grid.Column="1"
                                                  Theme="{StaticResource SettingsTextBoxTheme}"
-                                                 ToolTip.Tip="{x:Static language:Resources.ConnectionHostToolTip}"
+                                                 ToolTip.Tip="{DynamicResource ConnectionHostToolTip}"
                                                  Text="{Binding Host, Mode=TwoWay}"/>
 
                                         <!-- Connection Port -->
                                         <TextBlock Grid.Row="2"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ConnectionPortHeader}"/>
+                                                   Text="{DynamicResource ConnectionPortHeader}"/>
                                         <NumericUpDown Grid.Row="2"
                                                        Grid.Column="1"
                                                        HorizontalAlignment="Left"
                                                        Minimum="1"
                                                        Maximum="65535"
                                                        Increment="1"
-                                                       ToolTip.Tip="{x:Static language:Resources.ConnectionPortToolTip}"
+                                                       ToolTip.Tip="{DynamicResource ConnectionPortToolTip}"
                                                        Value="{Binding Port, Mode=TwoWay}"/>
                                     </uiControls:GridEx>
                                 </StackPanel>
@@ -150,7 +149,7 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.ConnectionSecurityHeader}"/>
+                                               Text="{DynamicResource ConnectionSecurityHeader}"/>
 
                                     <uiControls:GridEx ColumnDefinitions="Auto,*"
                                                        RowDefinitions="Auto,Auto,Auto">
@@ -158,14 +157,14 @@
                                         <TextBlock Grid.Row="0"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ConnectionAuthenticationTokenHeader}"/>
+                                                   Text="{DynamicResource ConnectionAuthenticationTokenHeader}"/>
                                         <uiControls:GridEx Grid.Row="0"
                                                            Grid.Column="1"
                                                            ColumnDefinitions="*,Auto">
                                             <TextBox PasswordChar="*"
                                                      RevealPassword="{Binding IsAuthenticationTokenVisible}"
                                                      Theme="{StaticResource SettingsTextBoxTheme}"
-                                                     ToolTip.Tip="{x:Static language:Resources.ConnectionAuthenticationTokenToolTip}"
+                                                     ToolTip.Tip="{DynamicResource ConnectionAuthenticationTokenToolTip}"
                                                      Text="{Binding AuthenticationToken, Mode=TwoWay}"/>
                                             <Button Grid.Column="1"
                                                     Margin="8,0,0,0"
@@ -178,12 +177,12 @@
                                         <TextBlock Grid.Row="1"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ConnectionSecurityHeader}"/>
+                                                   Text="{DynamicResource ConnectionSecurityHeader}"/>
                                         <ComboBox Grid.Row="1"
                                                   Grid.Column="1"
                                                   Theme="{StaticResource SettingsComboBoxTheme}"
                                                   ItemsSource="{Binding SecurityModes}"
-                                                  ToolTip.Tip="{x:Static language:Resources.ConnectionSecurityModeToolTip}"
+                                                  ToolTip.Tip="{DynamicResource ConnectionSecurityModeToolTip}"
                                                   SelectedItem="{Binding SelectedSecurityMode, Mode=TwoWay}">
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate x:DataType="selection:SelectionItem">
@@ -194,7 +193,7 @@
                                         <TextBlock Grid.Row="2" Grid.Column="1"
                                                    Foreground="#D97706"
                                                    IsVisible="{Binding IsUntrustedCertificateWarningVisible}"
-                                                   Text="{x:Static language:Resources.ConnectionSecurityUntrustedWarning}"
+                                                   Text="{DynamicResource ConnectionSecurityUntrustedWarning}"
                                                    TextWrapping="Wrap"/>
                                     </uiControls:GridEx>
                                 </StackPanel>
@@ -204,7 +203,7 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.ConnectionAdvancedHeader}"/>
+                                               Text="{DynamicResource ConnectionAdvancedHeader}"/>
 
                                     <uiControls:GridEx ColumnDefinitions="Auto,*"
                                                        RowDefinitions="Auto,Auto,Auto,Auto">
@@ -212,56 +211,56 @@
                                         <TextBlock Grid.Row="0"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.MaximumConnectionAttemptsHeader}"
+                                                   Text="{DynamicResource MaximumConnectionAttemptsHeader}"
                                                    TextWrapping="Wrap"/>
                                         <NumericUpDown Grid.Row="0"
                                                        Grid.Column="1"
                                                        Minimum="1"
                                                        Maximum="2147483647"
                                                        Increment="1"
-                                                       ToolTip.Tip="{x:Static language:Resources.MaximumConnectionAttemptsToolTip}"
+                                                       ToolTip.Tip="{DynamicResource MaximumConnectionAttemptsToolTip}"
                                                        Value="{Binding MaximumConnectionAttempts, Mode=TwoWay}"/>
 
                                         <!-- Connection Update Interval -->
                                         <TextBlock Grid.Row="1"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ConnectionUpdateIntervalHeader}"
+                                                   Text="{DynamicResource ConnectionUpdateIntervalHeader}"
                                                    TextWrapping="Wrap"/>
                                         <NumericUpDown Grid.Row="1"
                                                        Grid.Column="1"
                                                        Minimum="100"
                                                        Maximum="3600000"
                                                        Increment="100"
-                                                       ToolTip.Tip="{x:Static language:Resources.ConnectionUpdateIntervalToolTip}"
+                                                       ToolTip.Tip="{DynamicResource ConnectionUpdateIntervalToolTip}"
                                                        Value="{Binding UpdateIntervalMilliseconds, Mode=TwoWay}"/>
 
                                         <!-- Connection Rediscovery Interval -->
                                         <TextBlock Grid.Row="2"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ConnectionRediscoveryIntervalHeader}"
+                                                   Text="{DynamicResource ConnectionRediscoveryIntervalHeader}"
                                                    TextWrapping="Wrap"
-                                                   ToolTip.Tip="{x:Static language:Resources.ConnectionRediscoveryIntervalToolTip}"/>
+                                                   ToolTip.Tip="{DynamicResource ConnectionRediscoveryIntervalToolTip}"/>
                                         <NumericUpDown Grid.Row="2"
                                                        Grid.Column="1"
                                                        Minimum="0"
                                                        Maximum="4294967294"
                                                        Increment="100"
-                                                       ToolTip.Tip="{x:Static language:Resources.ConnectionRediscoveryIntervalToolTip}"
+                                                       ToolTip.Tip="{DynamicResource ConnectionRediscoveryIntervalToolTip}"
                                                        Value="{Binding RediscoveryIntervalMilliseconds, Mode=TwoWay}"/>
 
                                         <!-- Connection Update Mode -->
                                         <TextBlock Grid.Row="3"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.UpdateModeHeader}"
+                                                   Text="{DynamicResource UpdateModeHeader}"
                                                    TextWrapping="Wrap"/>
                                         <ComboBox Grid.Row="3"
                                                   Grid.Column="1"
                                                   Theme="{StaticResource SettingsComboBoxTheme}"
                                                   ItemsSource="{Binding UpdateModes}"
-                                                  ToolTip.Tip="{x:Static language:Resources.UpdateModeToolTip}"
+                                                  ToolTip.Tip="{DynamicResource UpdateModeToolTip}"
                                                   SelectedItem="{Binding SelectedUpdateMode, Mode=TwoWay}">
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate x:DataType="selection:SelectionItem">
@@ -279,7 +278,7 @@
             </TabItem>
 
             <!-- Hardware Settings Tab -->
-            <TabItem Header="{x:Static language:Resources.HardwareSelectionHeader}"
+            <TabItem Header="{DynamicResource HardwareSelectionHeader}"
                      IsEnabled="{Binding CanConfigureHardwareSettings}"
                      Theme="{StaticResource SettingsTabItemTheme}">
                 <uiControls:SettingsCategoryPanel Margin="0,4,0,0"
@@ -287,7 +286,7 @@
                                                   CategoryPaneWidth="{data:ScaledControlSize 60, FixedSize=140}"
                                                   CategoryTemplate="{StaticResource SettingsCategoryItemTemplate}"
                                                   CategoryItemContainerTheme="{StaticResource SettingsCategoryListItemTheme}"
-                                                  CategoryToggleToolTip="{x:Static language:Resources.ToggleSettingsCategories}"
+                                                  CategoryToggleToolTip="{DynamicResource ToggleSettingsCategories}"
                                                   Categories="{Binding HardwareCategories}"
                                                   SelectedCategory="{Binding SelectedHardwareCategory, Mode=TwoWay}">
                     <!-- Settings -->
@@ -301,10 +300,10 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.SettingsHardwareCategoriesHeader}"/>
+                                               Text="{DynamicResource SettingsHardwareCategoriesHeader}"/>
                                     <TextBlock Opacity="0.75"
                                                Theme="{StaticResource SettingsTextBlockTheme}"
-                                               Text="{x:Static language:Resources.HardwareCategoryUpdateIntervalsDescription}"
+                                               Text="{DynamicResource HardwareCategoryUpdateIntervalsDescription}"
                                                TextWrapping="Wrap"/>
 
                                     <ScrollViewer HorizontalScrollBarVisibility="Auto"
@@ -319,15 +318,15 @@
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock Theme="{StaticResource SettingsTextBlockTheme}"
                                                            FontWeight="SemiBold"
-                                                           Text="{x:Static language:Resources.HardwareSelectionHeader}"/>
+                                                           Text="{DynamicResource HardwareSelectionHeader}"/>
                                                 <TextBlock Grid.Column="1"
                                                            Theme="{StaticResource SettingsTextBlockTheme}"
                                                            FontWeight="SemiBold"
-                                                           Text="{x:Static language:Resources.HardwareCategoryPollingIntervalHeader}"/>
+                                                           Text="{DynamicResource HardwareCategoryPollingIntervalHeader}"/>
                                                 <TextBlock Grid.Column="2"
                                                            Theme="{StaticResource SettingsTextBlockTheme}"
                                                            FontWeight="SemiBold"
-                                                           Text="{x:Static language:Resources.HardwareCategoryRediscoveryIntervalHeader}"/>
+                                                           Text="{DynamicResource HardwareCategoryRediscoveryIntervalHeader}"/>
                                             </Grid>
 
                                             <!-- Combined Hardware Selection, Update Intervals and Rediscovery Intervals -->
@@ -352,7 +351,7 @@
                                                                           Content="{Binding DisplayName}"
                                                                           IsChecked="{Binding IsHardwareEnabled, Mode=TwoWay}"
                                                                           IsEnabled="{Binding CanChangeHardwareSelection}"
-                                                                          ToolTip.Tip="{x:Static language:Resources.HardwareCategoryEnabledToolTip}"
+                                                                          ToolTip.Tip="{DynamicResource HardwareCategoryEnabledToolTip}"
                                                                           Theme="{StaticResource SettingsCheckBoxTheme}"/>
                                                             </Grid>
 
@@ -382,12 +381,12 @@
                                     <!-- Show Hidden Sensors -->
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.SettingsSensorsCategoryHeader}"/>
+                                               Text="{DynamicResource SettingsSensorsCategoryHeader}"/>
 
                                     <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
-                                              Content="{x:Static language:Resources.ShowHiddenSensorsHeader}"
+                                              Content="{DynamicResource ShowHiddenSensorsHeader}"
                                               IsEnabled="{Binding CanConfigureHardware}"
-                                              ToolTip.Tip="{x:Static language:Resources.ShowHiddenSensorsToolTip}"
+                                              ToolTip.Tip="{DynamicResource ShowHiddenSensorsToolTip}"
                                               IsChecked="{Binding ShowHiddenSensors, Mode=TwoWay}"/>
 
                                     <uiControls:GridEx ColumnDefinitions="Auto,*"
@@ -398,13 +397,13 @@
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
                                                    TextWrapping="Wrap"
-                                                   ToolTip.Tip="{x:Static language:Resources.MissingSensorValueRemovalThresholdToolTip}"
-                                                   Text="{x:Static language:Resources.MissingSensorValueRemovalThresholdHeader}"/>
+                                                   ToolTip.Tip="{DynamicResource MissingSensorValueRemovalThresholdToolTip}"
+                                                   Text="{DynamicResource MissingSensorValueRemovalThresholdHeader}"/>
                                         <NumericUpDown Grid.Row="0" Grid.Column="1"
                                                        Minimum="0"
                                                        Maximum="1000"
                                                        Increment="1"
-                                                       ToolTip.Tip="{x:Static language:Resources.MissingSensorValueRemovalThresholdToolTip}"
+                                                       ToolTip.Tip="{DynamicResource MissingSensorValueRemovalThresholdToolTip}"
                                                        Value="{Binding MissingSensorValueRemovalThreshold, Mode=TwoWay}"/>
 
                                         <!-- Missing Sensor Value Stale Threshold -->
@@ -412,13 +411,13 @@
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
                                                    TextWrapping="Wrap"
-                                                   ToolTip.Tip="{x:Static language:Resources.MissingSensorValueStaleThresholdToolTip}"
-                                                   Text="{x:Static language:Resources.MissingSensorValueStaleThresholdHeader}"/>
+                                                   ToolTip.Tip="{DynamicResource MissingSensorValueStaleThresholdToolTip}"
+                                                   Text="{DynamicResource MissingSensorValueStaleThresholdHeader}"/>
                                         <NumericUpDown Grid.Row="1" Grid.Column="1"
                                                        Minimum="0"
                                                        Maximum="1000"
                                                        Increment="1"
-                                                       ToolTip.Tip="{x:Static language:Resources.MissingSensorValueStaleThresholdToolTip}"
+                                                       ToolTip.Tip="{DynamicResource MissingSensorValueStaleThresholdToolTip}"
                                                        Value="{Binding MissingSensorValueStaleThreshold, Mode=TwoWay}"/>
                                     </uiControls:GridEx>
                                 </StackPanel>
@@ -428,15 +427,15 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.HardwareSelectionMemoryHeader}"/>
+                                               Text="{DynamicResource HardwareSelectionMemoryHeader}"/>
                                     <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
-                                              Content="{x:Static language:Resources.ProbeUnknownMemorySMBusControllersHeader}"
+                                              Content="{DynamicResource ProbeUnknownMemorySMBusControllersHeader}"
                                               IsEnabled="{Binding CanConfigureHardware}"
-                                              ToolTip.Tip="{x:Static language:Resources.ProbeUnknownMemorySMBusControllersWarning}"
+                                              ToolTip.Tip="{DynamicResource ProbeUnknownMemorySMBusControllersWarning}"
                                               IsChecked="{Binding ProbeUnknownMemorySMBusControllers, Mode=TwoWay}"/>
                                     <TextBlock Theme="{StaticResource SettingsTextBlockTheme}"
                                                Opacity="0.75"
-                                               Text="{x:Static language:Resources.ProbeUnknownMemorySMBusControllersWarning}"
+                                               Text="{DynamicResource ProbeUnknownMemorySMBusControllersWarning}"
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
 
@@ -445,40 +444,40 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.HardwareSelectionStorageHeader}"/>
+                                               Text="{DynamicResource HardwareSelectionStorageHeader}"/>
 
                                     <!-- Smart Update Cycle Interval -->
                                     <uiControls:GridEx ColumnDefinitions="Auto,*">
                                         <TextBlock VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
                                                    TextWrapping="Wrap"
-                                                   ToolTip.Tip="{x:Static language:Resources.SmartUpdateCycleIntervalToolTip}"
-                                                   Text="{x:Static language:Resources.SmartUpdateCycleIntervalHeader}"/>
+                                                   ToolTip.Tip="{DynamicResource SmartUpdateCycleIntervalToolTip}"
+                                                   Text="{DynamicResource SmartUpdateCycleIntervalHeader}"/>
                                         <NumericUpDown Grid.Column="1"
                                                        Minimum="1"
                                                        Maximum="1000000"
                                                        Increment="1"
-                                                       ToolTip.Tip="{x:Static language:Resources.SmartUpdateCycleIntervalToolTip}"
+                                                       ToolTip.Tip="{DynamicResource SmartUpdateCycleIntervalToolTip}"
                                                        Value="{Binding SmartUpdateCycleInterval, Mode=TwoWay}"/>
                                     </uiControls:GridEx>
 
                                     <!-- Exclude USB Storage Devices -->
                                     <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
-                                              Content="{x:Static language:Resources.ExcludeUsbDevicesHeader}"
-                                              ToolTip.Tip="{x:Static language:Resources.ExcludeUsbDevicesToolTip}"
+                                              Content="{DynamicResource ExcludeUsbDevicesHeader}"
+                                              ToolTip.Tip="{DynamicResource ExcludeUsbDevicesToolTip}"
                                               IsEnabled="{Binding CanConfigureHardware}"
                                               IsChecked="{Binding ExcludeUsbDevices, Mode=TwoWay}"/>
 
                                     <!-- Force Storage Wakeup -->
                                     <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
-                                              Content="{x:Static language:Resources.ForceStorageWakeupHeader}"
-                                              ToolTip.Tip="{x:Static language:Resources.ForceStorageWakeupToolTip}"
+                                              Content="{DynamicResource ForceStorageWakeupHeader}"
+                                              ToolTip.Tip="{DynamicResource ForceStorageWakeupToolTip}"
                                               IsChecked="{Binding ForceStorageWakeup, Mode=TwoWay}"/>
 
                                     <!-- Microsoft Storage Spaces -->
                                     <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
-                                              Content="{x:Static language:Resources.IncludeStorageSpacesHeader}"
-                                              ToolTip.Tip="{x:Static language:Resources.IncludeStorageSpacesToolTip}"
+                                              Content="{DynamicResource IncludeStorageSpacesHeader}"
+                                              ToolTip.Tip="{DynamicResource IncludeStorageSpacesToolTip}"
                                               IsChecked="{Binding IncludeStorageSpaces, Mode=TwoWay}"/>
                                 </StackPanel>
 
@@ -487,11 +486,11 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.HardwareSelectionDisplayHeader}"/>
+                                               Text="{DynamicResource HardwareSelectionDisplayHeader}"/>
 
                                     <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
-                                              Content="{x:Static language:Resources.IncludeDisplayVCPValuesHeader}"
-                                              ToolTip.Tip="{x:Static language:Resources.IncludeDisplayVCPValuesToolTip}"
+                                              Content="{DynamicResource IncludeDisplayVCPValuesHeader}"
+                                              ToolTip.Tip="{DynamicResource IncludeDisplayVCPValuesToolTip}"
                                               IsChecked="{Binding IncludeDisplayVCPValues, Mode=TwoWay}"/>
                                 </StackPanel>
 
@@ -500,27 +499,27 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.SettingsNetworkSensorsCategoryHeader}"/>
+                                               Text="{DynamicResource SettingsNetworkSensorsCategoryHeader}"/>
 
                                     <!-- Exclude Inactive Network Adapters -->
                                     <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
-                                              Content="{x:Static language:Resources.ExcludeInactiveNetworkAdaptersHeader}"
+                                              Content="{DynamicResource ExcludeInactiveNetworkAdaptersHeader}"
                                               IsChecked="{Binding ExcludeInactiveNetworkAdapters, Mode=TwoWay}"
-                                              ToolTip.Tip="{x:Static language:Resources.ExcludeInactiveNetworkAdaptersToolTip}"
+                                              ToolTip.Tip="{DynamicResource ExcludeInactiveNetworkAdaptersToolTip}"
                                               IsEnabled="{Binding CanConfigureNetworkFilters}"/>
 
                                     <!-- Exclude Virtual Network Adapters -->
                                     <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
-                                              Content="{x:Static language:Resources.ExcludeVirtualNetworkAdaptersHeader}"
+                                              Content="{DynamicResource ExcludeVirtualNetworkAdaptersHeader}"
                                               IsChecked="{Binding ExcludeVirtualNetworkAdapters, Mode=TwoWay}"
-                                              ToolTip.Tip="{x:Static language:Resources.ExcludeVirtualNetworkAdaptersToolTip}"
+                                              ToolTip.Tip="{DynamicResource ExcludeVirtualNetworkAdaptersToolTip}"
                                               IsEnabled="{Binding CanConfigureNetworkFilters}"/>
 
                                     <!-- Filter Useless Network Adapters -->
                                     <CheckBox Theme="{StaticResource SettingsCheckBoxTheme}"
-                                              Content="{x:Static language:Resources.ExcludeHiddenOrFilterNetworkAdaptersHeader}"
+                                              Content="{DynamicResource ExcludeHiddenOrFilterNetworkAdaptersHeader}"
                                               IsChecked="{Binding ExcludeHiddenOrFilterNetworkAdapters, Mode=TwoWay}"
-                                              ToolTip.Tip="{x:Static language:Resources.ExcludeHiddenOrFilterNetworkAdaptersToolTip}"
+                                              ToolTip.Tip="{DynamicResource ExcludeHiddenOrFilterNetworkAdaptersToolTip}"
                                               IsEnabled="{Binding CanConfigureNetworkFilters}"/>
                                 </StackPanel>
                             </Grid>
@@ -530,7 +529,7 @@
             </TabItem>
 
             <!-- Server Settings Tab -->
-            <TabItem Header="{x:Static language:Resources.SettingsServerTabHeader}"
+            <TabItem Header="{DynamicResource SettingsServerTabHeader}"
                      IsEnabled="{Binding IsServerSettingsAvailable}"
                      IsSelected="{Binding IsServiceOnly, Mode=OneTime}"
                      Theme="{StaticResource SettingsTabItemTheme}">
@@ -538,7 +537,7 @@
                                                   Theme="{StaticResource SettingsCategoryPanelTheme}"
                                                   CategoryPaneWidth="{data:ScaledControlSize 60, FixedSize=140}"
                                                   CategoryTemplate="{StaticResource SettingsCategoryItemTemplate}"
-                                                  CategoryToggleToolTip="{x:Static language:Resources.ToggleSettingsCategories}"
+                                                  CategoryToggleToolTip="{DynamicResource ToggleSettingsCategories}"
                                                   Categories="{Binding ServerCategories}"
                                                   SelectedCategory="{Binding SelectedServerCategory, Mode=TwoWay}">
                     <uiControls:SettingsCategoryPanel.CategoryItemContainerTheme>
@@ -560,7 +559,7 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.SettingsGeneralTabHeader}"/>
+                                               Text="{DynamicResource SettingsGeneralTabHeader}"/>
 
                                     <uiControls:GridEx ColumnDefinitions="Auto,*"
                                                        RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
@@ -568,7 +567,7 @@
                                         <TextBlock Grid.Row="0"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.AccessRoleHeader}"/>
+                                                   Text="{DynamicResource AccessRoleHeader}"/>
                                         <TextBox Grid.Row="0"
                                                  Grid.Column="1"
                                                  VerticalAlignment="Center"
@@ -582,12 +581,12 @@
                                                     Orientation="Horizontal"
                                                     VerticalAlignment="Center"
                                                     Spacing="{data:ScaledControlSize 8}"
-                                                    ToolTip.Tip="{x:Static language:Resources.ServiceLanguageToolTip}">
+                                                    ToolTip.Tip="{DynamicResource ServiceLanguageToolTip}">
                                             <Image Theme="{StaticResource SettingsIconImageTheme}"
                                                    Source="{StaticResource LanguageSettingsIconImage}"/>
                                             <TextBlock VerticalAlignment="Center"
                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                       Text="{x:Static language:Resources.LanguageHeader}"/>
+                                                       Text="{DynamicResource LanguageHeader}"/>
                                         </StackPanel>
                                         <ComboBox Grid.Row="1"
                                                   Grid.Column="1"
@@ -596,21 +595,21 @@
                                                   Theme="{StaticResource SettingsComboBoxTheme}"
                                                   ItemsSource="{Binding ServiceLanguages}"
                                                   ItemTemplate="{StaticResource CultureItemTemplate}"
-                                                  ToolTip.Tip="{x:Static language:Resources.ServiceLanguageToolTip}"
+                                                  ToolTip.Tip="{DynamicResource ServiceLanguageToolTip}"
                                                   SelectedItem="{Binding SelectedServiceLanguage, Mode=TwoWay}"/>
 
                                         <!-- Service Update Interval -->
                                         <TextBlock Grid.Row="2"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ServiceUpdateIntervalHeader}"/>
+                                                   Text="{DynamicResource ServiceUpdateIntervalHeader}"/>
                                         <NumericUpDown Grid.Row="2"
                                                        Grid.Column="1"
                                                        Minimum="100"
                                                        Maximum="300000"
                                                        Increment="100"
                                                        IsEnabled="{Binding CanConfigureServiceUpdate}"
-                                                       ToolTip.Tip="{x:Static language:Resources.ServiceUpdateIntervalToolTip}"
+                                                       ToolTip.Tip="{DynamicResource ServiceUpdateIntervalToolTip}"
                                                        Value="{Binding ServiceUpdateIntervalMilliseconds, Mode=TwoWay}"/>
 
                                 <!-- Service Rediscovery Interval -->
@@ -618,9 +617,9 @@
                                                    IsVisible="{Binding IsServiceOnly}"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ConnectionRediscoveryIntervalHeader}"
+                                                   Text="{DynamicResource ConnectionRediscoveryIntervalHeader}"
                                                    TextWrapping="Wrap"
-                                                   ToolTip.Tip="{x:Static language:Resources.ConnectionRediscoveryIntervalToolTip}"/>
+                                                   ToolTip.Tip="{DynamicResource ConnectionRediscoveryIntervalToolTip}"/>
                                         <NumericUpDown Grid.Row="3"
                                                        Grid.Column="1"
                                                        IsVisible="{Binding IsServiceOnly}"
@@ -628,7 +627,7 @@
                                                        Minimum="0"
                                                        Maximum="4294967294"
                                                        Increment="100"
-                                                       ToolTip.Tip="{x:Static language:Resources.ConnectionRediscoveryIntervalToolTip}"
+                                                       ToolTip.Tip="{DynamicResource ConnectionRediscoveryIntervalToolTip}"
                                                        Value="{Binding RediscoveryIntervalMilliseconds, Mode=TwoWay}"/>
 
                                         <!-- Keep Service Running On Exit -->
@@ -637,8 +636,8 @@
                                                   IsChecked="{Binding KeepServiceRunningOnExit, Mode=TwoWay}"
                                                   IsEnabled="{Binding CanManageServiceConfiguration}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.KeepServiceRunningOnExitToolTip}"
-                                                  Content="{x:Static language:Resources.KeepServiceRunningOnExitHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource KeepServiceRunningOnExitToolTip}"
+                                                  Content="{DynamicResource KeepServiceRunningOnExitHeader}"/>
 
                                         <!-- Start With Operating System -->
                                         <CheckBox Grid.Row="5"
@@ -646,17 +645,17 @@
                                                   IsChecked="{Binding StartWithOperatingSystem, Mode=TwoWay}"
                                                   IsEnabled="{Binding CanManageServiceConfiguration}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.StartWithOperatingSystemToolTip}"
-                                                  Content="{x:Static language:Resources.StartWithOperatingSystemHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource StartWithOperatingSystemToolTip}"
+                                                  Content="{DynamicResource StartWithOperatingSystemHeader}"/>
 
                                         <!-- Service Startup Priority -->
                                         <TextBlock Grid.Row="6"
                                                    IsVisible="{Binding IsServiceStartupPriorityAvailable}"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ServiceStartupPriorityHeader}"
+                                                   Text="{DynamicResource ServiceStartupPriorityHeader}"
                                                    TextWrapping="Wrap"
-                                                   ToolTip.Tip="{x:Static language:Resources.ServiceStartupPriorityToolTip}"/>
+                                                   ToolTip.Tip="{DynamicResource ServiceStartupPriorityToolTip}"/>
                                         <ComboBox Grid.Row="6"
                                                   Grid.Column="1"
                                                   IsVisible="{Binding IsServiceStartupPriorityAvailable}"
@@ -665,7 +664,7 @@
                                                   Theme="{StaticResource SettingsComboBoxTheme}"
                                                   ItemsSource="{Binding ServiceStartupPriorities}"
                                                   SelectedItem="{Binding SelectedServiceStartupPriority, Mode=TwoWay}"
-                                                  ToolTip.Tip="{x:Static language:Resources.ServiceStartupPriorityToolTip}">
+                                                  ToolTip.Tip="{DynamicResource ServiceStartupPriorityToolTip}">
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding DisplayName}"/>
@@ -679,13 +678,13 @@
                                                   IsChecked="{Binding UpdateWithoutSubscribers, Mode=TwoWay}"
                                                   IsEnabled="{Binding CanManageServiceConfiguration}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.UpdateWithoutSubscribersToolTip}"
-                                                  Content="{x:Static language:Resources.UpdateWithoutSubscribersHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource UpdateWithoutSubscribersToolTip}"
+                                                  Content="{DynamicResource UpdateWithoutSubscribersHeader}"/>
                                     </uiControls:GridEx>
 
                                     <TextBlock Opacity="0.7"
                                                Theme="{StaticResource SettingsTextBlockTheme}"
-                                               Text="{x:Static language:Resources.ServiceRestartRequiredNotice}"
+                                               Text="{DynamicResource ServiceRestartRequiredNotice}"
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
 
@@ -694,48 +693,48 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.SensorHistoryHeader}"/>
+                                               Text="{DynamicResource SensorHistoryHeader}"/>
 
                                     <CheckBox IsChecked="{Binding RecordSensorHistory, Mode=TwoWay}"
                                               IsEnabled="{Binding CanManageServiceConfiguration}"
                                               Theme="{StaticResource SettingsCheckBoxTheme}"
-                                              ToolTip.Tip="{x:Static language:Resources.RecordSensorHistoryToolTip}"
-                                              Content="{x:Static language:Resources.RecordSensorHistoryHeader}"/>
+                                              ToolTip.Tip="{DynamicResource RecordSensorHistoryToolTip}"
+                                              Content="{DynamicResource RecordSensorHistoryHeader}"/>
 
                                     <CheckBox IsChecked="{Binding FollowServiceUpdateInterval, Mode=TwoWay}"
                                               IsEnabled="{Binding CanManageServiceConfiguration}"
                                               Theme="{StaticResource SettingsCheckBoxTheme}"
-                                              ToolTip.Tip="{x:Static language:Resources.FollowServiceUpdateIntervalToolTip}"
-                                              Content="{x:Static language:Resources.FollowServiceUpdateIntervalHeader}"/>
+                                              ToolTip.Tip="{DynamicResource FollowServiceUpdateIntervalToolTip}"
+                                              Content="{DynamicResource FollowServiceUpdateIntervalHeader}"/>
 
                                     <uiControls:GridEx ColumnDefinitions="Auto,*"
                                                        RowDefinitions="Auto,Auto">
                                         <TextBlock Grid.Row="0"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.RecordingIntervalHeader}"
-                                                   ToolTip.Tip="{x:Static language:Resources.RecordingIntervalToolTip}"/>
+                                                   Text="{DynamicResource RecordingIntervalHeader}"
+                                                   ToolTip.Tip="{DynamicResource RecordingIntervalToolTip}"/>
                                         <NumericUpDown Grid.Row="0"
                                                        Grid.Column="1"
                                                        Minimum="0.1"
                                                        Maximum="3600"
                                                        Increment="1"
                                                        IsEnabled="{Binding CanSetRecordingInterval}"
-                                                       ToolTip.Tip="{x:Static language:Resources.RecordingIntervalToolTip}"
+                                                       ToolTip.Tip="{DynamicResource RecordingIntervalToolTip}"
                                                        Value="{Binding RecordingIntervalSeconds, Mode=TwoWay}"/>
 
                                         <TextBlock Grid.Row="1"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.RecordingRetentionHeader}"
-                                                   ToolTip.Tip="{x:Static language:Resources.RecordingRetentionToolTip}"/>
+                                                   Text="{DynamicResource RecordingRetentionHeader}"
+                                                   ToolTip.Tip="{DynamicResource RecordingRetentionToolTip}"/>
                                         <NumericUpDown Grid.Row="1"
                                                        Grid.Column="1"
                                                        Minimum="1"
                                                        Maximum="365"
                                                        Increment="1"
                                                        IsEnabled="{Binding CanManageServiceConfiguration}"
-                                                       ToolTip.Tip="{x:Static language:Resources.RecordingRetentionToolTip}"
+                                                       ToolTip.Tip="{DynamicResource RecordingRetentionToolTip}"
                                                        Value="{Binding RecordingRetentionDays, Mode=TwoWay}"/>
                                     </uiControls:GridEx>
                                 </StackPanel>
@@ -745,7 +744,7 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.SettingsDiagnosticsCategoryHeader}"/>
+                                               Text="{DynamicResource SettingsDiagnosticsCategoryHeader}"/>
 
                                     <uiControls:GridEx ColumnDefinitions="Auto,*"
                                                        RowDefinitions="Auto,Auto">
@@ -753,8 +752,8 @@
                                         <TextBlock Grid.Row="0"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.LoggingLevelHeader}"
-                                                   ToolTip.Tip="{x:Static language:Resources.LoggingLevelToolTip}"/>
+                                                   Text="{DynamicResource LoggingLevelHeader}"
+                                                   ToolTip.Tip="{DynamicResource LoggingLevelToolTip}"/>
                                         <ComboBox Grid.Row="0"
                                                   Grid.Column="1"
                                                   MinWidth="240"
@@ -762,7 +761,7 @@
                                                   Theme="{StaticResource SettingsComboBoxTheme}"
                                                   ItemsSource="{Binding LogLevels}"
                                                   SelectedItem="{Binding SelectedLogLevel, Mode=TwoWay}"
-                                                  ToolTip.Tip="{x:Static language:Resources.LoggingLevelToolTip}">
+                                                  ToolTip.Tip="{DynamicResource LoggingLevelToolTip}">
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding DisplayName}"/>
@@ -776,8 +775,8 @@
                                                   IsChecked="{Binding EnableIoctlLogging, Mode=TwoWay}"
                                                   IsEnabled="{Binding CanManageServiceConfiguration}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.EnableIoctlLoggingToolTip}"
-                                                  Content="{x:Static language:Resources.EnableIoctlLoggingHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource EnableIoctlLoggingToolTip}"
+                                                  Content="{DynamicResource EnableIoctlLoggingHeader}"/>
                                     </uiControls:GridEx>
                                 </StackPanel>
 
@@ -786,51 +785,51 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.SettingsServicePermissionsCategoryHeader}"/>
+                                               Text="{DynamicResource SettingsServicePermissionsCategoryHeader}"/>
 
                                     <StackPanel IsEnabled="{Binding CanManageServiceConfiguration}"
                                                 Spacing="8">
                                         <!-- Allow Service Update Interval Changes -->
                                         <CheckBox IsChecked="{Binding AllowServiceUpdateIntervalChanges, Mode=TwoWay}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.AllowServiceUpdateIntervalChangesToolTip}"
-                                                  Content="{x:Static language:Resources.AllowServiceUpdateIntervalChangesHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource AllowServiceUpdateIntervalChangesToolTip}"
+                                                  Content="{DynamicResource AllowServiceUpdateIntervalChangesHeader}"/>
 
                                         <!-- Allow Hardware Monitoring Changes -->
                                         <CheckBox IsChecked="{Binding AllowHardwareMonitoringChanges, Mode=TwoWay}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.AllowHardwareMonitoringChangesToolTip}"
-                                                  Content="{x:Static language:Resources.AllowHardwareMonitoringChangesHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource AllowHardwareMonitoringChangesToolTip}"
+                                                  Content="{DynamicResource AllowHardwareMonitoringChangesHeader}"/>
 
                                         <!-- Allow Service Configuration Changes -->
                                         <CheckBox IsChecked="{Binding AllowServiceConfigurationChanges, Mode=TwoWay}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.AllowServiceConfigurationChangesToolTip}"
-                                                  Content="{x:Static language:Resources.AllowServiceConfigurationChangesHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource AllowServiceConfigurationChangesToolTip}"
+                                                  Content="{DynamicResource AllowServiceConfigurationChangesHeader}"/>
 
                                         <!-- Allow Service Restart -->
                                         <CheckBox IsChecked="{Binding AllowServiceRestart, Mode=TwoWay}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.AllowServiceRestartToolTip}"
-                                                  Content="{x:Static language:Resources.AllowServiceRestartHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource AllowServiceRestartToolTip}"
+                                                  Content="{DynamicResource AllowServiceRestartHeader}"/>
 
                                         <!-- Allow Service Shutdown -->
                                         <CheckBox IsChecked="{Binding AllowServiceShutdown, Mode=TwoWay}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.AllowServiceShutdownToolTip}"
-                                                  Content="{x:Static language:Resources.AllowServiceShutdownHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource AllowServiceShutdownToolTip}"
+                                                  Content="{DynamicResource AllowServiceShutdownHeader}"/>
 
                                         <!-- Allow Credential Changes -->
                                         <CheckBox IsChecked="{Binding AllowCredentialChanges, Mode=TwoWay}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.AllowCredentialChangesToolTip}"
-                                                  Content="{x:Static language:Resources.AllowCredentialChangesHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource AllowCredentialChangesToolTip}"
+                                                  Content="{DynamicResource AllowCredentialChangesHeader}"/>
 
                                         <!-- Allow Application Updates -->
                                         <CheckBox IsChecked="{Binding AllowApplicationUpdates, Mode=TwoWay}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.AllowApplicationUpdatesToolTip}"
-                                                  Content="{x:Static language:Resources.AllowApplicationUpdatesHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource AllowApplicationUpdatesToolTip}"
+                                                  Content="{DynamicResource AllowApplicationUpdatesHeader}"/>
                                     </StackPanel>
                                 </StackPanel>
 
@@ -839,7 +838,7 @@
                                             Spacing="18">
                                     <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                               Text="{x:Static language:Resources.HardwareSelectionNetworkHeader}"/>
+                                               Text="{DynamicResource HardwareSelectionNetworkHeader}"/>
 
                                     <uiControls:GridEx ColumnDefinitions="Auto,*"
                                                        RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
@@ -847,19 +846,19 @@
                                         <TextBlock Grid.Row="0"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ConnectionHostHeader}"/>
+                                                   Text="{DynamicResource ConnectionHostHeader}"/>
                                         <TextBox Grid.Row="0"
                                                  Grid.Column="1"
                                                  IsEnabled="{Binding CanManageServiceConfiguration}"
                                                  Theme="{StaticResource SettingsTextBoxTheme}"
-                                                 ToolTip.Tip="{x:Static language:Resources.ServiceHostToolTip}"
+                                                 ToolTip.Tip="{DynamicResource ServiceHostToolTip}"
                                                  Text="{Binding ServiceHost, Mode=TwoWay}"/>
 
                                         <!-- Service Port -->
                                         <TextBlock Grid.Row="1"
                                                    VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ConnectionPortHeader}"/>
+                                                   Text="{DynamicResource ConnectionPortHeader}"/>
                                         <NumericUpDown Grid.Row="1"
                                                        Grid.Column="1"
                                                        HorizontalAlignment="Left"
@@ -867,7 +866,7 @@
                                                        Maximum="65535"
                                                        Increment="1"
                                                        IsEnabled="{Binding CanManageServiceConfiguration}"
-                                                       ToolTip.Tip="{x:Static language:Resources.ServicePortToolTip}"
+                                                       ToolTip.Tip="{DynamicResource ServicePortToolTip}"
                                                        Value="{Binding ServicePort, Mode=TwoWay}"/>
 
                                         <!-- Allow Remote Connections -->
@@ -877,8 +876,8 @@
                                                   IsEnabled="{Binding CanConfigureRemoteConnections}"
                                                   IsVisible="{Binding CanConfigureRemoteConnections}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.AllowRemoteConnectionsToolTip}"
-                                                  Content="{x:Static language:Resources.AllowRemoteConnectionsHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource AllowRemoteConnectionsToolTip}"
+                                                  Content="{DynamicResource AllowRemoteConnectionsHeader}"/>
 
                                         <!-- Use TLS -->
                                         <CheckBox Grid.Row="3"
@@ -886,21 +885,21 @@
                                                   IsChecked="{Binding ServerUseTLS, Mode=TwoWay}"
                                                   IsEnabled="{Binding CanManageServiceConfiguration}"
                                                   Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                  ToolTip.Tip="{x:Static language:Resources.ServerUseTLSToolTip}"
-                                                  Content="{x:Static language:Resources.ConnectionUseTLSHeader}"/>
+                                                  ToolTip.Tip="{DynamicResource ServerUseTLSToolTip}"
+                                                  Content="{DynamicResource ConnectionUseTLSHeader}"/>
 
                                         <!-- Server Certificate Path -->
                                         <TextBlock Grid.Row="4"
                                                    VerticalAlignment="Center"
                                                    IsVisible="{Binding IsServerTLSConfigurationVisible}"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ServerCertificatePathHeader}"/>
+                                                   Text="{DynamicResource ServerCertificatePathHeader}"/>
                                         <TextBox Grid.Row="4"
                                                  Grid.Column="1"
                                                  IsEnabled="{Binding CanManageServiceConfiguration}"
                                                  IsVisible="{Binding IsServerTLSConfigurationVisible}"
                                                  Theme="{StaticResource SettingsTextBoxTheme}"
-                                                 ToolTip.Tip="{x:Static language:Resources.ServerCertificatePathToolTip}"
+                                                 ToolTip.Tip="{DynamicResource ServerCertificatePathToolTip}"
                                                  Text="{Binding ServerCertificatePath, Mode=TwoWay}"/>
 
                                         <!-- Server Certificate Password -->
@@ -908,20 +907,20 @@
                                                    VerticalAlignment="Center"
                                                    IsVisible="{Binding IsServerTLSConfigurationVisible}"
                                                    Theme="{StaticResource SettingsTextBlockTheme}"
-                                                   Text="{x:Static language:Resources.ServerCertificatePasswordHeader}"/>
+                                                   Text="{DynamicResource ServerCertificatePasswordHeader}"/>
                                         <TextBox Grid.Row="5"
                                                  Grid.Column="1"
                                                  IsEnabled="{Binding CanManageServiceConfiguration}"
                                                  IsVisible="{Binding IsServerTLSConfigurationVisible}"
                                                  PasswordChar="*"
                                                  Theme="{StaticResource SettingsTextBoxTheme}"
-                                                 ToolTip.Tip="{x:Static language:Resources.ServerCertificatePasswordToolTip}"
+                                                 ToolTip.Tip="{DynamicResource ServerCertificatePasswordToolTip}"
                                                  Text="{Binding ServerCertificatePassword, Mode=TwoWay}"/>
                                     </uiControls:GridEx>
 
                                     <TextBlock Opacity="0.7"
                                                Theme="{StaticResource SettingsTextBlockTheme}"
-                                               Text="{x:Static language:Resources.ServiceRestartRequiredNotice}"
+                                               Text="{DynamicResource ServiceRestartRequiredNotice}"
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
 
@@ -934,17 +933,17 @@
                                         <TextBlock VerticalAlignment="Center"
                                                    Theme="{StaticResource SettingsHeaderTextBlockTheme}"
                                                    FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                                                   Text="{x:Static language:Resources.CredentialsHeader}"/>
+                                                   Text="{DynamicResource CredentialsHeader}"/>
                                         <Button Grid.Column="1"
                                                 Command="{Binding AddCredentialCommand}"
-                                                Content="{x:Static language:Resources.AddCredentialHeader}"
+                                                Content="{DynamicResource AddCredentialHeader}"
                                                 Theme="{StaticResource SettingsButtonTheme}"/>
                                     </Grid>
 
                                     <TextBlock Opacity="0.7"
                                                Theme="{StaticResource SettingsTextBlockTheme}"
                                                TextWrapping="Wrap"
-                                               Text="{x:Static language:Resources.CredentialTokenNotice}"/>
+                                               Text="{DynamicResource CredentialTokenNotice}"/>
 
                                     <!-- Service Credentials -->
                                     <ScrollViewer HorizontalScrollBarVisibility="Auto"
@@ -973,30 +972,30 @@
                                                                        Text="ID"/>
                                                             <TextBlock Grid.Row="0" Grid.Column="1"
                                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                                       Text="{x:Static language:Resources.CredentialNameHeader}"/>
+                                                                       Text="{DynamicResource CredentialNameHeader}"/>
                                                             <TextBlock Grid.Row="0" Grid.Column="2"
                                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                                       Text="{x:Static language:Resources.CredentialRoleHeader}"/>
+                                                                       Text="{DynamicResource CredentialRoleHeader}"/>
                                                             <TextBlock Grid.Row="0" Grid.Column="3"
                                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                                       Text="{x:Static language:Resources.CredentialEnabledHeader}"/>
+                                                                       Text="{DynamicResource CredentialEnabledHeader}"/>
                                                             <TextBlock Grid.Row="0" Grid.Column="4"
                                                                        Theme="{StaticResource SettingsTextBlockTheme}"
-                                                                       Text="{x:Static language:Resources.CredentialTokenHeader}"/>
+                                                                       Text="{DynamicResource CredentialTokenHeader}"/>
 
                                                             <!-- Credential ID -->
                                                             <TextBox Grid.Row="1" Grid.Column="0"
                                                                      Margin="0,4,6,0"
                                                                      IsEnabled="{Binding CanEditID}"
                                                                      Theme="{StaticResource SettingsTextBoxTheme}"
-                                                                     ToolTip.Tip="{x:Static language:Resources.CredentialIDToolTip}"
+                                                                     ToolTip.Tip="{DynamicResource CredentialIDToolTip}"
                                                                      Text="{Binding ID, Mode=TwoWay}"/>
 
                                                             <!-- Credential Name -->
                                                             <TextBox Grid.Row="1" Grid.Column="1"
                                                                      Margin="0,4,6,0"
                                                                      Theme="{StaticResource SettingsTextBoxTheme}"
-                                                                     ToolTip.Tip="{x:Static language:Resources.CredentialNameToolTip}"
+                                                                     ToolTip.Tip="{DynamicResource CredentialNameToolTip}"
                                                                      Text="{Binding Name, Mode=TwoWay}"/>
 
                                                             <!-- Credential Role -->
@@ -1004,7 +1003,7 @@
                                                                       Margin="0,4,6,0"
                                                                       Theme="{StaticResource SettingsComboBoxTheme}"
                                                                       ItemsSource="{Binding Roles}"
-                                                                      ToolTip.Tip="{x:Static language:Resources.CredentialRoleToolTip}"
+                                                                      ToolTip.Tip="{DynamicResource CredentialRoleToolTip}"
                                                                       SelectedItem="{Binding SelectedRole, Mode=TwoWay}">
                                                                 <ComboBox.ItemTemplate>
                                                                     <DataTemplate x:DataType="selection:SelectionItem">
@@ -1018,28 +1017,28 @@
                                                                       Margin="8,4,12,0"
                                                                       VerticalAlignment="Center"
                                                                       Theme="{StaticResource SettingsCheckBoxTheme}"
-                                                                      ToolTip.Tip="{x:Static language:Resources.CredentialEnabledToolTip}"
+                                                                      ToolTip.Tip="{DynamicResource CredentialEnabledToolTip}"
                                                                       IsChecked="{Binding Enabled, Mode=TwoWay}"/>
 
                                                             <!-- Credential Authentication Token -->
                                                             <TextBox Grid.Row="1" Grid.Column="4"
                                                                      Margin="0,4,6,0"
                                                                      Theme="{StaticResource SettingsTextBoxTheme}"
-                                                                     ToolTip.Tip="{x:Static language:Resources.CredentialTokenToolTip}"
+                                                                     ToolTip.Tip="{DynamicResource CredentialTokenToolTip}"
                                                                      Text="{Binding AuthenticationToken, Mode=TwoWay}"/>
 
                                                             <!-- Generate Credential Authentication Token Button -->
                                                             <Button Grid.Row="1" Grid.Column="5"
                                                                     Margin="0,4,6,0"
                                                                     Command="{Binding GenerateTokenCommand}"
-                                                                    Content="{x:Static language:Resources.ConnectionGenerateTokenHeader}"
+                                                                    Content="{DynamicResource ConnectionGenerateTokenHeader}"
                                                                     Theme="{StaticResource SettingsButtonTheme}"/>
 
                                                             <!-- Remove Credential Button -->
                                                             <Button Grid.Row="1" Grid.Column="6"
                                                                     Margin="0,4,0,0"
                                                                     Command="{Binding RemoveCommand}"
-                                                                    Content="{x:Static language:Resources.RemoveCredentialHeader}"
+                                                                    Content="{DynamicResource RemoveCredentialHeader}"
                                                                     Theme="{StaticResource SettingsButtonTheme}"/>
                                                         </Grid>
                                                     </Border>

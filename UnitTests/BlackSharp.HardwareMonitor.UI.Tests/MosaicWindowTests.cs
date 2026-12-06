@@ -136,16 +136,13 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
         }
 
         /// <summary>
-        /// Verifies the confirmation owner, default action, and selected result for both kinds of restart.
+        /// Verifies the owner, default action and result of the full reset confirmation.
         /// </summary>
-        /// <param name="fullReset">Whether to confirm a full reset.</param>
         /// <param name="accept">Whether to confirm the operation.</param>
-        [DataRow(false, false)]
-        [DataRow(false, true)]
-        [DataRow(true, false)]
-        [DataRow(true, true)]
+        [DataRow(false)]
+        [DataRow(true)]
         [TestMethod]
-        public async Task RestartConfirmationIsModalAndDefaultsToDecline(bool fullReset, bool accept)
+        public async Task FullResetConfirmationIsModalAndDefaultsToDecline(bool accept)
         {
             // Arrange
             await using var session = HeadlessUnitTestSession.StartNew(typeof(ApplicationBuilder));
@@ -159,7 +156,7 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                 try
                 {
                     owner.Show();
-                    var confirmation = fullReset ? service.ConfirmFullResetAsync() : service.ConfirmRestartAsync();
+                    var confirmation = service.ConfirmFullResetAsync();
                     Dispatcher.UIThread.RunJobs();
 
                     var dialog = owner.OwnedWindows.OfType<MessageBox>().Single();
@@ -168,7 +165,7 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                     Assert.IsFalse(confirmation.IsCompleted);
                     Assert.AreSame(owner, dialog.Owner);
                     Assert.AreEqual(DialogButtonType.No, dialog.DialogButtons.Single(button => button.IsDefault).ButtonType);
-                    Assert.AreEqual(fullReset ? LanguageResources.FullResetConfirmation : LanguageResources.LanguageRestartMessage, dialog.Message);
+                    Assert.AreEqual(LanguageResources.FullResetConfirmation, dialog.Message);
 
                     // Act
                     dialog.DefaultButtonCommand.Execute(action);

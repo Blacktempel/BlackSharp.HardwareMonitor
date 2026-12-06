@@ -292,7 +292,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                     }
                     catch when (DateTime.UtcNow < reconnectDeadlineUtc)
                     {
-                        target.SetStatus(LanguageResources.RemoteUpdateWaitingForService);
+                        target.SetLocalizedStatus(nameof(LanguageResources.RemoteUpdateWaitingForService));
 
                         await Task.Delay(TimeSpan.FromSeconds(2), _cancellationToken).ConfigureAwait(true);
                     }

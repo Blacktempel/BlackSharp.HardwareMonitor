@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>言語</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>アプリケーションを再起動できませんでした。</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>後で</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>新しい言語はアプリケーションの再起動後に適用されます。今すぐ再起動しますか？</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>今すぐ再起動</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>再起動が必要です</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>アプリケーションの言語を選択します。インストール済みの翻訳のみ表示されます。</value>
   </data>
@@ -704,7 +689,7 @@
     <value>サーバーのリスナーホストが必要です。</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>言語、リスナー、TLS、所有元終了時の動作の変更は、サービスの再起動後に有効になります。</value>
+    <value>リスナー、TLS、所有元終了時の動作の変更は、サービスの再起動後に有効になります。</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>更新の転送モード</value>

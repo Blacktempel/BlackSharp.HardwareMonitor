@@ -111,9 +111,27 @@ namespace BlackSharp.HardwareMonitor.Service.Hosting
                 StartupRegistration,
                 new HardwareMonitorRemoteUpdateLauncher(remoteUpdateStatusPath, CreateUpdateProduct()));
 
+            using var settingsWatcher = new FileSystemWatcher(configurationDirectory, HardwareMonitorConfigurationPaths.SettingsFileName)
+            {
+                NotifyFilter = NotifyFilters.FileName | NotifyFilters.LastWrite,
+            };
+
+            // Atomic saves replace the settings file and may be reported as a rename or creation.
+            settingsWatcher.Changed += OnSettingsChanged;
+            settingsWatcher.Created += OnSettingsChanged;
+            settingsWatcher.Deleted += OnSettingsChanged;
+            settingsWatcher.Renamed += OnSettingsChanged;
+            settingsWatcher.EnableRaisingEvents = true;
+
+            server.RefreshInheritedLanguage();
             await server.RunAsync(cancellationToken).ConfigureAwait(false);
 
             return server.RestartRequested;
+
+            void OnSettingsChanged(object sender, FileSystemEventArgs e)
+            {
+                server.RefreshInheritedLanguage();
+            }
         }
 
         #endregion

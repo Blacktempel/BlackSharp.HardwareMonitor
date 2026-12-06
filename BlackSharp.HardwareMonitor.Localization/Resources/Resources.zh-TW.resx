@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>語言</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>無法重新啟動應用程式。</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>稍後</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>新語言將在應用程式重新啟動後套用。是否立即重新啟動？</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>立即重新啟動</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>需要重新啟動</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>選取應用程式語言。只會顯示已安裝的翻譯。</value>
   </data>
@@ -704,7 +689,7 @@
     <value>必須提供伺服器接聽主機。</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>語言、接聽程式、TLS 與所屬應用程式結束行為的變更，將在服務重新啟動後生效。</value>
+    <value>接聽程式、TLS 與所屬應用程式結束行為的變更，將在服務重新啟動後生效。</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>更新傳輸模式</value>

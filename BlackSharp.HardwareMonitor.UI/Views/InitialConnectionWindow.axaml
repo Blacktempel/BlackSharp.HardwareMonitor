@@ -5,11 +5,10 @@
                           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                           xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
                           xmlns:global="using:BlackSharp.HardwareMonitor.UI"
-                          xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
                           xmlns:ui="using:BlackSharp.HardwareMonitor.UI.Controls"
                           xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
                           x:DataType="vm:InitialConnectionWindowViewModel"
-                          Title="{x:Static language:Resources.ApplicationTitle}"
+                          Title="{DynamicResource ApplicationTitle}"
                           Width="540"
                           SizeToContent="Height"
                           CanResize="False"
@@ -34,10 +33,10 @@
                             Spacing="2">
                     <TextBlock FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.67, Source={x:Static global:Global.FontManager}}"
                                FontWeight="SemiBold"
-                               Text="{x:Static language:Resources.ApplicationTitle}"/>
+                               Text="{DynamicResource ApplicationTitle}"/>
                     <TextBlock MaxWidth="490"
                                Opacity="0.72"
-                               Text="{x:Static language:Resources.InitialConnectionMessage}"
+                               Text="{DynamicResource InitialConnectionMessage}"
                                TextWrapping="Wrap"/>
                 </StackPanel>
             </Grid>
@@ -53,15 +52,15 @@
                     BorderThickness="1"
                     CornerRadius="6">
                 <RadioButton GroupName="InitialConnectionMode"
-                             ToolTip.Tip="{x:Static language:Resources.InitialLocalConnectionDescription}"
+                             ToolTip.Tip="{DynamicResource InitialLocalConnectionDescription}"
                              IsChecked="{Binding IsLocalSelected, Mode=TwoWay}">
                     <StackPanel Margin="8,0,0,0"
                                 Spacing="3">
                         <TextBlock FontWeight="SemiBold"
-                                   Text="{x:Static language:Resources.LocalRoleHeader}"/>
+                                   Text="{DynamicResource LocalRoleHeader}"/>
                         <TextBlock MaxWidth="430"
                                    Opacity="0.68"
-                                   Text="{x:Static language:Resources.InitialLocalConnectionDescription}"
+                                   Text="{DynamicResource InitialLocalConnectionDescription}"
                                    TextWrapping="Wrap"/>
                     </StackPanel>
                 </RadioButton>
@@ -74,15 +73,15 @@
                     BorderThickness="1"
                     CornerRadius="6">
                 <RadioButton GroupName="InitialConnectionMode"
-                             ToolTip.Tip="{x:Static language:Resources.InitialRemoteConnectionDescription}"
+                             ToolTip.Tip="{DynamicResource InitialRemoteConnectionDescription}"
                              IsChecked="{Binding IsRemoteSelected, Mode=TwoWay}">
                     <StackPanel Margin="8,0,0,0"
                                 Spacing="3">
                         <TextBlock FontWeight="SemiBold"
-                                   Text="{x:Static language:Resources.InitialRemoteConnectionHeader}"/>
+                                   Text="{DynamicResource InitialRemoteConnectionHeader}"/>
                         <TextBlock MaxWidth="430"
                                    Opacity="0.68"
-                                   Text="{x:Static language:Resources.InitialRemoteConnectionDescription}"
+                                   Text="{DynamicResource InitialRemoteConnectionDescription}"
                                    TextWrapping="Wrap"/>
                     </StackPanel>
                 </RadioButton>
@@ -97,11 +96,11 @@
                     Spacing="10">
             <Button MinWidth="110"
                     Command="{Binding ContinueCommand}"
-                    Content="{x:Static language:Resources.ContinueHeader}"
+                    Content="{DynamicResource ContinueHeader}"
                     IsDefault="True"/>
             <Button MinWidth="100"
                     Command="{Binding CancelCommand}"
-                    Content="{x:Static language:Resources.CancelHeader}"/>
+                    Content="{DynamicResource CancelHeader}"/>
         </StackPanel>
     </Grid>
 

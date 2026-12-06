@@ -507,9 +507,6 @@ namespace BlackSharp.HardwareMonitor.UI.Services
 
             Culture.SetCurrent(normalizedLanguage);
 
-            // The settings view contains static XAML translations; reopen it to avoid mixing old and new languages.
-            _settingsWindow?.Close();
-
             _settingsItem.Header = LanguageResources.SettingsHeader;
             _startItem   .Header = LanguageResources.StartServiceHeader;
             _restartItem .Header = LanguageResources.RestartServiceHeader;

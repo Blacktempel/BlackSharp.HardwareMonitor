@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using BlackSharp.Core.Collections;
+using BlackSharp.HardwareMonitor.Localization;
 using BlackSharp.HardwareMonitor.MVVM.Models;
 using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.MVVM.ComponentModel;
@@ -157,13 +158,14 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             var ordered = matches
                 .OrderBy(result => result.Rank)
-                .ThenBy(result => result.Name, StringComparer.CurrentCultureIgnoreCase)
+                .ThenBy(result => result.Name, StringComparer.Create(Culture.GetCurrent(), true))
                 .ToArray();
 
-            // Compare the result counts and the ordered node references, ranks and contexts.
+            // Compare the counts, then check each result's node, rank, name and context.
             if (Results.Count != ordered.Length
              || ordered.Where((result, index) => !ReferenceEquals(result.Node, Results[index].Node)
                     || result.Rank != Results[index].Rank
+                    || result.Name != Results[index].Name
                     || result.Context != Results[index].Context).Any())
             {
                 Results.Clear();

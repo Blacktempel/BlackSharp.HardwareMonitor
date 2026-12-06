@@ -1,5 +1,6 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
+using BlackSharp.HardwareMonitor.Localization;
 using BlackSharp.HardwareMonitor.MVVM.Enums;
 using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitor.MVVM.ViewModels;
@@ -351,36 +352,47 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
                 Assert.AreEqual(themeMode.Value, services.ThemeMode);
             }
 
-            viewModel.SelectedTemperatureUnit = viewModel.TemperatureUnits.Single(
-                item => item.Value == TemperatureUnit.Kelvin);
-            viewModel.SelectedLanguage = viewModel.SupportedLanguages.First(
-                item => !string.Equals(item.Name, mainWindow.Language, StringComparison.OrdinalIgnoreCase));
+            var originalCulture = Culture.GetCurrent();
+            var targetLanguage  = viewModel.SupportedLanguages.Single(item => item.Name == "de-DE");
 
-            services.ConfirmRestartResult = true;
-            services.TryRestartResult     = false;
+            try
+            {
+                // Arrange
+                viewModel.SelectedTemperatureUnit = viewModel.TemperatureUnits.Single(item => item.Value == TemperatureUnit.Kelvin);
+                viewModel.SelectedLanguage = targetLanguage;
 
-            await viewModel.ApplySettingsCommand.ExecuteAsync(null);
+                // Act
+                await viewModel.ApplySettingsCommand.ExecuteAsync(null);
 
-            Assert.AreEqual(TemperatureUnit.Kelvin, mainWindow.TemperatureUnit                    );
-            Assert.AreEqual(3d                    , mainWindow.InactiveTabUpdateIntervalMultiplier);
-            Assert.AreEqual(7                     , mainWindow.PingCycleInterval                  );
-            Assert.AreEqual(30                    , mainWindow.SensorHistoryDurationMinutes      );
-            Assert.AreEqual(15d                   , services.GlobalFontSize                       );
-            Assert.AreEqual("Test Font"           , services.GlobalFontFamily                     );
+                // Assert
+                Assert.AreEqual(TemperatureUnit.Kelvin, mainWindow.TemperatureUnit                    );
+                Assert.AreEqual(3d                    , mainWindow.InactiveTabUpdateIntervalMultiplier);
+                Assert.AreEqual(7                     , mainWindow.PingCycleInterval                  );
+                Assert.AreEqual(30                    , mainWindow.SensorHistoryDurationMinutes      );
+                Assert.AreEqual(15d                   , services.GlobalFontSize                       );
+                Assert.AreEqual("Test Font"           , services.GlobalFontFamily                     );
+                Assert.AreEqual(targetLanguage.Name   , mainWindow.Language                           );
+                Assert.AreEqual(targetLanguage.Name   , Culture.GetCurrent().Name                     );
 
-            Assert.IsFalse(string.IsNullOrWhiteSpace(viewModel.StatusText));
+                Assert.IsFalse(string.IsNullOrWhiteSpace(viewModel.StatusText));
+                Assert.AreEqual(0, closed);
 
-            services.ConfirmRestartResult = false;
-            viewModel.SelectedLanguage = viewModel.SupportedLanguages.First(
-                item => !string.Equals(item.Name, mainWindow.Language, StringComparison.OrdinalIgnoreCase));
+                // Act
+                await viewModel.SaveSettingsCommand.ExecuteAsync(null);
 
-            await viewModel.SaveSettingsCommand.ExecuteAsync(null);
+                // Assert
+                Assert.AreEqual(1, closed);
 
-            Assert.AreEqual(1, closed);
+                // Act
+                viewModel.CloseSettingsCommand.Execute(null);
 
-            viewModel.CloseSettingsCommand.Execute(null);
-
-            Assert.AreEqual(2, closed);
+                // Assert
+                Assert.AreEqual(2, closed);
+            }
+            finally
+            {
+                Culture.SetCurrent(originalCulture.Name);
+            }
         }
 
         /// <summary>

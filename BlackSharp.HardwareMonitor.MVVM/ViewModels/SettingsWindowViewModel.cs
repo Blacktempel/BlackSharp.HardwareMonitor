@@ -25,7 +25,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// Initializes a new instance of the <see cref="SettingsWindowViewModel"/> class.
         /// </summary>
         /// <param name="mainWindowViewModel">The main window view model containing application settings.</param>
-        /// <param name="applicationRestartService">The service that restarts MOSAIC after settings changes.</param>
+        /// <param name="applicationRestartService">The service that confirms full reset and starts the reset process.</param>
         /// <param name="settingsDirectoryService">The file-manager access for the local settings directory.</param>
         /// <param name="trayStartupService">The service that manages tray login registration.</param>
         /// <exception cref="ArgumentNullException">
@@ -53,7 +53,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             MoveHardwareDisplayOrderUpCommand   = new RelayCommand<HardwareDisplayOrderItem>(item => MoveHardwareDisplayOrder(item, -1), item => CanMoveHardwareDisplayOrder(item, -1));
             MoveHardwareDisplayOrderDownCommand = new RelayCommand<HardwareDisplayOrderItem>(item => MoveHardwareDisplayOrder(item,  1), item => CanMoveHardwareDisplayOrder(item,  1));
 
-            SelectedGeneralSettingsCategory = GeneralSettingsCategories.First();
+            RefreshLocalizedChoices();
 
             RevertSettings(false);
         }
@@ -63,7 +63,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         #region Fields
 
         /// <summary>
-        /// Restarts the application when a language change requires it.
+        /// Supplies full reset confirmation and restart actions.
         /// </summary>
         private readonly IApplicationRestartService         _applicationRestartService;
 
@@ -167,17 +167,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Gets the choices for permanently displaying a seasonal decoration.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<SpecialEffectKind>> ForcedSpecialEffects { get; } =
-            new()
-            {
-                new(SpecialEffectKind.Automatic    , LanguageResources.SpecialEffectsAutomatic   ),
-                new(SpecialEffectKind.ValentinesDay, LanguageResources.SpecialEffectValentinesDay),
-                new(SpecialEffectKind.Easter       , LanguageResources.SpecialEffectEaster       ),
-                new(SpecialEffectKind.Halloween    , LanguageResources.SpecialEffectHalloween    ),
-                new(SpecialEffectKind.Christmas    , LanguageResources.SpecialEffectChristmas    ),
-                new(SpecialEffectKind.NewYearsEve  , LanguageResources.SpecialEffectNewYearsEve  ),
-                new(SpecialEffectKind.NewYear      , LanguageResources.SpecialEffectNewYear      ),
-            };
+        public ObservableCollectionEx<SelectionItem<SpecialEffectKind>> ForcedSpecialEffects { get; private set; }
 
         /// <summary>
         /// Gets or sets whether seasonal decorations are enabled.
@@ -209,16 +199,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Gets the categories available in the general settings tab.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<GeneralSettingsCategory>> GeneralSettingsCategories { get; } =
-            new()
-            {
-                new(GeneralSettingsCategory.ClientPreferences   , LanguageResources.SettingsClientPreferencesCategoryHeader),
-                new(GeneralSettingsCategory.HardwareDisplayOrder, LanguageResources.HardwareDisplayOrderHeader             ),
-                new(GeneralSettingsCategory.Tray                , LanguageResources.TraySettingsHeader                     ),
-                new(GeneralSettingsCategory.SpecialEffects      , LanguageResources.SpecialEffectsCategoryHeader           ),
-                new(GeneralSettingsCategory.HotKeys             , LanguageResources.HotKeysHeader                          ),
-                new(GeneralSettingsCategory.ApplicationData     , LanguageResources.ApplicationDataHeader                  ),
-            };
+        public ObservableCollectionEx<SelectionItem<GeneralSettingsCategory>> GeneralSettingsCategories { get; private set; }
 
         /// <summary>
         /// Gets whether the client preferences category is selected.
@@ -280,24 +261,12 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Gets the application theme modes available for selection.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<ApplicationThemeMode>> ThemeModes { get; } =
-            new()
-            {
-                new(ApplicationThemeMode.System, LanguageResources.SystemThemeHeader),
-                new(ApplicationThemeMode.Light , LanguageResources.LightThemeHeader ),
-                new(ApplicationThemeMode.Dark  , LanguageResources.DarkThemeHeader  ),
-            };
+        public ObservableCollectionEx<SelectionItem<ApplicationThemeMode>> ThemeModes { get; private set; }
 
         /// <summary>
         /// Gets the temperature units available for sensor-value presentation.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<TemperatureUnit>> TemperatureUnits { get; } =
-            new()
-            {
-                new(TemperatureUnit.Celsius   , LanguageResources.TemperatureUnitCelsiusHeader   ),
-                new(TemperatureUnit.Fahrenheit, LanguageResources.TemperatureUnitFahrenheitHeader),
-                new(TemperatureUnit.Kelvin    , LanguageResources.TemperatureUnitKelvinHeader    ),
-            };
+        public ObservableCollectionEx<SelectionItem<TemperatureUnit>> TemperatureUnits { get; private set; }
 
         /// <summary>
         /// Gets the installed font families available for selection.
@@ -438,11 +407,11 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// Applies client settings and reports file-system failures in the settings window.
         /// </summary>
         /// <returns><see langword="true"/> when the settings were saved and applied.</returns>
-        private async Task<bool> TryApplySettingsAsync()
+        private Task<bool> TryApplySettingsAsync()
         {
             try
             {
-                return await ApplySettingsAsync();
+                return Task.FromResult(ApplySettings());
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
             {
@@ -450,7 +419,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                            + Environment.NewLine
                            + exception.GetBaseException().Message;
 
-                return false;
+                return Task.FromResult(false);
             }
         }
 
@@ -504,7 +473,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <returns>
         /// <see langword="true"/> when validation and required follow-up actions succeed; otherwise, <see langword="false"/>.
         /// </returns>
-        private async Task<bool> ApplySettingsAsync()
+        private bool ApplySettings()
         {
             if (!ValidateSettings())
             {
@@ -548,24 +517,73 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 return false;
             }
 
-            // Apply visual settings before language because a language change may immediately request an application
-            // restart after the current settings have been persisted.
             ApplyTheme();
 
-            var languageChanged = _mainWindowViewModel.ApplyLanguageSetting(SelectedLanguage?.Name);
+            if (_mainWindowViewModel.ApplyLanguageSetting(SelectedLanguage?.Name))
+            {
+                var selectedHardwareKind = SelectedHardwareDisplayOrderItem?.HardwareKind;
+
+                RefreshLocalizedChoices();
+                RevertSettings(false);
+
+                SelectedHardwareDisplayOrderItem = HardwareDisplayOrderItems.FirstOrDefault(item => item.HardwareKind == selectedHardwareKind)
+                                                ?? HardwareDisplayOrderItems.FirstOrDefault();
+            }
 
             StatusText = LanguageResources.SettingsApplied;
 
-            if (languageChanged
-             && await _applicationRestartService.ConfirmRestartAsync()
-             && !_applicationRestartService.TryRestart())
-            {
-                StatusText = LanguageResources.LanguageRestartFailed;
-
-                return false;
-            }
-
             return true;
+        }
+
+        /// <summary>
+        /// Recreates localized preference choices.
+        /// </summary>
+        private void RefreshLocalizedChoices()
+        {
+            var category = SelectedGeneralSettingsCategory?.Value;
+
+            ForcedSpecialEffects = new()
+            {
+                new(SpecialEffectKind.Automatic    , LanguageResources.SpecialEffectsAutomatic   ),
+                new(SpecialEffectKind.ValentinesDay, LanguageResources.SpecialEffectValentinesDay),
+                new(SpecialEffectKind.Easter       , LanguageResources.SpecialEffectEaster       ),
+                new(SpecialEffectKind.Halloween    , LanguageResources.SpecialEffectHalloween    ),
+                new(SpecialEffectKind.Christmas    , LanguageResources.SpecialEffectChristmas    ),
+                new(SpecialEffectKind.NewYearsEve  , LanguageResources.SpecialEffectNewYearsEve  ),
+                new(SpecialEffectKind.NewYear      , LanguageResources.SpecialEffectNewYear      ),
+            };
+
+            GeneralSettingsCategories = new()
+            {
+                new(GeneralSettingsCategory.ClientPreferences   , LanguageResources.SettingsClientPreferencesCategoryHeader),
+                new(GeneralSettingsCategory.HardwareDisplayOrder, LanguageResources.HardwareDisplayOrderHeader             ),
+                new(GeneralSettingsCategory.Tray                , LanguageResources.TraySettingsHeader                     ),
+                new(GeneralSettingsCategory.SpecialEffects      , LanguageResources.SpecialEffectsCategoryHeader           ),
+                new(GeneralSettingsCategory.HotKeys             , LanguageResources.HotKeysHeader                          ),
+                new(GeneralSettingsCategory.ApplicationData     , LanguageResources.ApplicationDataHeader                  ),
+            };
+
+            ThemeModes = new()
+            {
+                new(ApplicationThemeMode.System, LanguageResources.SystemThemeHeader),
+                new(ApplicationThemeMode.Light , LanguageResources.LightThemeHeader ),
+                new(ApplicationThemeMode.Dark  , LanguageResources.DarkThemeHeader  ),
+            };
+
+            TemperatureUnits = new()
+            {
+                new(TemperatureUnit.Celsius   , LanguageResources.TemperatureUnitCelsiusHeader   ),
+                new(TemperatureUnit.Fahrenheit, LanguageResources.TemperatureUnitFahrenheitHeader),
+                new(TemperatureUnit.Kelvin    , LanguageResources.TemperatureUnitKelvinHeader    ),
+            };
+
+            OnPropertyChanged(nameof(ForcedSpecialEffects      ));
+            OnPropertyChanged(nameof(GeneralSettingsCategories ));
+            OnPropertyChanged(nameof(ThemeModes                ));
+            OnPropertyChanged(nameof(TemperatureUnits          ));
+
+            SelectedGeneralSettingsCategory = GeneralSettingsCategories.FirstOrDefault(item => item.Value == category)
+                                           ?? GeneralSettingsCategories[0];
         }
 
         /// <summary>

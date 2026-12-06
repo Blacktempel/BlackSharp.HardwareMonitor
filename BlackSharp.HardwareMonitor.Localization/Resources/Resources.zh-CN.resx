@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>语言</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>无法重新启动应用程序。</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>稍后</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>新语言将在应用程序重新启动后应用。是否立即重新启动？</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>立即重新启动</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>需要重新启动</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>选择应用程序语言。仅显示已安装的翻译。</value>
   </data>
@@ -704,7 +689,7 @@
     <value>必须提供服务器侦听主机。</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>语言、侦听器、TLS 和所属应用退出行为的更改将在服务重新启动后生效。</value>
+    <value>侦听器、TLS 和所属应用退出行为的更改将在服务重新启动后生效。</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>更新传输模式</value>

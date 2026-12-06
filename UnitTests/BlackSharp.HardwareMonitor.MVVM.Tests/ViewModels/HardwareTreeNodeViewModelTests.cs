@@ -277,27 +277,39 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
         }
 
         /// <summary>
-        /// Verifies German percentage formatting and an unavailable charge status for a GPU model.
+        /// Verifies that the charge badge uses the selected language's number format.
+        /// Checks that the badge disappears when the node changes to a different hardware kind.
         /// </summary>
         [TestMethod]
-        public void BatteryChargeBadgeFormatsCurrentCultureAndTracksHardwareKind()
+        public void BatteryChargeBadgeFormatsSelectedCultureAndTracksHardwareKind()
         {
-            // Arrange
-            using var culture = new TemporaryCulture("de-DE");
-            var original = CreateChargeHardware(HardwareKind.Battery, 39.5);
+            var originalCulture = Culture.GetCurrent();
 
-            // Act
-            var node = HardwareTreeNodeViewModel.CreateHardwareNode(original, new TestHardwareMonitorClient(), TemperatureUnit.Celsius);
+            try
+            {
+                // Arrange
+                Culture.SetCurrent("de-DE");
+                using var callbackCulture = new TemporaryCulture("en-US");
 
-            // Assert
-            Assert.AreEqual("39,50 %", node.BatteryChargeText);
+                var original = CreateChargeHardware(HardwareKind.Battery, 39.5);
 
-            // Act
-            node.UpdateHardware(CopyHardware(original, hardwareKind: HardwareKind.GPU));
-            node.RefreshTree();
+                // Act
+                var node = HardwareTreeNodeViewModel.CreateHardwareNode(original, new TestHardwareMonitorClient(), TemperatureUnit.Celsius);
 
-            // Assert
-            Assert.IsFalse(node.HasBatteryChargeStatus);
+                // Assert
+                Assert.AreEqual("39,50 %", node.BatteryChargeText);
+
+                // Act
+                node.UpdateHardware(CopyHardware(original, hardwareKind: HardwareKind.GPU));
+                node.RefreshTree();
+
+                // Assert
+                Assert.IsFalse(node.HasBatteryChargeStatus);
+            }
+            finally
+            {
+                Culture.SetCurrent(originalCulture.Name);
+            }
         }
 
         /// <summary>

@@ -6,14 +6,13 @@
                           xmlns:converters="using:Avalonia.Data.Converters"
                           xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
                           xmlns:global="using:BlackSharp.HardwareMonitor.UI"
-                          xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
                           xmlns:markdown="using:BlackSharp.UI.Avalonia.Markdown.Controls"
                           xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
                           xmlns:services="using:BlackSharp.HardwareMonitor.MVVM.Services"
                           xmlns:ui="using:BlackSharp.HardwareMonitor.UI.Controls"
                           x:DataType="services:ApplicationUpdateResult"
                           Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.ApplicationUpdateWindow}"
-                          Title="{x:Static language:Resources.CheckForUpdatesHeader}"
+                          Title="{DynamicResource CheckForUpdatesHeader}"
                           Width="600"
                           SizeToContent="Height"
                           ShowInTaskbar="False"
@@ -52,9 +51,9 @@
                     Orientation="Horizontal"
                     Spacing="8">
             <Button Click="ContinueClick"
-                    Content="{x:Static language:Resources.ContinueHeader}"/>
+                    Content="{DynamicResource ContinueHeader}"/>
             <Button Click="CancelClick"
-                    Content="{x:Static language:Resources.CancelHeader}"
+                    Content="{DynamicResource CancelHeader}"
                     IsCancel="True"
                     IsDefault="True"/>
         </StackPanel>

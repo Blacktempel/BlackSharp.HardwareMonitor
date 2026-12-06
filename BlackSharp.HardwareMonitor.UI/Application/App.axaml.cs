@@ -14,6 +14,7 @@ using BlackSharp.HardwareMonitor.Localization;
 using BlackSharp.HardwareMonitor.MVVM.Models;
 using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitor.MVVM.ViewModels;
+using BlackSharp.HardwareMonitor.UI.Data;
 using BlackSharp.HardwareMonitor.UI.MockData;
 using BlackSharp.HardwareMonitor.UI.Services;
 using BlackSharp.HardwareMonitor.UI.Views;
@@ -86,6 +87,7 @@ namespace BlackSharp.HardwareMonitor.UI
             }
 
             AvaloniaXamlLoader.Load(this);
+            Resources.MergedDictionaries.Add(new LocalizedTextResources());
 
             // Read the global font size to initialize the shared style resources.
             _ = GlobalResourceManager.GlobalFontSize;

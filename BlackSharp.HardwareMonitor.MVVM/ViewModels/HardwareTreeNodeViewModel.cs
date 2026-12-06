@@ -5,13 +5,13 @@ using BlackSharp.Core.Converters;
 using BlackSharp.Core.Converters.Enums;
 using BlackSharp.HardwareMonitor.Localization;
 using BlackSharp.HardwareMonitor.MVVM.Enums;
+using BlackSharp.HardwareMonitor.MVVM.Models;
 using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitoring.Contracts.Configuration;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
 using BlackSharp.HardwareMonitoring.Contracts.Telemetry;
 using BlackSharp.MVVM.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System.Globalization;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
 using TelemetryHardwareKind = BlackSharp.HardwareMonitoring.Contracts.Telemetry.HardwareKind;
 
@@ -264,9 +264,9 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Stores the control operation status state associated with this instance.
         /// </summary>
-        private string   _controlOperationStatus = string.Empty;
-        private string   _controlSafetyNote      = string.Empty;
-        private string   _detail;
+        private LocalizedMessage _controlOperationStatus;
+        private string _controlSafetyNote = string.Empty;
+        private string _detail;
 
         /// <summary>
         /// Stores the is fan control busy state associated with this instance.
@@ -402,7 +402,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// </summary>
         public string BatteryChargeText => _batteryChargeSensor == null
             ? string.Empty
-            : $"{_batteryChargeSensor.Value:0.00} {_batteryChargeSensor.Unit}";
+            : string.Create(Culture.GetCurrent(), $"{_batteryChargeSensor.Value:0.00} {_batteryChargeSensor.Unit}");
 
         /// <summary>
         /// Gets the reported charge-sensor name and its formatted percentage.
@@ -887,6 +887,65 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         #region Internal
 
         /// <summary>
+        /// Refreshes localized presentation text for this node and its existing descendants.
+        /// </summary>
+        internal void RefreshLocalization()
+        {
+            if (_hardware != null)
+            {
+                Detail = GetHardwareDetail(_hardware);
+
+                RefreshDriveHealth();
+
+                OnPropertyChanged(nameof(BatteryChargeText   ));
+                OnPropertyChanged(nameof(BatteryChargeToolTip));
+            }
+            else if (_sensor != null)
+            {
+                ValueText = FormatSensorValue(_sensor, _temperatureUnit);
+
+                OnPropertyChanged(nameof(FavoriteSensorActionText       ));
+                OnPropertyChanged(nameof(OnScreenDisplaySensorActionText));
+                OnPropertyChanged(nameof(SensorActionsToolTip           ));
+                OnPropertyChanged(nameof(StaleSensorToolTip             ));
+            }
+            else if (_information != null)
+            {
+                ValueText = FormatInformationValue(_information);
+            }
+            else if (_state != null)
+            {
+                RefreshStateText();
+            }
+            else if (_fanControl != null)
+            {
+                RefreshFanControlNode();
+            }
+            else if (_sensorGroupKind.HasValue)
+            {
+                Name = HardwareMonitorTranslation.GetSensorGroupName(_sensorGroupKind.Value);
+            }
+            else if (_informationGroupCategory != null)
+            {
+                Name = HardwareMonitorTranslation.GetInformationGroupName(_informationGroupCategory);
+            }
+            else if (_isFanControlGroup)
+            {
+                Name = LanguageResources.FanControlsGroupName;
+            }
+            else if (_isStateGroup)
+            {
+                Name = LanguageResources.HardwareStateGroupName;
+            }
+
+            // Update presentation text on each child in the existing tree.
+            foreach (var child in Children)
+            {
+                child.RefreshLocalization();
+            }
+        }
+
+        /// <summary>
         /// Finds a sensor in this hardware node or its nested hardware.
         /// </summary>
         /// <param name="hardwareID">The owning hardware identifier.</param>
@@ -976,7 +1035,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 return FormatByteValue(value, true);
             }
 
-            var valueText = value.ToString(GetSensorValueFormat(sensor.SensorKind), CultureInfo.CurrentCulture);
+            var valueText = value.ToString(GetSensorValueFormat(sensor.SensorKind), Culture.GetCurrent());
 
             return string.IsNullOrWhiteSpace(unit)
                  ? valueText
@@ -1064,27 +1123,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             }
             else if (_state != null)
             {
-                var banner = DriveBannerText;
-
-                if (IsDriveAuthenticityBanner)
-                {
-                    Name = LanguageResources.DriveAuthenticityWarning;
-                }
-                else if (IsDriveUsageBanner)
-                {
-                    Name = LanguageResources.DriveUsageDiscrepancy;
-                }
-                else if (banner != null)
-                {
-                    Name = LanguageResources.DriveHealthDetails;
-                }
-                else
-                {
-                    Name = _state.Name ?? string.Empty;
-                }
-
-                Detail    = banner ?? _state.StateKind.ToString();
-                ValueText = banner == null ? FormatStateValue(_state) : string.Empty;
+                RefreshStateText();
 
                 OnPropertyChanged(nameof(DriveHealthDetailsText   ));
                 OnPropertyChanged(nameof(IsDriveUsageBanner       ));
@@ -1259,6 +1298,34 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         #endregion
 
         #region Private
+
+        /// <summary>
+        /// Formats a state row's title, detail and value from its model.
+        /// </summary>
+        private void RefreshStateText()
+        {
+            var banner = DriveBannerText;
+
+            if (IsDriveAuthenticityBanner)
+            {
+                Name = LanguageResources.DriveAuthenticityWarning;
+            }
+            else if (IsDriveUsageBanner)
+            {
+                Name = LanguageResources.DriveUsageDiscrepancy;
+            }
+            else if (banner != null)
+            {
+                Name = LanguageResources.DriveHealthDetails;
+            }
+            else
+            {
+                Name = _state.Name ?? string.Empty;
+            }
+
+            Detail    = banner ?? _state.StateKind.ToString();
+            ValueText = banner == null ? FormatStateValue(_state) : string.Empty;
+        }
 
         /// <summary>
         /// Finds a current percentage reading for the battery or UPS charge sensor.
@@ -1528,12 +1595,12 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                         CancellationToken.None);
 
                 _controlOperationStatus = result.IsSuccess
-                    ? HardwareMonitorTranslation.ManualTarget(dutyPercent)
-                    : LanguageResources.ManualControlWriteFailed;
+                    ? new LocalizedMessage(nameof(LanguageResources.ManualTargetFormat), dutyPercent)
+                    : new LocalizedMessage(nameof(LanguageResources.ManualControlWriteFailed));
             }
             catch (Exception ex)
             {
-                _controlOperationStatus = HardwareMonitorTranslation.ManualControlFailed(ex.Message);
+                _controlOperationStatus = new LocalizedMessage(nameof(LanguageResources.ManualControlFailedFormat), ex.Message);
             }
             finally
             {
@@ -1649,7 +1716,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 unit    = HardwareMonitorUnits.Bytes;
             }
 
-            return string.Format(CultureInfo.CurrentCulture, "{0:0.##} {1}{2}",
+            return string.Format(Culture.GetCurrent(), "{0:0.##} {1}{2}",
                 value / divisor, unit, perSecond ? HardwareMonitorUnits.PerSecondSuffix : string.Empty);
         }
 
@@ -1885,9 +1952,9 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 details.Add(HardwareMonitorTranslation.CurrentDuty(_fanControl.CurrentDutyPercent.Value));
             }
 
-            if (!string.IsNullOrWhiteSpace(_controlOperationStatus))
+            if (_controlOperationStatus != null)
             {
-                details.Add(_controlOperationStatus);
+                details.Add(_controlOperationStatus.Text);
             }
             else if (_fanControl.CurrentMode == FanControlMode.ManualDuty && _fanControl.ManualDutyPercent.HasValue)
             {
@@ -1937,13 +2004,13 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                         CancellationToken.None);
 
                 _controlOperationStatus = result.IsSuccess
-                    ? LanguageResources.AutomaticControlRestored
-                    : LanguageResources.AutomaticControlWriteFailed;
+                    ? new LocalizedMessage(nameof(LanguageResources.AutomaticControlRestored))
+                    : new LocalizedMessage(nameof(LanguageResources.AutomaticControlWriteFailed));
             }
             catch (Exception ex)
             {
                 _controlOperationStatus =
-                    HardwareMonitorTranslation.AutomaticControlFailed(ex.Message);
+                    new LocalizedMessage(nameof(LanguageResources.AutomaticControlFailedFormat), ex.Message);
             }
             finally
             {
@@ -2670,7 +2737,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
              && (_fanControl.CurrentMode != fanControl.CurrentMode
               || _fanControl.ManualDutyPercent != fanControl.ManualDutyPercent))
             {
-                _controlOperationStatus = string.Empty;
+                _controlOperationStatus = null;
             }
 
             _hardware                 = null;

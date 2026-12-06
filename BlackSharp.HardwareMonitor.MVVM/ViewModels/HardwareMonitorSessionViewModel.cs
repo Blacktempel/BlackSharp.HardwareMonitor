@@ -109,6 +109,11 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         private string _sensorRecordingStatusText = string.Empty;
 
         /// <summary>
+        /// Holds the current recording notice and its formatting arguments.
+        /// </summary>
+        private LocalizedMessage _recordingStatusMessage;
+
+        /// <summary>
         /// Cancels connection and update work when the session closes.
         /// </summary>
         private readonly CancellationTokenSource                       _cancellationTokenSource = new();
@@ -234,6 +239,16 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// </summary>
         private int                                                    _pingCycleCount;
         private string                                                 _statusText = LanguageResources.InitializingHardwareMonitor;
+
+        /// <summary>
+        /// Holds the resource key and arguments for the current connection status message.
+        /// </summary>
+        private LocalizedMessage                                       _statusMessage = new(nameof(LanguageResources.InitializingHardwareMonitor));
+
+        /// <summary>
+        /// Holds the snapshot used by the current connection statistics label.
+        /// </summary>
+        private HardwareMonitorSnapshot                                _statusSnapshot;
 
         /// <summary>
         /// Tracks the session's background update loop.
@@ -760,7 +775,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
                 _lastSensorUpdateDurationMilliseconds = snapshot.SensorUpdateDurationMilliseconds;
 
-                StatusText              = HardwareMonitorTranslation.ImportedHardwareDataStatus(snapshot.TimestampUtc);
+                SetStatusMessage(nameof(LanguageResources.ImportedHardwareDataStatusFormat), snapshot.TimestampUtc.ToLocalTime());
+
                 ConnectionAttemptCount  = 0;
                 IsConnected             = true;
                 IsConnecting            = false;
@@ -1199,9 +1215,14 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 result = HardwareMonitorCommandResult.Failed(exception.Message);
             }
 
-            StatusText = result.IsSuccess
-                ? LanguageResources.ServiceRestartRequestedStatus
-                : HardwareMonitorTranslation.ServiceControlFailed(result.Message);
+            if (result.IsSuccess)
+            {
+                SetStatusMessage(nameof(LanguageResources.ServiceRestartRequestedStatus));
+            }
+            else
+            {
+                SetStatusMessage(nameof(LanguageResources.ServiceControlFailedFormat), result.Message);
+            }
 
             return result;
         }
@@ -1239,11 +1260,12 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 IsConnected             = false;
                 IsConnecting            = false;
                 IsReconnectLimitReached = true;
-                StatusText              = LanguageResources.ServiceShutdownStatus;
+
+                SetStatusMessage(nameof(LanguageResources.ServiceShutdownStatus));
             }
             else
             {
-                StatusText = HardwareMonitorTranslation.ServiceControlFailed(result.Message);
+                SetStatusMessage(nameof(LanguageResources.ServiceControlFailedFormat), result.Message);
             }
 
             return result;
@@ -1346,6 +1368,40 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         #region Internal
 
         /// <summary>
+        /// Refreshes the hardware tree's presentation text and the connection's status labels.
+        /// </summary>
+        internal void RefreshLocalization()
+        {
+            // Reformat the localized text of each displayed hardware branch.
+            foreach (var hardware in Hardware)
+            {
+                hardware.RefreshLocalization();
+            }
+
+            RefreshProviderDetectionStatuses();
+
+            if (_statusSnapshot != null)
+            {
+                UpdateStatusText(_statusSnapshot);
+            }
+            else if (_statusMessage != null)
+            {
+                StatusText = _statusMessage.Text;
+            }
+
+            if (_recordingStatusMessage != null)
+            {
+                SensorRecordingStatusText = _recordingStatusMessage.Text;
+            }
+            else if (_sensorRecording != null)
+            {
+                SensorRecordingStatusText = FormatRecordingElapsed(_sensorRecording);
+            }
+
+            LocalizationRefreshed?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>
         /// Starts snapshot capture for a connected live session that is idle.
         /// </summary>
         /// <param name="parentFolder">The existing directory in which to create the recording folder.</param>
@@ -1359,6 +1415,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             // Invalidate the previous notice timer and clear its message for the new recording.
             ++_recordingNoticeVersion;
+
+            _recordingStatusMessage   = null;
             SensorRecordingStatusText = string.Empty;
 
             try
@@ -1386,7 +1444,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             {
                 if (!_disposed)
                 {
-                    ShowRecordingNotice(LanguageResources.SensorRecordingFailed);
+                    ShowRecordingNotice(new LocalizedMessage(nameof(LanguageResources.SensorRecordingFailed)));
                 }
             }
             finally
@@ -1412,7 +1470,9 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             }
 
             _isSensorRecordingStopping = true;
-            SensorRecordingStatusText  = LanguageResources.SensorRecordingSaving;
+            _recordingStatusMessage    = new LocalizedMessage(nameof(LanguageResources.SensorRecordingSaving));
+
+            SensorRecordingStatusText  = _recordingStatusMessage.Text;
 
             NotifySensorRecordingState();
 
@@ -1476,16 +1536,16 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <returns>A task that completes once the writer result has been processed.</returns>
         private async Task ObserveSensorRecordingAsync(SensorRecording recording)
         {
-            string status;
+            LocalizedMessage status;
 
             try
             {
                 await recording.Completion.ConfigureAwait(true);
-                status = string.Format(CultureInfo.CurrentCulture, LanguageResources.SensorRecordingSavedFormat, recording.OutputFolder);
+                status = new LocalizedMessage(nameof(LanguageResources.SensorRecordingSavedFormat), recording.OutputFolder);
             }
             catch (Exception)
             {
-                status = LanguageResources.SensorRecordingFailed;
+                status = new LocalizedMessage(nameof(LanguageResources.SensorRecordingFailed));
             }
 
             _sensorRecording           = null;
@@ -1502,12 +1562,13 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Sets the recording message and schedules its removal.
         /// </summary>
-        /// <param name="message">The localized recording result.</param>
-        private void ShowRecordingNotice(string message)
+        /// <param name="message">The resource key and arguments for the recording result.</param>
+        private void ShowRecordingNotice(LocalizedMessage message)
         {
             int version = ++_recordingNoticeVersion;
 
-            SensorRecordingStatusText = message;
+            _recordingStatusMessage   = message;
+            SensorRecordingStatusText = message.Text;
 
             _ = ClearRecordingNoticeAsync(version);
         }
@@ -1525,6 +1586,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
                 if (!_disposed && _recordingNoticeVersion == version)
                 {
+                    _recordingStatusMessage   = null;
                     SensorRecordingStatusText = string.Empty;
                 }
             }
@@ -1566,7 +1628,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             var seconds = Math.Max(0, Math.Floor((DateTime.UtcNow - recording.StartedUtc).TotalSeconds));
             var elapsed = TimeSpan.FromSeconds(seconds).ToString("c", CultureInfo.InvariantCulture);
 
-            return string.Format(CultureInfo.CurrentCulture, LanguageResources.SensorRecordingActiveFormat, elapsed);
+            return string.Format(Culture.GetCurrent(), LanguageResources.SensorRecordingActiveFormat, elapsed);
         }
 
         /// <summary>
@@ -1613,7 +1675,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             }
             catch (Exception ex)
             {
-                StatusText = HardwareMonitorTranslation.HardwareDiscoveryFailed(ex.Message);
+                SetStatusMessage(nameof(LanguageResources.HardwareDiscoveryFailedFormat), ex.Message);
             }
         }
 
@@ -1679,7 +1741,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             {
                 BeginConnectionAttempts();
 
-                StatusText = HardwareMonitorTranslation.SensorUpdateFailed(ex.Message);
+                SetStatusMessage(nameof(LanguageResources.SensorUpdateFailedFormat), ex.Message);
             }
             finally
             {
@@ -1783,7 +1845,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 return;
             }
 
-            StatusText  = LanguageResources.DiscoveringHardware;
+            SetStatusMessage(nameof(LanguageResources.DiscoveringHardware));
 
             try
             {
@@ -1799,7 +1861,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             {
                 BeginConnectionAttempts();
 
-                StatusText = HardwareMonitorTranslation.HardwareDiscoveryFailed(ex.Message);
+                SetStatusMessage(nameof(LanguageResources.HardwareDiscoveryFailedFormat), ex.Message);
             }
             finally
             {
@@ -1868,7 +1930,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             ConnectionAttemptCount = Math.Min(MaximumConnectionAttempts, ConnectionAttemptCount + 1);
             IsConnected            = false;
             IsConnecting           = true;
-            StatusText             = HardwareMonitorTranslation.ConnectionAttemptStatus(ConnectionAttemptCount, MaximumConnectionAttempts);
+
+            SetStatusMessage(nameof(LanguageResources.ConnectionAttemptStatusFormat), ConnectionAttemptCount, MaximumConnectionAttempts);
 
             try
             {
@@ -1890,11 +1953,13 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 {
                     IsConnecting            = false;
                     IsReconnectLimitReached = true;
-                    StatusText              = HardwareMonitorTranslation.ConnectionAttemptsExhausted(MaximumConnectionAttempts, message);
+
+                    SetStatusMessage(nameof(LanguageResources.ConnectionAttemptsExhaustedFormat), MaximumConnectionAttempts, message);
                 }
                 else
                 {
-                    StatusText = HardwareMonitorTranslation.ConnectionAttemptFailed(
+                    SetStatusMessage(
+                        nameof(LanguageResources.ConnectionAttemptFailedFormat),
                         ConnectionAttemptCount,
                         MaximumConnectionAttempts,
                         message);
@@ -2060,7 +2125,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             }
             else if (_detectionWarningCount > 0)
             {
-                return string.Format(CultureInfo.CurrentUICulture, LanguageResources.DetectionWarningCount, _detectionWarningCount);
+                return string.Format(Culture.GetCurrent(), LanguageResources.DetectionWarningCount, _detectionWarningCount);
             }
             else if (_providerDiagnostics.All(diagnostic => diagnostic.IsDisabled
                   || diagnostic.DiscoverySucceeded == null))
@@ -2163,11 +2228,19 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 diagnostics = diagnostics.Where(diagnostic => diagnostic != null).ToArray();
             }
 
-            _providerDiagnostics       = diagnostics;
-            _providerDetectionStatuses = diagnostics
+            _providerDiagnostics = diagnostics;
+            RefreshProviderDetectionStatuses();
+        }
+
+        /// <summary>
+        /// Rebuilds the provider status rows with the current culture.
+        /// </summary>
+        private void RefreshProviderDetectionStatuses()
+        {
+            _providerDetectionStatuses = _providerDiagnostics
                 .Select(diagnostic => new ProviderDetectionStatusViewModel(diagnostic))
                 .OrderByDescending(status => status.IsWarning)
-                .ThenBy(status => status.Name, StringComparer.CurrentCultureIgnoreCase)
+                .ThenBy(status => status.Name, StringComparer.Create(Culture.GetCurrent(), true))
                 .ToArray();
 
             _detectionWarningCount = _providerDetectionStatuses.Count(status => status.IsWarning);
@@ -2411,10 +2484,13 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <param name="snapshot">The snapshot providing sensor and driver status.</param>
         private void UpdateStatusText(HardwareMonitorSnapshot snapshot)
         {
+            _statusSnapshot = snapshot;
+            _statusMessage  = null;
+
             var status = HardwareMonitorTranslation.Status(
                 snapshot.Hardware.Count,
                 CountSensors(snapshot.Hardware),
-                snapshot.TimestampUtc.ToLocalTime().ToString("T", CultureInfo.CurrentCulture),
+                snapshot.TimestampUtc.ToLocalTime().ToString("T", Culture.GetCurrent()),
                 _lastSensorUpdateDurationMilliseconds,
                 _lastPingDurationMilliseconds);
 
@@ -2425,6 +2501,28 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             StatusText = status;
         }
+
+        /// <summary>
+        /// Stores and formats the current connection status message.
+        /// </summary>
+        /// <param name="resourceKey">The resource key for the status text.</param>
+        /// <param name="arguments">The values substituted in the status message.</param>
+        private void SetStatusMessage(string resourceKey, params object[] arguments)
+        {
+            _statusSnapshot = null;
+            _statusMessage  = new LocalizedMessage(resourceKey, arguments);
+
+            StatusText = _statusMessage.Text;
+        }
+
+        #endregion
+
+        #region Events
+
+        /// <summary>
+        /// Occurs when the session refreshes its localized text.
+        /// </summary>
+        internal event EventHandler LocalizationRefreshed;
 
         #endregion
     }

@@ -1690,11 +1690,20 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
 
             Assert.IsTrue(viewModel.IsSystemTheme);
 
-            Assert.IsTrue(viewModel.ApplyLanguageSetting("de-DE"));
+            var originalCulture = Culture.GetCurrent();
 
-            Assert.IsFalse(viewModel.ApplyLanguageSetting("de-DE"));
-
-            Assert.AreEqual("de-DE", viewModel.Language);
+            try
+            {
+                // Act and assert
+                Assert.IsTrue(viewModel.ApplyLanguageSetting("de-DE"));
+                Assert.IsFalse(viewModel.ApplyLanguageSetting("de-DE"));
+                Assert.AreEqual("de-DE", viewModel.Language);
+                Assert.AreEqual("de-DE", Culture.GetCurrent().Name);
+            }
+            finally
+            {
+                Culture.SetCurrent(originalCulture.Name);
+            }
 
             viewModel.ApplyFontSettings(15, " ");
 

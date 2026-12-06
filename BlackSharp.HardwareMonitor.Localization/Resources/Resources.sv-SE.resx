@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Språk</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Programmet kunde inte startas om.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Senare</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Det nya språket används när programmet har startats om. Starta om nu?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Starta om nu</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Omstart krävs</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Välj programspråk. Endast installerade översättningar visas.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>En värd för serverns lyssnare krävs.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Ändringar av språk, lyssnare, TLS och ägaravslutning börjar gälla efter att tjänsten startats om.</value>
+    <value>Ändringar av lyssnare, TLS och ägaravslutning börjar gälla efter att tjänsten startats om.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Överföringsläge för uppdateringar</value>

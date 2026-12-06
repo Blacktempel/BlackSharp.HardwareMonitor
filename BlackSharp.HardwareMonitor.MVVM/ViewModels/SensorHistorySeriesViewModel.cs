@@ -30,6 +30,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
         #region Fields
 
+        private string _displayName;
+
         /// <summary>
         /// Stores whether this sensor entry is selected.
         /// </summary>
@@ -55,9 +57,13 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         public HardwareTreeNodeViewModel Sensor { get; }
 
         /// <summary>
-        /// Gets the supplied label for this sensor entry.
+        /// Gets the label for this sensor entry.
         /// </summary>
-        public string DisplayName { get; }
+        public string DisplayName
+        {
+            get => _displayName;
+            internal set => SetField(ref _displayName, value);
+        }
 
         /// <summary>
         /// Gets or sets whether this sensor entry is selected.

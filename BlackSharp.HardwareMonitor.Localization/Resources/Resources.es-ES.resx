@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Idioma</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>No se pudo reiniciar la aplicación.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Más tarde</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>El nuevo idioma se aplicará después de reiniciar la aplicación. ¿Reiniciar ahora?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Reiniciar ahora</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Es necesario reiniciar</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Selecciona el idioma de la aplicación. Solo se muestran las traducciones instaladas.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Se requiere un host de escucha del servidor.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Los cambios de idioma, escucha, TLS y salida del propietario se aplican después de reiniciar el servicio.</value>
+    <value>Los cambios de escucha, TLS y salida del propietario se aplican después de reiniciar el servicio.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Modo de transmisión de actualizaciones</value>

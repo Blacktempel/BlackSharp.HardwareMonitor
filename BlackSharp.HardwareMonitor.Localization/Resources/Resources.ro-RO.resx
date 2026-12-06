@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Limbă</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Aplicația nu a putut fi repornită.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Mai târziu</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Noua limbă va fi aplicată după repornirea aplicației. Repornești acum?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Repornește acum</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Este necesară repornirea</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Selectează limba aplicației. Sunt afișate numai traducerile instalate.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Este necesară o gazdă de ascultare a serverului.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Modificările de limbă, ascultare, TLS și ieșirea proprietarului intră în vigoare după repornirea serviciului.</value>
+    <value>Modificările de ascultare, TLS și ieșirea proprietarului intră în vigoare după repornirea serviciului.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Mod de transmitere a actualizărilor</value>

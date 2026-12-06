@@ -244,21 +244,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Bahasa</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Aplikasi tidak dapat dimulai ulang.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Nanti</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Bahasa baru akan diterapkan setelah aplikasi dimulai ulang. Mulai ulang sekarang?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Mulai ulang sekarang</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Diperlukan mulai ulang</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Pilih bahasa aplikasi. Hanya terjemahan terinstal yang ditampilkan.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Host pendengar server diperlukan.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Perubahan bahasa, pendengar, TLS, dan keluarnya pemilik berlaku setelah layanan dimulai ulang.</value>
+    <value>Perubahan pendengar, TLS, dan keluarnya pemilik berlaku setelah layanan dimulai ulang.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Mode transmisi pembaruan</value>

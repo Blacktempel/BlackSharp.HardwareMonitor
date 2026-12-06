@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using BlackSharp.HardwareMonitor.Localization;
+using BlackSharp.HardwareMonitor.MVVM.Models;
 using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
 using BlackSharp.MVVM.ComponentModel;
@@ -11,7 +12,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
     /// <summary>
     /// Provides presentation state and commands for remote update target.
     /// </summary>
-    public sealed class RemoteUpdateTargetViewModel : ViewModelBase
+    public sealed class RemoteUpdateTargetViewModel : ViewModelBase, ILocalizedViewModel
     {
         #region Constructor
 
@@ -25,6 +26,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         public RemoteUpdateTargetViewModel(RemoteUpdateTarget target)
         {
             Target = target ?? throw new ArgumentNullException(nameof(target));
+
+            LocalizedViewModelSubscriptions.Register(this);
         }
 
         #endregion
@@ -35,6 +38,16 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         private bool   _isSelected;
         private double _progressPercent;
         private string _statusText = string.Empty;
+
+        /// <summary>
+        /// Stores the last update status shown for the target.
+        /// </summary>
+        private RemoteUpdateStatus _updateStatus;
+
+        /// <summary>
+        /// Stores the local message shown in place of a remote status.
+        /// </summary>
+        private LocalizedMessage _statusMessage;
 
         #endregion
 
@@ -107,8 +120,11 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
                 return;
             }
 
+            _updateStatus   = status;
+            _statusMessage  = null;
+
             ProgressPercent = status.ProgressPercent.GetValueOrDefault();
-            StatusText      = HardwareMonitorTranslation.RemoteUpdateStatus(status);
+            RefreshLocalization();
 
             if (status.State == RemoteUpdateJobState.UpdateAvailable)
             {
@@ -123,7 +139,15 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <param name="exception">The exception that describes the reported failure.</param>
         public void SetFailure(Exception exception)
         {
-            StatusText = exception?.Message ?? LanguageResources.RemoteUpdateFailed;
+            if (exception is null)
+            {
+                SetLocalizedStatus(nameof(LanguageResources.RemoteUpdateFailed));
+            }
+            else
+            {
+                SetStatus(exception.Message);
+            }
+
             IsEligible = false;
             IsSelected = false;
         }
@@ -134,7 +158,46 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <param name="status">The status used by the operation.</param>
         public void SetStatus(string status)
         {
-            StatusText = status ?? string.Empty;
+            _updateStatus  = null;
+            _statusMessage = null;
+            StatusText     = status ?? string.Empty;
+        }
+
+        #endregion
+
+        #region Internal
+
+        /// <summary>
+        /// Sets a locally translated status for the update target.
+        /// </summary>
+        /// <param name="resourceKey">The message resource key.</param>
+        internal void SetLocalizedStatus(string resourceKey)
+        {
+            _updateStatus  = null;
+            _statusMessage = new LocalizedMessage(resourceKey);
+            RefreshLocalization();
+        }
+
+        #endregion
+
+        #region Private
+
+        /// <inheritdoc/>
+        void ILocalizedViewModel.RefreshLocalization() => RefreshLocalization();
+
+        /// <summary>
+        /// Updates the display text for the last known status.
+        /// </summary>
+        private void RefreshLocalization()
+        {
+            if (_updateStatus is not null)
+            {
+                StatusText = HardwareMonitorTranslation.RemoteUpdateStatus(_updateStatus);
+            }
+            else if (_statusMessage is not null)
+            {
+                StatusText = _statusMessage.Text;
+            }
         }
 
         #endregion

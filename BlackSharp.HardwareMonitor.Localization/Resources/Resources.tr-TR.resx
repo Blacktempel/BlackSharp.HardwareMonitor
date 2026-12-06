@@ -244,21 +244,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Dil</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Uygulama yeniden başlatılamadı.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Daha sonra</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Uygulama yeniden başlatıldıktan sonra yeni dil uygulanacaktır. Şimdi yeniden başlatılsın mı?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Şimdi yeniden başlat</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Yeniden başlatma gerekli</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Uygulama dilini seç. Yalnızca yüklü çeviriler gösterilir.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Bir sunucu dinleyici ana bilgisayarı gereklidir.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Dil, dinleyici, TLS ve sahip çıkışı değişiklikleri hizmet yeniden başlatıldıktan sonra geçerli olur.</value>
+    <value>Dinleyici, TLS ve sahip çıkışı değişiklikleri hizmet yeniden başlatıldıktan sonra geçerli olur.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Güncelleme aktarım modu</value>

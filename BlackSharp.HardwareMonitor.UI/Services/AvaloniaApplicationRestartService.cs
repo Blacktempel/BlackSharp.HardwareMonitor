@@ -46,31 +46,6 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         #region Public
 
         /// <inheritdoc/>
-        public async Task<bool> ConfirmRestartAsync()
-        {
-            var laterButton   = DialogButton.CreateButton(DialogButtonType.No, Resources.RestartLater, true);
-            var restartButton = DialogButton.CreateButton(DialogButtonType.Yes, Resources.RestartNow, true);
-
-            laterButton.IsDefault = true;
-
-            var messageBox = new MessageBox(DialogType.Confirmation)
-            {
-                Title         = Resources.RestartRequiredTitle,
-                Message       = Resources.LanguageRestartMessage,
-                DialogButtons = new[] { laterButton, restartButton },
-                Width         = 480,
-                Height        = double.NaN,
-                MinHeight     = 0,
-                SizeToContent = SizeToContent.Height,
-                CanResize     = false,
-            };
-
-            await messageBox.ShowDialog(_owner);
-
-            return messageBox.Result == DialogButtonType.Yes;
-        }
-
-        /// <inheritdoc/>
         public async Task<bool> ConfirmFullResetAsync()
         {
             var buttons  = DialogButton.CreateDefaultButtons(DialogButtons.YesNo);
@@ -92,15 +67,9 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         }
 
         /// <inheritdoc/>
-        public bool TryRestart()
-        {
-            return TryStartReplacement(false);
-        }
-
-        /// <inheritdoc/>
         public bool TryRestartForFullReset()
         {
-            return TryStartReplacement(true);
+            return TryStartReplacement();
         }
 
         #endregion
@@ -114,10 +83,9 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         /// <param name="directory">The application directory.</param>
         /// <param name="processID">The running process identifier.</param>
         /// <param name="arguments">The original command line including its executable.</param>
-        /// <param name="fullReset">Whether the replacement should perform a full reset.</param>
         /// <returns>The replacement process command.</returns>
         internal static ProcessStartInfo BuildReplacementStartInfo(
-            string processPath, string directory, int processID, IReadOnlyList<string> arguments, bool fullReset)
+            string processPath, string directory, int processID, IReadOnlyList<string> arguments)
         {
             var startInfo = new ProcessStartInfo
             {
@@ -126,11 +94,8 @@ namespace BlackSharp.HardwareMonitor.UI.Services
                 WorkingDirectory = directory,
             };
 
-            if (fullReset)
-            {
-                startInfo.ArgumentList.Add(HardwareMonitorFullReset.ResetParentProcessArgument);
-                startInfo.ArgumentList.Add(processID.ToString(System.Globalization.CultureInfo.InvariantCulture));
-            }
+            startInfo.ArgumentList.Add(HardwareMonitorFullReset.ResetParentProcessArgument);
+            startInfo.ArgumentList.Add(processID.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
             // Copy the original user arguments, excluding the command-line executable.
             for (int index = 1; index < arguments.Count; ++index)
@@ -146,11 +111,10 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         #region Private
 
         /// <summary>
-        /// Starts a replacement with the original arguments and optionally requests a full reset.
+        /// Starts a replacement process with the full reset marker and the original arguments.
         /// </summary>
-        /// <param name="fullReset">Whether the replacement must delete local data after this process exits.</param>
         /// <returns>Whether the replacement process was started.</returns>
-        private static bool TryStartReplacement(bool fullReset)
+        private static bool TryStartReplacement()
         {
             // Restart only classic desktop lifetimes with a known executable path. Preserve the
             // original command line when launching the replacement process.
@@ -167,8 +131,7 @@ namespace BlackSharp.HardwareMonitor.UI.Services
                     Environment.ProcessPath,
                     AppContext.BaseDirectory,
                     Environment.ProcessId,
-                    Environment.GetCommandLineArgs(),
-                    fullReset);
+                    Environment.GetCommandLineArgs());
 
                 using var process = Process.Start(startInfo);
 

@@ -33,21 +33,9 @@ namespace BlackSharp.HardwareMonitor.UI.MockData
         #region Public
 
         /// <inheritdoc/>
-        public Task<bool> ConfirmRestartAsync()
-        {
-            return Task.FromResult(false);
-        }
-
-        /// <inheritdoc/>
         public Task<bool> ConfirmFullResetAsync()
         {
             return Task.FromResult(false);
-        }
-
-        /// <inheritdoc/>
-        public bool TryRestart()
-        {
-            return false;
         }
 
         /// <inheritdoc/>

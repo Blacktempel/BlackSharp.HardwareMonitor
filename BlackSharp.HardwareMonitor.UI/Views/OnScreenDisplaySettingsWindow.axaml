@@ -6,14 +6,13 @@
                                 xmlns:controls="using:BlackSharp.HardwareMonitor.UI.Controls"
                                 xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
                                 xmlns:global="using:BlackSharp.HardwareMonitor.UI"
-                                xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
                                 xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
                                 xmlns:models="using:BlackSharp.HardwareMonitor.MVVM.Models"
                                 xmlns:uiControls="using:BlackSharp.UI.Avalonia.Controls"
                                 xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
                                 x:DataType="vm:OnScreenDisplaySettingsWindowViewModel"
                                 Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.OnScreenDisplaySettings}"
-                                Title="{x:Static language:Resources.OnScreenDisplayHeader}"
+                                Title="{DynamicResource OnScreenDisplayHeader}"
                                 Width="760"
                                 Height="500"
                                 MinWidth="650"
@@ -28,16 +27,16 @@
     <uiControls:SettingsLayout Theme="{StaticResource SinglePageSettingsLayoutTheme}"
                                Margin="14,14,14,0"
                                SelectedIndex="0"
-                               SaveButtonContent="{x:Static language:Resources.SettingsSaveHeader}"
+                               SaveButtonContent="{DynamicResource SettingsSaveHeader}"
                                SaveButtonCommand="{Binding SaveCommand}"
-                               CloseButtonContent="{x:Static language:Resources.CancelHeader}"
+                               CloseButtonContent="{DynamicResource CancelHeader}"
                                CloseButtonCommand="{Binding CancelCommand}">
         <TabItem>
             <uiControls:SettingsCategoryPanel Theme="{StaticResource SettingsCategoryPanelTheme}"
                                               CategoryPaneWidth="{data:ScaledControlSize 60, FixedSize=140}"
                                               CategoryTemplate="{StaticResource SettingsCategoryItemTemplate}"
                                               CategoryItemContainerTheme="{StaticResource SettingsCategoryListItemTheme}"
-                                              CategoryToggleToolTip="{x:Static language:Resources.ToggleSettingsCategories}"
+                                              CategoryToggleToolTip="{DynamicResource ToggleSettingsCategories}"
                                               Categories="{Binding Categories}"
                                               SelectedCategory="{Binding SelectedCategory, Mode=TwoWay}">
                 <!-- Settings for the selected category -->
@@ -49,11 +48,11 @@
                             <!-- Appearance category -->
                             <StackPanel IsVisible="{Binding IsAppearanceCategorySelected}" Spacing="18">
                                 <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
-                                           Text="{x:Static language:Resources.SettingsAppearanceCategoryHeader}"/>
+                                           Text="{DynamicResource SettingsAppearanceCategoryHeader}"/>
                                 <!-- Opacity -->
                                 <StackPanel Spacing="6">
                                     <TextBlock Theme="{StaticResource SettingsTextBlockTheme}"
-                                               Text="{x:Static language:Resources.OnScreenDisplayOpacity}"/>
+                                               Text="{DynamicResource OnScreenDisplayOpacity}"/>
 
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                         <Slider Minimum="{x:Static models:OnScreenDisplaySettings.MinimumOpacity}"
@@ -61,7 +60,7 @@
                                                 TickFrequency="0.01"
                                                 IsSnapToTickEnabled="True"
                                                 Value="{Binding Opacity, Mode=TwoWay}"
-                                                ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayOpacityToolTip}"/>
+                                                ToolTip.Tip="{DynamicResource OnScreenDisplayOpacityToolTip}"/>
 
                                         <NumericUpDown Grid.Column="1"
                                                        Minimum="{Binding MinimumOpacity}"
@@ -69,14 +68,14 @@
                                                        Increment="0.01"
                                                        FormatString="F2"
                                                        Value="{Binding Opacity, Mode=TwoWay}"
-                                                       ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayOpacityToolTip}"/>
+                                                       ToolTip.Tip="{DynamicResource OnScreenDisplayOpacityToolTip}"/>
                                     </Grid>
                                 </StackPanel>
 
                                 <!-- OSD text scale -->
                                 <StackPanel Spacing="6">
                                     <TextBlock Theme="{StaticResource SettingsTextBlockTheme}"
-                                               Text="{x:Static language:Resources.OnScreenDisplayFontScale}"/>
+                                               Text="{DynamicResource OnScreenDisplayFontScale}"/>
 
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                         <Slider Minimum="{x:Static models:OnScreenDisplaySettings.MinimumFontScale}"
@@ -84,7 +83,7 @@
                                                 TickFrequency="0.01"
                                                 IsSnapToTickEnabled="True"
                                                 Value="{Binding FontScale, Mode=TwoWay}"
-                                                ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayFontScaleToolTip}"/>
+                                                ToolTip.Tip="{DynamicResource OnScreenDisplayFontScaleToolTip}"/>
 
                                         <NumericUpDown Grid.Column="1"
                                                        Minimum="{Binding MinimumFontScale}"
@@ -92,7 +91,7 @@
                                                        Increment="0.01"
                                                        FormatString="F2"
                                                        Value="{Binding FontScale, Mode=TwoWay}"
-                                                       ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayFontScaleToolTip}"/>
+                                                       ToolTip.Tip="{DynamicResource OnScreenDisplayFontScaleToolTip}"/>
                                     </Grid>
                                 </StackPanel>
                             </StackPanel>
@@ -100,44 +99,44 @@
                             <!-- Window category -->
                             <StackPanel IsVisible="{Binding IsWindowCategorySelected}" Spacing="18">
                                 <TextBlock Theme="{StaticResource SettingsHeaderTextBlockTheme}"
-                                           Text="{x:Static language:Resources.OnScreenDisplayWindowCategoryHeader}"/>
+                                           Text="{DynamicResource OnScreenDisplayWindowCategoryHeader}"/>
                                 <!-- Width -->
                                 <StackPanel Spacing="6">
                                     <TextBlock Theme="{StaticResource SettingsTextBlockTheme}"
-                                               Text="{x:Static language:Resources.OnScreenDisplayWidth}"/>
+                                               Text="{DynamicResource OnScreenDisplayWidth}"/>
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                         <Slider Minimum="{x:Static models:OnScreenDisplaySettings.MinimumWidth}"
                                                 Maximum="{x:Static models:OnScreenDisplaySettings.MaximumWidth}"
                                                 TickFrequency="1"
                                                 IsSnapToTickEnabled="True"
                                                 Value="{Binding Width, Mode=TwoWay}"
-                                                AutomationProperties.Name="{x:Static language:Resources.OnScreenDisplayWidth}"
-                                                ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayWidthToolTip}"/>
+                                                AutomationProperties.Name="{DynamicResource OnScreenDisplayWidth}"
+                                                ToolTip.Tip="{DynamicResource OnScreenDisplayWidthToolTip}"/>
                                         <NumericUpDown Grid.Column="1"
                                                        Minimum="{Binding MinimumWidth}"
                                                        Maximum="{Binding MaximumWidth}"
                                                        Increment="1"
                                                        FormatString="F0"
                                                        Value="{Binding Width, Mode=TwoWay}"
-                                                       AutomationProperties.Name="{x:Static language:Resources.OnScreenDisplayWidth}"
-                                                       ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayWidthToolTip}"/>
+                                                       AutomationProperties.Name="{DynamicResource OnScreenDisplayWidth}"
+                                                       ToolTip.Tip="{DynamicResource OnScreenDisplayWidthToolTip}"/>
                                     </Grid>
                                 </StackPanel>
 
                                 <!-- Always on top -->
-                                <CheckBox Content="{x:Static language:Resources.OnScreenDisplayAlwaysOnTop}"
+                                <CheckBox Content="{DynamicResource OnScreenDisplayAlwaysOnTop}"
                                           IsChecked="{Binding AlwaysOnTop, Mode=TwoWay}"
-                                          ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayAlwaysOnTopToolTip}"/>
+                                          ToolTip.Tip="{DynamicResource OnScreenDisplayAlwaysOnTopToolTip}"/>
 
                                 <!-- Click through -->
-                                <CheckBox Content="{x:Static language:Resources.OnScreenDisplayClickThrough}"
+                                <CheckBox Content="{DynamicResource OnScreenDisplayClickThrough}"
                                           IsChecked="{Binding ClickThrough, Mode=TwoWay}"
-                                          ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayClickThroughToolTip}"/>
+                                          ToolTip.Tip="{DynamicResource OnScreenDisplayClickThroughToolTip}"/>
 
                                 <!-- Hide title bar -->
-                                <CheckBox Content="{x:Static language:Resources.OnScreenDisplayHideTitleBar}"
+                                <CheckBox Content="{DynamicResource OnScreenDisplayHideTitleBar}"
                                           IsChecked="{Binding HideTitleBar, Mode=TwoWay}"
-                                          ToolTip.Tip="{x:Static language:Resources.OnScreenDisplayHideTitleBarToolTip}"/>
+                                          ToolTip.Tip="{DynamicResource OnScreenDisplayHideTitleBarToolTip}"/>
                             </StackPanel>
                         </Grid>
                     </Border>

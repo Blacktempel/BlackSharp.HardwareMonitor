@@ -39,7 +39,12 @@
                            IsVisible="{Binding IsApplicationLanguage}"
                            Source="{DynamicResource LanguageSettingsIconImage}"
                            Stretch="Uniform"/>
-                    <TextBlock VerticalAlignment="Center" Text="{Binding DisplayName}"/>
+                    <TextBlock VerticalAlignment="Center"
+                               IsVisible="{Binding !IsApplicationLanguage}"
+                               Text="{Binding DisplayName}"/>
+                    <TextBlock VerticalAlignment="Center"
+                               IsVisible="{Binding IsApplicationLanguage}"
+                               Text="{DynamicResource UseApplicationLanguage}"/>
                 </StackPanel>
             </DataTemplate>
 

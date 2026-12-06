@@ -5,9 +5,8 @@
                           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                           xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
                           xmlns:global="using:BlackSharp.HardwareMonitor.UI"
-                          xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
                           xmlns:ui="using:BlackSharp.HardwareMonitor.UI.Controls"
-                          Title="{x:Static language:Resources.DonationReminderTitle}"
+                          Title="{DynamicResource DonationReminderTitle}"
                           Width="{data:ScaledControlSize 300, FixedSize=320}"
                           SizeToContent="Height"
                           CanResize="False"
@@ -34,23 +33,23 @@
                     <TextBlock FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.8, Source={x:Static global:Global.FontManager}}"
                                FontWeight="SemiBold"
                                TextWrapping="Wrap"
-                               Text="{x:Static language:Resources.DonationReminderGreeting}"/>
+                               Text="{DynamicResource DonationReminderGreeting}"/>
                     <TextBlock Opacity="0.72"
                                TextWrapping="Wrap"
-                               Text="{x:Static language:Resources.DonationReminderSubtitle}"/>
+                               Text="{DynamicResource DonationReminderSubtitle}"/>
                 </StackPanel>
             </Grid>
 
             <TextBlock Grid.Row="1"
                        Margin="0,24,0,0"
                        FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                       Text="{x:Static language:Resources.DonationReminderMessage}"
+                       Text="{DynamicResource DonationReminderMessage}"
                        TextWrapping="Wrap"/>
 
             <TextBlock Grid.Row="2"
                        Margin="0,14,0,0"
                        FontSize="{data:ScaledFontBinding Path=GlobalFontSize, Factor=1.25, Source={x:Static global:Global.FontManager}}"
-                       Text="{x:Static language:Resources.DonationReminderOptionalMessage}"
+                       Text="{DynamicResource DonationReminderOptionalMessage}"
                        TextWrapping="Wrap"/>
 
             <TextBlock x:Name="LinkErrorText"
@@ -58,7 +57,7 @@
                        Margin="0,16,0,0"
                        Foreground="{DynamicResource SystemFillColorCriticalBrush}"
                        IsVisible="False"
-                       Text="{x:Static language:Resources.DonationLinkOpenFailed}"
+                       Text="{DynamicResource DonationLinkOpenFailed}"
                        TextWrapping="Wrap"/>
 
             <Grid Grid.Row="4"
@@ -67,16 +66,16 @@
                 <Button Grid.Column="0"
                         MinWidth="140"
                         Click="GitHubSponsorsClick"
-                        Content="{x:Static language:Resources.DonationGitHubSponsorsHeader}"/>
+                        Content="{DynamicResource DonationGitHubSponsorsHeader}"/>
                 <Button Grid.Column="1"
                         MinWidth="110"
                         Margin="10,0,0,0"
                         Click="PayPalClick"
-                        Content="{x:Static language:Resources.DonationPayPalHeader}"/>
+                        Content="{DynamicResource DonationPayPalHeader}"/>
                 <Button Grid.Column="3"
                         MinWidth="120"
                         Click="RemindLaterClick"
-                        Content="{x:Static language:Resources.DonationRemindLaterHeader}"
+                        Content="{DynamicResource DonationRemindLaterHeader}"
                         IsCancel="True"/>
             </Grid>
         </Grid>

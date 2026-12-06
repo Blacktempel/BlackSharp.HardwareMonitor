@@ -1,9 +1,9 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
+using BlackSharp.HardwareMonitor.Localization;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
 using BlackSharp.MVVM.ComponentModel;
 using System.Diagnostics;
-using System.Globalization;
 using System.Net.Sockets;
 
 namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
@@ -184,7 +184,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <returns>The localized percentage or an empty string.</returns>
         private static string FormatUsage(double? usage)
         {
-            return usage?.ToString("P1", CultureInfo.CurrentCulture) ?? string.Empty;
+            return usage?.ToString("P1", Culture.GetCurrent()) ?? string.Empty;
         }
 
         /// <summary>

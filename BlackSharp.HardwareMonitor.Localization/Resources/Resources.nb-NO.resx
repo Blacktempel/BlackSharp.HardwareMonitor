@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Språk</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Programmet kunne ikke startes på nytt.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Senere</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Det nye språket tas i bruk etter at programmet er startet på nytt. Starte på nytt nå?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Start på nytt nå</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Omstart kreves</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Velg programspråk. Bare installerte oversettelser vises.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>En vert for serverens lytteadresse kreves.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Endringer i språk, lytteadresse, TLS og eieravslutning trer i kraft etter at tjenesten startes på nytt.</value>
+    <value>Endringer i lytteadresse, TLS og eieravslutning trer i kraft etter at tjenesten startes på nytt.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Overføringsmodus for oppdateringer</value>

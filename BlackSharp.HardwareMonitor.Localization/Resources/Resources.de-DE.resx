@@ -360,21 +360,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Sprache</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Die Anwendung konnte nicht neu gestartet werden.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Später</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Die neue Sprache wird nach einem Neustart der Anwendung angewendet. Jetzt neu starten?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Jetzt neu starten</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Neustart erforderlich</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Wähle die Anwendungssprache aus. Es werden nur installierte Übersetzungen angezeigt.</value>
   </data>
@@ -841,7 +826,7 @@
     <value>Ein Host für den Server-Listener ist erforderlich.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Änderungen an Sprache, Listener, TLS und Verhalten beim Beenden des Besitzers werden nach einem Neustart des Services wirksam.</value>
+    <value>Änderungen an Listener, TLS und Verhalten beim Beenden des Besitzers werden nach einem Neustart des Services wirksam.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Übertragungsmodus für Aktualisierungen</value>

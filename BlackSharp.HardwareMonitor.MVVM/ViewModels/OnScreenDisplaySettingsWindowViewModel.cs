@@ -2,6 +2,7 @@
 
 using BlackSharp.Core.Collections;
 using BlackSharp.HardwareMonitor.MVVM.Models;
+using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.MVVM.ComponentModel;
 using BlackSharp.MVVM.Models;
 using CommunityToolkit.Mvvm.Input;
@@ -12,7 +13,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
     /// <summary>
     /// Edits a draft of on-screen display preferences for a settings dialog.
     /// </summary>
-    public sealed class OnScreenDisplaySettingsWindowViewModel : ViewModelBase
+    public sealed class OnScreenDisplaySettingsWindowViewModel : ViewModelBase, ILocalizedViewModel
     {
         #region Constructor
 
@@ -33,6 +34,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             SaveCommand   = new RelayCommand(Save);
             CancelCommand = new RelayCommand(RequestClose);
+
+            LocalizedViewModelSubscriptions.Register(this);
         }
 
         #endregion
@@ -89,11 +92,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Gets the sections available in the display settings dialog.
         /// </summary>
-        public ObservableCollectionEx<SelectionItem<OnScreenDisplaySettingsCategory>> Categories { get; } = new()
-        {
-            new(OnScreenDisplaySettingsCategory.Appearance, LanguageResources.SettingsAppearanceCategoryHeader   ),
-            new(OnScreenDisplaySettingsCategory.Window    , LanguageResources.OnScreenDisplayWindowCategoryHeader),
-        };
+        public ObservableCollectionEx<SelectionItem<OnScreenDisplaySettingsCategory>> Categories { get; } = new(CreateCategories());
 
         /// <summary>
         /// Gets or sets the selected settings section.
@@ -188,6 +187,24 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         #endregion
 
         #region Private
+
+        /// <summary>
+        /// Updates the section labels and retains the current section.
+        /// </summary>
+        void ILocalizedViewModel.RefreshLocalization()
+        {
+            SelectedCategory = LocalizedChoices.Refresh(Categories, SelectedCategory, CreateCategories());
+        }
+
+        /// <summary>
+        /// Creates the display settings sections with the current labels.
+        /// </summary>
+        /// <returns>The translated sections.</returns>
+        private static SelectionItem<OnScreenDisplaySettingsCategory>[] CreateCategories() =>
+        [
+            new(OnScreenDisplaySettingsCategory.Appearance, LanguageResources.SettingsAppearanceCategoryHeader   ),
+            new(OnScreenDisplaySettingsCategory.Window    , LanguageResources.OnScreenDisplayWindowCategoryHeader),
+        ];
 
         /// <summary>
         /// Applies the draft preferences to the on-screen display.

@@ -247,21 +247,6 @@
   <data name="LanguageHeader" xml:space="preserve">
     <value>Kieli</value>
   </data>
-  <data name="LanguageRestartFailed" xml:space="preserve">
-    <value>Sovellusta ei voitu käynnistää uudelleen.</value>
-  </data>
-  <data name="RestartLater" xml:space="preserve">
-    <value>Myöhemmin</value>
-  </data>
-  <data name="LanguageRestartMessage" xml:space="preserve">
-    <value>Uusi kieli otetaan käyttöön sovelluksen uudelleenkäynnistyksen jälkeen. Käynnistetäänkö nyt uudelleen?</value>
-  </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Käynnistä uudelleen nyt</value>
-  </data>
-  <data name="RestartRequiredTitle" xml:space="preserve">
-    <value>Uudelleenkäynnistys vaaditaan</value>
-  </data>
   <data name="LanguageToolTip" xml:space="preserve">
     <value>Valitse sovelluksen kieli. Vain asennetut käännökset näytetään.</value>
   </data>
@@ -704,7 +689,7 @@
     <value>Palvelimen kuunteluosoite vaaditaan.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Kielen, kuunteluosoitteen, TLS:n ja omistajan sulkeutumisen muutokset tulevat voimaan palvelun uudelleenkäynnistyksen jälkeen.</value>
+    <value>Kuunteluosoitteen, TLS:n ja omistajan sulkeutumisen muutokset tulevat voimaan palvelun uudelleenkäynnistyksen jälkeen.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Päivitysten siirtotila</value>

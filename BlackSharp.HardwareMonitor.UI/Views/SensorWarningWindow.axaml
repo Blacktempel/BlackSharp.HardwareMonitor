@@ -8,7 +8,6 @@
                                 xmlns:data="using:BlackSharp.HardwareMonitor.UI.Data"
                                 xmlns:global="using:BlackSharp.HardwareMonitor.UI"
                                 xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
-                                xmlns:language="using:BlackSharp.HardwareMonitor.Localization.Resources"
                                 xmlns:models="using:BlackSharp.HardwareMonitor.MVVM.Models"
                                 xmlns:mockData="using:BlackSharp.HardwareMonitor.UI.MockData"
                                 xmlns:selection="using:BlackSharp.MVVM.Models"
@@ -16,7 +15,7 @@
                                 xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
                                 x:DataType="vm:SensorWarningWindowViewModel"
                                 Design.DataContext="{x:Static mockData:HardwareMonitorDesignData.SensorWarningWindow}"
-                                Title="{Binding Title, FallbackValue={x:Static language:Resources.SensorWarningsHeader}}"
+                                Title="{Binding Title}"
                                 Width="660"
                                 Height="480"
                                 MinWidth="500"
@@ -37,9 +36,9 @@
 
     <uiControls:SettingsLayout Margin="14,14,14,0"
                                Theme="{StaticResource SinglePageSettingsLayoutTheme}"
-                               SaveButtonContent="{x:Static language:Resources.SettingsSaveHeader}"
+                               SaveButtonContent="{DynamicResource SettingsSaveHeader}"
                                SaveButtonCommand="{Binding SaveCommand}"
-                               CloseButtonContent="{x:Static language:Resources.CancelHeader}"
+                               CloseButtonContent="{DynamicResource CancelHeader}"
                                CloseButtonCommand="{Binding CancelCommand}">
         <uiControls:SettingsLayout.Styles>
             <Style Selector="uiControls|SettingsLayout /template/ Button#PART_SaveButton, uiControls|SettingsLayout /template/ Button#PART_CloseButton">
@@ -52,7 +51,7 @@
                        TextWrapping="Wrap"/>
         </uiControls:SettingsLayout.FooterStatusContent>
 
-        <TabItem Header="{x:Static language:Resources.SensorWarningsHeader}" IsSelected="True">
+        <TabItem Header="{DynamicResource SensorWarningsHeader}" IsSelected="True">
             <Grid Margin="4,0,4,12"
                   RowDefinitions="Auto,Auto,*"
                   RowSpacing="12">
@@ -72,7 +71,7 @@
                       ColumnDefinitions="*,Auto">
                     <TextBlock VerticalAlignment="Center"
                                Opacity="0.75"
-                               Text="{x:Static language:Resources.SensorWarningsHeader}"/>
+                               Text="{DynamicResource SensorWarningsHeader}"/>
 
                     <Button Grid.Column="1"
                             Width="{data:ScaledControlSize 30}"
@@ -84,8 +83,8 @@
                             Content="+"
                             Command="{Binding AddRuleCommand}"
                             IsEnabled="{Binding CanEdit}"
-                            AutomationProperties.Name="{x:Static language:Resources.SensorWarningAddHeader}"
-                            ToolTip.Tip="{x:Static language:Resources.SensorWarningAddToolTip}"/>
+                            AutomationProperties.Name="{DynamicResource SensorWarningAddHeader}"
+                            ToolTip.Tip="{DynamicResource SensorWarningAddToolTip}"/>
                 </Grid>
 
                 <ScrollViewer Grid.Row="2"
@@ -103,12 +102,12 @@
                                           ColumnSpacing="10">
                                         <CheckBox VerticalAlignment="Center"
                                                   IsChecked="{Binding IsEnabled, Mode=TwoWay}"
-                                                  ToolTip.Tip="{x:Static language:Resources.SensorWarningEnabledToolTip}"/>
+                                                  ToolTip.Tip="{DynamicResource SensorWarningEnabledToolTip}"/>
 
                                         <ComboBox Grid.Column="1"
                                                   ItemsSource="{Binding Comparisons}"
                                                   SelectedItem="{Binding SelectedComparison, Mode=TwoWay}"
-                                                  ToolTip.Tip="{x:Static language:Resources.SensorWarningDirectionToolTip}">
+                                                  ToolTip.Tip="{DynamicResource SensorWarningDirectionToolTip}">
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate x:DataType="selection:SelectionItem">
                                                     <TextBlock Text="{Binding DisplayName}"/>
@@ -121,7 +120,7 @@
                                                        Minimum="-1000000000000000000000000"
                                                        Maximum="1000000000000000000000000"
                                                        Value="{Binding Threshold, Mode=TwoWay}"
-                                                       ToolTip.Tip="{x:Static language:Resources.SensorWarningThresholdToolTip}"/>
+                                                       ToolTip.Tip="{DynamicResource SensorWarningThresholdToolTip}"/>
 
                                         <Button Grid.Column="3"
                                                 Width="{data:ScaledControlSize 30}"
@@ -131,8 +130,8 @@
                                                 VerticalContentAlignment="Center"
                                                 Command="{Binding $parent[controls:HardwareMonitorWindow].((vm:SensorWarningWindowViewModel)DataContext).RemoveRuleCommand}"
                                                 CommandParameter="{Binding}"
-                                                AutomationProperties.Name="{x:Static language:Resources.SensorWarningRemoveHeader}"
-                                                ToolTip.Tip="{x:Static language:Resources.SensorWarningRemoveToolTip}">
+                                                AutomationProperties.Name="{DynamicResource SensorWarningRemoveHeader}"
+                                                ToolTip.Tip="{DynamicResource SensorWarningRemoveToolTip}">
                                             <Image Width="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                                    Height="{Binding Path=GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                                                    HorizontalAlignment="Center"

@@ -57,10 +57,14 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// </summary>
         private decimal _intervalMilliseconds;
 
+        private string _intervalToolTip;
+
         /// <summary>
         /// Whether the editor displays the inherited interval.
         /// </summary>
         private bool    _useDefaultInterval;
+
+        private string _useDefaultIntervalToolTip;
 
         #endregion
 
@@ -95,7 +99,11 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Gets the description of the interval field.
         /// </summary>
-        public string IntervalToolTip { get; }
+        public string IntervalToolTip
+        {
+            get => _intervalToolTip;
+            private set => SetField(ref _intervalToolTip, value);
+        }
 
         /// <summary>
         /// Gets the longest supported custom interval in milliseconds.
@@ -126,7 +134,11 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         /// <summary>
         /// Gets the description of the default interval switch.
         /// </summary>
-        public string UseDefaultIntervalToolTip { get; }
+        public string UseDefaultIntervalToolTip
+        {
+            get => _useDefaultIntervalToolTip;
+            private set => SetField(ref _useDefaultIntervalToolTip, value);
+        }
 
         #endregion
 
@@ -155,6 +167,21 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             {
                 OnPropertyChanged(nameof(IntervalMilliseconds));
             }
+        }
+
+        #endregion
+
+        #region Internal
+
+        /// <summary>
+        /// Updates the descriptions of the interval field and its default switch.
+        /// </summary>
+        /// <param name="useDefaultIntervalToolTip">The translated description of the default interval switch.</param>
+        /// <param name="intervalToolTip">The translated description of the interval field.</param>
+        internal void RefreshLocalization(string useDefaultIntervalToolTip, string intervalToolTip)
+        {
+            UseDefaultIntervalToolTip = useDefaultIntervalToolTip;
+            IntervalToolTip           = intervalToolTip;
         }
 
         #endregion

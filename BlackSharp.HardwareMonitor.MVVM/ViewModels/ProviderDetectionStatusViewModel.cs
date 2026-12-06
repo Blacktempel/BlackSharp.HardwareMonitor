@@ -1,7 +1,7 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
+using BlackSharp.HardwareMonitor.Localization;
 using BlackSharp.HardwareMonitoring.Contracts.Telemetry;
-using System.Globalization;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
 
 namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
@@ -33,7 +33,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             Detail = !string.IsNullOrWhiteSpace(diagnostic.Error)
                 ? diagnostic.Error
-                : diagnostic.LastAttemptUtc?.ToLocalTime().ToString("g", CultureInfo.CurrentCulture) ?? string.Empty;
+                : diagnostic.LastAttemptUtc?.ToLocalTime().ToString("g", Culture.GetCurrent()) ?? string.Empty;
         }
 
         #endregion
@@ -129,7 +129,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             }
             else if (diagnostic.DiscoverySucceeded == true && diagnostic.HardwareCount > 0)
             {
-                return string.Format(CultureInfo.CurrentUICulture, LanguageResources.DetectionFoundCount, diagnostic.HardwareCount);
+                return string.Format(Culture.GetCurrent(), LanguageResources.DetectionFoundCount, diagnostic.HardwareCount);
             }
             else if (diagnostic.DiscoverySucceeded == true)
             {
