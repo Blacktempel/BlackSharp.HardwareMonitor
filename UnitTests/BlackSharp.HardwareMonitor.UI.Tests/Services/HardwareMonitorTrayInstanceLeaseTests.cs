@@ -104,11 +104,38 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
             }
 
             // Act
-            using var recovered = HardwareMonitorTrayInstanceLease.TryAcquire(name);
+            using var recovered = abandon
+                ? WaitForAbandonedLease(name, timeout)
+                : HardwareMonitorTrayInstanceLease.TryAcquire(name);
 
             // Assert
             Assert.IsNull(failure);
             Assert.IsNotNull(recovered);
+        }
+
+        #endregion
+
+        #region Private
+
+        /// <summary>
+        /// Tries to acquire the tray lease until acquisition succeeds or the timeout expires.
+        /// </summary>
+        /// <param name="name">The name of the tray mutex.</param>
+        /// <param name="timeout">The maximum time to wait for the lease.</param>
+        /// <returns>The acquired lease, or <see langword="null"/> when the timeout expires.</returns>
+        private static HardwareMonitorTrayInstanceLease WaitForAbandonedLease(string name, TimeSpan timeout)
+        {
+            HardwareMonitorTrayInstanceLease lease = null;
+
+            // Linux can signal Thread.Join before the kernel marks the mutex owner as terminated.
+            SpinWait.SpinUntil(() =>
+            {
+                lease = HardwareMonitorTrayInstanceLease.TryAcquire(name);
+
+                return lease != null;
+            }, timeout);
+
+            return lease;
         }
 
         #endregion
