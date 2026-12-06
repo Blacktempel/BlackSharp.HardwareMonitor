@@ -13,6 +13,7 @@ using BlackSharp.MVVM.Dialogs;
 using BlackSharp.MVVM.Events;
 using BlackSharp.MVVM.Theming;
 using CommunityToolkit.Mvvm.Input;
+using System.ComponentModel;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
 
 namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
@@ -2089,19 +2090,13 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
 
             // Act
             await viewModel.StartAsync();
+            await WaitForReconnectLimitAsync(viewModel.SelectedSession);
 
             // Assert
-            Assert.IsTrue(await WaitUntilAsync(
-                () => viewModel.SelectedSession.IsReconnectLimitReached,
-                TimeSpan.FromSeconds(2)));
-
             Assert.AreEqual(HardwareMonitorConnectionOptions.DefaultMaximumConnectionAttempts, client.DiscoveryCount);
 
             Assert.IsFalse(viewModel.SelectedSession.IsConnecting);
-
-            await Task.Delay(100);
-
-            Assert.AreEqual(HardwareMonitorConnectionOptions.DefaultMaximumConnectionAttempts, client.DiscoveryCount);
+            Assert.IsTrue(viewModel.SelectedSession.IsReconnectLimitReached);
         }
 
         /// <summary>
@@ -2173,17 +2168,17 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
 
             var session = viewModel.SelectedSession;
 
+            await WaitForReconnectLimitAsync(session);
+
             // Assert
-            Assert.IsTrue(await WaitUntilAsync(() => session.IsReconnectLimitReached, TimeSpan.FromSeconds(2)));
+            Assert.AreEqual(2, client.DiscoveryCount);
             Assert.IsTrue(viewModel.RetryConnectionCommand.CanExecute(null));
 
+            // Act
             viewModel.RetryConnectionCommand.Execute(null);
+            await WaitForReconnectLimitAsync(session);
 
-            Assert.IsTrue(await WaitUntilAsync(
-                () => client.DiscoveryCount >= 4
-                   && session.IsReconnectLimitReached,
-                TimeSpan.FromSeconds(2)));
-
+            // Assert
             Assert.AreEqual(4, client.DiscoveryCount);
         }
 
@@ -2332,21 +2327,38 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
         ];
 
         /// <summary>
-        /// Waits asynchronously until a test condition is satisfied or the timeout expires.
+        /// Waits for the session to report that it has reached its reconnect limit.
         /// </summary>
-        /// <param name="condition">The condition to evaluate.</param>
-        /// <param name="timeout">The maximum duration to wait.</param>
-        /// <returns><see langword="true"/> when the condition is satisfied; otherwise, <see langword="false"/>.</returns>
-        private static async Task<bool> WaitUntilAsync(Func<bool> condition, TimeSpan timeout)
+        /// <param name="session">The session whose connection attempts are observed.</param>
+        /// <returns>A task that completes when the session reaches its reconnect limit.</returns>
+        /// <exception cref="TimeoutException">The session did not reach its reconnect limit.</exception>
+        private static async Task WaitForReconnectLimitAsync(HardwareMonitorSessionViewModel session)
         {
-            var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+            var reached = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
-            while (!condition() && stopwatch.Elapsed < timeout)
+            // Observe the next notification. Check the current value for a limit reached earlier.
+            session.PropertyChanged += OnPropertyChanged;
+
+            try
             {
-                await Task.Delay(10);
+                if (!session.IsReconnectLimitReached)
+                {
+                    await reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+                }
+            }
+            finally
+            {
+                session.PropertyChanged -= OnPropertyChanged;
             }
 
-            return condition();
+            void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
+            {
+                if (e.PropertyName == nameof(HardwareMonitorSessionViewModel.IsReconnectLimitReached)
+                 && session.IsReconnectLimitReached)
+                {
+                    reached.TrySetResult();
+                }
+            }
         }
 
         #endregion

@@ -23,7 +23,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
     /// <summary>
     /// Manages connection tabs, hardware presentation and client-wide settings for the main window.
     /// </summary>
-    public sealed class MainWindowViewModel : ViewModelBase, IDisposable
+    public sealed class MainWindowViewModel : ViewModelBase, IDisposable, ILocalizedViewModel
     {
         #region Constructor
 
@@ -174,7 +174,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
             SelectedSession = Sessions.Find(session => string.Equals(session.ID, _settings.SelectedConnectionProfileID, StringComparison.OrdinalIgnoreCase))
                            ?? Sessions.FirstOrDefault();
 
-            Culture.Changed += OnCultureChanged;
+            LocalizedViewModelSubscriptions.Register(this);
         }
 
         #endregion
@@ -1296,7 +1296,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
             _disposed = true;
 
-            Culture.Changed -= OnCultureChanged;
+            LocalizedViewModelSubscriptions.Unregister(this);
 
             Favorites.SaveRequested -= OnFavoriteSaveRequested;
             _favoriteSaveScheduler.Dispose();
@@ -1326,11 +1326,9 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         #region Private
 
         /// <summary>
-        /// Refreshes localized session labels, search results and client status properties.
+        /// Updates localized session labels and search results. Notifies bindings of translated status text.
         /// </summary>
-        /// <param name="sender">The culture event source.</param>
-        /// <param name="e">The culture change event.</param>
-        private void OnCultureChanged(object sender, EventArgs e)
+        void ILocalizedViewModel.RefreshLocalization()
         {
             // Refresh the localized labels and values in each current connection.
             foreach (var session in Sessions)

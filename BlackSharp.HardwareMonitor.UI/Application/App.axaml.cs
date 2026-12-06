@@ -15,6 +15,7 @@ using BlackSharp.HardwareMonitor.MVVM.Models;
 using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitor.MVVM.ViewModels;
 using BlackSharp.HardwareMonitor.UI.Data;
+using BlackSharp.HardwareMonitor.UI.Input;
 using BlackSharp.HardwareMonitor.UI.MockData;
 using BlackSharp.HardwareMonitor.UI.Services;
 using BlackSharp.HardwareMonitor.UI.Views;
@@ -66,6 +67,15 @@ namespace BlackSharp.HardwareMonitor.UI
         /// Tracks the process-wide window-open handler that establishes keyboard focus in new windows.
         /// </summary>
         private IDisposable                              _initialWindowFocusSubscription;
+
+        #endregion
+
+        #region Properties
+
+        /// <summary>
+        /// Gets the keyboard shortcuts for this application instance.
+        /// </summary>
+        internal ClientHotKeys HotKeys { get; } = new();
 
         #endregion
 

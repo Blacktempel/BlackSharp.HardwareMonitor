@@ -485,8 +485,10 @@ namespace BlackSharp.HardwareMonitor.UI.MockData
             // Settings only reads application preferences; connection sessions add no preview value.
             settings.ConnectionProfiles.Clear();
 
+            using var mainWindow = CreateUnstartedMainWindowViewModel(settings);
+
             return new SettingsWindowViewModel(
-                CreateUnstartedMainWindowViewModel(settings),
+                mainWindow,
                 new MockApplicationRestartService(),
                 new MockSettingsDirectoryService());
         }

@@ -441,7 +441,6 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
 
             viewModel.CloseRequested += (_, result) => acceptedProfile = result;
 
-            var configurationLoaded  = SpinWait.SpinUntil(() => viewModel.ServicePort == 28462, TimeSpan.FromSeconds(2));
             var loadedConnectionPort = viewModel.Port;
             var loadedServicePort    = viewModel.ServicePort;
             var loadedLogLevel       = viewModel.SelectedLogLevel.Value;
@@ -475,7 +474,6 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
 
             // Assert
             Assert.IsTrue(viewModel.CanConfigureRemoteConnections);
-            Assert.IsTrue(configurationLoaded);
 
             Assert.AreEqual(28461m, loadedConnectionPort);
             Assert.AreEqual(28462m, loadedServicePort);
@@ -597,10 +595,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
                 false,
                 session);
 
-            // Act and assert
-            Assert.IsTrue(SpinWait.SpinUntil(
-                () => viewModel.ServiceCredentials.Count == 1,
-                TimeSpan.FromSeconds(2)));
+            Assert.HasCount(1, viewModel.ServiceCredentials);
 
             // Act
             viewModel.StartWithOperatingSystem = true;
@@ -712,9 +707,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
                 session);
 
             // Assert
-            Assert.IsTrue(SpinWait.SpinUntil(
-                () => viewModel.ServiceCredentials.Count == 1,
-                TimeSpan.FromSeconds(2)));
+            Assert.HasCount(1, viewModel.ServiceCredentials);
 
             viewModel.KeepServiceRunningOnExit         = true;
             viewModel.ServiceCredentials.Single().Name = "Updated local credential";
@@ -1067,9 +1060,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
                     ExcludeUsbDevices = true,
                 });
 
-            Assert.IsTrue(SpinWait.SpinUntil(
-                () => client.HardwareUpdateCount == 1 && client.DiscoveryCount == 1,
-                TimeSpan.FromSeconds(2)));
+            Assert.AreEqual(1, client.HardwareUpdateCount);
+            Assert.AreEqual(1, client.DiscoveryCount);
             Assert.IsTrue(client.IncludeHiddenSensors);
 
             Assert.IsFalse(client.HardwareOptions.IncludeBattery);

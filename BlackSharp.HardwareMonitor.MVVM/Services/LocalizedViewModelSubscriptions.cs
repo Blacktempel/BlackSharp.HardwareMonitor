@@ -25,14 +25,9 @@ namespace BlackSharp.HardwareMonitor.MVVM.Services
         #region Fields
 
         /// <summary>
-        /// Represents the presence of a view model in the subscription table.
-        /// </summary>
-        private static readonly object s_registered = new();
-
-        /// <summary>
         /// Stores subscribed view models as weak keys.
         /// </summary>
-        private static readonly ConditionalWeakTable<ILocalizedViewModel, object> s_viewModels = new();
+        private static readonly ConditionalWeakTable<ILocalizedViewModel, Subscription> s_viewModels = new();
 
         #endregion
 
@@ -42,7 +37,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Services
         /// Registers one localized view model to refresh on a culture change.
         /// </summary>
         /// <param name="viewModel">The view model to refresh.</param>
-        public static void Register(ILocalizedViewModel viewModel) => s_viewModels.Add(viewModel, s_registered);
+        public static void Register(ILocalizedViewModel viewModel) => s_viewModels.Add(viewModel, new Subscription());
 
         /// <summary>
         /// Removes a view model's subscription.
@@ -64,8 +59,68 @@ namespace BlackSharp.HardwareMonitor.MVVM.Services
             // Refresh localized state for each live view model in the weak table.
             foreach (var registration in s_viewModels)
             {
-                registration.Key.RefreshLocalization();
+                registration.Value.Refresh(registration.Key);
             }
+        }
+
+        #endregion
+
+        #region Nested Types
+
+        /// <summary>
+        /// Dispatches a view model's localization refresh to its synchronization context.
+        /// </summary>
+        private sealed class Subscription
+        {
+            #region Fields
+
+            /// <summary>
+            /// Stores the synchronization context captured when the view model registers.
+            /// </summary>
+            private readonly SynchronizationContext _context = SynchronizationContext.Current;
+
+            /// <summary>
+            /// Identifies the thread that registered the view model.
+            /// </summary>
+            private readonly int _threadID = Environment.CurrentManagedThreadId;
+
+            #endregion
+
+            #region Internal
+
+            /// <summary>
+            /// Requests a refresh on the view model's owning thread.
+            /// </summary>
+            /// <param name="viewModel">The registered view model.</param>
+            internal void Refresh(ILocalizedViewModel viewModel)
+            {
+                if (_context == null || _threadID == Environment.CurrentManagedThreadId)
+                {
+                    RefreshIfRegistered(viewModel);
+                }
+                else
+                {
+                    _context.Post(state => RefreshIfRegistered((ILocalizedViewModel)state), viewModel);
+                }
+            }
+
+            #endregion
+
+            #region Private
+
+            /// <summary>
+            /// Refreshes the view model if this subscription is current.
+            /// </summary>
+            /// <param name="viewModel">The view model awaiting a refresh.</param>
+            private void RefreshIfRegistered(ILocalizedViewModel viewModel)
+            {
+                if (s_viewModels.TryGetValue(viewModel, out var current) && ReferenceEquals(current, this))
+                {
+                    viewModel.RefreshLocalization();
+                }
+            }
+
+            #endregion
         }
 
         #endregion

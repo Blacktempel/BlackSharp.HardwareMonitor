@@ -22,6 +22,24 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
         #region Public
 
         /// <summary>
+        /// Verifies that each application instance owns its shortcut bindings.
+        /// </summary>
+        [TestMethod]
+        public async Task ClientHotKeysAreIsolatedBetweenApplicationInstances()
+        {
+            // Arrange
+            await using var firstSession = HeadlessUnitTestSession.StartNew(typeof(MosaicWindowTests.ApplicationBuilder));
+            var firstHotKeys = await firstSession.Dispatch(() => Global.HotKeys, CancellationToken.None);
+
+            // Act
+            await using var secondSession = HeadlessUnitTestSession.StartNew(typeof(MosaicWindowTests.ApplicationBuilder));
+            var secondHotKeys = await secondSession.Dispatch(() => Global.HotKeys, CancellationToken.None);
+
+            // Assert
+            Assert.AreNotSame(firstHotKeys, secondHotKeys);
+        }
+
+        /// <summary>
         /// Verifies that applying a language preference updates text and accessibility labels in open windows.
         /// </summary>
         [TestMethod]

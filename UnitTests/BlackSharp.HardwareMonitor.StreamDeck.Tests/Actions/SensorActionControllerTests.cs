@@ -113,9 +113,10 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Tests.Actions
                     Assert.IsFalse(string.IsNullOrWhiteSpace(SensorActionController.GetConnectionStateText(state)));
                 }
 
-                using (var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(50)))
+                using (var cancellation = new CancellationTokenSource())
                 {
                     var renderTask = controller.RunRenderLoopAsync(cancellation.Token);
+                    cancellation.Cancel();
 
                     try
                     {
@@ -132,8 +133,6 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Tests.Actions
 
                 await controller.HandleMessageSafelyAsync("not json");
                 controller.OnMessageReceived(streamDeck, new StreamDeckMessageEventArgs("not json"));
-
-                await Task.Delay(25);
 
                 await controller.HandleMessageAsync("{\"event\":\"propertyInspectorDidDisappear\",\"context\":\"context\"}");
                 await controller.HandleMessageAsync("{\"event\":\"willDisappear\",\"context\":\"context\"}");

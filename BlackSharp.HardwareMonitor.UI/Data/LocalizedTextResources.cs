@@ -79,7 +79,7 @@ namespace BlackSharp.HardwareMonitor.UI.Data
         private static void RefreshApplication(App app)
         {
             app.Resources.MergedDictionaries.OfType<LocalizedTextResources>().FirstOrDefault()?.Refresh();
-            Global.HotKeys.RefreshLocalization();
+            app.HotKeys.RefreshLocalization();
         }
 
         /// <summary>
