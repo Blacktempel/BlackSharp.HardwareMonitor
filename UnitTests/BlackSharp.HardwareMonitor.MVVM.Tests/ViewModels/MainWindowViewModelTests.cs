@@ -34,82 +34,12 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
         public async Task SensorRecordingContinuesOnItsSourceTab()
         {
             // Arrange
-            var folder   = Directory.CreateTempSubdirectory("mosaic-recording-test-");
-            var settings = CreateFastSettings();
-            var interval = TimeSpan.FromMinutes(1);
+            var scheduler = new ConcurrentExclusiveSchedulerPair().ExclusiveScheduler;
 
-            var local    = new RecoveringHardwareMonitorClient(false, false) { Hardware = CreateFavoriteSensorHardware(30) };
-            var remote   = new RecoveringHardwareMonitorClient(false, false) { Hardware = CreateFavoriteSensorHardware(90) };
-            var services = new TestServices();
-
-            settings.ConnectionProfiles[0].SubscriptionOptions = new HardwareMonitorSubscriptionOptions { UpdateInterval = interval };
-
-            settings.ConnectionProfiles.Add(new HardwareMonitorConnectionProfile
-            {
-                Name                = "Remote",
-                ConnectionOptions   = new HardwareMonitorConnectionOptions { Host = "remote.example" },
-                SubscriptionOptions = new HardwareMonitorSubscriptionOptions { UpdateInterval = interval },
-            });
-
-            try
-            {
-                using var viewModel = new MainWindowViewModel(
-                    local, services, services, services, services, settings, services, services, services,
-                    new RecordingClientFactory(remote));
-
-                await viewModel.StartAsync();
-
-                var localSession  = viewModel.Sessions[0];
-                var remoteSession = viewModel.Sessions[1];
-                var command       = viewModel.ToggleSensorRecordingCommand;
-
-                // Act
-                await command.ExecuteAsync(null);
-
-                // Assert
-                Assert.IsFalse(viewModel.IsSensorRecording);
-
-                Assert.AreEqual(localSession.StatusText, viewModel.StatusBarText);
-
-                Assert.IsEmpty(folder.GetFileSystemInfos());
-
-                // Act
-                services.SensorRecordingFolder = folder.FullName;
-                await command.ExecuteAsync(null);
-
-                local.Hardware = CreateFavoriteSensorHardware(45);
-                viewModel.SelectedSession = remoteSession;
-
-                // Assert
-                Assert.IsTrue(localSession.IsSensorRecording);
-                Assert.IsFalse(viewModel.IsSensorRecording);
-                Assert.IsFalse(remoteSession.IsSensorRecording);
-
-                Assert.AreEqual(remoteSession.StatusText, viewModel.StatusBarText);
-
-                Assert.AreEqual(interval, local.UpdateInterval);
-
-                // Act
-                viewModel.SelectedSession = localSession;
-                await command.ExecuteAsync(null);
-
-                // Assert
-                Assert.IsFalse(localSession.IsSensorRecording);
-
-                var outputFolder = folder.GetDirectories().Single();
-                var readings = (await File.ReadAllLinesAsync(Path.Combine(outputFolder.FullName, SensorRecording.CsvFileName))).Skip(1).ToArray();
-
-                Assert.AreEqual(string.Format(LanguageResources.SensorRecordingSavedFormat, outputFolder.FullName), viewModel.StatusBarText);
-
-                Assert.IsNotEmpty(readings);
-
-                Assert.IsTrue(readings.All(reading => reading.EndsWith(",45", StringComparison.Ordinal)));
-                Assert.IsTrue(File.Exists(Path.Combine(outputFolder.FullName, SensorRecording.SqliteFileName)));
-            }
-            finally
-            {
-                folder.Delete(true);
-            }
+            // Act and assert
+            // Keep the test and the session's asynchronous updates on the same serial scheduler.
+            await Task.Factory.StartNew(VerifyRecordingOnInactiveTabAsync, CancellationToken.None,
+                TaskCreationOptions.None, scheduler).Unwrap();
         }
 
         /// <summary>
@@ -1644,6 +1574,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
         /// Verifies that application-level settings remain usable in the empty-session state.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public void EmptyStateSettingsAndPresentationPropertiesRemainUsable()
         {
             // Arrange
@@ -1651,6 +1582,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
             {
                 GlobalFontFamily = "System font",
             };
+
             var settings = new HardwareMonitorSettings
             {
                 InitialSetupCompleted = true,
@@ -2269,6 +2201,166 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
         #region Private
 
         /// <summary>
+        /// Checks the recording state during a tab switch.
+        /// </summary>
+        /// <returns>A task that completes after the recording assertions.</returns>
+        private static async Task VerifyRecordingOnInactiveTabAsync()
+        {
+            // Arrange
+            var scheduler      = TaskScheduler.Current;
+            var folder         = Directory.CreateTempSubdirectory("mosaic-recording-test-");
+            var settings       = CreateFastSettings();
+            var interval       = TimeSpan.FromMinutes(1);
+            var releaseRefresh = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            var local = new RecoveringHardwareMonitorClient(false, false)
+            {
+                Hardware    = CreateFavoriteSensorHardware(30),
+                RefreshGate = releaseRefresh.Task,
+            };
+
+            var remote   = new RecoveringHardwareMonitorClient(false, false) { Hardware = CreateFavoriteSensorHardware(90) };
+            var services = new TestServices();
+
+            settings.ConnectionProfiles[0].SubscriptionOptions = new HardwareMonitorSubscriptionOptions { UpdateInterval = interval };
+
+            settings.ConnectionProfiles.Add(new HardwareMonitorConnectionProfile
+            {
+                Name                = "Remote",
+                ConnectionOptions   = new HardwareMonitorConnectionOptions { Host = "remote.example" },
+                SubscriptionOptions = new HardwareMonitorSubscriptionOptions { UpdateInterval = interval },
+            });
+
+            try
+            {
+                using var viewModel = new MainWindowViewModel(
+                    local, services, services, services, services, settings, services, services, services,
+                    new RecordingClientFactory(remote));
+
+                await viewModel.StartAsync();
+
+                var localSession  = viewModel.Sessions[0];
+                var remoteSession = viewModel.Sessions[1];
+                var command       = viewModel.ToggleSensorRecordingCommand;
+
+                // Act
+                await command.ExecuteAsync(null);
+
+                // Assert
+                Assert.IsFalse(viewModel.IsSensorRecording);
+
+                Assert.AreEqual(localSession.StatusText, viewModel.StatusBarText);
+
+                Assert.IsEmpty(folder.GetFileSystemInfos());
+
+                // Act
+                services.SensorRecordingFolder = folder.FullName;
+                await command.ExecuteAsync(null);
+
+                // Arrange
+                var completion = localSession.SensorRecordingCompletion;
+                Assert.IsNotNull(completion);
+
+                var nextHardware    = CreateFavoriteSensorHardware(45);
+                var snapshotApplied = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+                void OnSourceSnapshotChanged(object sender, PropertyChangedEventArgs args)
+                {
+                    if (args.PropertyName == nameof(HardwareMonitorSessionViewModel.LatestSnapshot)
+                     && ReferenceEquals(localSession.LatestSnapshot?.Hardware, nextHardware))
+                    {
+                        if (!ReferenceEquals(TaskScheduler.Current, scheduler) || localSession.IsActive)
+                        {
+                            snapshotApplied.TrySetException(
+                                new InvalidOperationException("The sample was not applied on the test scheduler with the source tab inactive."));
+                        }
+                        else
+                        {
+                            snapshotApplied.TrySetResult();
+                        }
+                    }
+                }
+
+                localSession.PropertyChanged += OnSourceSnapshotChanged;
+
+                try
+                {
+                    local.Hardware = nextHardware;
+
+                    // Act
+                    viewModel.SelectedSession = remoteSession;
+                    releaseRefresh.TrySetResult();
+
+                    var completed = await Task.WhenAny(snapshotApplied.Task, completion).WaitAsync(TimeSpan.FromSeconds(10));
+
+                    if (ReferenceEquals(completed, completion))
+                    {
+                        await completion;
+                        Assert.Fail("The recording finished while the source tab was still updating.");
+                    }
+
+                    await snapshotApplied.Task;
+
+                    // Assert
+                    Assert.IsTrue(localSession.IsSensorRecording);
+                    Assert.IsFalse(viewModel.IsSensorRecording);
+                    Assert.IsFalse(remoteSession.IsSensorRecording);
+
+                    Assert.AreEqual(remoteSession.StatusText, viewModel.StatusBarText);
+
+                    Assert.AreEqual(interval, local.UpdateInterval);
+                }
+                finally
+                {
+                    releaseRefresh.TrySetResult();
+                    localSession.PropertyChanged -= OnSourceSnapshotChanged;
+                }
+
+                // Arrange
+                viewModel.SelectedSession = localSession;
+                var recordingMessages = new List<string>();
+
+                void OnRecordingStatusChanged(object sender, PropertyChangedEventArgs args)
+                {
+                    if (args.PropertyName == nameof(MainWindowViewModel.StatusBarText))
+                    {
+                        recordingMessages.Add(viewModel.StatusBarText);
+                    }
+                }
+
+                viewModel.PropertyChanged += OnRecordingStatusChanged;
+
+                try
+                {
+                    // Act
+                    await command.ExecuteAsync(null);
+                    await completion;
+                }
+                finally
+                {
+                    viewModel.PropertyChanged -= OnRecordingStatusChanged;
+                }
+
+                // Assert
+                Assert.IsFalse(localSession.IsSensorRecording);
+
+                var outputFolder = folder.GetDirectories().Single();
+                var readings = (await File.ReadAllLinesAsync(Path.Combine(outputFolder.FullName, SensorRecording.CsvFileName))).Skip(1).ToArray();
+
+                CollectionAssert.Contains(recordingMessages, string.Format(LanguageResources.SensorRecordingSavedFormat, outputFolder.FullName));
+
+                Assert.IsNotEmpty(readings);
+
+                Assert.IsTrue(readings.All(reading => reading.EndsWith(",45", StringComparison.Ordinal)));
+                Assert.IsTrue(File.Exists(Path.Combine(outputFolder.FullName, SensorRecording.SqliteFileName)));
+            }
+            finally
+            {
+                folder.Delete(true);
+            }
+        }
+
+        /// <summary>
         /// Verifies that create fast settings.
         /// </summary>
         /// <returns>A new fast settings instance.</returns>
@@ -2509,6 +2601,11 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
             public IReadOnlyList<HardwareModel> Hardware { get; set; } = Array.Empty<HardwareModel>();
 
             /// <summary>
+            /// Gets an optional task that gates refresh responses.
+            /// </summary>
+            public Task RefreshGate { get; init; }
+
+            /// <summary>
             /// Gets the passive SMBus scan results included in discovery snapshots.
             /// </summary>
             public IReadOnlyList<SMBusCandidateModel> SMBusCandidates { get; init; } = Array.Empty<SMBusCandidateModel>();
@@ -2633,9 +2730,14 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
             }
 
             /// <inheritdoc/>
-            public Task<HardwareMonitorSnapshot> RefreshHardwareAsync(CancellationToken cancellationToken)
+            public async Task<HardwareMonitorSnapshot> RefreshHardwareAsync(CancellationToken cancellationToken)
             {
                 cancellationToken.ThrowIfCancellationRequested();
+
+                if (RefreshGate is Task refreshGate)
+                {
+                    await refreshGate.WaitAsync(cancellationToken);
+                }
 
                 ++RefreshCount;
 
@@ -2653,7 +2755,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
 
                 Refreshed.TrySetResult();
 
-                return Task.FromResult(CurrentSnapshot);
+                return CurrentSnapshot;
             }
 
             /// <inheritdoc/>

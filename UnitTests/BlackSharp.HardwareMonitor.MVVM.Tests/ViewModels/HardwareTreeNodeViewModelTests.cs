@@ -281,6 +281,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
         /// Checks that the badge disappears when the node changes to a different hardware kind.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public void BatteryChargeBadgeFormatsSelectedCultureAndTracksHardwareKind()
         {
             var originalCulture = Culture.GetCurrent();

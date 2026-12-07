@@ -19,6 +19,7 @@ namespace BlackSharp.HardwareMonitor.Localization.Tests
         /// Verifies keyed, formatted, and invariant resource lookup.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the shared sensor resource culture.
         public void KeyedSensorNamesUseTheConfiguredCultureAndFormatArguments()
         {
             // Arrange
@@ -52,6 +53,7 @@ namespace BlackSharp.HardwareMonitor.Localization.Tests
         /// Verifies direct, indexed, compact, and unknown default-text lookup.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the shared sensor resource culture.
         public void DefaultSensorNamesTranslateRecognizedTextAndPreserveUnknownText()
         {
             // Arrange

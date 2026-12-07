@@ -54,32 +54,35 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
         public void CanAcquireAfterAnotherThreadReleasesOrAbandonsTheMutex(bool abandon)
         {
             // Arrange
-            var name                  = "MOSAIC-Tray-Test-" + Guid.NewGuid().ToString("N");
-            using var competingMutex  = new Mutex(false, name);
-            using var ownerReady      = new ManualResetEventSlim();
-            using var allowOwnerExit  = new ManualResetEventSlim();
-            var timeout               = TimeSpan.FromSeconds(30);
-            bool acquired             = false;
-            Exception failure         = null;
+            var name                = "MOSAIC-Tray-Test-" + Guid.NewGuid().ToString("N");
+            using var retainedMutex = new Mutex(false, name);
+
+            var ownerReady     = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var allowOwnerExit = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            var timeout       = TimeSpan.FromSeconds(30);
+            Exception failure = null;
 
             var worker = new Thread(() =>
             {
                 try
                 {
-                    acquired = competingMutex.WaitOne(0);
-                    ownerReady.Set();
+                    using var ownerMutex = new Mutex(false, name);
 
-                    allowOwnerExit.Wait();
+                    bool acquired = ownerMutex.WaitOne(0);
+                    ownerReady.SetResult(acquired);
+
+                    allowOwnerExit.Task.GetAwaiter().GetResult();
 
                     if (acquired && !abandon)
                     {
-                        competingMutex.ReleaseMutex();
+                        ownerMutex.ReleaseMutex();
                     }
                 }
                 catch (Exception exception)
                 {
                     failure = exception;
-                    ownerReady.Set();
+                    ownerReady.TrySetException(exception);
                 }
             }) { IsBackground = true };
 
@@ -87,9 +90,7 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
 
             try
             {
-                Assert.IsTrue(ownerReady.Wait(timeout));
-                Assert.IsNull(failure);
-                Assert.IsTrue(acquired);
+                Assert.IsTrue(ownerReady.Task.WaitAsync(timeout).GetAwaiter().GetResult());
 
                 // Act
                 using var duringContention = HardwareMonitorTrayInstanceLease.TryAcquire(name);
@@ -99,7 +100,7 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
             }
             finally
             {
-                allowOwnerExit.Set();
+                allowOwnerExit.TrySetResult();
                 Assert.IsTrue(worker.Join(timeout));
             }
 

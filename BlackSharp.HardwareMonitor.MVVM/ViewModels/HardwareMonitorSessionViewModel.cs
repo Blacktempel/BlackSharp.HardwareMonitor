@@ -270,6 +270,12 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
         public bool IsSensorRecordingTransitioning => _sensorRecordingStart != null || _isSensorRecordingStopping;
 
         /// <summary>
+        /// Gets the writer task associated with the session's recording.
+        /// </summary>
+        /// <value>The writer task, or <see langword="null"/> when the session has no associated writer.</value>
+        internal Task SensorRecordingCompletion => _sensorRecording?.Completion;
+
+        /// <summary>
         /// Gets the elapsed time or recording message, or an empty string when neither is displayed.
         /// </summary>
         public string SensorRecordingStatusText

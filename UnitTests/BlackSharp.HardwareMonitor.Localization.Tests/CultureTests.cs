@@ -39,6 +39,7 @@ namespace BlackSharp.HardwareMonitor.Localization.Tests
         /// Verifies that an effective language switch notifies observers once with the new resource culture.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public void SetCurrentNotifiesOnlyOnEffectiveCultureChanges()
         {
             // Arrange

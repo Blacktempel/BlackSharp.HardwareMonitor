@@ -27,7 +27,7 @@ namespace BlackSharp.HardwareMonitor.UI.Services
     /// <summary>
     /// Owns one unprivileged tray icon in a desktop session.
     /// </summary>
-    internal sealed class HardwareMonitorTrayController : IDisposable
+    internal sealed class HardwareMonitorTrayController : IDisposable, IAsyncDisposable
     {
         #region Constructor
 
@@ -40,18 +40,21 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         /// <param name="connection">The connection source for the service status and the authenticated client.</param>
         /// <param name="confirmation">The dialog service for service-control confirmations.</param>
         /// <param name="messages">The dialog service for startup and command errors.</param>
+        /// <param name="timeProvider">The clock for service polling and reconnect delays, or <see langword="null"/> to use system time.</param>
         public HardwareMonitorTrayController(
             IClassicDesktopStyleApplicationLifetime desktop,
             TrayIcon trayIcon,
             HardwareMonitorTrayLaunchOptions options,
             HardwareMonitorTrayConnection connection = null,
             IConfirmationDialogService confirmation = null,
-            IMessageDialogService messages = null)
+            IMessageDialogService messages = null,
+            TimeProvider timeProvider = null)
         {
             _desktop      = desktop      ?? throw new ArgumentNullException(nameof(desktop));
             _trayIcon     = trayIcon     ?? throw new ArgumentNullException(nameof(trayIcon));
             _options      = options      ?? throw new ArgumentNullException(nameof(options));
             _connection   = connection   ?? new HardwareMonitorTrayConnection();
+            _timeProvider = timeProvider ?? TimeProvider.System;
             _confirmation = confirmation ?? new AvaloniaConfirmationDialogService();
             _messages     = messages     ?? new AvaloniaMessageDialogService();
 
@@ -125,6 +128,11 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         /// Creates the service status stream and authenticated protocol clients.
         /// </summary>
         private readonly HardwareMonitorTrayConnection _connection;
+
+        /// <summary>
+        /// Supplies time for probe deadlines and reconnect delays.
+        /// </summary>
+        private readonly TimeProvider _timeProvider;
 
         /// <summary>
         /// Requests confirmation before sending restart and shutdown commands.
@@ -227,6 +235,11 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         private Task _notificationTask;
 
         /// <summary>
+        /// Signals the completion of monitor shutdown and resource disposal.
+        /// </summary>
+        private readonly TaskCompletionSource _monitoringShutdown = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        /// <summary>
         /// Stores the user language currently applied to the tray resources.
         /// </summary>
         private string _language;
@@ -288,25 +301,40 @@ namespace BlackSharp.HardwareMonitor.UI.Services
 
             _disposed = true;
 
-            _logWriter.Log(LogLevel.Info, "Tray shutdown", "The tray companion stopped.");
+            try
+            {
+                _logWriter.Log(LogLevel.Info, "Tray shutdown", "The tray companion stopped.");
 
-            _cancellationTokenSource.Cancel();
-            _trayIcon.IsVisible = false;
+                _cancellationTokenSource.Cancel();
+                _trayIcon.IsVisible = false;
 
-            _trayIcon    .Clicked -= OnOpenClicked;
-            _openItem    .Click   -= OnOpenClicked;
-            _settingsItem.Command  = null;
-            _startItem   .Click   -= OnStartClicked;
-            _restartItem .Command  = null;
-            _stopItem    .Command  = null;
-            _exitItem    .Click   -= OnExitClicked;
+                _trayIcon    .Clicked -= OnOpenClicked;
+                _openItem    .Click   -= OnOpenClicked;
+                _settingsItem.Command  = null;
+                _startItem   .Click   -= OnStartClicked;
+                _restartItem .Command  = null;
+                _stopItem    .Command  = null;
+                _exitItem    .Click   -= OnExitClicked;
 
-            _settingsWindow?.Close();
+                _settingsWindow?.Close();
 
-            _settingsSession     ?.Dispose();
-            _administrationClient?.Dispose();
+                _settingsSession?.Dispose();
+            }
+            finally
+            {
+                _ = StopMonitoringAsync();
+            }
+        }
 
-            _cancellationTokenSource.Dispose();
+        /// <summary>
+        /// Disposes the tray controller and awaits the service-monitoring tasks.
+        /// </summary>
+        /// <returns>A task that completes when both monitoring tasks have finished.</returns>
+        public ValueTask DisposeAsync()
+        {
+            Dispose();
+
+            return new ValueTask(_monitoringShutdown.Task);
         }
 
         #endregion
@@ -370,6 +398,40 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         #region Private
 
         /// <summary>
+        /// Awaits both monitor tasks and releases the client and cancellation source.
+        /// </summary>
+        /// <returns>A task that completes after monitoring resources are released.</returns>
+        private async Task StopMonitoringAsync()
+        {
+            try
+            {
+                try
+                {
+                    await Task.WhenAll(
+                        _monitorTask ?? Task.CompletedTask,
+                        _notificationTask ?? Task.CompletedTask).ConfigureAwait(false);
+                }
+                finally
+                {
+                    try
+                    {
+                        _administrationClient?.Dispose();
+                    }
+                    finally
+                    {
+                        _cancellationTokenSource.Dispose();
+                    }
+                }
+
+                _monitoringShutdown.SetResult();
+            }
+            catch (Exception exception)
+            {
+                _monitoringShutdown.SetException(exception);
+            }
+        }
+
+        /// <summary>
         /// Loads the current user's tray preferences from local settings.
         /// </summary>
         /// <returns>The saved preferences, or defaults before MOSAIC has been opened.</returns>
@@ -419,9 +481,8 @@ namespace BlackSharp.HardwareMonitor.UI.Services
             {
                 try
                 {
-                    using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
-                    timeout.CancelAfter(s_probeTimeout);
+                    using var deadline = new CancellationTokenSource(s_probeTimeout, _timeProvider);
+                    using var timeout  = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, deadline.Token);
 
                     using var stream = await _connection.ConnectStatusAsync(_port, timeout.Token).ConfigureAwait(false);
 
@@ -465,7 +526,7 @@ namespace BlackSharp.HardwareMonitor.UI.Services
 
                 try
                 {
-                    await Task.Delay(s_probeInterval, cancellationToken).ConfigureAwait(false);
+                    await Task.Delay(s_probeInterval, _timeProvider, cancellationToken).ConfigureAwait(false);
                 }
                 catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
                 {
@@ -532,7 +593,7 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         {
             try
             {
-                using var timer = new PeriodicTimer(s_probeInterval);
+                using var timer = new PeriodicTimer(s_probeInterval, _timeProvider);
 
                 // Refresh tray preferences and probe the service on each timer tick.
                 do
@@ -561,9 +622,8 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         /// <returns>Whether the local service accepted the read-only status handshake.</returns>
         private async Task<bool> IsServiceReachableAsync(CancellationToken cancellationToken)
         {
-            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
-            timeout.CancelAfter(s_probeTimeout);
+            using var deadline = new CancellationTokenSource(s_probeTimeout, _timeProvider);
+            using var timeout  = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, deadline.Token);
 
             try
             {

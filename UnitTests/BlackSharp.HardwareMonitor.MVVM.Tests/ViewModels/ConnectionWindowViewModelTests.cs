@@ -52,6 +52,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
         /// Verifies that an open connection editor translates options and retains edits.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public void LanguageChangeRefreshesOpenEditorAndRetainsDraft()
         {
             var originalCulture = Culture.GetCurrent();

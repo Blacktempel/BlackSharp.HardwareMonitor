@@ -9,7 +9,6 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using BlackSharp.Hardware.Localization;
 using BlackSharp.HardwareMonitor.Contracts.Updates;
 using BlackSharp.HardwareMonitor.MVVM.Enums;
 using BlackSharp.HardwareMonitor.MVVM.Models;
@@ -33,7 +32,6 @@ using BlackSharp.UI.Avalonia.Windows.Dialogs;
 using CommunityToolkit.Mvvm.Input;
 using ScottPlot.Avalonia;
 using ScottPlot.Plottables;
-using System.Globalization;
 using System.Text.Json;
 using HardwareMonitorCulture = BlackSharp.HardwareMonitor.Localization.Culture;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
@@ -648,6 +646,8 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                 await session.Dispatch(async () =>
                 {
                     // Arrange
+                    using var culture = new TestCultureScope();
+
                     var configuration = directory.FullName;
                     var reportPath    = Path.Combine(configuration, "Sample capture.JSON");
                     var data          = new HardwareMonitorDataFile
@@ -742,6 +742,8 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                 await session.Dispatch(() =>
                 {
                     // Arrange
+                    using var culture = new TestCultureScope();
+
                     var path      = Path.Combine(directory.FullName, exists ? "sample.txt" : "missing.json");
                     var arguments = HardwareMonitorLaunchOptions.Parse(["--hardware-data", path]);
                     var log       = new HardwareMonitorExceptionLogWriter(HardwareMonitorConfigurationPaths.GetLogDirectory(directory.FullName));
@@ -798,6 +800,8 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                 await session.Dispatch(async () =>
                 {
                     // Arrange
+                    using var culture = new TestCultureScope();
+
                     var app            = (App)Application.Current;
                     var launch         = HardwareMonitorLaunchOptions.Parse(["--sensor-history", path]);
                     var logWriter      = new HardwareMonitorExceptionLogWriter(HardwareMonitorConfigurationPaths.GetLogDirectory(directory.FullName));
@@ -876,10 +880,12 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                     var stopped = await CreateStatusPayloadAsync(new ServiceStoppingProtocolMessage());
                     var channel = new SimulatedTrayConnection(ready);
 
-                    using var culture    = new RecordedCultureState();
-                    using var lifetime   = new RecordedDesktopLifetime();
-                    using var icon       = new TrayIcon();
-                    using var controller = new HardwareMonitorTrayController(lifetime, icon, options, channel);
+                    using var culture  = new TestCultureScope();
+                    using var lifetime = new RecordedDesktopLifetime();
+                    using var icon     = new TrayIcon();
+
+                    await using var controller = new HardwareMonitorTrayController(lifetime, icon, options, channel,
+                        timeProvider: new StationaryTimeProvider());
 
                     // Act
                     controller.Start();
@@ -937,6 +943,109 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
         }
 
         /// <summary>
+        /// Verifies that tray disposal waits for the canceled notification read to exit.
+        /// </summary>
+        [TestMethod]
+        public async Task TrayDisposalAwaitsAnInFlightNotificationRead()
+        {
+            // Arrange
+            await using var session = HeadlessUnitTestSession.StartNew(typeof(ApplicationBuilder));
+
+            var directory = Directory.CreateTempSubdirectory("mosaic-tray-dispose-");
+            var timeout   = TimeSpan.FromSeconds(10);
+
+            Task teardown = null;
+            bool started  = false;
+
+            try
+            {
+                await session.Dispatch(async () =>
+                {
+                    // Arrange
+                    var config = HardwareMonitorConfigurationPaths.GetServiceSettingsPath(directory.FullName);
+
+                    var settings = new HardwareMonitorSettingsFileStore(HardwareMonitorConfigurationPaths.GetSettingsPath(directory.FullName));
+                    settings.Save(new HardwareMonitorSettings { EnableTrayIcon = true, CloseTrayOnServiceShutdown = true });
+
+                    var options = HardwareMonitorTrayLaunchOptions.Parse(new[] { "--config", config, "--port", "23456" });
+                    var ready   = await CreateStatusPayloadAsync(new TrayReadyProtocolMessage());
+                    var stopped = await CreateStatusPayloadAsync(new ServiceStoppingProtocolMessage());
+
+                    var read    = new NotificationReadGate();
+                    var channel = new SimulatedTrayConnection(ready) { ReadGate = read };
+                    var clock   = new StationaryTimeProvider();
+
+                    using var culture    = new TestCultureScope();
+                    using var lifetime   = new RecordedDesktopLifetime();
+                    using var icon       = new TrayIcon();
+                    using var controller = new HardwareMonitorTrayController(lifetime, icon, options, channel, timeProvider: clock);
+
+                    try
+                    {
+                        started = true;
+
+                        controller.Start();
+                        await read.Started.Task.WaitAsync(timeout);
+
+                        Task reentrantDisposal = null;
+
+                        icon.PropertyChanged += (_, args) =>
+                        {
+                            if (args.Property == TrayIcon.IsVisibleProperty && !icon.IsVisible)
+                            {
+                                reentrantDisposal = controller.DisposeAsync().AsTask();
+                            }
+                        };
+
+                        // Act
+                        teardown = controller.DisposeAsync().AsTask();
+                        await read.Canceled.Task.WaitAsync(timeout);
+
+                        // Assert
+                        Assert.AreSame(teardown, reentrantDisposal);
+                        Assert.IsFalse(teardown.IsCompleted);
+
+                        // Act
+                        read.Release.TrySetResult();
+                        await teardown.WaitAsync(timeout);
+
+                        // Assert
+                        Assert.IsFalse(icon.IsVisible);
+                    }
+                    finally
+                    {
+                        read.Release.TrySetResult();
+
+                        if (teardown?.IsCompleted != true)
+                        {
+                            // Stop the fixture loops even if the controller does not cancel them.
+                            settings.Save(new HardwareMonitorSettings
+                            {
+                                EnableTrayIcon             = false,
+                                CloseTrayOnServiceShutdown = true
+                            });
+
+                            channel.Notification.TrySetResult(stopped);
+                            clock.TickPollingTimer();
+
+                            teardown ??= controller.DisposeAsync().AsTask();
+                            await teardown.WaitAsync(timeout);
+                        }
+                    }
+
+                    return true;
+                }, CancellationToken.None);
+            }
+            finally
+            {
+                if (!started || teardown?.IsCompleted == true)
+                {
+                    directory.Delete(true);
+                }
+            }
+        }
+
+        /// <summary>
         /// Verifies that changes to the endpoint discard its permissions and reconnect using the configured fallback.
         /// </summary>
         [TestMethod]
@@ -960,7 +1069,7 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                     settings.Save(new HardwareMonitorSettings { EnableTrayIcon = true, Language = "en-US" });
                     File.WriteAllText(config, "{\"Port\":24572}");
 
-                    using var culture    = new RecordedCultureState();
+                    using var culture    = new TestCultureScope();
                     using var lifetime   = new ClassicDesktopStyleApplicationLifetime();
                     using var icon       = new TrayIcon();
                     using var controller = new HardwareMonitorTrayController(lifetime, icon, options, channel);
@@ -1027,7 +1136,7 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                 await session.Dispatch(() =>
                 {
                     // Arrange
-                    using var culture   = new RecordedCultureState();
+                    using var culture   = new TestCultureScope();
                     var configuration   = directory.FullName;
                     var systemLanguage  = HardwareMonitorCulture.GetSystemDefaultName();
                     var desktopLanguage = systemLanguage == "de-DE" ? "en-US" : "de-DE";
@@ -1090,10 +1199,13 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                     var dialogs = new RecordedTrayDialogs();
                     var opened  = new TaskCompletionSource<ConnectionWindow>(TaskCreationOptions.RunContinuationsAsynchronously);
 
-                    using var culture    = new RecordedCultureState();
+                    using var culture    = new TestCultureScope();
                     using var lifetime   = new ClassicDesktopStyleApplicationLifetime();
                     using var icon       = new TrayIcon();
-                    using var controller = new HardwareMonitorTrayController(lifetime, icon, options, channel, dialogs, dialogs);
+
+                    await using var controller = new HardwareMonitorTrayController(lifetime, icon, options, channel,
+                        dialogs, dialogs, new StationaryTimeProvider());
+
                     using var observer   = Window.WindowOpenedEvent.AddClassHandler(typeof(ConnectionWindow), (sender, _) =>
                     {
                         if (sender is ConnectionWindow window)
@@ -1174,7 +1286,7 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                     var channel = new SimulatedTrayConnection(ready, HardwareMonitorServiceInfluencePolicy.All) { WaitForNotification = false };
                     var dialogs = new RecordedTrayDialogs { ConfirmAction = true };
 
-                    using var culture    = new RecordedCultureState();
+                    using var culture    = new TestCultureScope();
                     using var lifetime   = new ClassicDesktopStyleApplicationLifetime();
                     using var icon       = new TrayIcon();
                     using var controller = new HardwareMonitorTrayController(lifetime, icon, options, channel, dialogs, dialogs);
@@ -1424,61 +1536,6 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
         #region Nested Types
 
         /// <summary>
-        /// Retains the resource cultures and thread culture settings used by a test.
-        /// </summary>
-        private sealed class RecordedCultureState : IDisposable
-        {
-            #region Fields
-
-            /// <summary>
-            /// Stores the formatting culture of the test thread.
-            /// </summary>
-            private readonly CultureInfo _currentCulture = CultureInfo.CurrentCulture;
-
-            /// <summary>
-            /// Stores the resource culture of the test thread.
-            /// </summary>
-            private readonly CultureInfo _currentUICulture = CultureInfo.CurrentUICulture;
-
-            /// <summary>
-            /// Stores the process-wide default formatting culture.
-            /// </summary>
-            private readonly CultureInfo _defaultCulture = CultureInfo.DefaultThreadCurrentCulture;
-
-            /// <summary>
-            /// Stores the process-wide default resource culture.
-            /// </summary>
-            private readonly CultureInfo _defaultUICulture = CultureInfo.DefaultThreadCurrentUICulture;
-
-            /// <summary>
-            /// Stores the culture used for hardware resource lookups.
-            /// </summary>
-            private readonly CultureInfo _hardwareCulture = HardwareLocalization.Culture;
-
-            /// <summary>
-            /// Stores the culture override used for application resource lookups.
-            /// </summary>
-            private readonly CultureInfo _resourceCulture = LanguageResources.Culture;
-
-            #endregion
-
-            #region Public
-
-            /// <inheritdoc/>
-            public void Dispose()
-            {
-                CultureInfo.DefaultThreadCurrentCulture   = _defaultCulture;
-                CultureInfo.DefaultThreadCurrentUICulture = _defaultUICulture;
-                CultureInfo.CurrentCulture                = _currentCulture;
-                CultureInfo.CurrentUICulture              = _currentUICulture;
-                HardwareLocalization.Culture              = _hardwareCulture;
-                LanguageResources.Culture                 = _resourceCulture;
-            }
-
-            #endregion
-        }
-
-        /// <summary>
         /// Records desktop shutdown requests and supplies an explicit exit event.
         /// </summary>
         private sealed class RecordedDesktopLifetime : ClassicDesktopStyleApplicationLifetime, IControlledApplicationLifetime
@@ -1582,6 +1639,11 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
             internal TaskCompletionSource<byte[]> Notification { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
             /// <summary>
+            /// Gets the optional signals for the notification read.
+            /// </summary>
+            internal NotificationReadGate ReadGate { get; init; }
+
+            /// <summary>
             /// Gets the port used by the most recent probe.
             /// </summary>
             internal int ProbedPort { get; private set; }
@@ -1627,7 +1689,7 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
 
                 var notification = WaitForNotification && Interlocked.Increment(ref _attempt) == 2 ? Notification.Task : null;
 
-                return Task.FromResult<Stream>(new SimulatedStatusStream(_ready, notification));
+                return Task.FromResult<Stream>(new SimulatedStatusStream(_ready, notification, ReadGate));
             }
 
             /// <inheritdoc/>
@@ -1648,6 +1710,31 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                     HardwareMonitorAccessRole.Administrator,
                     influencePolicy: _influencePolicy);
             }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// Coordinates the start, cancellation and release of the notification read.
+        /// </summary>
+        private sealed class NotificationReadGate
+        {
+            #region Properties
+
+            /// <summary>
+            /// Gets the signal that the notification read is pending.
+            /// </summary>
+            internal TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            /// <summary>
+            /// Gets the signal that the read has received cancellation.
+            /// </summary>
+            internal TaskCompletionSource Canceled { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            /// <summary>
+            /// Gets the signal that permits the canceled read to finish.
+            /// </summary>
+            internal TaskCompletionSource Release { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
             #endregion
         }
@@ -1713,10 +1800,12 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
             /// </summary>
             /// <param name="payload">The first frame the controller reads.</param>
             /// <param name="notification">The frame to read once the initial reply has been consumed.</param>
-            internal SimulatedStatusStream(byte[] payload, Task<byte[]> notification)
+            /// <param name="readGate">The optional signals for a canceled notification read.</param>
+            internal SimulatedStatusStream(byte[] payload, Task<byte[]> notification, NotificationReadGate readGate)
                 : base(payload, false)
             {
                 _notification = notification;
+                _readGate     = readGate;
             }
 
             #endregion
@@ -1727,6 +1816,11 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
             /// Supplies the encoded notification to this connection.
             /// </summary>
             private readonly Task<byte[]> _notification;
+
+            /// <summary>
+            /// Stores optional signals for the notification read and its cancellation.
+            /// </summary>
+            private readonly NotificationReadGate _readGate;
 
             /// <summary>
             /// Stores the reader for the notification frame.
@@ -1749,7 +1843,22 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                     return count;
                 }
 
-                _notificationStream ??= new MemoryStream(await _notification.WaitAsync(cancellationToken).ConfigureAwait(false), false);
+                if (_notificationStream == null)
+                {
+                    _readGate?.Started.TrySetResult();
+
+                    try
+                    {
+                        _notificationStream = new MemoryStream(await _notification.WaitAsync(cancellationToken).ConfigureAwait(false), false);
+                    }
+                    catch (OperationCanceledException) when (_readGate != null)
+                    {
+                        _readGate.Canceled.TrySetResult();
+                        await _readGate.Release.Task.ConfigureAwait(false);
+
+                        throw;
+                    }
+                }
 
                 return await _notificationStream.ReadAsync(buffer, cancellationToken).ConfigureAwait(false);
             }
@@ -1785,6 +1894,125 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                 }
 
                 base.Dispose(disposing);
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// Provides timers whose polling tick is controlled by the fixture.
+        /// </summary>
+        private sealed class StationaryTimeProvider : TimeProvider
+        {
+            #region Fields
+
+            /// <summary>
+            /// Stores the periodic timer used by the probe loop.
+            /// </summary>
+            private StationaryTimer _pollingTimer;
+
+            #endregion
+
+            #region Public
+
+            /// <inheritdoc/>
+            public override ITimer CreateTimer(TimerCallback callback, object state, TimeSpan dueTime, TimeSpan period)
+            {
+                var timer = new StationaryTimer(callback, state);
+
+                if (period != Timeout.InfiniteTimeSpan)
+                {
+                    Volatile.Write(ref _pollingTimer, timer);
+                }
+
+                return timer;
+            }
+
+            #endregion
+
+            #region Internal
+
+            /// <summary>
+            /// Signals one tick to the current polling timer.
+            /// </summary>
+            internal void TickPollingTimer()
+            {
+                Volatile.Read(ref _pollingTimer)?.Tick();
+            }
+
+            #endregion
+
+            #region Nested Types
+
+            /// <summary>
+            /// Invokes its callback on an explicit tick.
+            /// </summary>
+            private sealed class StationaryTimer : ITimer
+            {
+                #region Constructor
+
+                /// <summary>
+                /// Stores the callback and its state.
+                /// </summary>
+                /// <param name="callback">The callback to invoke on a tick.</param>
+                /// <param name="state">The state passed to the callback.</param>
+                internal StationaryTimer(TimerCallback callback, object state)
+                {
+                    _callback = callback;
+                    _state    = state;
+                }
+
+                #endregion
+
+                #region Fields
+
+                /// <summary>
+                /// Stores the callback for the next explicit tick.
+                /// </summary>
+                private TimerCallback _callback;
+
+                /// <summary>
+                /// Stores the state supplied to the callback.
+                /// </summary>
+                private readonly object _state;
+
+                #endregion
+
+                #region Public
+
+                /// <inheritdoc/>
+                public bool Change(TimeSpan dueTime, TimeSpan period)
+                {
+                    return true;
+                }
+
+                /// <inheritdoc/>
+                public void Dispose()
+                {
+                    Interlocked.Exchange(ref _callback, null);
+                }
+
+                /// <inheritdoc/>
+                public ValueTask DisposeAsync()
+                {
+                    Dispose();
+
+                    return ValueTask.CompletedTask;
+                }
+
+                #endregion
+
+                #region Internal
+
+                /// <summary>
+                /// Invokes the timer callback if it has not been released.
+                /// </summary>
+                internal void Tick()
+                {
+                    Volatile.Read(ref _callback)?.Invoke(_state);
+                }
+
+                #endregion
             }
 
             #endregion

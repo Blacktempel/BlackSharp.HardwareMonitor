@@ -321,6 +321,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
         /// Verifies valid settings apply every theme and close after saving.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public async Task ValidSettingsApplyAndSaveAllPresentationChoicesAsync()
         {
             // Arrange
