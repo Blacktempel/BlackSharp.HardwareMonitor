@@ -1,6 +1,5 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
-using BlackSharp.Hardware.Localization;
 using BlackSharp.HardwareMonitoring.ApplicationUpdates.CommandLine;
 using System.Globalization;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
@@ -27,7 +26,6 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
             var currentUICulture = CultureInfo.CurrentUICulture;
             var defaultCulture   = CultureInfo.DefaultThreadCurrentCulture;
             var defaultUICulture = CultureInfo.DefaultThreadCurrentUICulture;
-            var hardwareCulture  = HardwareLocalization.Culture;
             var resourceCulture  = LanguageResources.Culture;
 
             try
@@ -44,7 +42,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
                 // Assert
                 Assert.AreEqual(1, exitCode);
                 Assert.AreEqual("de-DE", CultureInfo.CurrentUICulture.Name);
-                Assert.AreEqual("de-DE", HardwareLocalization.Culture.Name);
+                Assert.AreEqual("de-DE", LanguageResources.Culture?.Name);
             }
             finally
             {
@@ -52,8 +50,8 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
                 CultureInfo.DefaultThreadCurrentUICulture = defaultUICulture;
                 CultureInfo.CurrentCulture                = currentCulture;
                 CultureInfo.CurrentUICulture              = currentUICulture;
-                HardwareLocalization.Culture              = hardwareCulture;
-                LanguageResources.Culture                  = resourceCulture;
+
+                LanguageResources.Culture = resourceCulture;
             }
         }
 

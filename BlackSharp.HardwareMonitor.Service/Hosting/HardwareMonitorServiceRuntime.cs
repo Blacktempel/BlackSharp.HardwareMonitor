@@ -123,7 +123,6 @@ namespace BlackSharp.HardwareMonitor.Service.Hosting
             settingsWatcher.Renamed += OnSettingsChanged;
             settingsWatcher.EnableRaisingEvents = true;
 
-            server.RefreshInheritedLanguage();
             await server.RunAsync(cancellationToken).ConfigureAwait(false);
 
             return server.RestartRequested;

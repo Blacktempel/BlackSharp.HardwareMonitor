@@ -1,11 +1,6 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
-using BlackSharp.Hardware.Display.Localization;
-using BlackSharp.Hardware.Localization;
-using BlackSharp.Hardware.Memory.Localization;
-using BlackSharp.Hardware.Network.Localization;
-using BlackSharp.Hardware.SMBIOS.Enums;
-using BlackSharp.Hardware.Storage;
+using BlackSharp.HardwareMonitor.Tests;
 using System.Collections;
 using System.Globalization;
 using System.Resources;
@@ -43,7 +38,8 @@ namespace BlackSharp.HardwareMonitor.Localization.Tests
         public void SetCurrentNotifiesOnlyOnEffectiveCultureChanges()
         {
             // Arrange
-            var original = ApplicationCulture.GetCurrent();
+            using var cultureScope = new TestCultureScope();
+
             ApplicationCulture.SetCurrent("en-US");
 
             int notifications = 0;
@@ -66,12 +62,11 @@ namespace BlackSharp.HardwareMonitor.Localization.Tests
                 // Assert
                 Assert.AreEqual(1, notifications);
                 Assert.AreEqual("de-DE", observed?.Name);
-                Assert.AreEqual("de-DE", HardwareLocalization.Culture?.Name);
+                Assert.AreEqual("de-DE", CultureInfo.CurrentUICulture.Name);
             }
             finally
             {
                 ApplicationCulture.Changed -= RecordCulture;
-                ApplicationCulture.SetCurrent(original.Name);
             }
         }
 
@@ -115,83 +110,37 @@ namespace BlackSharp.HardwareMonitor.Localization.Tests
         }
 
         /// <summary>
-        /// Verifies that every neutral resource has A translation in every supported culture.
+        /// Verifies the translation keys and placeholders for every supported culture.
         /// </summary>
         [TestMethod]
         public void EveryNeutralResourceHasATranslationInEverySupportedCulture()
         {
-            // Act
-            var resourceManagers = GetResourceManagers();
+            // Arrange
+            var resourceManager = new ResourceManager(typeof(LanguageResources));
+            var neutralValues = GetResourceValues(resourceManager, CultureInfo.InvariantCulture);
 
-            // Assert
-            Assert.IsNotEmpty(resourceManagers);
-
-            // Validate every resource set against every culture declared by the application.
-            foreach (var resourceManager in resourceManagers)
+            // Compare each supported culture's resource set with the neutral resource set.
+            foreach (var culture in ApplicationCulture.SupportedCultures
+                .Where(culture => culture.Name != ApplicationCulture.DefaultName))
             {
-                var neutralValues = GetResourceValues(resourceManager, CultureInfo.InvariantCulture);
+                // Act
+                var translatedValues = GetResourceValues(resourceManager, GetResourceCulture(culture.Name));
 
-                // Compare the current resource manager's neutral values with each non-neutral supported culture.
-                foreach (var culture in ApplicationCulture.SupportedCultures
-                    .Where(culture => culture.Name != ApplicationCulture.DefaultName))
+                // Assert
+                CollectionAssert.AreEquivalent(
+                    neutralValues.Keys.OrderBy(key => key).ToArray(),
+                    translatedValues.Keys.OrderBy(key => key).ToArray(),
+                    $"{resourceManager.BaseName}/{culture.Name}");
+
+                // Compare the placeholders in each neutral and translated resource value.
+                foreach (var entry in neutralValues)
                 {
-                    var translatedValues = GetResourceValues(resourceManager, GetResourceCulture(culture.Name));
-
                     CollectionAssert.AreEquivalent(
-                        neutralValues.Keys.OrderBy(key => key).ToArray(),
-                        translatedValues.Keys.OrderBy(key => key).ToArray(),
-                        $"{resourceManager.BaseName}/{culture.Name}");
-
-                    // Verify that every neutral key has a non-empty translated value in the current culture.
-                    foreach ((string key, string neutralValue) in neutralValues)
-                    {
-                        CollectionAssert.AreEquivalent(
-                            GetPlaceholders(neutralValue),
-                            GetPlaceholders(translatedValues[key]),
-                            $"{resourceManager.BaseName}/{culture.Name}/{key}");
-                    }
+                        GetPlaceholders(entry.Value),
+                        GetPlaceholders(translatedValues[entry.Key]),
+                        $"{resourceManager.BaseName}/{culture.Name}/{entry.Key}");
                 }
             }
-        }
-
-        /// <summary>
-        /// Verifies that every sensor name key has A neutral resource.
-        /// </summary>
-        [TestMethod]
-        public void EverySensorNameKeyHasANeutralResource()
-        {
-            // Arrange
-            var resourceManager = new ResourceManager(
-                "BlackSharp.Hardware.Localization.Resources.SensorNames",
-                typeof(SensorNameTranslation).Assembly);
-
-            // Act
-            var neutralValues = GetResourceValues(resourceManager, CultureInfo.InvariantCulture);
-
-            // Assert
-            CollectionAssert.AreEquivalent(
-                Enum.GetNames(typeof(SensorNameKey)),
-                neutralValues.Keys.OrderBy(key => key).ToArray());
-        }
-
-        /// <summary>
-        /// Verifies that every hardware text key has a neutral resource.
-        /// </summary>
-        [TestMethod]
-        public void EveryHardwareTextKeyHasANeutralResource()
-        {
-            // Arrange
-            var resourceManager = new ResourceManager(
-                "BlackSharp.Hardware.Localization.Resources.HardwareTexts",
-                typeof(HardwareTextTranslation).Assembly);
-
-            // Act
-            var neutralValues = GetResourceValues(resourceManager, CultureInfo.InvariantCulture);
-
-            // Assert
-            CollectionAssert.AreEquivalent(
-                Enum.GetNames(typeof(HardwareTextKey)),
-                neutralValues.Keys.OrderBy(key => key).ToArray());
         }
 
         /// <summary>
@@ -200,38 +149,37 @@ namespace BlackSharp.HardwareMonitor.Localization.Tests
         [TestMethod]
         public void NeutralResourcesDoNotContainDuplicateValues()
         {
-            // Act
+            // Arrange
             var allowedDuplicateResourceKeyGroups = new HashSet<string>(
                 StringComparer.Ordinal)
             {
                 GetSourceGroupKey("EditConnectionHeader", "EditConnectionTitle"),
                 GetSourceGroupKey("LocalConnectionProfileName", "LocalRoleHeader"),
-                GetSourceGroupKey("StorageSpaces.HealthUnknown", "StorageSpaces.OperationalUnknown"),
             };
 
-            // Assert
-            foreach (var resourceManager in GetResourceManagers())
-            {
-                var duplicateValues = GetResourceValues(resourceManager, CultureInfo.InvariantCulture)
-                    .GroupBy(pair => pair.Value, StringComparer.Ordinal)
-                    .Where(group => group.Count() > 1)
-                    .Where(group => !allowedDuplicateResourceKeyGroups.Contains(
-                        GetSourceGroupKey(group.Select(pair => pair.Key).ToArray())))
-                    .Select(
-                        group => group.Key + ": "
-                            + string.Join(
-                                ", ",
-                                group
-                                    .Select(pair => pair.Key)
-                                    .OrderBy(key => key, StringComparer.Ordinal)))
-                    .ToArray();
+            // Act
+            var resourceManager = new ResourceManager(typeof(LanguageResources));
 
-                Assert.AreEqual(
-                    0,
-                    duplicateValues.Length,
-                    resourceManager.BaseName + ": "
-                        + string.Join("; ", duplicateValues));
-            }
+            var duplicateValues = GetResourceValues(resourceManager, CultureInfo.InvariantCulture)
+                .GroupBy(pair => pair.Value, StringComparer.Ordinal)
+                .Where(group => group.Count() > 1)
+                .Where(group => !allowedDuplicateResourceKeyGroups.Contains(
+                    GetSourceGroupKey(group.Select(pair => pair.Key).ToArray())))
+                .Select(
+                    group => group.Key + ": "
+                        + string.Join(
+                            ", ",
+                            group
+                                .Select(pair => pair.Key)
+                                .OrderBy(key => key, StringComparer.Ordinal)))
+                .ToArray();
+
+            // Assert
+            Assert.AreEqual(
+                0,
+                duplicateValues.Length,
+                resourceManager.BaseName + ": "
+                    + string.Join("; ", duplicateValues));
         }
 
         #endregion
@@ -283,36 +231,6 @@ namespace BlackSharp.HardwareMonitor.Localization.Tests
                     "zh-Hant-TW" => "zh-TW",
                     _            => cultureName,
                 });
-        }
-
-        /// <summary>
-        /// Verifies that get resource managers.
-        /// </summary>
-        /// <returns>The requested resource managers entries.</returns>
-        private static ResourceManager[] GetResourceManagers()
-        {
-            var resourceAssemblies = new[]
-            {
-                typeof(LanguageResources      ).Assembly,
-                typeof(DisplayTextTranslation ).Assembly,
-                typeof(HardwareTextTranslation).Assembly,
-                typeof(SensorNameTranslation  ).Assembly,
-                typeof(MemoryTextTranslation  ).Assembly,
-                typeof(NetworkTextTranslation ).Assembly,
-                typeof(SMBIOSStructureType    ).Assembly,
-                typeof(Storage                ).Assembly,
-            };
-
-            const string resourceSuffix = ".resources";
-
-            return resourceAssemblies
-                .Distinct()
-                .SelectMany(assembly => assembly
-                    .GetManifestResourceNames()
-                    .Where(name => name.EndsWith(resourceSuffix, StringComparison.Ordinal))
-                    .Select(name => new ResourceManager(name[..^resourceSuffix.Length], assembly)))
-                .OrderBy(resourceManager => resourceManager.BaseName, StringComparer.Ordinal)
-                .ToArray();
         }
 
         /// <summary>

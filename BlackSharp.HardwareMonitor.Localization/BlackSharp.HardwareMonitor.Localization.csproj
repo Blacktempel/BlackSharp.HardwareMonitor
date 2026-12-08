@@ -10,8 +10,6 @@
 
   <ItemGroup>
     <PackageReference Include="BlackSharp.Core" Version="1.3.3" />
-    <PackageReference Include="BlackSharp.Hardware.Localization" Version="1.0.1" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.Hardware\BlackSharp.Hardware.Localization\BlackSharp.Hardware.Localization.csproj')" />
-    <ProjectReference Include="..\..\BlackSharp.Hardware\BlackSharp.Hardware.Localization\BlackSharp.Hardware.Localization.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.Hardware\BlackSharp.Hardware.Localization\BlackSharp.Hardware.Localization.csproj')" />
     <PackageReference Include="BlackSharp.HardwareMonitoring.Contracts" Version="1.0.1" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj')" />
     <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj')" />
   </ItemGroup>

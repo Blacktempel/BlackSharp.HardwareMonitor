@@ -1,14 +1,13 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using BlackSharp.Core.Globalization;
-using BlackSharp.Hardware.Localization;
 using System.Globalization;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
 
 namespace BlackSharp.HardwareMonitor.Localization
 {
     /// <summary>
-    /// Provides the culture implementation used by the hardware monitoring system.
+    /// Selects the culture used for resources.
     /// </summary>
     public static class Culture
     {
@@ -80,7 +79,7 @@ namespace BlackSharp.HardwareMonitor.Localization
         #region Public
 
         /// <summary>
-        /// Gets the culture currently used for localized hardware monitoring resources.
+        /// Gets the current culture for resources.
         /// </summary>
         /// <returns>
         /// The current culture, or the configured default culture.
@@ -149,7 +148,7 @@ namespace BlackSharp.HardwareMonitor.Localization
         }
 
         /// <summary>
-        /// Sets the culture used for localized hardware monitoring resources.
+        /// Sets the culture used for resources.
         /// </summary>
         /// <param name="cultureName">
         /// The culture name to use. Unsupported names fall back to the default culture.
@@ -164,8 +163,7 @@ namespace BlackSharp.HardwareMonitor.Localization
             var culture = CultureInfo.GetCultureInfo(resourceName);
             var changed = !Equals(GetCurrent(), culture);
 
-            LanguageResources   .Culture = culture;
-            HardwareLocalization.Culture = culture;
+            LanguageResources.Culture = culture;
 
             CultureUtilities.SetCurrent(culture);
 

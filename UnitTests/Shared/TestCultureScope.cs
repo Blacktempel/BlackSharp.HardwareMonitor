@@ -1,6 +1,5 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
-using BlackSharp.Hardware.Localization;
 using System.Globalization;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
 
@@ -34,11 +33,6 @@ namespace BlackSharp.HardwareMonitor.Tests
         private readonly CultureInfo _defaultUICulture = CultureInfo.DefaultThreadCurrentUICulture;
 
         /// <summary>
-        /// Stores the culture override used for hardware resource lookups.
-        /// </summary>
-        private readonly CultureInfo _hardwareCulture = HardwareLocalization.Culture;
-
-        /// <summary>
         /// Stores the culture override used for application resource lookups.
         /// </summary>
         private readonly CultureInfo _resourceCulture = LanguageResources.Culture;
@@ -55,8 +49,7 @@ namespace BlackSharp.HardwareMonitor.Tests
             CultureInfo.CurrentCulture                = _currentCulture;
             CultureInfo.CurrentUICulture              = _currentUICulture;
 
-            HardwareLocalization.Culture = _hardwareCulture;
-            LanguageResources   .Culture = _resourceCulture;
+            LanguageResources.Culture = _resourceCulture;
         }
 
         #endregion
