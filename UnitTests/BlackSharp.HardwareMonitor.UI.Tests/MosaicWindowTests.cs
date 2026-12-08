@@ -14,6 +14,7 @@ using BlackSharp.HardwareMonitor.MVVM.Enums;
 using BlackSharp.HardwareMonitor.MVVM.Models;
 using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitor.MVVM.ViewModels;
+using BlackSharp.HardwareMonitor.Tests;
 using BlackSharp.HardwareMonitor.UI.MockData;
 using BlackSharp.HardwareMonitor.UI.Services;
 using BlackSharp.HardwareMonitor.UI.Views;

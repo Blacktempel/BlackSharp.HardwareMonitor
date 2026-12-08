@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\Shared\TestCultureScope.cs" Link="TestCultureScope.cs" />
     <None Include="..\..\BlackSharp.HardwareMonitor.StreamDeck\PluginPackage\com.blacksharp.hardwaremonitor.sdPlugin\manifest.json" Link="manifest.json" CopyToOutputDirectory="PreserveNewest" />
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
   </ItemGroup>

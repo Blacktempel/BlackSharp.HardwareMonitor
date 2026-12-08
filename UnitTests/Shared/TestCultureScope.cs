@@ -4,10 +4,10 @@ using BlackSharp.Hardware.Localization;
 using System.Globalization;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
 
-namespace BlackSharp.HardwareMonitor.UI.Tests
+namespace BlackSharp.HardwareMonitor.Tests
 {
     /// <summary>
-    /// Restores the thread cultures and resource overrides captured by a UI test.
+    /// Restores the thread cultures and resource overrides captured by a test.
     /// </summary>
     internal sealed class TestCultureScope : IDisposable
     {

@@ -19,9 +19,12 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Tests.Localization
         /// Verifies that all 24 supported cultures have complete plugin strings.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application and plugin cultures.
         public void Create_AllSupportedCultures_ReturnsCompleteTranslations()
         {
             // Arrange
+            using var cultureScope = new PluginTestCultureScope();
+
             var cultures = PluginLocalization.GetSupportedCultures();
 
             // Act

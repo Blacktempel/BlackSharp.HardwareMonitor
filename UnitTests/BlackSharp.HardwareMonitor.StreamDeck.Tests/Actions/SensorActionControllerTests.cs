@@ -5,6 +5,7 @@ using BlackSharp.HardwareMonitor.StreamDeck.Connections;
 using BlackSharp.HardwareMonitor.StreamDeck.Logging;
 using BlackSharp.HardwareMonitor.StreamDeck.StreamDeck;
 using BlackSharp.HardwareMonitor.StreamDeck.Tests.Connections;
+using BlackSharp.HardwareMonitor.StreamDeck.Tests.Localization;
 
 namespace BlackSharp.HardwareMonitor.StreamDeck.Tests.Actions
 {
@@ -20,9 +21,12 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Tests.Actions
         /// Verifies action lifecycle, settings, inspector commands, localization, rendering, and failure containment.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application and plugin cultures.
         public async Task ControllerRoutesActionAndInspectorMessagesAsync()
         {
             // Arrange
+            using var culture = new PluginTestCultureScope();
+
             var directory = Path.Combine(Path.GetTempPath(), "BlackSharp-StreamDeck-" + Guid.NewGuid().ToString("N"));
 
             // Act and assert

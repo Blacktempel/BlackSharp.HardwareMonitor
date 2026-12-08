@@ -7,6 +7,7 @@ using Avalonia.Threading;
 using BlackSharp.HardwareMonitor.Localization;
 using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitor.MVVM.ViewModels;
+using BlackSharp.HardwareMonitor.Tests;
 using BlackSharp.HardwareMonitor.UI.MockData;
 using BlackSharp.HardwareMonitor.UI.Views;
 using System.Collections.Concurrent;

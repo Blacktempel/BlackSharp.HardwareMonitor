@@ -3,6 +3,7 @@
 using BlackSharp.Core.IO;
 using BlackSharp.Core.Logging;
 using BlackSharp.HardwareMonitor.Service.Hosting;
+using BlackSharp.HardwareMonitor.Tests;
 using BlackSharp.HardwareMonitoring.Contracts.Configuration;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
 using BlackSharp.HardwareMonitoring.Contracts.Telemetry;
@@ -26,7 +27,7 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
         public async Task ServerSessionUsesConfiguredOptionsAndDisposesOnlyItsBackend()
         {
             // Arrange
-            var directory = Directory.CreateTempSubdirectory("mosaic-runtime-");
+            var directory = Directory.CreateTempSubdirectory("runtime-");
 
             try
             {
@@ -40,6 +41,7 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
                 {
                     ConfigurationPath       = Path.Combine(directory.FullName, "service.json"),
                     BackendID               = backend.ID,
+                    Language                = "en-US",
                     AllowRemoteConnections  = false,
                 };
 
@@ -72,11 +74,13 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
         /// Verifies that an inherited language follows an atomic settings save.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public async Task ServerSessionRefreshesInheritedLanguageOnSettingsSave()
         {
             // Arrange
-            var directory        = Directory.CreateTempSubdirectory("language-");
-            var originalLanguage = LanguageCulture.GetCurrent().Name;
+            using var culture = new TestCultureScope();
+
+            var directory = Directory.CreateTempSubdirectory("language-");
 
             try
             {
@@ -122,7 +126,6 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
             }
             finally
             {
-                LanguageCulture.SetCurrent(originalLanguage);
                 directory.Delete(true);
             }
         }

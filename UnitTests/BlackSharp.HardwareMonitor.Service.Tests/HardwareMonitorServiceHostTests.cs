@@ -3,6 +3,7 @@
 using BlackSharp.Core.Logging;
 using BlackSharp.HardwareMonitor.Service.Configuration;
 using BlackSharp.HardwareMonitor.Service.Hosting;
+using BlackSharp.HardwareMonitor.Tests;
 using BlackSharp.HardwareMonitoring.Contracts.Configuration;
 using BlackSharp.HardwareMonitoring.Service.Hosting;
 using System.Threading.Channels;
@@ -21,9 +22,12 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
         /// Verifies that a restart reloads the endpoint and startup settings from disk.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public async Task RestartReloadsTheEndpointAndLeavesTheTrayRegisteredUntilShutdown()
         {
             // Arrange
+            using var culture = new TestCultureScope();
+
             var runtime = new ScriptedRuntime();
             var logger  = new RecordingLogger();
             var host    = new HardwareMonitorServiceHost(runtime, logger);
@@ -79,6 +83,7 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
         /// <param name="bootEnabled">Whether the configuration starts the service at boot.</param>
         /// <param name="expectCancellation">Whether the service session must be canceled.</param>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         [DataRow(false, false, true)]
         [DataRow(true, false, false)]
         [DataRow(false, true, false)]
@@ -86,6 +91,8 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
             bool keepRunning, bool bootEnabled, bool expectCancellation)
         {
             // Arrange
+            using var culture = new TestCultureScope();
+
             var runtime = new ScriptedRuntime();
             var host    = new HardwareMonitorServiceHost(runtime, new RecordingLogger());
 
@@ -115,9 +122,12 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
         /// Verifies that an owner exit uses the retention setting reloaded by the active server session.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public async Task OwnerExitUsesTheReloadedRetentionSetting()
         {
             // Arrange
+            using var culture = new TestCultureScope();
+
             var runtime   = new ScriptedRuntime();
             var host      = new HardwareMonitorServiceHost(runtime, new RecordingLogger());
             var ownerExit = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -156,9 +166,12 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
         /// Verifies that rejected startup registration is cleared. Tray failures are logged and the server still runs.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public async Task RejectedBootPreferenceIsPersistedAndTrayErrorsDoNotStopTheSession()
         {
             // Arrange
+            using var culture = new TestCultureScope();
+
             var runtime = new ScriptedRuntime { RejectBoot = true, RejectTray = true };
             var logger  = new RecordingLogger();
             var host    = new HardwareMonitorServiceHost(runtime, logger);
@@ -192,9 +205,12 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
         /// Verifies that shutdown removes the tray launch even when a server session fails.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public async Task ServerFailureReleasesTrayRegistrationAndSurfacesTheFailure()
         {
             // Arrange
+            using var culture = new TestCultureScope();
+
             var runtime   = new ScriptedRuntime();
             var host      = new HardwareMonitorServiceHost(runtime, new RecordingLogger());
             var failure   = new IOException("Server session failed.");
@@ -248,9 +264,12 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
         /// Verifies that cancellation from an absent owner stops the configured simulated server.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public async Task ConfiguredServiceStopsWhenItsOwnerIsAlreadyAbsent()
         {
             // Arrange
+            using var culture = new TestCultureScope();
+
             using var directory = new TemporaryDirectory();
             using var timeout   = new CancellationTokenSource(TimeSpan.FromSeconds(10));
             var runtime         = new ScriptedRuntime();
@@ -274,9 +293,12 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
         /// Verifies that a runtime failure is logged and converted to the process failure code.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public async Task ConfiguredServiceReportsServerFailureAsAnExitCode()
         {
             // Arrange
+            using var culture = new TestCultureScope();
+
             using var directory = new TemporaryDirectory();
             using var timeout   = new CancellationTokenSource(TimeSpan.FromSeconds(10));
             var runtime         = new ScriptedRuntime();
@@ -300,9 +322,12 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
         /// Verifies that a canceled server session returns a normal exit code and releases its tray registration.
         /// </summary>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         public async Task ConfiguredServiceTreatsCancellationAsANormalStop()
         {
             // Arrange
+            using var culture = new TestCultureScope();
+
             using var directory = new TemporaryDirectory();
             using var timeout   = new CancellationTokenSource(TimeSpan.FromSeconds(10));
             var runtime         = new ScriptedRuntime();
@@ -327,12 +352,15 @@ namespace BlackSharp.HardwareMonitor.Service.Tests
         /// <param name="useDefault">Whether startup uses the default configuration path.</param>
         /// <param name="debuggerAttached">Whether to simulate a debugger launch.</param>
         [TestMethod]
+        [DoNotParallelize] // Changes the application-wide resource culture.
         [DataRow(false, false)]
         [DataRow(true, false)]
         [DataRow(true, true)]
         public async Task StartupUsesOnePathForDiagnosticsConfigurationAndTheRuntime(bool useDefault, bool debuggerAttached)
         {
             // Arrange
+            using var culture = new TestCultureScope();
+
             using var directory = new TemporaryDirectory();
             using var timeout   = new CancellationTokenSource(TimeSpan.FromSeconds(10));
             var runtime         = new ScriptedRuntime();
