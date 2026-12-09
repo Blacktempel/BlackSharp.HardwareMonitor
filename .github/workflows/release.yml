@@ -222,4 +222,10 @@ jobs:
             args+=(--prerelease)
           fi
 
-          gh "${args[@]}"
+          release_url="$(gh "${args[@]}")"
+          printf '%s\n' "$release_url"
+          {
+            echo '### Draft release created'
+            echo
+            echo "[$RELEASE_TAG]($release_url) is ready for review."
+          } >> "$GITHUB_STEP_SUMMARY"
