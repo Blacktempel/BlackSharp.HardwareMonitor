@@ -21,11 +21,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BlackSharp.HardwareMonitor.Localization\BlackSharp.HardwareMonitor.Localization.csproj" />
-    <PackageReference Include="BlackSharp.HardwareMonitoring.Contracts" Version="1.0.3" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj')" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.Contracts" Version="1.0.4" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj')" />
     <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Contracts\BlackSharp.HardwareMonitoring.Contracts.csproj')" />
-    <PackageReference Include="BlackSharp.HardwareMonitoring.Client" Version="1.0.3" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Client\BlackSharp.HardwareMonitoring.Client.csproj')" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.Client" Version="1.0.4" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Client\BlackSharp.HardwareMonitoring.Client.csproj')" />
     <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Client\BlackSharp.HardwareMonitoring.Client.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.Client\BlackSharp.HardwareMonitoring.Client.csproj')" />
-    <PackageReference Include="BlackSharp.HardwareMonitoring.DataAccess" Version="1.0.3" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.DataAccess\BlackSharp.HardwareMonitoring.DataAccess.csproj')" />
+    <PackageReference Include="BlackSharp.HardwareMonitoring.DataAccess" Version="1.0.4" Condition="'$(BlackSharpUseLocalProjects)' != 'true' Or !Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.DataAccess\BlackSharp.HardwareMonitoring.DataAccess.csproj')" />
     <ProjectReference Include="..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.DataAccess\BlackSharp.HardwareMonitoring.DataAccess.csproj" Condition="'$(BlackSharpUseLocalProjects)' == 'true' And Exists('..\..\BlackSharp.HardwareMonitoring\BlackSharp.HardwareMonitoring.DataAccess\BlackSharp.HardwareMonitoring.DataAccess.csproj')" />
   </ItemGroup>
 
