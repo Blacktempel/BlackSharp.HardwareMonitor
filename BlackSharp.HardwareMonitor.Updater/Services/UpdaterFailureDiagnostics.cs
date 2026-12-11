@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using BlackSharp.Core.Interop.Linux.Native;
+using BlackSharp.Core.IO;
 using BlackSharp.Core.Logging;
 using BlackSharp.HardwareMonitor.Contracts.Storage;
 using BlackSharp.HardwareMonitoring.Contracts.Configuration;
@@ -22,6 +23,11 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         /// Defines the updater diagnostic log file name.
         /// </summary>
         private const string LogFileName = "updater.log";
+
+        /// <summary>
+        /// Names private temporary directories for fallback diagnostics.
+        /// </summary>
+        private const string FallbackDirectoryPrefix = "MOSAIC-UpdaterLog-";
 
         #endregion
 
@@ -87,6 +93,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
 
             if (exception is AggregateException aggregateException)
             {
+                // Add the messages from each flattened cause.
                 foreach (var innerException in aggregateException.Flatten().InnerExceptions)
                 {
                     AddExceptionMessages(innerException, messages, seenMessages);
@@ -113,34 +120,56 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
             UpdaterLaunchMode mode,
             string applicationPath)
         {
+            string configurationDirectory;
+
             try
             {
-                var configurationDirectory = HardwareMonitorStoragePaths.GetConfigurationDirectory(
+                configurationDirectory = HardwareMonitorStoragePaths.GetConfigurationDirectory(
                     Path.GetDirectoryName(Path.GetFullPath(applicationPath)));
+            }
+            catch (Exception pathError) when (pathError is ArgumentException or IOException or NotSupportedException)
+            {
+                return null;
+            }
 
+            var updaterVersion = Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "Unknown";
+            var builder        = new StringBuilder();
+
+            builder.AppendLine("============================================================");
+            builder.AppendLine($"Timestamp: {DateTimeOffset.Now:O}");
+            builder.AppendLine($"Updater version: {updaterVersion}");
+            builder.AppendLine($"Launch mode: {mode}");
+            builder.AppendLine($"Application path: {applicationPath}");
+            builder.AppendLine($"Operating system: {Environment.OSVersion}");
+            builder.AppendLine($"Process architecture: {RuntimeInformation.ProcessArchitecture}");
+            builder.AppendLine();
+            builder.AppendLine(exception.ToString());
+            builder.AppendLine();
+
+            var entry = builder.ToString();
+
+            return TryWriteInstallationLog(configurationDirectory, entry) ?? TryWriteFallbackLog(entry);
+        }
+
+        /// <summary>
+        /// Attempts to append the diagnostic entry to the installation's log.
+        /// </summary>
+        /// <param name="configurationDirectory">The installation's configuration directory.</param>
+        /// <param name="entry">The formatted diagnostic entry.</param>
+        /// <returns>The displayed log path, or <see langword="null"/> when the entry could not be written.</returns>
+        private static string TryWriteInstallationLog(string configurationDirectory, string entry)
+        {
+            try
+            {
                 var useProtectedDirectory = PlatformOperatingSystem.IsLinux() && LibC.geteuid() == 0;
+
                 var logDirectory = useProtectedDirectory
                     ? HardwareMonitorConfigurationPaths.GetServiceLogDirectory(configurationDirectory)
                     : HardwareMonitorConfigurationPaths.GetLogDirectory(configurationDirectory);
 
                 var logPath = Path.Combine(logDirectory, LogFileName);
 
-                var updaterVersion = Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "Unknown";
-
-                var builder = new StringBuilder();
-
-                builder.AppendLine("============================================================");
-                builder.AppendLine($"Timestamp: {DateTimeOffset.Now:O}");
-                builder.AppendLine($"Updater version: {updaterVersion}");
-                builder.AppendLine($"Launch mode: {mode}");
-                builder.AppendLine($"Application path: {applicationPath}");
-                builder.AppendLine($"Operating system: {Environment.OSVersion}");
-                builder.AppendLine($"Process architecture: {RuntimeInformation.ProcessArchitecture}");
-                builder.AppendLine();
-                builder.AppendLine(exception.ToString());
-                builder.AppendLine();
-
-                if (!new Logger(logPath).TryWriteRaw(builder.ToString()))
+                if (!new Logger(logPath).TryWriteRaw(entry))
                 {
                     return null;
                 }
@@ -156,6 +185,33 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
                 // Failure reporting must remain actionable even when its persistent log cannot be written.
                 return null;
             }
+        }
+
+        /// <summary>
+        /// Attempts to write the diagnostic entry to a private temporary directory.
+        /// </summary>
+        /// <param name="entry">The formatted diagnostic entry.</param>
+        /// <returns>The fallback log path, or <see langword="null"/> when the entry could not be written.</returns>
+        private static string TryWriteFallbackLog(string entry)
+        {
+            try
+            {
+                var directory = SecureTemporaryDirectory.Create(FallbackDirectoryPrefix);
+                var logPath   = Path.Combine(directory, LogFileName);
+
+                if (new Logger(logPath).TryWriteRaw(entry))
+                {
+                    return logPath;
+                }
+
+                Directory.Delete(directory);
+            }
+            catch
+            {
+                // The exception summary remains available if diagnostic persistence fails.
+            }
+
+            return null;
         }
 
         #endregion

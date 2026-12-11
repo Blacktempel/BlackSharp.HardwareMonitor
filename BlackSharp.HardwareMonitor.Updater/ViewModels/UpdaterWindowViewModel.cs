@@ -12,6 +12,7 @@ using BlackSharp.HardwareMonitoring.ApplicationUpdates.Security;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
 using BlackSharp.MVVM.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Reflection;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
@@ -317,13 +318,9 @@ namespace BlackSharp.HardwareMonitor.Updater.ViewModels
 
             if (package == null)
             {
-                StatusText = LanguageResources.NoUpdateAvailable;
-
                 CleanupDownloads();
 
-                await Task.Delay(1200).ConfigureAwait(false);
-
-                return 0;
+                return await ReportNoUpdateAsync(currentVersion).ConfigureAwait(false);
             }
 
             var applier = new UpdatePackageApplier();
@@ -415,9 +412,20 @@ namespace BlackSharp.HardwareMonitor.Updater.ViewModels
             preparedPackage.Dispose();
 
             CleanupDownloads();
-            _processManager.ScheduleTemporaryDirectoryCleanup(AppContext.BaseDirectory);
 
-            await Task.Delay(500).ConfigureAwait(false);
+            try
+            {
+                _processManager.ScheduleTemporaryDirectoryCleanup(AppContext.BaseDirectory);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or Win32Exception)
+            {
+                Trace.TraceWarning("Could not schedule temporary updater cleanup: {0}", exception.Message);
+            }
+
+            if (!_args.SkipUserOptOut)
+            {
+                await Task.Delay(500).ConfigureAwait(false);
+            }
 
             return 0;
         }
@@ -553,19 +561,12 @@ namespace BlackSharp.HardwareMonitor.Updater.ViewModels
 
             CanCancel = true;
 
-            // Publish the remaining cancellation time for each countdown tick.
+            // Check the cancellation marker and publish the remaining time on each countdown tick.
             for (var remaining = _args.UserCancellationTimeoutSeconds; remaining > 0; --remaining)
             {
                 if (IsRemoteUpdateCanceled())
                 {
-                    CanCancel = false;
-                    StatusText = LanguageResources.RemoteUpdateCanceled;
-
-                    _remoteStatusWriter.Write(RemoteUpdateJobState.Canceled, StatusText);
-
-                    await Task.Delay(500).ConfigureAwait(false);
-
-                    return 0;
+                    break;
                 }
 
                 StatusText = HardwareMonitorTranslation.RemoteUpdateCountdown(remaining);
@@ -577,7 +578,54 @@ namespace BlackSharp.HardwareMonitor.Updater.ViewModels
 
             CanCancel = false;
 
+            // Read the marker again at the end of the last cancellable tick.
+            if (IsRemoteUpdateCanceled())
+            {
+                return await ReportCanceledUpdateAsync().ConfigureAwait(false);
+            }
+
             return await PrepareSelfUpdateAsync().ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Publishes the canceled update state.
+        /// </summary>
+        /// <returns>The success exit code.</returns>
+        private async Task<int> ReportCanceledUpdateAsync()
+        {
+            StatusText = LanguageResources.RemoteUpdateCanceled;
+            _remoteStatusWriter.Write(RemoteUpdateJobState.Canceled, StatusText);
+
+            if (!_args.SkipUserOptOut)
+            {
+                await Task.Delay(500).ConfigureAwait(false);
+            }
+
+            return 0;
+        }
+
+        /// <summary>
+        /// Publishes the no-update state.
+        /// </summary>
+        /// <param name="currentVersion">The installed version.</param>
+        /// <param name="availableVersion">The latest release version, when known.</param>
+        /// <returns>The success exit code.</returns>
+        private async Task<int> ReportNoUpdateAsync(Version currentVersion, Version availableVersion = null)
+        {
+            StatusText = LanguageResources.NoUpdateAvailable;
+
+            _remoteStatusWriter.Write(
+                RemoteUpdateJobState.NoUpdate,
+                StatusText,
+                currentVersion: currentVersion.ToString(),
+                availableVersion: availableVersion?.ToString());
+
+            if (!_args.SkipUserOptOut)
+            {
+                await Task.Delay(1200).ConfigureAwait(false);
+            }
+
+            return 0;
         }
 
         /// <summary>
@@ -652,18 +700,20 @@ namespace BlackSharp.HardwareMonitor.Updater.ViewModels
 
             // Repair mode deliberately downloads the current release even when the version comparison reports no update.
             StatusText = LanguageResources.CheckingForUpdates;
+            _remoteStatusWriter.Write(RemoteUpdateJobState.Checking, StatusText, currentVersion: currentVersion.ToString());
 
             var updateCheckResult = await updater
                 .CheckForUpdateAsync(currentVersion)
                 .ConfigureAwait(false);
 
+            if (IsRemoteUpdateCanceled())
+            {
+                return await ReportCanceledUpdateAsync().ConfigureAwait(false);
+            }
+
             if (!updateCheckResult.IsUpdateAvailable && !_args.Repair)
             {
-                StatusText = LanguageResources.NoUpdateAvailable;
-
-                await Task.Delay(1200).ConfigureAwait(false);
-
-                return 0;
+                return await ReportNoUpdateAsync(currentVersion, updateCheckResult.LatestVersion).ConfigureAwait(false);
             }
 
             StatusText = LanguageResources.UpdaterPreparing;

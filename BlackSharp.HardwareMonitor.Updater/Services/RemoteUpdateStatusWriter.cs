@@ -2,22 +2,23 @@
 
 using BlackSharp.Core.IO;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
+using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace BlackSharp.HardwareMonitor.Updater.Services
 {
     /// <summary>
-    /// Writes remote update status data to the underlying device or platform.
+    /// Publishes remote update status to a JSON file.
     /// </summary>
     internal sealed class RemoteUpdateStatusWriter
     {
         #region Constructor
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RemoteUpdateStatusWriter"/> class.
+        /// Initializes the writer with the status path and job metadata.
         /// </summary>
-        /// <param name="arguments">The arguments used by the operation.</param>
+        /// <param name="arguments">The arguments containing the status path and job metadata.</param>
         /// <exception cref="ArgumentNullException">
         /// Thrown when <paramref name="arguments"/> is <see langword="null"/>.
         /// </exception>
@@ -31,7 +32,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         #region Fields
 
         /// <summary>
-        /// Stores the shared json options state used across component instances.
+        /// Controls serialization of the update status file.
         /// </summary>
         private static readonly JsonSerializerOptions s_jsonOptions = new()
         {
@@ -40,7 +41,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         };
 
         /// <summary>
-        /// Stores the arguments state associated with this instance.
+        /// Stores the status file path and job metadata supplied to the updater.
         /// </summary>
         private readonly UpdaterArguments _arguments;
 
@@ -49,7 +50,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         #region Properties
 
         /// <summary>
-        /// Gets a value indicating whether the enabled condition is present.
+        /// Gets a value indicating whether a status path was supplied.
         /// </summary>
         public bool IsEnabled => !string.IsNullOrWhiteSpace(_arguments.RemoteUpdateStatusPath);
 
@@ -58,14 +59,14 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         #region Public
 
         /// <summary>
-        /// Processes write for the remote update status component.
+        /// Attempts to persist the current remote update status.
         /// </summary>
-        /// <param name="state">The state used by the operation.</param>
-        /// <param name="message">The message used by the operation.</param>
-        /// <param name="progressPercent">The progress percent used by the operation.</param>
-        /// <param name="currentVersion">The current version used by the operation.</param>
-        /// <param name="availableVersion">The available version used by the operation.</param>
-        /// <param name="canCancel">The can cancel used by the operation.</param>
+        /// <param name="state">The current phase of the update.</param>
+        /// <param name="message">The phase description.</param>
+        /// <param name="progressPercent">The completion percentage, or null for indeterminate progress.</param>
+        /// <param name="currentVersion">The version installed at the start of the update.</param>
+        /// <param name="availableVersion">The release version offered for the update.</param>
+        /// <param name="canCancel">Whether cancellation is available in this phase.</param>
         public void Write(
             RemoteUpdateJobState state,
             string message,
@@ -92,15 +93,22 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
                 UpdatedAt        = DateTimeOffset.UtcNow,
             };
 
-            var path      = Path.GetFullPath(_arguments.RemoteUpdateStatusPath);
-            var directory = Path.GetDirectoryName(path);
-
-            if (!string.IsNullOrWhiteSpace(directory))
+            try
             {
-                Directory.CreateDirectory(directory);
-            }
+                var path      = Path.GetFullPath(_arguments.RemoteUpdateStatusPath);
+                var directory = Path.GetDirectoryName(path);
 
-            FileUtilities.WriteAllTextAtomic(path, JsonSerializer.Serialize(status, s_jsonOptions));
+                if (!string.IsNullOrWhiteSpace(directory))
+                {
+                    Directory.CreateDirectory(directory);
+                }
+
+                FileUtilities.WriteAllTextAtomic(path, JsonSerializer.Serialize(status, s_jsonOptions));
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                Trace.TraceWarning("Could not publish remote update status: {0}", exception.Message);
+            }
         }
 
         #endregion

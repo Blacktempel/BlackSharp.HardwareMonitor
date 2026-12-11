@@ -6,6 +6,7 @@ using BlackSharp.HardwareMonitor.Contracts.Updates;
 using BlackSharp.HardwareMonitoring.Contracts.Configuration;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol.Messages;
+using Microsoft.Win32.SafeHandles;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO.Pipes;
@@ -146,7 +147,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         /// <param name="sourceDirectory">The installation directory.</param>
         /// <param name="port">The identifier of the local IPC endpoint.</param>
         /// <param name="cancellationToken">Cancels the operation.</param>
-        /// <returns>A task that completes when the identified service has exited or belongs to a different installation.</returns>
+        /// <returns>A task that completes after waiting for the matching service to exit.</returns>
         private static async Task StopConnectedServiceAsync(string sourceDirectory, int port, CancellationToken cancellationToken)
         {
             using var requestTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -163,9 +164,11 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
                 ? UpdaterWindowsProcessIdentity.GetServerProcessID((NamedPipeClientStream)stream)
                 : (int?)null;
 
-            using var pipeService = pipeProcessID.HasValue ? GetProcess(pipeProcessID.Value) : null;
+            using var pipeService = pipeProcessID.HasValue
+                ? TryOpenInstalledWindowsService(pipeProcessID.Value, sourceDirectory)
+                : null;
 
-            if (pipeProcessID.HasValue && (pipeService == null || !BelongsToInstallation(pipeService, sourceDirectory)))
+            if (pipeProcessID.HasValue && pipeService == null)
             {
                 return;
             }
@@ -179,7 +182,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
             catch (IOException) when (pipeService != null)
             {
                 // A service already exiting can close its pipe during the handshake.
-                await pipeService.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
+                await UpdaterWindowsProcessIdentity.WaitForExitAsync(pipeService, cancellationToken).ConfigureAwait(false);
 
                 return;
             }
@@ -190,9 +193,8 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
             }
 
             using var socketService = pipeService == null ? GetProcess(hello.Capabilities.ServiceProcessID) : null;
-            var service = pipeService ?? socketService;
 
-            if (service == null || socketService != null && !BelongsToInstallation(service, sourceDirectory))
+            if (pipeService == null && (socketService == null || !BelongsToInstallation(socketService, sourceDirectory)))
             {
                 return;
             }
@@ -210,7 +212,14 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
                 // A missing acknowledgement still requires confirmation that the process exits.
             }
 
-            await service.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
+            if (pipeService != null)
+            {
+                await UpdaterWindowsProcessIdentity.WaitForExitAsync(pipeService, cancellationToken).ConfigureAwait(false);
+            }
+            else
+            {
+                await socketService.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
+            }
         }
 
         /// <summary>
@@ -255,7 +264,16 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
                 // Resolve each service apphost's image path. Wait only for apphosts in this installation.
                 foreach (var candidate in candidates)
                 {
-                    if (BelongsToInstallation(candidate, sourceDirectory))
+                    if (PlatformOperatingSystem.IsWindows())
+                    {
+                        using var handle = TryOpenInstalledWindowsService(candidate.Id, sourceDirectory);
+
+                        if (handle != null)
+                        {
+                            await UpdaterWindowsProcessIdentity.WaitForExitAsync(handle, cancellationToken).ConfigureAwait(false);
+                        }
+                    }
+                    else if (BelongsToInstallation(candidate, sourceDirectory))
                     {
                         await candidate.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
                     }
@@ -269,6 +287,44 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
                     candidate.Dispose();
                 }
             }
+        }
+
+        /// <summary>
+        /// Opens a running Windows service whose image belongs to the installation.
+        /// </summary>
+        /// <param name="processID">The service process identifier.</param>
+        /// <param name="sourceDirectory">The installation directory.</param>
+        /// <returns>The verified process handle, or <see langword="null"/> if the process exited or belongs elsewhere.</returns>
+        private static SafeProcessHandle TryOpenInstalledWindowsService(int processID, string sourceDirectory)
+        {
+            var handle = UpdaterWindowsProcessIdentity.TryOpenProcess(processID);
+
+            if (handle == null)
+            {
+                return null;
+            }
+
+            try
+            {
+                if (!UpdaterWindowsProcessIdentity.HasExited(handle)
+                 && IsInstalledServiceImage(UpdaterWindowsProcessIdentity.GetImagePath(handle), sourceDirectory))
+                {
+                    var service = handle;
+                    handle      = null;
+
+                    return service;
+                }
+            }
+            catch (Win32Exception) when (UpdaterWindowsProcessIdentity.HasExited(handle))
+            {
+                // The process exited during its image query.
+            }
+            finally
+            {
+                handle?.Dispose();
+            }
+
+            return null;
         }
 
         /// <summary>
@@ -304,22 +360,30 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
                     return false;
                 }
 
-                var path = PlatformOperatingSystem.IsWindows()
-                    ? UpdaterWindowsProcessIdentity.GetImagePath(process.Id)
-                    : process.MainModule?.FileName;
-
-                if (string.IsNullOrWhiteSpace(path)
-                 || !string.Equals(Path.GetFileName(path), HardwareMonitorUpdateDefaults.ServiceExecutableName, StringComparison.OrdinalIgnoreCase))
-                {
-                    throw new InvalidOperationException("The monitoring service executable could not be matched to an installation. Stop the service and retry the update.");
-                }
-
-                return PathUtilities.IsUnderDirectory(path, sourceDirectory);
+                return IsInstalledServiceImage(process.MainModule?.FileName, sourceDirectory);
             }
             catch (Exception exception) when (exception is (Win32Exception or InvalidOperationException) && process.HasExited)
             {
                 return false;
             }
+        }
+
+        /// <summary>
+        /// Checks the executable name and installation directory of a service image.
+        /// </summary>
+        /// <param name="path">The process image path.</param>
+        /// <param name="sourceDirectory">The installation directory.</param>
+        /// <returns>Whether the service image belongs to the installation.</returns>
+        /// <exception cref="InvalidOperationException">The image path is missing or names a different executable.</exception>
+        private static bool IsInstalledServiceImage(string path, string sourceDirectory)
+        {
+            if (string.IsNullOrWhiteSpace(path)
+             || !string.Equals(Path.GetFileName(path), HardwareMonitorUpdateDefaults.ServiceExecutableName, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException("The monitoring service executable could not be matched to an installation. Stop the service and retry the update.");
+            }
+
+            return PathUtilities.IsUnderDirectory(path, sourceDirectory);
         }
 
         #endregion

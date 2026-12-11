@@ -15,6 +15,56 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests.Services
         #region Public
 
         /// <summary>
+        /// Verifies that an unusable installation log redirects the diagnostic entry to a private directory.
+        /// </summary>
+        [TestMethod]
+        [OSCondition(OperatingSystems.Windows)]
+        public void BlockedInstallationLogUsesFallbackLog()
+        {
+            // Arrange
+            const string diagnosticLabel = "Diagnostic log: ";
+
+            var directory = Directory.CreateTempSubdirectory();
+            string fallbackPath = null;
+
+            try
+            {
+                var appPath = Path.Combine(directory.FullName, "MOSAIC.exe");
+                var configuration = HardwareMonitorStoragePaths.GetConfigurationDirectory(directory.FullName);
+                var blockedPath = Path.Combine(HardwareMonitorConfigurationPaths.GetLogDirectory(configuration), "updater.log");
+
+                Directory.CreateDirectory(blockedPath);
+
+                // Act
+                var message = UpdaterFailureDiagnostics.CreateUserMessage(
+                    new IOException("Replacement failed."), UpdaterLaunchMode.StartSelfUpdate, appPath);
+
+                // Assert
+                var diagnosticLine = message.Split(Environment.NewLine)
+                    .Single(line => line.StartsWith(diagnosticLabel, StringComparison.Ordinal));
+
+                fallbackPath = diagnosticLine[diagnosticLabel.Length..];
+
+                Assert.AreNotEqual(blockedPath, fallbackPath);
+
+                StringAssert.Contains(message, "Replacement failed.");
+                StringAssert.Contains(File.ReadAllText(fallbackPath), "System.IO.IOException: Replacement failed.");
+
+                Assert.IsTrue(Directory.Exists(blockedPath));
+            }
+            finally
+            {
+                if (fallbackPath != null)
+                {
+                    File.Delete(fallbackPath);
+                    Directory.Delete(Path.GetDirectoryName(fallbackPath));
+                }
+
+                directory.Delete(true);
+            }
+        }
+
+        /// <summary>
         /// Verifies that aggregate causes are summarized even when the diagnostic path is unusable.
         /// </summary>
         [TestMethod]

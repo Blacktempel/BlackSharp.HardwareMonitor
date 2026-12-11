@@ -8,6 +8,7 @@ using BlackSharp.HardwareMonitoring.ApplicationUpdates.Progress;
 using BlackSharp.HardwareMonitoring.ApplicationUpdates.Releases;
 using BlackSharp.HardwareMonitoring.ApplicationUpdates.Security;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
+using System.ComponentModel;
 using System.IO.Compression;
 using System.Net;
 using System.Text.Json;
@@ -84,6 +85,63 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
             }
 
             Assert.IsNull(processes.LaunchedArguments);
+        }
+
+        /// <summary>
+        /// Verifies that a remote status or temporary cleanup failure leaves the updated installation in place.
+        /// </summary>
+        /// <param name="blockStatusFile">Whether to prevent publishing status by occupying its path.</param>
+        [TestMethod]
+        [DataRow(true)]
+        [DataRow(false)]
+        public async Task StatusAndCleanupFailuresDoNotInvalidateASuccessfulUpdate(bool blockStatusFile)
+        {
+            // Arrange
+            using var installation = new InstallationFixture();
+            using var http          = new HttpClient(new FixtureReleaseHandler());
+            using var releases      = new GitHubReleaseClient("fixture", "updates", http);
+
+            if (blockStatusFile)
+            {
+                Directory.CreateDirectory(installation.StatusPath);
+            }
+
+            var processes = new RecordingProcessManager(cleanupFailure: blockStatusFile ? null : new Win32Exception(5));
+
+            var viewModel = new UpdaterWindowViewModel(
+                new UpdaterArguments
+                {
+                    CallingApplicationPath = installation.ApplicationPath,
+                    Mode                   = UpdaterLaunchMode.StartSelfUpdate,
+                    RemoteUpdateJobID      = "cleanup-job",
+                    RemoteUpdateStatusPath = installation.StatusPath,
+                    SkipUserOptOut         = true,
+                    SourceDirectory        = installation.ApplicationDirectory,
+                }, processes, releases);
+
+            // Act
+            var exitCode = await viewModel.StartAsync();
+
+            // Assert
+            Assert.AreEqual(0, exitCode);
+            Assert.IsFalse(viewModel.CanClose);
+
+            Assert.AreEqual("new application" , File.ReadAllText(installation.ApplicationPath));
+            Assert.AreEqual("private settings", File.ReadAllText(installation.ConfigurationPath));
+
+            CollectionAssert.AreEqual(new[] { "new application" }, processes.RestartedContents.ToArray());
+            CollectionAssert.AreEqual(new[] { AppContext.BaseDirectory }, processes.CleanupDirectories.ToArray());
+
+            if (blockStatusFile)
+            {
+                Assert.IsTrue(Directory.Exists(installation.StatusPath));
+            }
+            else
+            {
+                var status = await ReadStatusAsync(installation.StatusPath);
+
+                Assert.AreEqual(RemoteUpdateJobState.Completed, status.State);
+            }
         }
 
         /// <summary>
@@ -370,6 +428,55 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
         }
 
         /// <summary>
+        /// Verifies that both remote update phases publish a terminal state when the release is older.
+        /// </summary>
+        /// <param name="mode">The update phase that encounters the older release.</param>
+        [TestMethod]
+        [DataRow("StartRemoteUpdate")]
+        [DataRow("StartSelfUpdate")]
+        public async Task RemoteUpdaterPublishesNoUpdateForAnOlderRelease(string mode)
+        {
+            // Arrange
+            using var installation = new InstallationFixture();
+            var handler            = new FixtureReleaseHandler(version: "0.0.0.1");
+
+            using var http     = new HttpClient(handler);
+            using var releases = new GitHubReleaseClient("fixture", "updates", http);
+
+            var managedPath = Path.ChangeExtension(installation.ApplicationPath, ".dll");
+            File.Copy(typeof(UpdaterWindowViewModel).Assembly.Location, managedPath);
+
+            var processes = new RecordingProcessManager();
+
+            var viewModel = new UpdaterWindowViewModel(
+                new UpdaterArguments
+                {
+                    CallingApplicationPath = installation.ApplicationPath,
+                    Mode                   = Enum.Parse<UpdaterLaunchMode>(mode),
+                    RemoteUpdateJobID      = "older-release-job",
+                    RemoteUpdateStatusPath = installation.StatusPath,
+                    SkipUserOptOut         = true,
+                    SourceDirectory        = installation.ApplicationDirectory,
+                }, processes, releases);
+
+            // Act
+            var exitCode = await viewModel.StartAsync();
+
+            // Assert
+            var status = await ReadStatusAsync(installation.StatusPath);
+
+            Assert.AreEqual(0, exitCode);
+            Assert.AreEqual("older-release-job", status.JobID);
+            Assert.AreEqual(RemoteUpdateJobState.NoUpdate, status.State);
+
+            Assert.IsFalse(status.CanCancel);
+            Assert.AreEqual(1, handler.Requests);
+
+            Assert.IsEmpty(processes.Stops);
+            Assert.IsNull(processes.LaunchedArguments);
+        }
+
+        /// <summary>
         /// Verifies that progress is localized for the window and mapped to the corresponding remote job state.
         /// </summary>
         /// <param name="kind">The reported update phase.</param>
@@ -586,14 +693,16 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
         private sealed class RecordingProcessManager : IUpdaterProcessManager
         {
             /// <summary>
-            /// Initializes the recorder with simulated stop and restart outcomes.
+            /// Initializes the recorder with simulated process outcomes.
             /// </summary>
             /// <param name="failedRestarts">The number of initial restart attempts that throw.</param>
             /// <param name="stopTask">The stop operation to return, or null for a successful stop.</param>
-            public RecordingProcessManager(int failedRestarts = 0, Task stopTask = null)
+            /// <param name="cleanupFailure">The exception to throw for cleanup, or null for successful cleanup.</param>
+            public RecordingProcessManager(int failedRestarts = 0, Task stopTask = null, Exception cleanupFailure = null)
             {
                 _failedRestarts = failedRestarts;
                 _stopTask       = stopTask ?? Task.CompletedTask;
+                _cleanupFailure = cleanupFailure;
             }
 
             /// <summary>
@@ -605,6 +714,11 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
             /// Stores the task that represents the simulated stop operation.
             /// </summary>
             private readonly Task _stopTask;
+
+            /// <summary>
+            /// Stores the simulated cleanup failure.
+            /// </summary>
+            private readonly Exception _cleanupFailure;
 
             /// <summary>
             /// Signals that the recording process manager received a stop request.
@@ -672,6 +786,11 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
             public void ScheduleTemporaryDirectoryCleanup(string directory)
             {
                 CleanupDirectories.Add(directory);
+
+                if (_cleanupFailure != null)
+                {
+                    throw _cleanupFailure;
+                }
             }
         }
 
