@@ -1,0 +1,20 @@
+﻿name: Release Stream Deck plugin
+
+on:
+  workflow_dispatch:
+    inputs:
+      include_dotnet_runtime:
+        description: Bundle the .NET 10 runtime with the plugin
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  streamdeck:
+    name: Build Stream Deck release installer
+    uses: ./.github/workflows/build-streamdeck.yml
+    with:
+      include_dotnet_runtime: ${{ inputs.include_dotnet_runtime }}

@@ -122,6 +122,7 @@ jobs:
       contents: read
     with:
       # The Windows application build already runs the Stream Deck tests.
+      include_dotnet_runtime: false
       run_tests: false
   publish:
     name: Create draft release

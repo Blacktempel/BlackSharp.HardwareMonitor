@@ -7,13 +7,18 @@ The .NET build configuration. The default is Release.
 
 .PARAMETER Pack
 Creates an installable .streamDeckPlugin package when the Elgato CLI is available.
+
+.PARAMETER IncludeDotNetRuntime
+Bundles the .NET runtime in the plugin executable. The default package requires an installed .NET 10 x64 runtime.
 #>
 [CmdletBinding()]
 param(
     [ValidateSet('Debug', 'Release')]
     [string] $Configuration = 'Release',
 
-    [switch] $Pack
+    [switch] $Pack,
+
+    [switch] $IncludeDotNetRuntime
 )
 
 $ErrorActionPreference = 'Stop'
@@ -60,14 +65,17 @@ foreach ($target in @($publishDirectory, $stagedPackage)) {
 New-Item -ItemType Directory -Path $publishDirectory -Force | Out-Null
 New-Item -ItemType Directory -Path $stagedPackage -Force | Out-Null
 
+$selfContained = $IncludeDotNetRuntime.IsPresent.ToString().ToLowerInvariant()
+
+# The .NET SDK supports single-file compression for self-contained bundles only.
 dotnet publish $projectPath `
     --configuration $Configuration `
     --runtime win-x64 `
-    --self-contained true `
+    --self-contained $selfContained `
     --output $publishDirectory `
     -p:PublishSingleFile=true `
     -p:IncludeNativeLibrariesForSelfExtract=true `
-    -p:EnableCompressionInSingleFile=true `
+    "-p:EnableCompressionInSingleFile=$selfContained" `
     -p:DebugType=None
 
 if ($LASTEXITCODE -ne 0) {

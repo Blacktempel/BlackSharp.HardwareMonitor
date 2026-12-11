@@ -14,6 +14,7 @@ local or remote monitoring service on keys and encoder slots.
 
 - Windows 10 or newer, x64
 - Elgato Stream Deck 6.9 or newer
+- .NET 10 Runtime (Windows x64) for the standard plugin package
 - A running service that implements the BlackSharp.HardwareMonitoring protocol
 
 Start the service separately. The built-in local profile connects over an
@@ -31,8 +32,9 @@ Download the latest
 [release](https://github.com/Blacktempel/BlackSharp.HardwareMonitor/releases)
 with StreamDeck for Windows.
 Extract it and open the `com.blacksharp.hardwaremonitor.streamDeckPlugin` installer.
-The installer includes the .NET runtime. Start the monitoring service separately,
-then add a Sensor action, select a connection and sensor in its settings.
+The installer requires the .NET 10 x64 runtime to be installed separately.
+Start the monitoring service, then add a Sensor action, select a connection
+and sensor in its settings.
 
 ## Features
 
@@ -63,7 +65,7 @@ The action is display-only, while the plugin still sends artwork and connection 
 
 | Operating system | Support | Implementation |
 | --- | --- | --- |
-| Windows | ✅ | Self-contained .NET plugin and DPAPI token protection |
+| Windows | ✅ | Windows x64 plugin and DPAPI token protection |
 | Linux | ❌ | No plugin package; the Windows plugin can connect to a compatible service on Linux |
 | Other | ❌ | No plugin package is currently provided |
 
@@ -92,8 +94,9 @@ From this project directory in PowerShell:
 .\Scripts\Build-Plugin.ps1 -Configuration Release -Pack
 ```
 
-This publishes a self-contained Windows x64 process and stages the complete
+This publishes a Windows x64 process and stages the complete
 plugin under `bin\Artifacts\com.blacksharp.hardwaremonitor.sdPlugin`.
+Add `-IncludeDotNetRuntime` to publish a self-contained executable instead.
 `Versions/STREAMDECK.VERSION` sets the executable version and the staged
 manifest version. The manifest appends a fourth component (`.0`).
 `-Pack` requires the Elgato CLI to validate the package and create an installable
