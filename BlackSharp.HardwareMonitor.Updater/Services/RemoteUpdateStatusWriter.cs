@@ -2,7 +2,6 @@
 
 using BlackSharp.Core.IO;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
-using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -19,12 +18,14 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         /// Initializes the writer with the status path and job metadata.
         /// </summary>
         /// <param name="arguments">The arguments containing the status path and job metadata.</param>
+        /// <param name="diagnostics">The diagnostic log for status write failures.</param>
         /// <exception cref="ArgumentNullException">
-        /// Thrown when <paramref name="arguments"/> is <see langword="null"/>.
+        /// Thrown when <paramref name="arguments"/> or <paramref name="diagnostics"/> is <see langword="null"/>.
         /// </exception>
-        public RemoteUpdateStatusWriter(UpdaterArguments arguments)
+        public RemoteUpdateStatusWriter(UpdaterArguments arguments, UpdaterDiagnostics diagnostics)
         {
-            _arguments = arguments ?? throw new ArgumentNullException(nameof(arguments));
+            _arguments   = arguments ?? throw new ArgumentNullException(nameof(arguments));
+            _diagnostics = diagnostics ?? throw new ArgumentNullException(nameof(diagnostics));
         }
 
         #endregion
@@ -44,6 +45,16 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         /// Stores the status file path and job metadata supplied to the updater.
         /// </summary>
         private readonly UpdaterArguments _arguments;
+
+        /// <summary>
+        /// Stores the diagnostic log for this updater invocation.
+        /// </summary>
+        private readonly UpdaterDiagnostics _diagnostics;
+
+        /// <summary>
+        /// Indicates whether the current series of status write failures has been reported.
+        /// </summary>
+        private int _statusWriteFailed;
 
         #endregion
 
@@ -104,10 +115,14 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
                 }
 
                 FileUtilities.WriteAllTextAtomic(path, JsonSerializer.Serialize(status, s_jsonOptions));
+                Interlocked.Exchange(ref _statusWriteFailed, 0);
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
             {
-                Trace.TraceWarning("Could not publish remote update status: {0}", exception.Message);
+                if (Interlocked.Exchange(ref _statusWriteFailed, 1) == 0)
+                {
+                    _diagnostics.LogWarning("Could not publish remote update status.", exception);
+                }
             }
         }
 

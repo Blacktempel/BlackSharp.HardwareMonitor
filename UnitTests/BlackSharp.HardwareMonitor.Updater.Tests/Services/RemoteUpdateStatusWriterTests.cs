@@ -27,12 +27,15 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests.Services
 
             try
             {
-                var statusWriter = new RemoteUpdateStatusWriter(new UpdaterArguments
+                var arguments = new UpdaterArguments
                 {
                     RemoteUpdateJobID      = "job-1",
                     RemoteUpdateStatusPath = path,
                     Repair                 = true,
-                });
+                };
+
+                var diagnostics  = new UpdaterDiagnostics(arguments.Mode, arguments.CallingApplicationPath);
+                var statusWriter = new RemoteUpdateStatusWriter(arguments, diagnostics);
 
                 var jsonOptions = new JsonSerializerOptions
                 {

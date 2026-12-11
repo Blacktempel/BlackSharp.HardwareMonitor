@@ -49,7 +49,8 @@ namespace BlackSharp.HardwareMonitor.Updater.ViewModels
             _args               = args;
             _processManager     = processManager;
             _releaseClient      = releaseClient;
-            _remoteStatusWriter = new RemoteUpdateStatusWriter(_args);
+            _diagnostics        = new UpdaterDiagnostics(_args.Mode, _args.CallingApplicationPath);
+            _remoteStatusWriter = new RemoteUpdateStatusWriter(_args, _diagnostics);
             CancelCommand       = new RelayCommand(CancelRemoteUpdate, () => CanCancel);
             CloseCommand        = new RelayCommand(() => CloseRequested?.Invoke(this, EventArgs.Empty), () => CanClose);
         }
@@ -72,6 +73,11 @@ namespace BlackSharp.HardwareMonitor.Updater.ViewModels
         /// Stores a caller-owned release client when one is supplied.
         /// </summary>
         private readonly GitHubReleaseClient _releaseClient;
+
+        /// <summary>
+        /// Stores the diagnostic log for this updater invocation.
+        /// </summary>
+        private readonly UpdaterDiagnostics _diagnostics;
 
         /// <summary>
         /// Stores the remote status writer state associated with this instance.
@@ -240,10 +246,7 @@ namespace BlackSharp.HardwareMonitor.Updater.ViewModels
             {
                 CleanupDownloads();
 
-                var failureDetails = UpdaterFailureDiagnostics.CreateUserMessage(
-                    ex,
-                    _args.Mode,
-                    _args.CallingApplicationPath);
+                var failureDetails = _diagnostics.CreateUserMessage(ex);
 
                 CanCancel               = false;
                 CanClose                = true;
@@ -419,7 +422,7 @@ namespace BlackSharp.HardwareMonitor.Updater.ViewModels
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or Win32Exception)
             {
-                Trace.TraceWarning("Could not schedule temporary updater cleanup: {0}", exception.Message);
+                _diagnostics.LogWarning("Could not schedule temporary updater cleanup.", exception);
             }
 
             if (!_args.SkipUserOptOut)

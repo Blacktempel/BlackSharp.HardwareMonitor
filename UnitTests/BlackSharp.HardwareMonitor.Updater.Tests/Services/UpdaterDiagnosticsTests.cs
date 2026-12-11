@@ -7,19 +7,19 @@ using BlackSharp.HardwareMonitoring.Contracts.Configuration;
 namespace BlackSharp.HardwareMonitor.Updater.Tests.Services
 {
     /// <summary>
-    /// Verifies the updater's error summary and persistent diagnostic details.
+    /// Verifies updater failure summaries and diagnostic log entries.
     /// </summary>
     [TestClass]
-    public sealed class UpdaterFailureDiagnosticsTests
+    public sealed class UpdaterDiagnosticsTests
     {
         #region Public
 
         /// <summary>
-        /// Verifies that an unusable installation log redirects the diagnostic entry to a private directory.
+        /// Verifies that a warning and an error share the same private fallback log.
         /// </summary>
         [TestMethod]
         [OSCondition(OperatingSystems.Windows)]
-        public void BlockedInstallationLogUsesFallbackLog()
+        public void BlockedInstallationLogUsesOneFallbackLogForWarningsAndErrors()
         {
             // Arrange
             const string diagnosticLabel = "Diagnostic log: ";
@@ -33,11 +33,13 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests.Services
                 var configuration = HardwareMonitorStoragePaths.GetConfigurationDirectory(directory.FullName);
                 var blockedPath = Path.Combine(HardwareMonitorConfigurationPaths.GetLogDirectory(configuration), "updater.log");
 
+                var diagnostics = new UpdaterDiagnostics(UpdaterLaunchMode.StartSelfUpdate, appPath);
+
                 Directory.CreateDirectory(blockedPath);
 
                 // Act
-                var message = UpdaterFailureDiagnostics.CreateUserMessage(
-                    new IOException("Replacement failed."), UpdaterLaunchMode.StartSelfUpdate, appPath);
+                diagnostics.LogWarning("Status unavailable.", new IOException("Status write failed."));
+                var message = diagnostics.CreateUserMessage(new IOException("Replacement failed."));
 
                 // Assert
                 var diagnosticLine = message.Split(Environment.NewLine)
@@ -47,8 +49,13 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests.Services
 
                 Assert.AreNotEqual(blockedPath, fallbackPath);
 
+                var log = File.ReadAllText(fallbackPath);
+
                 StringAssert.Contains(message, "Replacement failed.");
-                StringAssert.Contains(File.ReadAllText(fallbackPath), "System.IO.IOException: Replacement failed.");
+                StringAssert.Contains(log, "[WARN] Status unavailable.");
+                StringAssert.Contains(log, "System.IO.IOException: Status write failed.");
+                StringAssert.Contains(log, "[ERROR] The update failed.");
+                StringAssert.Contains(log, "System.IO.IOException: Replacement failed.");
 
                 Assert.IsTrue(Directory.Exists(blockedPath));
             }
@@ -76,8 +83,11 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests.Services
                 new IOException("Copy failed."),
                 new InvalidOperationException("Rollback failed.", new IOException("Copy failed.")));
 
+            var diagnostics = new UpdaterDiagnostics(UpdaterLaunchMode.StartSelfUpdate, "\0");
+
             // Act
-            var message = UpdaterFailureDiagnostics.CreateUserMessage(exception, UpdaterLaunchMode.StartSelfUpdate, "\0");
+            diagnostics.LogWarning("Status unavailable.", new IOException("Status write failed."));
+            var message = diagnostics.CreateUserMessage(exception);
 
             // Assert
             var lines = message.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
@@ -101,11 +111,15 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests.Services
                 var appPath = Path.Combine(directory.FullName, "MOSAIC.exe");
                 var configurationDirectory = HardwareMonitorStoragePaths.GetConfigurationDirectory(directory.FullName);
                 var logDirectory = HardwareMonitorConfigurationPaths.GetLogDirectory(configurationDirectory);
+
                 var exception = new InvalidOperationException("Installation failed.", new IOException("Access denied."));
 
+                var applying  = new UpdaterDiagnostics(UpdaterLaunchMode.StartSelfUpdate, appPath);
+                var preparing = new UpdaterDiagnostics(UpdaterLaunchMode.StartUpdate, appPath);
+
                 // Act
-                var first = UpdaterFailureDiagnostics.CreateUserMessage(exception, UpdaterLaunchMode.StartSelfUpdate, appPath);
-                var second = UpdaterFailureDiagnostics.CreateUserMessage(new IOException("Recovery failed."), UpdaterLaunchMode.StartUpdate, appPath);
+                var first  = applying.CreateUserMessage(exception);
+                var second = preparing.CreateUserMessage(new IOException("Recovery failed."));
 
                 // Assert
                 var logPath = Directory.GetFiles(logDirectory, "*.log").Single();

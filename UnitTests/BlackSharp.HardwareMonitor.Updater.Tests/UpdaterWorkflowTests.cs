@@ -1,5 +1,6 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
+using BlackSharp.Core.Interop.Linux.Native;
 using BlackSharp.HardwareMonitor.Contracts.Storage;
 using BlackSharp.HardwareMonitor.Contracts.Updates;
 using BlackSharp.HardwareMonitor.Updater.Services;
@@ -7,6 +8,7 @@ using BlackSharp.HardwareMonitor.Updater.ViewModels;
 using BlackSharp.HardwareMonitoring.ApplicationUpdates.Progress;
 using BlackSharp.HardwareMonitoring.ApplicationUpdates.Releases;
 using BlackSharp.HardwareMonitoring.ApplicationUpdates.Security;
+using BlackSharp.HardwareMonitoring.Contracts.Configuration;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
 using System.ComponentModel;
 using System.IO.Compression;
@@ -14,6 +16,7 @@ using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using LanguageResources = BlackSharp.HardwareMonitor.Localization.Resources.Resources;
+using PlatformOperatingSystem = BlackSharp.Core.Platform.OperatingSystem;
 using SHA3_512 = BlackSharp.Core.Security.Cryptography.SHA3_512;
 
 namespace BlackSharp.HardwareMonitor.Updater.Tests
@@ -131,6 +134,21 @@ namespace BlackSharp.HardwareMonitor.Updater.Tests
 
             CollectionAssert.AreEqual(new[] { "new application" }, processes.RestartedContents.ToArray());
             CollectionAssert.AreEqual(new[] { AppContext.BaseDirectory }, processes.CleanupDirectories.ToArray());
+
+            var configurationDirectory = HardwareMonitorStoragePaths.GetConfigurationDirectory(installation.ApplicationDirectory);
+
+            var logDirectory = PlatformOperatingSystem.IsLinux() && LibC.geteuid() == 0
+                ? HardwareMonitorConfigurationPaths.GetServiceLogDirectory(configurationDirectory)
+                : HardwareMonitorConfigurationPaths.GetLogDirectory(configurationDirectory);
+
+            var warning = File.ReadLines(Path.Combine(logDirectory, "updater.log"))
+                .Single(line => line.Contains("[WARN]", StringComparison.Ordinal));
+
+            var expectedWarning = blockStatusFile
+                ? "Could not publish remote update status."
+                : "Could not schedule temporary updater cleanup.";
+
+            StringAssert.Contains(warning, expectedWarning);
 
             if (blockStatusFile)
             {
