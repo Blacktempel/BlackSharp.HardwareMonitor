@@ -26,8 +26,8 @@
       "UUID": "com.blacksharp.hardwaremonitor.sensor"
     }
   ],
-  "Author": "BlackSharp",
-  "Category": "Hardware Sensors",
+  "Author": "Blacktempel",
+  "Category": "MOSAIC",
   "CategoryIcon": "imgs/plugin/category",
   "CodePath": "bin/BlackSharp.HardwareMonitor.StreamDeck.exe",
   "Description": "Displays live readings from local and remote monitoring services on Stream Deck keys and dials.",
@@ -41,7 +41,7 @@
   ],
   "SDKVersion": 3,
   "Software": {
-    "MinimumVersion": "6.9"
+    "MinimumVersion": "7.1"
   },
   "UUID": "com.blacksharp.hardwaremonitor"
 }

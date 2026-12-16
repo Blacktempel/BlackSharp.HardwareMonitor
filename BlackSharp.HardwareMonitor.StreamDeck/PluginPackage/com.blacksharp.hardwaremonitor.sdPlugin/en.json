@@ -1,7 +1,7 @@
 ﻿{
   "Name": "MOSAIC",
   "Description": "Displays live readings from local and remote monitoring services on Stream Deck keys and dials.",
-  "Category": "Hardware Sensors",
+  "Category": "MOSAIC",
   "Actions": {
     "com.blacksharp.hardwaremonitor.sensor": {
       "Name": "Sensor",

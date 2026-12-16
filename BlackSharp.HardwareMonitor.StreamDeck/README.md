@@ -13,7 +13,7 @@ local or remote monitoring service on keys and encoder slots.
 ## Requirements
 
 - Windows 10 or newer, x64
-- Elgato Stream Deck 6.9 or newer
+- Elgato Stream Deck 7.1 or newer
 - .NET 10 Runtime (Windows x64) for the standard plugin package
 - A running service that implements the BlackSharp.HardwareMonitoring protocol
 

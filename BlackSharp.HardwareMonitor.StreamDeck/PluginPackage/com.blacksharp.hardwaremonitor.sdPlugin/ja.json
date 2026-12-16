@@ -1,7 +1,7 @@
 ﻿{
   "Name": "MOSAIC",
   "Description": "ローカルおよびリモートの監視サービスから取得したセンサーの測定値を Stream Deck のキーとダイヤルにリアルタイムで表示します。",
-  "Category": "ハードウェアセンサー",
+  "Category": "MOSAIC",
   "Actions": {
     "com.blacksharp.hardwaremonitor.sensor": {
       "Name": "センサー",

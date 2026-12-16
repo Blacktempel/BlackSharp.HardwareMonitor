@@ -1,7 +1,7 @@
 ﻿{
   "Name": "MOSAIC",
   "Description": "Zeigt aktuelle Sensorwerte von lokalen und entfernten Diensten auf Stream-Deck-Tasten und Drehreglern.",
-  "Category": "Hardware-Sensoren",
+  "Category": "MOSAIC",
   "Actions": {
     "com.blacksharp.hardwaremonitor.sensor": {
       "Name": "Sensor",

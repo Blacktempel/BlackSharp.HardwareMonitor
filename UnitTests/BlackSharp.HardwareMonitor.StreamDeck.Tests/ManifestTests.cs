@@ -13,7 +13,7 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Tests
         #region Public
 
         /// <summary>
-        /// Verifies SDK 3, Stream Deck 6.9, Windows and generic key/encoder action declarations.
+        /// Verifies the SDK version, minimum Stream Deck version, category, identifiers and controller types.
         /// </summary>
         [TestMethod]
         public void Manifest_DistributedMetadata_DeclaresRequiredCompatibility()
@@ -35,7 +35,8 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Tests
             // Assert
             Assert.AreEqual("com.blacksharp.hardwaremonitor"       , root.GetProperty("UUID").GetString()                                  );
             Assert.AreEqual(3                                      , root.GetProperty("SDKVersion").GetInt32()                             );
-            Assert.AreEqual("6.9"                                  , root.GetProperty("Software").GetProperty("MinimumVersion").GetString());
+            Assert.AreEqual("7.1"                                  , root.GetProperty("Software").GetProperty("MinimumVersion").GetString());
+            Assert.AreEqual(root.GetProperty("Name").GetString()   , root.GetProperty("Category").GetString()                              );
             Assert.AreEqual("com.blacksharp.hardwaremonitor.sensor", action.GetProperty("UUID").GetString()                                );
 
             CollectionAssert.AreEquivalent(new[] { "Keypad", "Encoder" }, controllers);
