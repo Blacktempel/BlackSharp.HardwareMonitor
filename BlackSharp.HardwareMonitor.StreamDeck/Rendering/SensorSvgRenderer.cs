@@ -57,86 +57,172 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Rendering
             var title    = settings.ShowSensorName   ? sensor?.SensorName   ?? context.StatusText : string.Empty;
             var hardware = settings.ShowHardwareName ? sensor?.HardwareName ?? string.Empty       : string.Empty;
 
+            var showTitle    = !string.IsNullOrWhiteSpace(title);
+            var showHardware = !string.IsNullOrWhiteSpace(hardware);
+            var labelCount   = (showTitle ? 1 : 0) + (showHardware ? 1 : 0);
+            var showGraph    = settings.ViewMode != SensorViewMode.ValueOnly && context.History.Count > 0;
             var graphFocused = settings.ViewMode == SensorViewMode.GraphFocused;
 
-            double graphTop;
-            double graphLeft;
-            double graphWidth;
-            double graphHeight;
-            double valueX;
+            var iconBesideValue = labelCount == 0 && settings.ShowIcon;
+            var centerLabels    = isKey && !settings.ShowIcon;
+            var iconLeft        = isKey ? 10 : 9;
+            var iconTop         = isKey ? 10d : 12d;
+            var iconScale       = isKey ? 0.75 : 0.68;
+            var iconHeight      = 24 * iconScale;
+            var titleAnchor     = centerLabels ? "middle" : "start";
+            var titleSize       = isKey ? 12 : 11;
+            var titleLength     = isKey ? 18 : 24;
+            var hardwareLength  = isKey ? 24 : 29;
+            var labelSpacing    = isKey ? 15d : 12d;
+
+            if (isKey && settings.ShowIcon)
+            {
+                titleLength    = 15;
+                hardwareLength = 20;
+            }
+
+            const double titleY = 22d;
+
+            // Place the hardware label on the first baseline when it is just the label.
+            var hardwareY = showTitle ? titleY + labelSpacing : titleY;
+
+            // Reserve a separate column for the icon. Clip wide glyphs at the edges of the label area.
+            var labelInset = isKey ? 8d : 9d;
+            var labelLeft  = labelInset;
+
+            if (settings.ShowIcon)
+            {
+                labelLeft = isKey ? 34d : 37d;
+            }
+
+            var labelWidth = width - labelLeft - labelInset;
+            var titleX     = centerLabels ? labelLeft + labelWidth / 2 : labelLeft;
+
+            var centerValue = !iconBesideValue && (isKey || !showGraph);
+            var valueAnchor = centerValue ? "middle" : "start";
+            var valueX      = labelInset;
+
+            if (centerValue)
+            {
+                valueX = width / 2;
+            }
+            else if (iconBesideValue)
+            {
+                valueX = labelLeft;
+            }
+
+            const double graphLeft = 8d;
+
+            var graphWidth  = width - 2 * graphLeft;
+            var graphTop    = isKey ? 101d : 67d;
+            var graphBottom = height - (isKey ? 11d : 9d);
+
+            if (graphFocused)
+            {
+                graphTop = isKey ? 61d : 60d;
+
+                if (isKey)
+                {
+                    graphBottom = height - 12d;
+                }
+            }
+
+            var hiddenLabels = 2 - labelCount;
+            var maximumSize  = isKey ? 31 + 6 * hiddenLabels : 28 + 5 * hiddenLabels;
+            var minimumSize  = isKey ? 18 : 17;
+
+            if (showGraph && graphFocused)
+            {
+                maximumSize = isKey ? 21 : 20;
+                minimumSize = isKey ? 15 : 14;
+            }
+            else if (showGraph)
+            {
+                maximumSize = isKey ? 31 : 24;
+            }
+
+            var valueSize = GetAdaptiveFontSize(status, maximumSize, minimumSize);
+
+            if (iconBesideValue)
+            {
+                // Estimate the width of the reading in the column beside the icon.
+                var maxColumnSize = (int)(labelWidth / Math.Max(1, status.Length * 0.64));
+                valueSize = Math.Min(valueSize, Math.Max(1, maxColumnSize));
+            }
+
             double valueY;
 
-            int valueSize;
-
-            if (isKey)
+            if (showGraph)
             {
-                graphTop    = graphFocused ? 61d : 101d;
-                graphLeft   = 8d;
-                graphWidth  = 128d;
-                graphHeight = graphFocused ? 71d : 32d;
-                valueX      = 72d;
-                valueY      = graphFocused ? 55d : 82d;
-                valueSize   = graphFocused ? GetAdaptiveFontSize(status, 21, 15) : GetAdaptiveFontSize(status, 31, 18);
+                valueY = isKey ? 82d : 58d;
+
+                if (graphFocused)
+                {
+                    valueY = isKey ? 55d : 54d;
+                }
+
+                // Give missing label rows to the graph. Keep the reading below an icon in the header.
+                var lift = hiddenLabels * labelSpacing;
+
+                if (settings.ShowIcon && !iconBesideValue)
+                {
+                    var minimumBaseline = iconTop + iconHeight + 0.8 * valueSize;
+                    lift = Math.Clamp(valueY - minimumBaseline, 0, lift);
+                }
+
+                valueY   -= lift;
+                graphTop -= lift;
             }
             else
             {
-                graphTop    = graphFocused ? 54d : 62d;
-                graphLeft   = graphFocused ? 8d : 88d;
-                graphWidth  = graphFocused ? 184d : 104d;
-                graphHeight = graphFocused ? 37d : 29d;
-                valueX      = graphFocused ? 9d : 48d;
-                valueY      = graphFocused ? 48d : 63d;
-                valueSize   = graphFocused ? GetAdaptiveFontSize(status, 20, 14) : GetAdaptiveFontSize(status, 28, 17);
+                // Center the reading in the space below the visible labels.
+                var valueTop    = labelCount == 0 ? 8d : titleY + (labelCount - 1) * labelSpacing + 5d;
+                var valueCenter = (valueTop + height - 8d) / 2;
+
+                valueY = valueCenter + 0.35 * valueSize;
             }
 
-            var showGraph      = settings.ViewMode != SensorViewMode.ValueOnly && context.History.Count > 0;
-            var anchor         = isKey ? "middle" : "start";
-            var iconLeft       = isKey ? 10 : 9;
-            var iconTop        = isKey ? 10 : 12;
-            var iconScale      = isKey ? 0.75 : 0.68;
-            var titleAnchor    = isKey ? "middle" : "start";
-            var titleSize      = isKey ? 12 : 11;
-            var titleLength    = isKey ? 18 : 24;
-            var hardwareLength = isKey ? 24 : 29;
-
-            int titleX;
-
-            if (isKey)
+            if (iconBesideValue)
             {
-                titleX = 72;
-            }
-            else
-            {
-                titleX = settings.ShowIcon ? 37 : 9;
+                iconTop = Math.Max(5d, valueY - 0.35 * valueSize - iconHeight / 2);
             }
 
             var builder = new StringBuilder(2048);
 
             builder.Append(CultureInfo.InvariantCulture, $"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{width:0}\" height=\"{height:0}\" viewBox=\"0 0 {width:0} {height:0}\">");
             builder.Append($"<rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"{settings.BackgroundColor}\"/>");
-            builder.Append($"<path d=\"M0 0H{width:0}V3H0Z\" fill=\"{color}\"/>");
+            builder.Append(CultureInfo.InvariantCulture, $"<path d=\"M0 0H{width:0}V3H0Z\" fill=\"{color}\"/>");
 
             if (settings.ShowIcon)
             {
-                builder.Append($"<g transform=\"translate({iconLeft} {iconTop}) scale({iconScale})\" fill=\"none\" stroke=\"{color}\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">{icon}</g>");
+                builder.Append(CultureInfo.InvariantCulture, $"<g transform=\"translate({iconLeft} {iconTop:0.#}) scale({iconScale})\" fill=\"none\" stroke=\"{color}\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">{icon}</g>");
             }
 
-            if (!string.IsNullOrWhiteSpace(title))
+            if (labelCount > 0)
             {
-                builder.Append($"<text x=\"{titleX}\" y=\"22\" fill=\"{settings.ForegroundColor}\" font-family=\"Segoe UI,Arial\" font-size=\"{titleSize}\" font-weight=\"600\" text-anchor=\"{titleAnchor}\">{Escape(Trim(title, titleLength))}</text>");
+                var clipHeight = titleY + (labelCount - 1) * labelSpacing + 5d;
+
+                builder.Append(CultureInfo.InvariantCulture, $"<defs><clipPath id=\"labels\"><rect x=\"{labelLeft:0.#}\" y=\"0\" width=\"{labelWidth:0.#}\" height=\"{clipHeight:0.#}\"/></clipPath></defs><g clip-path=\"url(#labels)\">");
+
+                if (showTitle)
+                {
+                    builder.Append(CultureInfo.InvariantCulture, $"<text x=\"{titleX:0.#}\" y=\"{titleY:0.#}\" fill=\"{settings.ForegroundColor}\" font-family=\"Segoe UI,Arial\" font-size=\"{titleSize}\" font-weight=\"600\" text-anchor=\"{titleAnchor}\">{Escape(Trim(title, titleLength))}</text>");
+                }
+
+                if (showHardware)
+                {
+                    builder.Append(CultureInfo.InvariantCulture, $"<text x=\"{titleX:0.#}\" y=\"{hardwareY:0.#}\" fill=\"#8793A8\" font-family=\"Segoe UI,Arial\" font-size=\"9\" text-anchor=\"{titleAnchor}\">{Escape(Trim(hardware, hardwareLength))}</text>");
+                }
+
+                builder.Append("</g>");
             }
 
-            if (!string.IsNullOrWhiteSpace(hardware))
-            {
-                builder.Append($"<text x=\"{titleX}\" y=\"37\" fill=\"#8793A8\" font-family=\"Segoe UI,Arial\" font-size=\"9\" text-anchor=\"{titleAnchor}\">{Escape(Trim(hardware, hardwareLength))}</text>");
-            }
-
-            builder.Append(CultureInfo.InvariantCulture, $"<text x=\"{valueX:0.#}\" y=\"{valueY:0.#}\" fill=\"{color}\" font-family=\"Segoe UI,Arial\" font-size=\"{valueSize}\" font-weight=\"700\" text-anchor=\"{anchor}\">{Escape(status)}</text>");
+            builder.Append(CultureInfo.InvariantCulture, $"<text x=\"{valueX:0.#}\" y=\"{valueY:0.#}\" fill=\"{color}\" font-family=\"Segoe UI,Arial\" font-size=\"{valueSize}\" font-weight=\"700\" text-anchor=\"{valueAnchor}\">{Escape(status)}</text>");
 
             if (showGraph)
             {
-                builder.Append($"<path d=\"{CreateGraphPath(context.History, settings, graphLeft, graphTop, graphWidth, graphHeight)}\" fill=\"none\" stroke=\"{color}\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>");
-                builder.Append(CultureInfo.InvariantCulture, $"<line x1=\"{graphLeft:0.#}\" y1=\"{graphTop + graphHeight:0.#}\" x2=\"{graphLeft + graphWidth:0.#}\" y2=\"{graphTop + graphHeight:0.#}\" stroke=\"#FFFFFF\" stroke-opacity=\"0.1\"/>");
+                builder.Append($"<path d=\"{CreateGraphPath(context.History, settings, graphLeft, graphTop, graphWidth, graphBottom - graphTop)}\" fill=\"none\" stroke=\"{color}\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>");
+                builder.Append(CultureInfo.InvariantCulture, $"<line x1=\"{graphLeft:0.#}\" y1=\"{graphBottom:0.#}\" x2=\"{graphLeft + graphWidth:0.#}\" y2=\"{graphBottom:0.#}\" stroke=\"#FFFFFF\" stroke-opacity=\"0.1\"/>");
             }
 
             builder.Append("</svg>");

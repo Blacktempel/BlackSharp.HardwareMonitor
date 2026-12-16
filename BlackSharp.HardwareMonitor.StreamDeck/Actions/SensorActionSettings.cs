@@ -57,7 +57,7 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Actions
         /// <summary>
         /// Gets or sets a value indicating whether a sensor-kind icon is displayed.
         /// </summary>
-        public bool ShowIcon { get; set; } = true;
+        public bool ShowIcon { get; set; } = false;
 
         /// <summary>
         /// Gets or sets the number of decimal places, or -1 for automatic formatting.

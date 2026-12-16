@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using BlackSharp.HardwareMonitor.StreamDeck.Actions;
+using System.Text.Json;
 
 namespace BlackSharp.HardwareMonitor.StreamDeck.Tests.Actions
 {
@@ -11,6 +12,24 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Tests.Actions
     public sealed class SensorActionSettingsTests
     {
         #region Public
+
+        /// <summary>
+        /// Verifies the hidden icon default and an explicitly saved visible icon.
+        /// </summary>
+        [TestMethod]
+        public void Deserialize_ShowIconDefaultsToFalseAndPreservesTrue()
+        {
+            // Arrange
+            var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+
+            // Act
+            var defaults = JsonSerializer.Deserialize<SensorActionSettings>("{}", options);
+            var enabled  = JsonSerializer.Deserialize<SensorActionSettings>("""{"showIcon":true}""", options);
+
+            // Assert
+            Assert.IsFalse(defaults.ShowIcon);
+            Assert.IsTrue(enabled.ShowIcon);
+        }
 
         /// <summary>
         /// Verifies that offline display names are normalized together with their identifiers.

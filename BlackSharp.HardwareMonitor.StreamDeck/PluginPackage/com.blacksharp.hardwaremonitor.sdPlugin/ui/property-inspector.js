@@ -12,7 +12,7 @@ const defaultSettings = {
   showHardwareName: true,
   showSensorName: true,
   showUnit: true,
-  showIcon: true,
+  showIcon: false,
   decimalPlaces: -1,
   foregroundColor: "#F4F7FB",
   accentColor: "#44D7FF",
@@ -278,17 +278,25 @@ function applyTranslations() {
 /** Renders selectable profiles, status and remote-profile management cards. */
 function renderProfiles() {
   const select = document.getElementById("profile");
-  select.replaceChildren(...pluginState.profiles.map(profile => new Option(profile.name, profile.id)));
-  select.value = settings.profileID;
+  const profiles = pluginState.profiles;
+  const selected = profiles.find(profile => profile.id === settings.profileID);
+  const selectedID = selected?.id ?? "";
+  const optionsChanged = select.options.length !== profiles.length || profiles.some((profile, index) => {
+    const option = select.options[index];
+    return option.value !== profile.id || option.text !== profile.name;
+  });
 
-  const selected = pluginState.profiles.find(profile => profile.id === settings.profileID);
+  // Keep the open menu stable when the live connection state changes.
+  if (optionsChanged) select.replaceChildren(...profiles.map(profile => new Option(profile.name, profile.id)));
+  if (select.value !== selectedID) select.value = selectedID;
+
   const status = document.getElementById("profile-status");
   const dot = document.getElementById("connection-dot");
   status.textContent = selected ? `${selected.stateText}${selected.error ? ` · ${selected.error}` : ""}` : "";
   dot.className = `status-dot ${(selected?.state || "").toLowerCase()}`;
 
   const list = document.getElementById("profile-list");
-  list.replaceChildren(...pluginState.profiles.map(profile => createProfileCard(profile)));
+  list.replaceChildren(...profiles.map(profile => createProfileCard(profile)));
 }
 
 /** Creates one sanitized connection-profile card. */

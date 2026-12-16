@@ -8,7 +8,9 @@ using BlackSharp.HardwareMonitor.StreamDeck.Telemetry;
 using BlackSharp.HardwareMonitoring.Contracts.Configuration;
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
 using BlackSharp.HardwareMonitoring.Contracts.Telemetry;
+using System.Globalization;
 using System.Text;
+using System.Xml.Linq;
 
 namespace BlackSharp.HardwareMonitor.StreamDeck.Tests.Rendering
 {
@@ -49,6 +51,206 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Tests.Rendering
             StringAssert.Contains(result, "viewBox=\"0 0 200 100\"");
             StringAssert.Contains(result, "Core &lt;Max&gt;");
             StringAssert.Contains(result, "CPU &amp; Package");
+        }
+
+        /// <summary>
+        /// Verifies the label bounds and text anchor on a key with or without an icon.
+        /// </summary>
+        /// <param name="showIcon">Whether the key renders the sensor icon.</param>
+        /// <param name="left">The expected label area's left coordinate.</param>
+        /// <param name="width">The expected label area width.</param>
+        /// <param name="labelX">The expected text anchor coordinate.</param>
+        /// <param name="anchor">The expected SVG text anchor.</param>
+        [TestMethod]
+        [DataRow(true , "34", "102", "34", "start")]
+        [DataRow(false, "8" , "128", "72", "middle")]
+        public void Render_KeyLabels_UseSeparateLabelArea(bool showIcon, string left, string width, string labelX, string anchor)
+        {
+            // Arrange
+            var context = new SensorRenderContext
+            {
+                Settings = new SensorActionSettings { ShowIcon = showIcon },
+                Sensor   = new SensorDescriptor
+                {
+                    HardwareName = "Wide Hardware Name For Testing",
+                    SensorName   = "Wide Sensor Name For Testing",
+                    SensorKind   = SensorKind.Temperature,
+                    Value        = 40,
+                },
+            };
+
+            // Act
+            var svg = XElement.Parse(SensorSvgRenderer.Render(context, SensorRenderTarget.Key));
+
+            // Assert
+            var ns        = svg.Name.Namespace;
+            var labelArea = svg.Descendants(ns + "clipPath").Single();
+            var bounds    = labelArea.Element(ns + "rect");
+            var labels    = svg.Elements(ns + "g").Single(group => (string)group.Attribute("clip-path") == "url(#labels)");
+
+            Assert.AreEqual("labels", (string)labelArea.Attribute("id"));
+            Assert.AreEqual(left, (string)bounds.Attribute("x"));
+            Assert.AreEqual(width, (string)bounds.Attribute("width"));
+
+            Assert.HasCount(2, labels.Elements(ns + "text"));
+
+            Assert.IsTrue(labels.Elements(ns + "text").All(label =>
+                (string)label.Attribute("x") == labelX && (string)label.Attribute("text-anchor") == anchor));
+
+            Assert.AreEqual(showIcon, svg.Elements(ns + "g").Any(group => group.Attribute("transform") != null));
+        }
+
+        /// <summary>
+        /// Verifies that both encoder graph modes draw history across the inner canvas width.
+        /// </summary>
+        /// <param name="graphFocused">Whether the encoder uses the graph-focused mode.</param>
+        /// <param name="graphTop">The expected vertical coordinate of the highest sample.</param>
+        [TestMethod]
+        [DataRow(false, "67")]
+        [DataRow(true , "60")]
+        public void Render_EncoderHistory_SpansInnerCanvasWidth(bool graphFocused, string graphTop)
+        {
+            // Arrange
+            var context = new SensorRenderContext
+            {
+                Settings = new SensorActionSettings { ViewMode = graphFocused ? SensorViewMode.GraphFocused : SensorViewMode.ValueAndGraph },
+                Sensor   = new SensorDescriptor
+                {
+                    HardwareName = "Hardware",
+                    SensorName   = "Sensor",
+                    Value        = 40,
+                },
+                History = [30, 40],
+            };
+
+            // Act
+            var result = SensorSvgRenderer.Render(context, SensorRenderTarget.Encoder);
+
+            // Assert
+            StringAssert.Contains(result, $"d=\"M8 91L192 {graphTop}\"");
+            StringAssert.Contains(result, "<line x1=\"8\" y1=\"91\" x2=\"192\" y2=\"91\"");
+        }
+
+        /// <summary>
+        /// Verifies that hidden labels increase graph height. A single label uses the first baseline.
+        /// </summary>
+        /// <param name="isKey">Whether to render a keypad key.</param>
+        /// <param name="showSensor">Whether to render the sensor label.</param>
+        /// <param name="showHardware">Whether to render the hardware label.</param>
+        /// <param name="graphFocused">Whether to use the graph-focused mode.</param>
+        /// <param name="graphTop">The upper graph coordinate before accounting for icon clearance.</param>
+        [TestMethod]
+        [DataRow(true , false, true , false, 86)]
+        [DataRow(true , true , false, false, 86)]
+        [DataRow(true , false, false, false, 71)]
+        [DataRow(false, false, true , false, 55)]
+        [DataRow(false, true , false, false, 55)]
+        [DataRow(false, false, false, false, 43)]
+        [DataRow(true , true , false, true , 46)]
+        [DataRow(true , false, false, true , 31)]
+        [DataRow(false, true , false, true , 48)]
+        [DataRow(false, false, false, true , 36)]
+        public void Render_HiddenLabels_ReflowGraphAndRemainingLabel(bool isKey, bool showSensor, bool showHardware, bool graphFocused, int graphTop)
+        {
+            // Arrange
+            var context = new SensorRenderContext
+            {
+                Settings = new SensorActionSettings
+                {
+                    ShowSensorName   = showSensor,
+                    ShowHardwareName = showHardware,
+                    ViewMode         = graphFocused ? SensorViewMode.GraphFocused : SensorViewMode.ValueAndGraph,
+                },
+                Sensor = new SensorDescriptor
+                {
+                    HardwareName = "Hardware",
+                    SensorName   = "Sensor",
+                    Value        = 40,
+                },
+                History = [30, 40],
+            };
+
+            // Act
+            var artwork = SensorSvgRenderer.Render(context, isKey ? SensorRenderTarget.Key : SensorRenderTarget.Encoder);
+
+            // Assert
+            var svg        = XElement.Parse(artwork);
+            var ns         = svg.Name.Namespace;
+            var labelGroup = svg.Elements(ns + "g").SingleOrDefault(group => (string)group.Attribute("clip-path") == "url(#labels)");
+            var graphRight = isKey ? 136 : 192;
+            var graphBase  = isKey ? (graphFocused ? 132 : 133) : 91;
+            var path       = (string)svg.Elements(ns + "path").Single(element => (string)element.Attribute("stroke-width") == "2.2").Attribute("d");
+            var points     = path.Split(' ');
+            var actualTop  = double.Parse(points[2], CultureInfo.InvariantCulture);
+
+            Assert.AreEqual("M8", points[0]);
+            Assert.AreEqual($"{graphBase}L{graphRight}", points[1]);
+            Assert.IsGreaterThanOrEqualTo((double)graphTop, actualTop);
+            Assert.IsLessThanOrEqualTo(graphTop + (showSensor || showHardware ? 5d : 0d), actualTop);
+
+            if (showSensor || showHardware)
+            {
+                Assert.IsNotNull(labelGroup);
+
+                var label = labelGroup.Elements(ns + "text").Single();
+
+                Assert.AreEqual(showSensor ? "Sensor" : "Hardware", label.Value);
+                Assert.AreEqual("22", (string)label.Attribute("y"));
+            }
+            else
+            {
+                Assert.IsNull(labelGroup);
+            }
+        }
+
+        /// <summary>
+        /// Verifies that a value-only reading grows when labels are hidden. The icon retains a separate column.
+        /// </summary>
+        /// <param name="isKey">Whether to render a keypad key.</param>
+        /// <param name="showIcon">Whether to render the icon.</param>
+        /// <param name="valueX">The expected horizontal coordinate of the reading.</param>
+        [TestMethod]
+        [DataRow(true , true , "34")]
+        [DataRow(true , false, "72")]
+        [DataRow(false, true , "37")]
+        [DataRow(false, false, "100")]
+        public void Render_ValueOnlyWithHiddenLabels_ExpandsReading(bool isKey, bool showIcon, string valueX)
+        {
+            // Arrange
+            var settings = new SensorActionSettings { ShowIcon = showIcon, ViewMode = SensorViewMode.ValueOnly };
+            var context = new SensorRenderContext
+            {
+                Settings = settings,
+                Sensor = new SensorDescriptor
+                {
+                    HardwareName = "Hardware",
+                    SensorName   = "Sensor",
+                    Value        = 40,
+                },
+            };
+
+            var target = isKey ? SensorRenderTarget.Key : SensorRenderTarget.Encoder;
+
+            // Act
+            var withLabels = XElement.Parse(SensorSvgRenderer.Render(context, target));
+
+            settings.ShowSensorName   = false;
+            settings.ShowHardwareName = false;
+
+            var withoutLabels = XElement.Parse(SensorSvgRenderer.Render(context, target));
+
+            // Assert
+            var ns       = withoutLabels.Name.Namespace;
+            var previous = withLabels.Elements(ns + "text").Single();
+            var reading  = withoutLabels.Elements(ns + "text").Single();
+
+            Assert.IsGreaterThan((int)previous.Attribute("font-size"), (int)reading.Attribute("font-size"));
+
+            Assert.IsLessThan(double.Parse((string)previous.Attribute("y"), CultureInfo.InvariantCulture),
+                double.Parse((string)reading.Attribute("y"), CultureInfo.InvariantCulture));
+
+            Assert.AreEqual(valueX, (string)reading.Attribute("x"));
+            Assert.AreEqual(showIcon ? "start" : "middle", (string)reading.Attribute("text-anchor"));
         }
 
         /// <summary>
