@@ -131,7 +131,7 @@
     <value>Trata los valores en un umbral o por debajo de él como advertencias en lugar de los valores por encima de él.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Cambia el idioma de este inspector de propiedades.</value>
+    <value>Cambia el idioma de este panel de configuración.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Cambia la forma en que se organizan el valor y el gráfico en el botón Stream Deck.</value>
@@ -164,9 +164,12 @@
     <value>Cifra la conexión a este servicio con TLS.</value>
   </data>
   <data name="InspectorWarningColorToolTip" xml:space="preserve">
-    <value>establece el color utilizado cuando se alcanza un umbral de advertencia.</value>
+    <value>Define el color que se usa al alcanzar un umbral de advertencia.</value>
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>Utiliza colores de advertencia en el botón Stream Deck cuando se alcanza este umbral.</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Sensores de hardware</value>
   </data>
 </root>

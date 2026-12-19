@@ -76,6 +76,9 @@
   <data name="InspectorThresholds" xml:space="preserve">
     <value>Progi</value>
   </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Czujniki sprzętu</value>
+  </data>
   <data name="InspectorTokenHint" xml:space="preserve">
     <value>Pozostaw puste, aby zachować zapisany token</value>
   </data>
@@ -131,7 +134,7 @@
     <value>Traktuje wartości na poziomie progu lub poniżej niego jako ostrzeżenia, a nie wartości powyżej niego.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Zmienia język tego inspektora nieruchomości.</value>
+    <value>Zmienia język tego panelu ustawień.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Zmienia sposób rozmieszczenia wartości i wykresu na przycisku Stream Deck.</value>

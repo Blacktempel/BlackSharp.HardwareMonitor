@@ -131,7 +131,7 @@
     <value>Treats values at or below a threshold as warnings instead of values above it.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Changes the language of this property inspector.</value>
+    <value>Changes the language of this settings panel.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Changes how the value and graph are arranged on the Stream Deck button.</value>
@@ -168,5 +168,8 @@
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>Uses warning colors on the Stream Deck button when this threshold is reached.</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Hardware sensors</value>
   </data>
 </root>

@@ -76,6 +76,9 @@
   <data name="InspectorThresholds" xml:space="preserve">
     <value>Prahové hodnoty</value>
   </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Hardwarové senzory</value>
+  </data>
   <data name="InspectorTokenHint" xml:space="preserve">
     <value>Ponechte prázdné pro zachování uloženého tokenu</value>
   </data>
@@ -131,7 +134,7 @@
     <value>Hodnoty na prahu nebo pod ním jsou považovány za varování namísto hodnot nad prahem.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Změní jazyk tohoto inspektora vlastnosti.</value>
+    <value>Změní jazyk tohoto panelu nastavení.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Změní způsob uspořádání hodnoty a grafu na tlačítku Stream Deck.</value>

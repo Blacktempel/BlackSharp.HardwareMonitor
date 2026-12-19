@@ -131,7 +131,7 @@
     <value>Wertet niedrige statt hohe Werte als Warnung oder kritisch.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Ändert die Sprache des Stream-Deck-Konfigurationsfensters.</value>
+    <value>Ändert die Sprache dieses Einstellungsbereichs.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Bestimmt, wie Wert und Diagramm auf der Taste angeordnet sind.</value>
@@ -168,5 +168,8 @@
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>Grenzwert für die Warnfarbe der Taste.</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Hardwaresensoren</value>
   </data>
 </root>

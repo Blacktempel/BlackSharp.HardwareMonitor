@@ -35,7 +35,7 @@
     <value>Memeriksa pembaruan...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Izinkan sertifikat tidak tepercaya</value>
+    <value>Izinkan kesalahan sertifikat</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Token</value>
@@ -185,7 +185,7 @@
     <value>Baterai</value>
   </data>
   <data name="HardwareSelectionCoolerHeader" xml:space="preserve">
-    <value>Lebih Dingin / AIO</value>
+    <value>Pendingin / AIO</value>
   </data>
   <data name="HardwareSelectionCPUHeader" xml:space="preserve">
     <value>CPU</value>
@@ -302,7 +302,7 @@
     <value>Kapasitas</value>
   </data>
   <data name="SensorGroupClocks" xml:space="preserve">
-    <value>Jam</value>
+    <value>Frekuensi</value>
   </data>
   <data name="SensorGroupCurrents" xml:space="preserve">
     <value>Arus</value>
@@ -317,7 +317,7 @@
     <value>Penggemar</value>
   </data>
   <data name="SensorGroupFlow" xml:space="preserve">
-    <value>Mengalir</value>
+    <value>Laju aliran</value>
   </data>
   <data name="SensorGroupHumidity" xml:space="preserve">
     <value>Kelembaban</value>
@@ -326,7 +326,7 @@
     <value>Tingkat</value>
   </data>
   <data name="SensorGroupLoad" xml:space="preserve">
-    <value>Memuat</value>
+    <value>Beban</value>
   </data>
   <data name="SensorGroupNoise" xml:space="preserve">
     <value>Kebisingan</value>
@@ -344,7 +344,7 @@
     <value>Suhu</value>
   </data>
   <data name="SensorGroupThroughput" xml:space="preserve">
-    <value>Hasil</value>
+    <value>Laju transfer</value>
   </data>
   <data name="SensorGroupTime" xml:space="preserve">
     <value>Waktu</value>
@@ -524,7 +524,7 @@
     <value>Tutup koneksi ke '{0}' dan hapus tabnya?</value>
   </data>
   <data name="StatusPingFormat" xml:space="preserve">
-    <value> - Ping: {0} ms</value>
+    <value> - Latensi: {0} ms</value>
   </data>
   <data name="CredentialsHeader" xml:space="preserve">
     <value>Kredensial</value>
@@ -596,10 +596,10 @@
     <value>TLS dengan validasi sertifikat</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS tanpa validasi sertifikat tepercaya</value>
+    <value>TLS (izinkan kesalahan sertifikat)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Sertifikat server tidak akan divalidasi. Gunakan opsi ini hanya untuk server yang kamu percayai.</value>
+    <value>TLS tetap mengenkripsi koneksi, tetapi opsi ini menerima sertifikat server yang tidak valid atau tidak tepercaya. Gunakan hanya jika kamu memercayai servernya.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Lanjutan</value>
@@ -689,7 +689,7 @@
     <value>Host pendengar server diperlukan.</value>
   </data>
   <data name="ServiceRestartRequiredNotice" xml:space="preserve">
-    <value>Perubahan pendengar, TLS, dan keluarnya pemilik berlaku setelah layanan dimulai ulang.</value>
+    <value>Perubahan pengaturan penerimaan koneksi, TLS, dan tindakan saat aplikasi yang menjalankan layanan ditutup berlaku setelah layanan dimulai ulang.</value>
   </data>
   <data name="UpdateModeHeader" xml:space="preserve">
     <value>Mode transmisi pembaruan</value>
@@ -707,52 +707,52 @@
     <value>Mentransfer seluruh status perangkat keras dan sensor pada setiap pembaruan. Mode ini menggunakan lebih banyak bandwidth jaringan, tetapi tidak bergantung pada pembaruan sebelumnya.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Perbarui data perangkat keras meski tidak ada klien yang berlangganan</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Layanan tetap membaca sensor meski tidak ada klien pemantauan yang terhubung. Aktif secara bawaan.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Pembaruan layanan jarak jauh</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Pilih layanan terhubung yang kamu kelola dan ingin kamu perbarui.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Pilih semua</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Perbarui layanan terpilih</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Tutup jendela</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Izin layanan</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Izinkan klien mengubah interval pembaruan layanan</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Izinkan klien mengubah perangkat keras yang dipantau</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Izinkan klien mengubah konfigurasi layanan</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Izinkan administrator mengubah kredensial</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Izinkan klien memulai ulang layanan</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Izinkan klien menghentikan layanan</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Izinkan administrator memperbarui paket aplikasi</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Bangunkan perangkat penyimpanan untuk membaca sensor</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Lanjutkan</value>
@@ -854,10 +854,10 @@
     <value>Hentikan layanan</value>
   </data>
   <data name="RestartServiceConfirmationFormat" xml:space="preserve">
-    <value>Apakah Anda yakin ingin memulai ulang layanan pemantauan untuk "{0}"?</value>
+    <value>Mulai ulang layanan pemantauan untuk "{0}"?</value>
   </data>
   <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
-    <value>Apakah Anda yakin ingin menghentikan layanan pemantauan untuk "{0}"? Penyambungan ulang otomatis akan tetap dijeda hingga dicoba lagi secara manual.</value>
+    <value>Hentikan layanan pemantauan untuk "{0}"? Penyambungan ulang otomatis akan tetap dijeda sampai kamu mencoba menyambungkan kembali secara manual.</value>
   </data>
   <data name="ServiceControlFailedFormat" xml:space="preserve">
     <value>Tindakan layanan gagal: {0}</value>
@@ -881,7 +881,7 @@
     <value>Pemantauan perangkat keras yang andal bergantung pada banyak keunikan perangkat, detail protokol, dan sesi pengujian yang panjang. Menjaga keakuratan MOSAIC untuk perangkat keras baru dan pembaruan sistem operasi adalah pekerjaan yang berkelanjutan.</value>
   </data>
   <data name="DonationReminderOptionalMessage" xml:space="preserve">
-    <value>Jika MOSAIC menghemat waktu Anda atau membantu memahami sistem Anda, Anda dapat mendukung pekerjaan ini melalui GitHub Sponsors atau PayPal. Dukungan sangat dihargai dan selalu bersifat opsional.</value>
+    <value>Jika MOSAIC menghemat waktumu atau membantumu memahami sistemmu, kamu bisa mendukung pengembangannya lewat GitHub Sponsors atau PayPal. Dukunganmu sangat dihargai dan selalu bersifat sukarela.</value>
   </data>
   <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
     <value>GitHub Sponsors</value>
@@ -893,7 +893,7 @@
     <value>Ingatkan nanti</value>
   </data>
   <data name="DonationLinkOpenFailed" xml:space="preserve">
-    <value>Halaman dukungan tidak dapat dibuka di browser Anda.</value>
+    <value>Halaman dukungan tidak bisa dibuka di browser.</value>
   </data>
   <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
     <value>Kecualikan perangkat penyimpanan USB</value>
@@ -1004,7 +1004,7 @@
     <value>Mengatur kecepatan kipas manual sebagai persentase sebelum diterapkan.</value>
   </data>
   <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
-    <value>Berhenti menyambung kembali setelah banyak upaya sambungan yang gagal.</value>
+    <value>Berhenti mencoba kembali setelah jumlah percobaan koneksi yang gagal mencapai nilai ini.</value>
   </data>
   <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
     <value>Kata sandi untuk file sertifikat TLS layanan.</value>
@@ -1190,7 +1190,7 @@
     <value>Reset penuh</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Semua pengaturan, profil koneksi, pengaturan layanan, dan log yang disimpan secara lokal akan dihapus secara permanen. MOSAIC akan segera dimulai ulang. Lanjutkan?</value>
+    <value>Semua pengaturan lokal, profil koneksi, pengaturan layanan, dan log akan dihapus secara permanen. Riwayat sensor yang direkam secara lokal juga dihapus jika disimpan di folder data bawaan. MOSAIC akan segera dimulai ulang. Lanjutkan?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Reset penuh tidak dapat diselesaikan.</value>
@@ -1430,7 +1430,7 @@
     <value>Mengatur ukuran teks OSD. Pada 1,00, ukuran teks adalah 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Sematkan sensor dengan tombol + pada daftar perangkat keras.</value>
+    <value>Buka menu tindakan sensor di daftar perangkat keras, lalu pilih opsi untuk menampilkannya di tampilan layar.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Selalu di atas</value>

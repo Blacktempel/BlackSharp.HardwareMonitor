@@ -131,7 +131,7 @@
     <value>Memperlakukan nilai pada atau di bawah ambang batas sebagai peringatan, bukan nilai di atasnya.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Mengubah bahasa pemeriksa properti ini.</value>
+    <value>Mengubah bahasa panel pengaturan ini.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Mengubah cara nilai dan grafik disusun pada tombol Stream Deck.</value>
@@ -168,5 +168,8 @@
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>Menggunakan warna peringatan pada tombol Stream Deck ketika ambang batas ini tercapai.</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Sensor perangkat keras</value>
   </data>
 </root>

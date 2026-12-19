@@ -131,7 +131,7 @@
     <value>tratta i valori pari o inferiori a una soglia come avvisi anziché valori superiori.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>cambia la lingua di questo ispettore proprietà.</value>
+    <value>Cambia la lingua di questo pannello delle impostazioni.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>modifica la modalità di disposizione del valore e del grafico sul pulsante Stream Deck.</value>
@@ -164,9 +164,12 @@
     <value>crittografa la connessione a questo servizio con TLS.</value>
   </data>
   <data name="InspectorWarningColorToolTip" xml:space="preserve">
-    <value>imposta il colore utilizzato quando viene raggiunta una soglia di avviso.</value>
+    <value>Imposta il colore da usare quando viene raggiunta una soglia di avviso.</value>
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>utilizza i colori di avviso sul pulsante Stream Deck quando viene raggiunta questa soglia.</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Sensori hardware</value>
   </data>
 </root>

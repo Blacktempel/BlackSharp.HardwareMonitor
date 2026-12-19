@@ -35,7 +35,7 @@
     <value>Проверка наличия обновлений...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Разрешить недоверенный сертификат</value>
+    <value>Разрешить ошибки сертификатов</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Токен</value>
@@ -596,10 +596,10 @@
     <value>TLS с проверкой сертификата</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS без проверки доверенного сертификата</value>
+    <value>TLS (разрешить ошибки сертификатов)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Сертификат сервера не будет проверяться. Используй этот вариант только для доверенного сервера.</value>
+    <value>TLS по-прежнему шифрует соединение, но эта опция позволяет принимать недействительные или недоверенные сертификаты сервера. Используй её, только если доверяешь серверу.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Дополнительно</value>
@@ -707,52 +707,52 @@
     <value>При каждом обновлении передаёт полное состояние оборудования и датчиков. Использует больше пропускной способности сети, но не зависит от предыдущих обновлений.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Обновлять данные оборудования, даже если нет подписанных клиентов</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Опрос датчиков продолжается, даже если ни один клиент мониторинга не подключён. Включено по умолчанию.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Обновление удалённых служб</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Выбери подключённые удалённые службы, которые хочешь обновить с правами администратора.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Выбрать все</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Обновить выбранные</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Закрыть окно</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Разрешения службы</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Разрешить пользователям менять интервал обновления службы</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Разрешить пользователям менять список отслеживаемого оборудования</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Разрешить пользователям менять конфигурацию службы</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Разрешить администраторам менять учётные данные</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Разрешить пользователям перезапускать службу</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Разрешить пользователям останавливать службу</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Разрешить администраторам обновлять пакет приложения</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Выводить накопители из режима сна для обновления показаний датчиков</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Продолжить</value>
@@ -881,7 +881,7 @@
     <value>Надёжный мониторинг оборудования требует учёта бесчисленных особенностей устройств, деталей протоколов и длительного тестирования. Поддержание точности MOSAIC для нового оборудования и обновлений операционной системы — постоянная работа.</value>
   </data>
   <data name="DonationReminderOptionalMessage" xml:space="preserve">
-    <value>Если MOSAIC экономит ваше время или помогает лучше понимать систему, вы можете поддержать эту работу через GitHub Sponsors или PayPal. Любая поддержка ценна и всегда остаётся добровольной.</value>
+    <value>Если MOSAIC экономит твоё время или помогает лучше понять, как работает твоя система, можешь поддержать проект через GitHub Sponsors или PayPal. Любая помощь ценна и остаётся добровольной.</value>
   </data>
   <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
     <value>GitHub Sponsors</value>
@@ -1190,7 +1190,7 @@
     <value>Полный сброс</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Все локально сохранённые настройки, профили подключений, настройки службы и журналы будут безвозвратно удалены. MOSAIC немедленно перезапустится. Продолжить?</value>
+    <value>Все локальные настройки, профили подключений, настройки службы и журналы будут безвозвратно удалены. Локальная история показаний датчиков тоже будет удалена, если хранится в папке данных по умолчанию. MOSAIC сразу перезапустится. Хочешь продолжить?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Не удалось завершить полный сброс.</value>
@@ -1430,7 +1430,7 @@
     <value>Настраивает размер текста OSD. При 1,00 размер текста составляет 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Закрепите датчик кнопкой + в списке оборудования.</value>
+    <value>Открой меню действий датчика в списке оборудования и выбери пункт, который выводит датчик на экранный индикатор.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Поверх всех окон</value>

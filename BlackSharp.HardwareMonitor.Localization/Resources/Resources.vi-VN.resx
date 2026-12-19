@@ -35,13 +35,13 @@
     <value>Đang kiểm tra cập nhật...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Cho phép chứng chỉ không đáng tin cậy</value>
+    <value>Chấp nhận lỗi chứng chỉ</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
-    <value>Mã thông báo</value>
+    <value>Token</value>
   </data>
   <data name="ConnectionAuthenticationTokenRequired" xml:space="preserve">
-    <value>Mã thông báo kết nối là bắt buộc.</value>
+    <value>Cần có token để kết nối.</value>
   </data>
   <data name="ConnectionGenerateTokenHeader" xml:space="preserve">
     <value>Tạo</value>
@@ -524,7 +524,7 @@
     <value>Đóng kết nối tới '{0}' và xóa tab của kết nối?</value>
   </data>
   <data name="StatusPingFormat" xml:space="preserve">
-    <value> - Ping: {0} ms</value>
+    <value> - Độ trễ: {0} ms</value>
   </data>
   <data name="CredentialsHeader" xml:space="preserve">
     <value>Thông tin xác thực</value>
@@ -596,10 +596,10 @@
     <value>TLS có xác thực chứng chỉ</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS không xác thực chứng chỉ tin cậy</value>
+    <value>TLS (chấp nhận lỗi chứng chỉ)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Chứng chỉ máy chủ sẽ không được xác thực. Chỉ dùng tùy chọn này cho máy chủ mà bạn tin cậy.</value>
+    <value>TLS vẫn mã hóa kết nối, nhưng tùy chọn này chấp nhận cả chứng chỉ máy chủ không hợp lệ hoặc không đáng tin cậy. Chỉ dùng khi bạn tin cậy máy chủ.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Nâng cao</value>
@@ -701,58 +701,58 @@
     <value>Ảnh chụp đầy đủ</value>
   </data>
   <data name="UpdateModeDeltaToolTip" xml:space="preserve">
-    <value>Khi có thể, chỉ truyền các thay đổi kể từ lần cập nhật trước để giảm lưu lượng mạng. Ảnh chụp đầy đủ sẽ tự động được gửi khi cần.</value>
+    <value>Khi có thể, chỉ truyền những thay đổi kể từ lần cập nhật trước để giảm lưu lượng mạng. Hệ thống sẽ tự động gửi bản chụp toàn bộ trạng thái khi cần.</value>
   </data>
   <data name="UpdateModeFullSnapshotToolTip" xml:space="preserve">
     <value>Truyền toàn bộ trạng thái phần cứng và cảm biến trong mỗi lần cập nhật. Chế độ này sử dụng nhiều băng thông mạng hơn nhưng không phụ thuộc vào các lần cập nhật trước.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Cập nhật dữ liệu phần cứng ngay cả khi không có ứng dụng khách đăng ký nhận dữ liệu</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Tiếp tục đọc số đo cảm biến ngay cả khi không có ứng dụng giám sát kết nối. Tùy chọn này được bật mặc định.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Cập nhật dịch vụ từ xa</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Chọn các dịch vụ đã kết nối mà bạn quản lý và muốn cập nhật.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Chọn tất cả</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Cập nhật dịch vụ đã chọn</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Đóng cửa sổ</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Quyền dịch vụ</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Cho phép ứng dụng khách thay đổi khoảng thời gian cập nhật của dịch vụ</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Cho phép ứng dụng khách thay đổi phần cứng được giám sát</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Cho phép ứng dụng khách thay đổi cấu hình dịch vụ</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Cho phép quản trị viên thay đổi thông tin xác thực</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Cho phép ứng dụng khách khởi động lại dịch vụ</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Cho phép ứng dụng khách dừng dịch vụ</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Cho phép quản trị viên cập nhật gói ứng dụng</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Đánh thức thiết bị lưu trữ để cập nhật số đo cảm biến</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Tiếp tục</value>
@@ -938,7 +938,7 @@
     <value>Đóng kết nối này và xóa tab của nó.</value>
   </data>
   <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
-    <value>Mã thông báo bí mật được sử dụng để xác thực với dịch vụ này.</value>
+    <value>Token bí mật dùng để xác thực với dịch vụ này.</value>
   </data>
   <data name="ConnectionHostToolTip" xml:space="preserve">
     <value>Địa chỉ hoặc tên máy chủ của máy tính đang chạy dịch vụ.</value>
@@ -956,7 +956,7 @@
     <value>Thời gian giữa các lần cập nhật được yêu cầu bởi kết nối này, tính bằng mili giây.</value>
   </data>
   <data name="CredentialEnabledToolTip" xml:space="preserve">
-    <value>Cho phép khách hàng xác thực bằng thông tin xác thực này.</value>
+    <value>Cho phép ứng dụng khách xác thực bằng thông tin xác thực này.</value>
   </data>
   <data name="CredentialIDToolTip" xml:space="preserve">
     <value>Mã định danh duy nhất cho thông tin xác thực này.</value>
@@ -965,10 +965,10 @@
     <value>Tên mô tả cho thông tin xác thực này.</value>
   </data>
   <data name="CredentialRoleToolTip" xml:space="preserve">
-    <value>Quyền được cấp cho khách hàng sử dụng thông tin xác thực này.</value>
+    <value>Quyền của ứng dụng khách khi dùng thông tin xác thực này.</value>
   </data>
   <data name="CredentialTokenToolTip" xml:space="preserve">
-    <value>Mã thông báo bí mật được khách hàng sử dụng để xác thực.</value>
+    <value>Token bí mật mà ứng dụng khách dùng để xác thực.</value>
   </data>
   <data name="EditConnectionToolTip" xml:space="preserve">
     <value>Mở hồ sơ và cài đặt cho kết nối này.</value>
@@ -1004,7 +1004,7 @@
     <value>Đặt tốc độ quạt thủ công theo phần trăm trước khi áp dụng.</value>
   </data>
   <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
-    <value>Dừng kết nối lại sau nhiều lần thử kết nối không thành công.</value>
+    <value>Ngừng thử kết nối lại khi số lần kết nối thất bại đạt giá trị này.</value>
   </data>
   <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
     <value>Mật khẩu cho tệp chứng chỉ TLS của dịch vụ.</value>
@@ -1190,7 +1190,7 @@
     <value>Đặt lại hoàn toàn</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Tất cả cài đặt, hồ sơ kết nối, cài đặt dịch vụ và nhật ký được lưu cục bộ sẽ bị xóa vĩnh viễn. MOSAIC sẽ khởi động lại ngay lập tức. Bạn có muốn tiếp tục không?</value>
+    <value>Tất cả cài đặt cục bộ, hồ sơ kết nối, cài đặt dịch vụ và nhật ký sẽ bị xóa vĩnh viễn. Lịch sử cảm biến ghi trên máy này cũng sẽ bị xóa nếu lưu trong thư mục dữ liệu mặc định. MOSAIC sẽ khởi động lại ngay. Tiếp tục?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Không thể hoàn tất việc đặt lại hoàn toàn.</value>
@@ -1430,7 +1430,7 @@
     <value>Điều chỉnh cỡ chữ OSD. Ở mức 1,00, cỡ chữ là 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Ghim cảm biến bằng nút + trong danh sách phần cứng.</value>
+    <value>Mở menu thao tác của cảm biến trong danh sách phần cứng, rồi chọn tùy chọn hiển thị cảm biến trên lớp phủ màn hình.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Luôn ở trên cùng</value>

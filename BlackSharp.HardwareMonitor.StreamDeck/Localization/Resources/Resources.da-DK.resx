@@ -76,6 +76,9 @@
   <data name="InspectorThresholds" xml:space="preserve">
     <value>Tærskler</value>
   </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Hardwaresensorer</value>
+  </data>
   <data name="InspectorTokenHint" xml:space="preserve">
     <value>Lad stå tomt for at beholde det gemte token</value>
   </data>
@@ -131,7 +134,7 @@
     <value>Behandler værdier ved eller under en tærskel som advarsler i stedet for værdier over den.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Ændrer sproget for denne ejendomsinspektør.</value>
+    <value>Skifter sproget i dette indstillingspanel.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Ændrer, hvordan værdien og grafen er arrangeret på knappen Stream Deck.</value>

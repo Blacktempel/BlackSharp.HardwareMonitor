@@ -131,7 +131,7 @@
     <value>розглядає значення на рівні або нижче порогу як попередження замість значень, що перевищують його.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Змінює мову цього інспектора власності.</value>
+    <value>Змінює мову цієї панелі налаштувань.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>змінює спосіб розташування значення та графіка на кнопці Stream Deck.</value>
@@ -164,9 +164,12 @@
     <value>Шифрує підключення до цієї служби за допомогою TLS.</value>
   </data>
   <data name="InspectorWarningColorToolTip" xml:space="preserve">
-    <value>встановлює колір, який використовується при досягненні порогового значення попередження.</value>
+    <value>Задає колір, який використовується в разі досягнення порога попередження.</value>
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>Використовує кольори попередження на кнопці Stream Deck, коли досягнуто цього порогу.</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Датчики обладнання</value>
   </data>
 </root>

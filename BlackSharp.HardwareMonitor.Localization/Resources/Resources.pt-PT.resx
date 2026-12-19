@@ -35,7 +35,7 @@
     <value>A verificar atualizações...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Permitir certificado não fidedigno</value>
+    <value>Aceitar erros de certificado</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Token</value>
@@ -302,7 +302,7 @@
     <value>Capacidade</value>
   </data>
   <data name="SensorGroupClocks" xml:space="preserve">
-    <value>Relógios</value>
+    <value>Frequências</value>
   </data>
   <data name="SensorGroupCurrents" xml:space="preserve">
     <value>Correntes</value>
@@ -335,7 +335,7 @@
     <value>Outros sensores</value>
   </data>
   <data name="SensorGroupPower" xml:space="preserve">
-    <value>Alimentação</value>
+    <value>Potência</value>
   </data>
   <data name="SensorGroupPressure" xml:space="preserve">
     <value>Pressão</value>
@@ -596,10 +596,10 @@
     <value>TLS com validação de certificado</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS sem validação de certificado fidedigno</value>
+    <value>TLS (aceitar erros de certificado)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>O certificado do servidor não será validado. Utiliza esta opção apenas para um servidor em que confias.</value>
+    <value>O TLS continua a cifrar a ligação, mas esta opção aceita certificados de servidor inválidos ou não fidedignos. Usa-a apenas se confiares no servidor.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Avançado</value>
@@ -707,52 +707,52 @@
     <value>Transfere o estado completo do hardware e dos sensores em cada atualização. Utiliza mais largura de banda de rede, mas não depende de atualizações anteriores.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Atualizar o hardware mesmo sem clientes subscritos</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Mantém a leitura dos sensores ativa mesmo que não haja clientes de monitorização ligados. Está ativo por predefinição.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Atualizações de serviços remotos</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Seleciona os serviços remotos ligados que queres atualizar com permissões de administrador.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Selecionar todos</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Atualizar selecionados</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Fechar janela</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Permissões do serviço</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Permitir que os utilizadores alterem o intervalo de atualização do serviço</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Permitir que os utilizadores alterem o hardware monitorizado</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Permitir que os utilizadores alterem a configuração do serviço</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Permitir que os administradores alterem as credenciais</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Permitir que os utilizadores reiniciem o serviço</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Permitir que os utilizadores parem o serviço</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Permitir que os administradores atualizem o pacote da aplicação</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Reativar os dispositivos de armazenamento para atualizar os sensores</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Continuar</value>
@@ -854,10 +854,10 @@
     <value>Parar serviço</value>
   </data>
   <data name="RestartServiceConfirmationFormat" xml:space="preserve">
-    <value>Tem a certeza de que pretende reiniciar o serviço de monitorização para "{0}"?</value>
+    <value>Queres mesmo reiniciar o serviço de monitorização de «{0}»?</value>
   </data>
   <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
-    <value>Tem a certeza de que pretende parar o serviço de monitorização para "{0}"? A reconexão automática permanecerá em pausa até ser tentada novamente de forma manual.</value>
+    <value>Queres mesmo parar o serviço de monitorização de «{0}»? A ligação automática fica suspensa até voltares a tentar ligar manualmente.</value>
   </data>
   <data name="ServiceControlFailedFormat" xml:space="preserve">
     <value>A ação do serviço falhou: {0}</value>
@@ -881,7 +881,7 @@
     <value>Uma monitorização de hardware fiável depende de inúmeras particularidades dos dispositivos, detalhes de protocolos e longas sessões de teste. Manter a precisão do MOSAIC com novo hardware e atualizações do sistema operativo é um trabalho contínuo.</value>
   </data>
   <data name="DonationReminderOptionalMessage" xml:space="preserve">
-    <value>Se o MOSAIC lhe poupa tempo ou ajuda a compreender o seu sistema, pode apoiar este trabalho através do GitHub Sponsors ou PayPal. Todo o apoio é bem-vindo e sempre opcional.</value>
+    <value>Se o MOSAIC te poupa tempo ou te ajuda a compreender melhor o teu sistema, podes apoiar o projeto através do GitHub Sponsors ou do PayPal. Todo o apoio é bem-vindo e sempre opcional.</value>
   </data>
   <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
     <value>GitHub Sponsors</value>
@@ -1190,7 +1190,7 @@
     <value>Reposição completa</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Todas as definições, perfis de ligação, definições do serviço e registos guardados localmente serão eliminados permanentemente. O MOSAIC será reiniciado imediatamente. Queres continuar?</value>
+    <value>Todas as definições locais, incluindo as do serviço, os perfis de ligação e os registos serão eliminados de forma permanente. O histórico de sensores registado localmente também será eliminado se estiver na pasta de dados predefinida. O MOSAIC reiniciará de imediato. Queres continuar?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Não foi possível concluir a reposição completa.</value>
@@ -1430,7 +1430,7 @@
     <value>Ajusta o tamanho do texto do OSD. Em 1,00, o texto tem 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Fixa um sensor com o botão + na lista de hardware.</value>
+    <value>Abre o menu de ações de um sensor na lista de hardware e escolhe a opção para o mostrar no ecrã.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Sempre visível</value>

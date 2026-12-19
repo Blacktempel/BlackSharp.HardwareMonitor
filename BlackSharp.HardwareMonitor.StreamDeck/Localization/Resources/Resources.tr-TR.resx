@@ -131,7 +131,7 @@
     <value>Bir eşiğin üzerindeki veya altındaki değerleri, bunun üzerindeki değerler yerine uyarı olarak ele alır.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Bu özellik denetçisinin dilini değiştirir.</value>
+    <value>Bu ayar panelinin dilini değiştirir.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Değerin ve grafiğin Stream Deck düğmesindeki düzenlenme biçimini değiştirir.</value>
@@ -168,5 +168,8 @@
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>Bu eşiğe ulaşıldığında Stream Deck düğmesindeki uyarı renklerini kullanır.</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Donanım sensörleri</value>
   </data>
 </root>

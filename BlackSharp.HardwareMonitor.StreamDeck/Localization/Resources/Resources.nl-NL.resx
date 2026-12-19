@@ -76,6 +76,9 @@
   <data name="InspectorThresholds" xml:space="preserve">
     <value>Drempels</value>
   </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Hardwaresensoren</value>
+  </data>
   <data name="InspectorTokenHint" xml:space="preserve">
     <value>Leeg laten om het opgeslagen token te behouden</value>
   </data>
@@ -131,7 +134,7 @@
     <value>Behandelt waarden op of onder een drempel als waarschuwingen in plaats van waarden erboven.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Wijzigt de taal van deze eigendomsinspecteur.</value>
+    <value>Wijzigt de taal van dit instellingenpaneel.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Wijzigt hoe de waarde en grafiek worden gerangschikt op de Stream Deck-knop.</value>

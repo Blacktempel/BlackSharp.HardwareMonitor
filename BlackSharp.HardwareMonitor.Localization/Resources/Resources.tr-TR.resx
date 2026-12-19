@@ -35,7 +35,7 @@
     <value>Güncellemeler kontrol ediliyor...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Güvenilmeyen sertifikaya izin ver</value>
+    <value>Sertifika hatalarına izin ver</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Token</value>
@@ -302,7 +302,7 @@
     <value>Kapasite</value>
   </data>
   <data name="SensorGroupClocks" xml:space="preserve">
-    <value>Saatler</value>
+    <value>Saat frekansları</value>
   </data>
   <data name="SensorGroupCurrents" xml:space="preserve">
     <value>Akımlar</value>
@@ -482,7 +482,7 @@
     <value>SMART güncelleme aralığı en az bir döngü olmalıdır.</value>
   </data>
   <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
-    <value>Bu kadar çok donanım güncellemesinden sonra SMART verilerini yenileyin. 1 değeri her güncellemede onu yeniler.</value>
+    <value>SMART verilerini belirtilen sayıda donanım güncellemesinden sonra yeniler. 1 değeri SMART verilerini her güncellemede yeniler.</value>
   </data>
   <data name="HardwareStateGroupName" xml:space="preserve">
     <value>Eyalet</value>
@@ -596,10 +596,10 @@
     <value>Sertifika doğrulamalı TLS</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>Güvenilir sertifika doğrulaması olmadan TLS</value>
+    <value>TLS (sertifika hatalarına izin ver)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Sunucu sertifikası doğrulanmayacak. Bu seçeneği yalnızca güvendiğin bir sunucuda kullan.</value>
+    <value>TLS bağlantıyı şifrelemeye devam eder, ancak bu seçenek geçersiz veya güvenilmeyen sunucu sertifikalarını kabul eder. Bu seçeneği yalnızca sunucuya güveniyorsan kullan.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Gelişmiş</value>
@@ -707,52 +707,52 @@
     <value>Her güncellemede donanımın ve sensörlerin tam durumunu aktarır. Daha fazla ağ bant genişliği kullanır ancak önceki güncellemelere bağlı değildir.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Abone istemci olmasa da donanımı güncelle</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Bağlı izleme istemcisi olmasa da sensörler okunmaya devam eder. Varsayılan olarak açıktır.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Uzak hizmet güncellemeleri</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Yönetici yetkisiyle güncellemek istediğin bağlı uzak hizmetleri seç.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Tümünü seç</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Seçilenleri güncelle</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Pencereyi kapat</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Hizmet izinleri</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Kullanıcıların hizmetin güncelleme aralığını değiştirmesine izin ver</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Kullanıcıların izlenen donanımı değiştirmesine izin ver</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Kullanıcıların hizmet yapılandırmasını değiştirmesine izin ver</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Yöneticilerin kimlik bilgilerini değiştirmesine izin ver</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Kullanıcıların hizmeti yeniden başlatmasına izin ver</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Kullanıcıların hizmeti durdurmasına izin ver</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Yöneticilerin uygulama paketini güncellemesine izin ver</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Sensörleri güncellemek için depolama aygıtlarını uyandır</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Devam et</value>
@@ -1190,7 +1190,7 @@
     <value>Tam sıfırlama</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Yerel olarak kaydedilen tüm ayarlar, bağlantı profilleri, hizmet ayarları ve günlükler kalıcı olarak silinecek. MOSAIC hemen yeniden başlatılacak. Devam etmek istiyor musun?</value>
+    <value>Yerel ayarlar, bağlantı profilleri, hizmet ayarları ve günlükler kalıcı olarak silinecek. Yerel sensör geçmişi de varsayılan veri klasöründe kayıtlıysa silinecek. MOSAIC hemen yeniden başlatılacak. Devam etmek istiyor musun?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Tam sıfırlama tamamlanamadı.</value>
@@ -1430,7 +1430,7 @@
     <value>OSD metninin boyutunu ayarlar. 1,00 değerinde metin 12 px boyutundadır.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Donanım listesindeki + düğmesiyle bir sensörü sabitle.</value>
+    <value>Donanım listesindeki bir sensörün eylem menüsünü aç ve sensörü ekran üstü gösterime ekleme seçeneğini seç.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Her zaman üstte</value>

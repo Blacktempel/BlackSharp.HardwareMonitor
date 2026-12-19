@@ -35,7 +35,7 @@
     <value>Sprawdzanie aktualizacji...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Zezwalaj na niezaufany certyfikat</value>
+    <value>Zezwalaj na błędy certyfikatu</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Token</value>
@@ -488,7 +488,7 @@
     <value>Stan</value>
   </data>
   <data name="BusyMessage" xml:space="preserve">
-    <value>Operacja jest w toku. Proszę czekać...</value>
+    <value>Operacja jest w toku. Poczekaj chwilę…</value>
   </data>
   <data name="ConnectionNameHeader" xml:space="preserve">
     <value>Nazwa systemu</value>
@@ -596,10 +596,10 @@
     <value>TLS z weryfikacją certyfikatu</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS bez weryfikacji zaufanego certyfikatu</value>
+    <value>TLS (zezwalaj na błędy certyfikatu)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Certyfikat serwera nie będzie weryfikowany. Używaj tej opcji tylko dla zaufanego serwera.</value>
+    <value>TLS nadal szyfruje połączenie, ale ta opcja akceptuje nieważne lub niezaufane certyfikaty serwera. Korzystaj z niej tylko wtedy, gdy ufasz serwerowi.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Zaawansowane</value>
@@ -650,7 +650,7 @@
     <value>Zezwalaj na połączenia zdalne</value>
   </data>
   <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
-    <value>Utrzymuj działanie usługi po zamknięciu aplikacji właściciela</value>
+    <value>Utrzymuj działanie usługi po zamknięciu aplikacji, która ją uruchomiła</value>
   </data>
   <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
     <value>Dotyczy usług uruchamianych przez aplikację lokalną. Po zmianie tego ustawienia wymagane jest ponowne uruchomienie usługi.</value>
@@ -707,52 +707,52 @@
     <value>Przesyła pełny stan sprzętu i czujników przy każdej aktualizacji. Zużywa więcej przepustowości sieci, ale nie zależy od wcześniejszych aktualizacji.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Odświeżaj dane sprzętu także bez subskrybujących klientów</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Odczyty z czujników są pobierane także wtedy, gdy żaden klient monitorowania nie jest połączony. Opcja jest domyślnie włączona.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Aktualizacje usług zdalnych</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Wybierz usługi, z którymi masz połączenie z uprawnieniami administratora i które mają się zaktualizować.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Zaznacz wszystko</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Zaktualizuj zaznaczone</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Zamknij okno</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Uprawnienia usługi</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Zezwalaj klientom na zmianę interwału odświeżania usługi</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Zezwalaj klientom na zmianę monitorowanego sprzętu</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Zezwalaj klientom na zmianę konfiguracji usługi</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Zezwalaj administratorom na zmianę danych uwierzytelniających</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Zezwalaj klientom na ponowne uruchamianie usługi</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Zezwalaj klientom na zatrzymywanie usługi</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Zezwalaj administratorom na aktualizację pakietu aplikacji</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Wybudzaj urządzenia pamięci masowej w celu odświeżenia odczytów</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Kontynuuj</value>
@@ -1190,7 +1190,7 @@
     <value>Pełny reset</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Wszystkie zapisane lokalnie ustawienia, profile połączeń, ustawienia usługi i dzienniki zostaną trwale usunięte. MOSAIC uruchomi się natychmiast ponownie. Czy chcesz kontynuować?</value>
+    <value>Wszystkie zapisane lokalnie ustawienia, profile połączeń, ustawienia usługi i dzienniki zostaną trwale usunięte. Lokalna historia odczytów czujników również zostanie usunięta, jeśli znajduje się w domyślnym folderze danych. MOSAIC od razu uruchomi się ponownie. Czy chcesz kontynuować?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Nie udało się ukończyć pełnego resetu.</value>
@@ -1430,7 +1430,7 @@
     <value>Dostosowuje rozmiar tekstu OSD. Przy 1,00 tekst ma 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Przypnij czujnik przyciskiem + na liście sprzętu.</value>
+    <value>Otwórz menu działań czujnika na liście sprzętu i wybierz opcję wyświetlenia go w nakładce ekranowej.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Zawsze na wierzchu</value>

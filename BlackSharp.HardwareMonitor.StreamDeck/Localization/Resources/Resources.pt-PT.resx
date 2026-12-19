@@ -131,13 +131,13 @@
     <value>Trata valores iguais ou inferiores a um limite como avisos em vez de valores acima dele.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Altera o idioma deste inspetor de propriedades.</value>
+    <value>Altera o idioma deste painel de definições.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Altera a forma como o valor e o gráfico são organizados no botão Stream Deck.</value>
   </data>
   <data name="InspectorProfileToolTip" xml:space="preserve">
-    <value>Escolhe a conexão que fornece dados para este botão Stream Deck.</value>
+    <value>Escolhe a ligação que fornece dados para este botão do Stream Deck.</value>
   </data>
   <data name="InspectorSensorSearchToolTip" xml:space="preserve">
     <value>Filtra os sensores disponíveis por hardware ou nome do sensor.</value>
@@ -168,5 +168,8 @@
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>Usa cores de aviso no botão Stream Deck quando esse limite é atingido.</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Sensores de hardware</value>
   </data>
 </root>

@@ -35,7 +35,7 @@
     <value>Recherche de mises à jour...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Autoriser un certificat non approuvé</value>
+    <value>Accepter les erreurs de certificat</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Jeton</value>
@@ -596,10 +596,10 @@
     <value>TLS avec validation du certificat</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS sans validation fiable du certificat</value>
+    <value>TLS (accepter les erreurs de certificat)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Le certificat du serveur ne sera pas validé. Utilise cette option uniquement pour un serveur de confiance.</value>
+    <value>TLS chiffre toujours la connexion, mais cette option accepte les certificats du serveur non valides ou non approuvés. Ne l’utilise que si tu fais confiance au serveur.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Avancé</value>
@@ -707,52 +707,52 @@
     <value>Transfère l’état complet du matériel et des capteurs à chaque mise à jour. Ce mode utilise davantage de bande passante réseau, mais ne dépend pas des mises à jour précédentes.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Actualiser le matériel même sans client abonné</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Maintient la lecture des capteurs même si aucun client de surveillance n’est connecté. Activé par défaut.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Mises à jour des services distants</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Sélectionne les services distants connectés que tu veux mettre à jour avec les droits d’administration.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Tout sélectionner</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Mettre à jour la sélection</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Fermer la fenêtre</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Autorisations du service</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Autoriser les utilisateurs à modifier l’intervalle de mise à jour du service</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Autoriser les utilisateurs à modifier le matériel surveillé</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Autoriser les utilisateurs à modifier la configuration du service</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Autoriser les administrateurs à modifier les identifiants</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Autoriser les utilisateurs à redémarrer le service</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Autoriser les utilisateurs à arrêter le service</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Autoriser les administrateurs à mettre à jour le paquet de l’application</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Sortir les périphériques de stockage de veille pour actualiser les capteurs</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Continuer</value>
@@ -854,10 +854,10 @@
     <value>Arrêter le service</value>
   </data>
   <data name="RestartServiceConfirmationFormat" xml:space="preserve">
-    <value>Voulez-vous vraiment redémarrer le service de surveillance pour "{0}" ?</value>
+    <value>Veux-tu vraiment redémarrer le service de surveillance de « {0} » ?</value>
   </data>
   <data name="ShutdownServiceConfirmationFormat" xml:space="preserve">
-    <value>Voulez-vous vraiment arrêter le service de surveillance pour "{0}" ? La reconnexion automatique restera suspendue jusqu'à ce qu'une nouvelle tentative soit lancée manuellement.</value>
+    <value>Veux-tu vraiment arrêter le service de surveillance de « {0} » ? La reconnexion automatique restera en pause jusqu’à ce que tu relances la connexion manuellement.</value>
   </data>
   <data name="ServiceControlFailedFormat" xml:space="preserve">
     <value>Échec de l'action sur le service : {0}</value>
@@ -881,7 +881,7 @@
     <value>Une surveillance matérielle fiable dépend d'innombrables particularités des appareils, de détails de protocoles et de longues séances de test. Maintenir la précision de MOSAIC avec les nouveaux matériels et les mises à jour du système d'exploitation est un travail continu.</value>
   </data>
   <data name="DonationReminderOptionalMessage" xml:space="preserve">
-    <value>Si MOSAIC vous fait gagner du temps ou vous aide à mieux comprendre votre système, vous pouvez soutenir ce travail via GitHub Sponsors ou PayPal. Toute aide est appréciée et reste toujours facultative.</value>
+    <value>Si MOSAIC te fait gagner du temps ou t’aide à mieux comprendre ton système, tu peux soutenir le projet via GitHub Sponsors ou PayPal. Toute aide est la bienvenue et reste facultative.</value>
   </data>
   <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
     <value>GitHub Sponsors</value>
@@ -893,7 +893,7 @@
     <value>Me le rappeler plus tard</value>
   </data>
   <data name="DonationLinkOpenFailed" xml:space="preserve">
-    <value>La page de soutien n'a pas pu être ouverte dans votre navigateur.</value>
+    <value>Impossible d’ouvrir la page de don dans ton navigateur.</value>
   </data>
   <data name="ExcludeUsbDevicesHeader" xml:space="preserve">
     <value>Exclure les périphériques de stockage USB</value>
@@ -1190,7 +1190,7 @@
     <value>Réinitialisation complète</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Tous les paramètres, profils de connexion, paramètres du service et journaux enregistrés localement seront supprimés définitivement. MOSAIC redémarrera immédiatement. Veux-tu continuer ?</value>
+    <value>Tous les paramètres locaux, y compris ceux du service, les profils de connexion et les journaux seront définitivement supprimés. L’historique des capteurs enregistré localement sera également supprimé s’il se trouve dans le dossier de données par défaut. MOSAIC redémarrera immédiatement. Veux-tu continuer ?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>La réinitialisation complète n'a pas pu être terminée.</value>
@@ -1430,7 +1430,7 @@
     <value>Ajuste la taille du texte de l’OSD. À 1,00, le texte mesure 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Épingle un capteur avec le bouton + de la liste du matériel.</value>
+    <value>Ouvre le menu d’actions d’un capteur dans la liste du matériel et choisis l’option pour l’afficher à l’écran.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Toujours au premier plan</value>

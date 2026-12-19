@@ -35,7 +35,7 @@
     <value>正在檢查更新...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>允許不受信任的憑證</value>
+    <value>接受憑證錯誤</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>權杖</value>
@@ -524,7 +524,7 @@
     <value>是否關閉與'{0}'的連線並移除其分頁?</value>
   </data>
   <data name="StatusPingFormat" xml:space="preserve">
-    <value> - Ping: {0} ms</value>
+    <value> - 延遲：{0} ms</value>
   </data>
   <data name="CredentialsHeader" xml:space="preserve">
     <value>認證資訊</value>
@@ -596,10 +596,10 @@
     <value>使用憑證驗證的 TLS</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>不驗證受信任憑證的 TLS</value>
+    <value>TLS（接受憑證錯誤）</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>不會驗證伺服器憑證。僅對可信任的伺服器使用此選項。</value>
+    <value>TLS 仍會加密連線，但此選項會接受無效或不受信任的伺服器憑證。僅在你信任該伺服器時使用。</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>進階</value>
@@ -707,52 +707,52 @@
     <value>每次更新都會傳輸完整的硬體與感測器狀態。此模式會使用更多網路頻寬，但不依賴先前的更新。</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>沒有用戶端訂閱時仍更新硬體資料</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>沒有監控用戶端連線時，仍會定期讀取感測器。預設啟用。</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>遠端服務更新</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>選取已連線且由你管理、想要更新的服務。</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>全選</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>更新選取的服務</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>關閉視窗</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>服務權限</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>允許用戶端變更服務更新間隔</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>允許用戶端變更受監控的硬體</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>允許用戶端變更服務設定</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>允許系統管理員變更認證資訊</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>允許用戶端重新啟動服務</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>允許用戶端停止服務</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>允許系統管理員更新應用程式套件</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>喚醒儲存裝置以更新感測器讀數</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>繼續</value>
@@ -938,7 +938,7 @@
     <value>關閉此連線並刪除其標籤。</value>
   </data>
   <data name="ConnectionAuthenticationTokenToolTip" xml:space="preserve">
-    <value>用於透過此服務進行身份驗證的秘密令牌。</value>
+    <value>用於向此服務驗證身分的秘密權杖。</value>
   </data>
   <data name="ConnectionHostToolTip" xml:space="preserve">
     <value>運行服務的電腦的位址或主機名稱。</value>
@@ -956,19 +956,19 @@
     <value>此連線請求的更新之間的時間，以毫秒為單位。</value>
   </data>
   <data name="CredentialEnabledToolTip" xml:space="preserve">
-    <value>允許客戶端使用此憑證進行身份驗證。</value>
+    <value>允許用戶端使用這組認證資訊進行身分驗證。</value>
   </data>
   <data name="CredentialIDToolTip" xml:space="preserve">
-    <value>此憑證的唯一識別碼。</value>
+    <value>這組認證資訊的唯一識別碼。</value>
   </data>
   <data name="CredentialNameToolTip" xml:space="preserve">
-    <value>此憑證的描述性名稱。</value>
+    <value>用來辨識這組認證資訊的名稱。</value>
   </data>
   <data name="CredentialRoleToolTip" xml:space="preserve">
-    <value>授予使用此憑證的用戶端的權限。</value>
+    <value>用戶端使用這組認證資訊時取得的權限。</value>
   </data>
   <data name="CredentialTokenToolTip" xml:space="preserve">
-    <value>客戶端用於身份驗證的秘密令牌。</value>
+    <value>用戶端用於驗證身分的秘密權杖。</value>
   </data>
   <data name="EditConnectionToolTip" xml:space="preserve">
     <value>開啟此連接的設定檔和設定。</value>
@@ -1004,7 +1004,7 @@
     <value>在應用之前將手動風扇速度設定為百分比。</value>
   </data>
   <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
-    <value>在多次失敗的連線嘗試後停止重新連線。</value>
+    <value>連線失敗次數達到此數值時，停止嘗試重新連線。</value>
   </data>
   <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
     <value>服務的 TLS 憑證檔案的密碼。</value>
@@ -1190,7 +1190,7 @@
     <value>完整重設</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>所有儲存在本機的設定、連線設定檔、服務設定和記錄都將永久刪除。MOSAIC 將立即重新啟動。是否繼續？</value>
+    <value>所有本機設定、連線設定檔、服務設定與記錄檔都會永久刪除。儲存在預設資料資料夾中的本機感測器歷程也會刪除。MOSAIC 將立即重新啟動。要繼續嗎？</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>無法完成完整重設。</value>
@@ -1430,7 +1430,7 @@
     <value>調整 OSD 文字大小。設為 1.00 時，文字大小為 12 px。</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>使用硬體清單中的 + 按鈕釘選感測器。</value>
+    <value>在硬體清單中開啟感測器的操作選單，再選擇在螢幕疊加顯示中顯示該感測器。</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>永遠置頂</value>

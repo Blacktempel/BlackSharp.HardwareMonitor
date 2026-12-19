@@ -35,7 +35,7 @@
     <value>Se caută actualizări...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Permite certificat care nu este de încredere</value>
+    <value>Permite erorile de certificat</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Token</value>
@@ -407,10 +407,10 @@
     <value>Setări...</value>
   </data>
   <data name="SettingsRevertHeader" xml:space="preserve">
-    <value>Revocă</value>
+    <value>Renunță la modificări</value>
   </data>
   <data name="SettingsReverted" xml:space="preserve">
-    <value>Setările au fost revocate</value>
+    <value>Modificările au fost anulate.</value>
   </data>
   <data name="SettingsSaveHeader" xml:space="preserve">
     <value>Salvează</value>
@@ -596,10 +596,10 @@
     <value>TLS cu validarea certificatului</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS fără validarea certificatului de încredere</value>
+    <value>TLS (permite erorile de certificat)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Certificatul serverului nu va fi validat. Folosește această opțiune numai pentru un server de încredere.</value>
+    <value>TLS criptează în continuare conexiunea, dar această opțiune acceptă certificate de server nevalide sau care nu sunt de încredere. Folosește-o doar dacă ai încredere în server.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Avansat</value>
@@ -650,7 +650,7 @@
     <value>Permite conexiuni la distanță</value>
   </data>
   <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
-    <value>Menține serviciul în funcțiune după închiderea aplicației proprietare</value>
+    <value>Menține serviciul în funcțiune după închiderea aplicației care l-a pornit</value>
   </data>
   <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
     <value>Se aplică serviciilor pornite de aplicația locală. Serviciul trebuie repornit după modificarea acestei setări.</value>
@@ -707,52 +707,52 @@
     <value>Transferă starea completă a hardware-ului și a senzorilor la fiecare actualizare. Utilizează mai multă lățime de bandă, dar nu depinde de actualizările anterioare.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Actualizează datele hardware chiar dacă nu se abonează niciun client</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Senzorii sunt citiți chiar și când nu este conectat niciun client de monitorizare. Opțiunea este activată implicit.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Actualizarea serviciilor la distanță</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Alege serviciile la care ești conectat cu drepturi de administrator și care trebuie să se actualizeze.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Selectează toate</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Actualizează selecția</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Închide fereastra</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Permisiunile serviciului</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Permite clienților să modifice intervalul de actualizare al serviciului</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Permite clienților să schimbe ce componente sunt monitorizate</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Permite clienților să modifice configurația serviciului</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Permite administratorilor să modifice datele de autentificare</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Permite clienților să repornească serviciul</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Permite clienților să oprească serviciul</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Permite administratorilor să actualizeze pachetul aplicației</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Trezește unitățile de stocare pentru actualizarea valorilor senzorilor</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Continuă</value>
@@ -1190,7 +1190,7 @@
     <value>Resetare completă</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Toate setările, profilurile de conexiune, setările serviciului și jurnalele salvate local vor fi șterse definitiv. MOSAIC va reporni imediat. Vrei să continui?</value>
+    <value>Toate setările, profilurile de conexiune, setările serviciului și jurnalele salvate local vor fi șterse definitiv. Istoricul senzorilor înregistrat local va fi șters și el dacă se află în folderul de date implicit. MOSAIC va reporni imediat. Vrei să continui?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Resetarea completă nu a putut fi finalizată.</value>
@@ -1430,7 +1430,7 @@
     <value>Ajustează dimensiunea textului OSD. La 1,00, textul are 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Fixează un senzor cu butonul + din lista hardware.</value>
+    <value>Deschide meniul de acțiuni al unui senzor din lista hardware și alege să afișezi senzorul pe panoul de pe ecran.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Întotdeauna deasupra</value>

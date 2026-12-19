@@ -35,7 +35,7 @@
     <value>Checking for updates...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Allow untrusted certificate</value>
+    <value>Allow certificate errors</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Token</value>
@@ -602,10 +602,10 @@
     <value>TLS with certificate validation</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS without trusted certificate validation</value>
+    <value>TLS (allow certificate errors)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>The server certificate will not be validated. Only use this option for a server you trust.</value>
+    <value>TLS still encrypts the connection, but this option accepts invalid or untrusted server certificates. Use it only if you trust the server.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Advanced</value>
@@ -1190,7 +1190,7 @@
     <value>Full reset</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>All locally stored settings, connection profiles, service settings and logs will be permanently deleted. MOSAIC will restart immediately. Continue?</value>
+    <value>All locally stored settings, connection profiles, service settings and logs will be permanently deleted. This also deletes sensor history recorded in the default data folder. MOSAIC will restart immediately. Continue?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>The full reset could not be completed.</value>
@@ -1430,7 +1430,7 @@
     <value>Scales the OSD text. At 1.00, the text is 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Pin a sensor with the + button in the hardware list.</value>
+    <value>Open the actions menu for a sensor in the hardware list and choose the option to show it on the on-screen display.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Always on top</value>

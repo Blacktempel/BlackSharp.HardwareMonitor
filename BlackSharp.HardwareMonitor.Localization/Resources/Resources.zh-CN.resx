@@ -35,7 +35,7 @@
     <value>正在检查更新...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>允许不受信任的证书</value>
+    <value>接受证书错误</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>令牌</value>
@@ -524,7 +524,7 @@
     <value>是否关闭与'{0}'的连接并移除其选项卡?</value>
   </data>
   <data name="StatusPingFormat" xml:space="preserve">
-    <value> - Ping: {0} ms</value>
+    <value> - 延迟：{0} ms</value>
   </data>
   <data name="CredentialsHeader" xml:space="preserve">
     <value>凭据</value>
@@ -596,10 +596,10 @@
     <value>使用证书验证的 TLS</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>不验证受信任证书的 TLS</value>
+    <value>TLS（接受证书错误）</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>不会验证服务器证书。仅对可信服务器使用此选项。</value>
+    <value>TLS 仍会加密连接，但此选项会接受无效或不受信任的服务器证书。只在你信任该服务器时使用。</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>高级</value>
@@ -707,52 +707,52 @@
     <value>每次更新都会传输完整的硬件和传感器状态。此模式会使用更多网络带宽，但不依赖之前的更新。</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>没有客户端订阅时仍更新硬件数据</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>没有监控客户端连接时，仍会定期读取传感器。默认开启。</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>远程服务更新</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>选择已连接且由你管理、需要更新的服务。</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>全选</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>更新选中的服务</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>关闭窗口</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>服务权限</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>允许客户端更改服务更新间隔</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>允许客户端更改受监控的硬件</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>允许客户端更改服务配置</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>允许管理员更改凭据</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>允许客户端重启服务</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>允许客户端停止服务</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>允许管理员更新应用程序包</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>唤醒存储设备以更新传感器数据</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>继续</value>
@@ -1004,7 +1004,7 @@
     <value>在应用之前将手动风扇速度设置为百分比。</value>
   </data>
   <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
-    <value>在多次失败的连接尝试后停止重新连接。</value>
+    <value>连接失败次数达到此值时停止重连。</value>
   </data>
   <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
     <value>服务的 TLS 证书文件的密码。</value>
@@ -1190,7 +1190,7 @@
     <value>完全重置</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>所有本地保存的设置、连接配置、服务设置和日志都将被永久删除。MOSAIC 将立即重启。是否继续？</value>
+    <value>所有本地设置、连接配置、服务设置和日志都会被永久删除。保存在默认数据文件夹中的本地传感器历史记录也会被删除。MOSAIC 将立即重启。要继续吗？</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>无法完成完全重置。</value>
@@ -1430,7 +1430,7 @@
     <value>调整 OSD 文字大小。设为 1.00 时，文字大小为 12 px。</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>使用硬件列表中的 + 按钮固定传感器。</value>
+    <value>在硬件列表中打开传感器的操作菜单，然后选择在屏幕叠加层中显示该传感器。</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>始终置顶</value>

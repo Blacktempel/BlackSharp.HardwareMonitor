@@ -76,6 +76,9 @@
   <data name="InspectorThresholds" xml:space="preserve">
     <value>Raja-arvot</value>
   </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Laitteistoanturit</value>
+  </data>
   <data name="InspectorTokenHint" xml:space="preserve">
     <value>Jätä tyhjäksi säilyttääksesi tallennetun tunnuksen</value>
   </data>
@@ -131,7 +134,7 @@
     <value>Käsittelee kynnysarvoa tai sen alapuolella olevia arvoja varoituksina sen yläpuolella olevien arvojen sijaan.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Muuttaa tämän kiinteistötarkastajan kielen.</value>
+    <value>Vaihtaa tämän asetuspaneelin kielen.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Muuttaa arvon ja kaavion järjestystä Stream Deck -painikkeessa.</value>

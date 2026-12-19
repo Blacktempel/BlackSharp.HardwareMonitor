@@ -131,7 +131,7 @@
     <value>Xử lý các giá trị ở hoặc dưới ngưỡng dưới dạng cảnh báo thay vì các giá trị ở trên ngưỡng đó.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Thay đổi ngôn ngữ của thanh tra tài sản này.</value>
+    <value>Đổi ngôn ngữ của bảng cài đặt này.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Thay đổi cách sắp xếp giá trị và biểu đồ trên nút Stream Deck.</value>
@@ -168,5 +168,8 @@
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>Sử dụng màu cảnh báo trên nút Stream Deck khi đạt đến ngưỡng này.</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Cảm biến phần cứng</value>
   </data>
 </root>

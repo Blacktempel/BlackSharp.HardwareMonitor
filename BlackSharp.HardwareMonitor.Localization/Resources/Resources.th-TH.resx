@@ -35,7 +35,7 @@
     <value>กำลังตรวจสอบการอัปเดต...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>อนุญาตใบรับรองที่ไม่น่าเชื่อถือ</value>
+    <value>อนุญาตให้เชื่อมต่อแม้ใบรับรองมีข้อผิดพลาด</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>โทเค็น</value>
@@ -224,7 +224,7 @@
     <value>การตรวจสอบพลังงาน</value>
   </data>
   <data name="HardwareSelectionPSUHeader" xml:space="preserve">
-    <value>มหาวิทยาลัยสงขลานครินทร์</value>
+    <value>หน่วยจ่ายไฟ (PSU)</value>
   </data>
   <data name="HardwareSelectionSMBIOSHeader" xml:space="preserve">
     <value>เอสเอ็มบีโอเอส</value>
@@ -524,7 +524,7 @@
     <value>ปิดการเชื่อมต่อกับ '{0}' และนำแท็บออกหรือไม่?</value>
   </data>
   <data name="StatusPingFormat" xml:space="preserve">
-    <value> - Ping: {0} ms</value>
+    <value> - เวลาแฝง: {0} ms</value>
   </data>
   <data name="CredentialsHeader" xml:space="preserve">
     <value>ข้อมูลประจำตัว</value>
@@ -596,10 +596,10 @@
     <value>TLS พร้อมตรวจสอบใบรับรอง</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS โดยไม่ตรวจสอบใบรับรองที่เชื่อถือได้</value>
+    <value>TLS (อนุญาตให้เชื่อมต่อแม้ใบรับรองมีข้อผิดพลาด)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>ใบรับรองของเซิร์ฟเวอร์จะไม่ได้รับการตรวจสอบ ใช้ตัวเลือกนี้เฉพาะกับเซิร์ฟเวอร์ที่เชื่อถือ</value>
+    <value>TLS ยังเข้ารหัสการเชื่อมต่อ แต่ตัวเลือกนี้ยอมรับใบรับรองเซิร์ฟเวอร์ที่ไม่ถูกต้องหรือไม่น่าเชื่อถือ ใช้เฉพาะกับเซิร์ฟเวอร์ที่เชื่อถือได้เท่านั้น</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>ขั้นสูง</value>
@@ -707,52 +707,52 @@
     <value>ถ่ายโอนสถานะฮาร์ดแวร์และเซ็นเซอร์ทั้งหมดในการอัปเดตทุกครั้ง โหมดนี้ใช้แบนด์วิดท์เครือข่ายมากกว่า แต่ไม่ขึ้นอยู่กับการอัปเดตก่อนหน้า</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>อัปเดตข้อมูลฮาร์ดแวร์แม้ไม่มีไคลเอนต์ที่สมัครรับข้อมูล</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>อ่านค่าเซนเซอร์ต่อไปแม้ไม่มีไคลเอนต์ที่เชื่อมต่อเพื่อติดตามข้อมูล เปิดไว้ตามค่าเริ่มต้น</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>อัปเดตบริการระยะไกล</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>เลือกบริการที่เชื่อมต่ออยู่ซึ่งอยู่ในการดูแลของคุณและต้องการอัปเดต</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>เลือกทั้งหมด</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>อัปเดตบริการที่เลือก</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>ปิดหน้าต่าง</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>สิทธิ์ของบริการ</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>อนุญาตให้ไคลเอนต์เปลี่ยนช่วงเวลาอัปเดตของบริการ</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>อนุญาตให้ไคลเอนต์เปลี่ยนฮาร์ดแวร์ที่ติดตาม</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>อนุญาตให้ไคลเอนต์เปลี่ยนการตั้งค่าบริการ</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>อนุญาตให้ผู้ดูแลระบบเปลี่ยนข้อมูลรับรอง</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>อนุญาตให้ไคลเอนต์เริ่มบริการใหม่</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>อนุญาตให้ไคลเอนต์หยุดบริการ</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>อนุญาตให้ผู้ดูแลระบบอัปเดตแพ็กเกจแอป</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>ปลุกอุปกรณ์จัดเก็บข้อมูลเพื่ออัปเดตค่าเซนเซอร์</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>ดำเนินการต่อ</value>
@@ -962,10 +962,10 @@
     <value>ตัวระบุที่ไม่ซ้ำสำหรับข้อมูลประจำตัวนี้</value>
   </data>
   <data name="CredentialNameToolTip" xml:space="preserve">
-    <value>ชื่อที่สื่อความหมายสำหรับหนังสือรับรองนี้</value>
+    <value>ชื่อที่ใช้อธิบายข้อมูลรับรองนี้</value>
   </data>
   <data name="CredentialRoleToolTip" xml:space="preserve">
-    <value>สิทธิ์ที่มอบให้กับลูกค้าโดยใช้ข้อมูลรับรองนี้</value>
+    <value>สิทธิ์ของไคลเอนต์ที่ใช้ข้อมูลรับรองนี้</value>
   </data>
   <data name="CredentialTokenToolTip" xml:space="preserve">
     <value>โทเค็นลับที่ไคลเอนต์ใช้ในการตรวจสอบสิทธิ์</value>
@@ -1004,7 +1004,7 @@
     <value>ตั้งค่าความเร็วพัดลมแบบแมนนวลเป็นเปอร์เซ็นต์ก่อนใช้งาน</value>
   </data>
   <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
-    <value>หยุดการเชื่อมต่อใหม่หลังจากพยายามเชื่อมต่อล้มเหลวหลายครั้ง</value>
+    <value>หยุดพยายามเชื่อมต่อใหม่เมื่อจำนวนครั้งที่เชื่อมต่อไม่สำเร็จถึงค่าที่กำหนด</value>
   </data>
   <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
     <value>รหัสผ่านสำหรับไฟล์ใบรับรอง TLS ของบริการ</value>
@@ -1190,7 +1190,7 @@
     <value>รีเซ็ตทั้งหมด</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>การตั้งค่า โปรไฟล์การเชื่อมต่อ การตั้งค่าบริการ และบันทึกทั้งหมดที่จัดเก็บไว้ในเครื่องจะถูกลบอย่างถาวร MOSAIC จะเริ่มใหม่ทันที ต้องการดำเนินการต่อหรือไม่?</value>
+    <value>การตั้งค่าในเครื่อง โปรไฟล์การเชื่อมต่อ การตั้งค่าบริการ และบันทึกทั้งหมดจะถูกลบถาวร ประวัติเซนเซอร์ที่บันทึกในเครื่องจะถูกลบด้วยหากเก็บไว้ในโฟลเดอร์ข้อมูลเริ่มต้น MOSAIC จะเริ่มใหม่ทันที ดำเนินการต่อไหม?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>ไม่สามารถรีเซ็ตทั้งหมดให้เสร็จสมบูรณ์ได้</value>
@@ -1430,7 +1430,7 @@
     <value>ปรับขนาดข้อความ OSD เมื่อกำหนดเป็น 1.00 ข้อความจะมีขนาด 12 px</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>ปักหมุดเซนเซอร์ด้วยปุ่ม + ในรายการฮาร์ดแวร์</value>
+    <value>เปิดเมนูการทำงานของเซนเซอร์ในรายการฮาร์ดแวร์ แล้วเลือกตัวเลือกเพื่อแสดงเซนเซอร์บนหน้าจอ</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>แสดงไว้ด้านบนเสมอ</value>

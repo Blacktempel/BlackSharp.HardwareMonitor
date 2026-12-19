@@ -35,7 +35,7 @@
     <value>更新プログラムを確認しています...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>信頼されていない証明書を許可</value>
+    <value>証明書エラーを許可</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>トークン</value>
@@ -524,7 +524,7 @@
     <value>'{0}' への接続を閉じて、そのタブを削除しますか?</value>
   </data>
   <data name="StatusPingFormat" xml:space="preserve">
-    <value> - Ping: {0} ms</value>
+    <value> - 遅延: {0} ms</value>
   </data>
   <data name="CredentialsHeader" xml:space="preserve">
     <value>認証情報</value>
@@ -596,10 +596,10 @@
     <value>証明書検証を行う TLS</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>信頼済み証明書の検証を行わない TLS</value>
+    <value>TLS（証明書エラーを許可）</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>サーバー証明書は検証されません。信頼できるサーバーにのみ使用してください。</value>
+    <value>TLS で接続は暗号化されますが、このオプションでは無効な証明書や信頼されていないサーバー証明書も受け入れます。信頼できるサーバーにのみ使用します。</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>詳細設定</value>
@@ -707,52 +707,52 @@
     <value>更新のたびにハードウェアとセンサーの完全な状態を転送します。ネットワーク帯域を多く使用しますが、以前の更新には依存しません。</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>購読中のクライアントがなくてもハードウェア情報を更新</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>監視クライアントが接続されていなくてもセンサー値の取得を続けます。既定で有効です。</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>リモートサービスの更新</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>接続中のサービスのうち、管理権限があり、更新したいものを選択します。</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>すべて選択</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>選択したサービスを更新</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>ウィンドウを閉じる</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>サービスの権限</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>クライアントによるサービスの更新間隔の変更を許可</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>クライアントによる監視対象ハードウェアの変更を許可</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>クライアントによるサービス設定の変更を許可</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>管理者による認証情報の変更を許可</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>クライアントによるサービスの再起動を許可</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>クライアントによるサービスの停止を許可</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>管理者によるアプリケーションパッケージの更新を許可</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>センサーの更新時にストレージデバイスを復帰させる</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>続行</value>
@@ -1190,7 +1190,7 @@
     <value>完全リセット</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>ローカルに保存されたすべての設定、接続プロファイル、サービス設定、ログを完全に削除します。MOSAIC は直ちに再起動します。続行しますか？</value>
+    <value>ローカルの設定、接続プロファイル、サービス設定、ログがすべて完全に削除されます。ローカルで記録したセンサー履歴も、既定のデータフォルダーに保存されていれば削除されます。MOSAIC は直ちに再起動します。続行しますか？</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>完全リセットを完了できませんでした。</value>
@@ -1430,7 +1430,7 @@
     <value>OSDの文字サイズを調整します。1.00では文字サイズは12 pxです。</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>ハードウェア一覧の + ボタンでセンサーを追加してください。</value>
+    <value>ハードウェア一覧でセンサーの操作メニューを開き、オンスクリーン表示に追加する項目を選びます。</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>常に手前に表示</value>

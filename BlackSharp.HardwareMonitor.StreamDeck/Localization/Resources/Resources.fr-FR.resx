@@ -131,7 +131,7 @@
     <value>Traite les valeurs égales ou inférieures à un seuil comme des avertissements au lieu des valeurs supérieures.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Modifie la langue de cet inspecteur immobilier.</value>
+    <value>Modifie la langue de ce panneau de réglages.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>modifie la façon dont la valeur et le graphique sont disposés sur le bouton Stream Deck.</value>
@@ -168,5 +168,8 @@
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>utilise des couleurs d'avertissement sur le bouton Stream Deck lorsque ce seuil est atteint.</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Capteurs matériels</value>
   </data>
 </root>

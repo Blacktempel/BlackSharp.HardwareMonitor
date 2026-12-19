@@ -23,6 +23,7 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Localization
 
             var result = new Dictionary<string, string>();
 
+            Add(result, "title"               , PluginResources.InspectorTitle                             );
             Add(result, "sensor"              , PluginResources.InspectorSensor                            );
             Add(result, "search"              , PluginResources.InspectorSearch                            );
             Add(result, "layout"              , PluginResources.InspectorLayout                            );

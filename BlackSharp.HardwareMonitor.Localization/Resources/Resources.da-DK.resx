@@ -35,7 +35,7 @@
     <value>Søger efter opdateringer...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Tillad certifikat, der ikke er tillid til</value>
+    <value>Tillad certifikatfejl</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Token</value>
@@ -596,10 +596,10 @@
     <value>TLS med certifikatvalidering</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS uden validering af betroet certifikat</value>
+    <value>TLS (tillad certifikatfejl)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Servercertifikatet valideres ikke. Brug kun denne indstilling til en server, du har tillid til.</value>
+    <value>TLS krypterer stadig forbindelsen, men indstillingen accepterer ugyldige servercertifikater eller certifikater, der ikke er tillid til. Brug den kun, hvis du har tillid til serveren.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Avanceret</value>
@@ -650,7 +650,7 @@
     <value>Tillad fjernforbindelser</value>
   </data>
   <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
-    <value>Lad tjenesten køre efter den ejende applikation afsluttes</value>
+    <value>Lad tjenesten fortsætte, når programmet, der startede den, lukkes</value>
   </data>
   <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
     <value>Gælder for tjenester, der startes af den lokale applikation. Tjenesten skal genstartes, når denne indstilling ændres.</value>
@@ -707,52 +707,52 @@
     <value>Overfører den komplette hardware- og sensortilstand ved hver opdatering. Dette bruger mere netværksbåndbredde, men afhænger ikke af tidligere opdateringer.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Opdater hardwaredata, selv når ingen klienter abonnerer</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Sensorværdier aflæses fortsat, selv når ingen overvågningsklienter er tilsluttet. Indstillingen er slået til som standard.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Opdatering af fjerntjenester</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Vælg de tjenester, du er tilsluttet som administrator, og som skal opdatere sig selv.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Vælg alle</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Opdater valgte</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Luk vinduet</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Tjenestetilladelser</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Tillad klienter at ændre tjenestens opdateringsinterval</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Tillad klienter at ændre, hvilken hardware der overvåges</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Tillad klienter at ændre tjenestens indstillinger</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Tillad administratorer at ændre loginoplysninger</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Tillad klienter at genstarte tjenesten</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Tillad klienter at stoppe tjenesten</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Tillad administratorer at opdatere programpakken</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Væk lagerenheder ved opdatering af sensorværdier</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Fortsæt</value>
@@ -1190,7 +1190,7 @@
     <value>Fuld nulstilling</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Alle lokalt gemte indstillinger, forbindelsesprofiler, tjenesteindstillinger og logfiler slettes permanent. MOSAIC genstarter med det samme. Vil du fortsætte?</value>
+    <value>Alle lokalt gemte indstillinger, forbindelsesprofiler, tjenesteindstillinger og logfiler slettes permanent. Lokalt registreret sensorhistorik slettes også, hvis den ligger i standardmappen til data. MOSAIC genstarter med det samme. Vil du fortsætte?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Den fulde nulstilling kunne ikke fuldføres.</value>
@@ -1415,7 +1415,7 @@
     <value>Fjern denne sensor fra visningen på skærmen.</value>
   </data>
   <data name="OnScreenDisplayOpacity" xml:space="preserve">
-    <value>Gennemsigtighed</value>
+    <value>Opacitet</value>
   </data>
   <data name="OnScreenDisplayFontScale" xml:space="preserve">
     <value>OSD-tekstskalering</value>
@@ -1430,7 +1430,7 @@
     <value>Skalerer teksten i OSD. Ved 1,00 er teksten 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Fastgør en sensor med knappen + på hardwarelisten.</value>
+    <value>Åbn en sensors handlingsmenu på hardwarelisten, og vælg at vise sensoren i skærmvisningen.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Altid øverst</value>

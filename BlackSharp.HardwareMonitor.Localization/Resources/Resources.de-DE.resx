@@ -130,7 +130,7 @@
     <value>Übernehmen</value>
   </data>
   <data name="ApplyManualFanDutyToolTip" xml:space="preserve">
-    <value>Die gewählte manuelle Lüfterleistung übernehmen</value>
+    <value>Gewählte manuelle Lüfteransteuerung übernehmen</value>
   </data>
   <data name="AutoButton" xml:space="preserve">
     <value>Auto</value>
@@ -151,7 +151,7 @@
     <value>Updates werden gesucht...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Nicht vertrauenswürdiges Zertifikat zulassen</value>
+    <value>Zertifikatsfehler zulassen</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Token</value>
@@ -199,7 +199,7 @@
     <value>TLS verwenden</value>
   </data>
   <data name="CurrentDutyFormat" xml:space="preserve">
-    <value>Aktuelle Leistung: {0:0.#} %</value>
+    <value>Aktuelle Ansteuerung: {0:0.#} %</value>
   </data>
   <data name="DarkThemeHeader" xml:space="preserve">
     <value>Dunkel</value>
@@ -322,7 +322,7 @@
     <value>Arbeitsspeicher</value>
   </data>
   <data name="HardwareSelectionStorageHeader" xml:space="preserve">
-    <value>Speicher</value>
+    <value>Laufwerke</value>
   </data>
   <data name="HardwareSelectionNetworkHeader" xml:space="preserve">
     <value>Netzwerk</value>
@@ -373,7 +373,7 @@
     <value>Manuelle Steuerung konnte nicht geschrieben werden</value>
   </data>
   <data name="ManualTargetFormat" xml:space="preserve">
-    <value>Manuelles Ziel: {0} %</value>
+    <value>Manueller Sollwert: {0} %</value>
   </data>
   <data name="MissingSensorValueRemovalThresholdHeader" xml:space="preserve">
     <value>Aufeinanderfolgende fehlende Werte bis zum Entfernen eines Sensors</value>
@@ -511,7 +511,7 @@
     <value>Datenordner öffnen</value>
   </data>
   <data name="SettingsFolderOpenToolTip" xml:space="preserve">
-    <value>Öffnet den HardwareMonitor-Ordner mit Einstellungen und Protokollen.</value>
+    <value>Öffnet den MOSAIC-Datenordner mit Einstellungen und Protokollen.</value>
   </data>
   <data name="SettingsGeneralTabHeader" xml:space="preserve">
     <value>Allgemein</value>
@@ -712,10 +712,10 @@
     <value>TLS mit Zertifikatsprüfung</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS ohne vertrauenswürdige Zertifikatsprüfung</value>
+    <value>TLS (Zertifikatsfehler zulassen)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Das Serverzertifikat wird nicht geprüft. Verwende diese Option nur für einen vertrauenswürdigen Server.</value>
+    <value>TLS verschlüsselt die Verbindung weiterhin, aber diese Option akzeptiert ungültige oder nicht vertrauenswürdige Serverzertifikate. Verwende sie nur, wenn du dem Server vertraust.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Erweitert</value>
@@ -766,7 +766,7 @@
     <value>Remoteverbindungen zulassen</value>
   </data>
   <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
-    <value>Service nach Beenden der besitzenden Anwendung weiter ausführen</value>
+    <value>Dienst weiterlaufen lassen, wenn die Anwendung geschlossen wird die ihn gestartet hat</value>
   </data>
   <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
     <value>Gilt für Services, die von der lokalen Anwendung gestartet wurden. Nach Änderung dieser Einstellung ist ein Neustart des Services erforderlich.</value>
@@ -799,10 +799,10 @@
     <value>Hält die Sensorabfrage auch ohne verbundene Monitoring-Clients aktiv. Standardmäßig eingeschaltet.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Updates entfernter Services</value>
+    <value>Updates für entfernte Dienste</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Wähle die verbundenen Administrator-Services aus, die sich selbst aktualisieren sollen.</value>
+    <value>Wähle die verbundenen Dienste aus, die du verwaltest und aktualisieren möchtest.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
     <value>Alle auswählen</value>
@@ -1117,7 +1117,7 @@
     <value>Multipliziert das Aktualisierungsintervall für Verbindungen in inaktiven Registerkarten mit diesem Wert.</value>
   </data>
   <data name="ManualFanDutyToolTip" xml:space="preserve">
-    <value>Legt die manuelle Lüfterleistung in Prozent fest; erst „Anwenden“ übernimmt sie.</value>
+    <value>Legt die manuelle Lüfteransteuerung in Prozent fest. Mit "Übernehmen" wird der Wert gesetzt.</value>
   </data>
   <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
     <value>Beendet weitere Verbindungsversuche nach dieser Anzahl fehlgeschlagener Versuche.</value>
@@ -1186,7 +1186,7 @@
     <value>Unbekannte SMBus-Controller auf Speichermodule prüfen</value>
   </data>
   <data name="ProbeUnknownMemorySMBusControllersWarning" xml:space="preserve">
-    <value>Experimentell: Die Speichererkennung kann auf nicht verifizierte SMBus-Controller zugreifen. SPD-Lesevorgänge und die anschließende Überwachung können Geräteregister verändern oder das System destabilisieren. Aktiviere dies nur, wenn Du das Risiko akzeptierst.</value>
+    <value>Experimentell: Die Speichererkennung kann auf nicht verifizierte SMBus-Controller zugreifen. SPD-Lesevorgänge und die anschließende Überwachung können Geräteregister verändern oder das System destabilisieren. Aktiviere dies nur, wenn du das Risiko akzeptierst.</value>
   </data>
   <data name="UnknownSMBusDialogTitle" xml:space="preserve">
     <value>Unbekannter SMBus-Controller erkannt</value>
@@ -1213,13 +1213,13 @@
     <value>Log-Level</value>
   </data>
   <data name="LoggingLevelToolTip" xml:space="preserve">
-    <value>Legt fest, ab welchem Schweregrad Meldungen in die getrennten Service-, Treiber- und Hardware-Logs geschrieben werden. Trace enthält die meisten Details; Aus deaktiviert diese Logs.</value>
+    <value>Legt fest, ab welchem Schweregrad Meldungen in die getrennten Dienst-, Treiber- und Hardware-Protokolle geschrieben werden. "Ablaufverfolgung" ist die ausführlichste Stufe. "Aus" schaltet diese Protokollierung ab.</value>
   </data>
   <data name="EnableIoctlLoggingHeader" xml:space="preserve">
     <value>Fehlgeschlagene Treiber-IOCTLs protokollieren</value>
   </data>
   <data name="EnableIoctlLoggingToolTip" xml:space="preserve">
-    <value>Schreibt jede fehlgeschlagene Treiber-IOCTL-Anfrage in eine separate Datei. Das kann sehr viele Einträge erzeugen und ist unabhängig vom allgemeinen Log-Level; nur zur Diagnose einschalten.</value>
+    <value>Protokolliert fehlgeschlagene Treiber-IOCTL-Anfragen in einer eigenen Logdatei. Das kann viele Einträge erzeugen und ist unabhängig vom allgemeinen Log-Level. Schalte diese Option nur zur Diagnose ein.</value>
   </data>
   <data name="LogLevelDisabled" xml:space="preserve">
     <value>Aus</value>
@@ -1306,7 +1306,7 @@
     <value>Vollständig zurücksetzen</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Alle lokal gespeicherten Einstellungen, Verbindungsprofile, Service-Einstellungen und Logs werden dauerhaft gelöscht. MOSAIC wird unmittelbar neu gestartet. Möchtest du fortfahren?</value>
+    <value>Alle lokal gespeicherten Einstellungen, Verbindungsprofile, Diensteinstellungen und Protokolle werden dauerhaft gelöscht. Das gilt auch für aufgezeichnete Sensorverläufe im Standard-Datenordner. MOSAIC startet sofort neu. Möchtest du fortfahren?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Das vollständige Zurücksetzen konnte nicht abgeschlossen werden.</value>
@@ -1366,7 +1366,7 @@
     <value>Dekorationen animieren</value>
   </data>
   <data name="SpecialEffectsMotionToolTip" xml:space="preserve">
-    <value>Zeigt bewegte Elemente in saisonalen Dekorationen an. Schalte die Option aus, wenn Du eine statische Szene möchtest.</value>
+    <value>Zeigt bewegte Elemente in saisonalen Dekorationen an. Schalte die Option aus, wenn du eine statische Szene möchtest.</value>
   </data>
   <data name="RecordSensorHistoryHeader" xml:space="preserve">
     <value>Sensorverlauf aufzeichnen</value>
@@ -1546,7 +1546,7 @@
     <value>Skaliert den OSD-Text. Bei 1,00 ist der Text 12 px groß.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Hefte einen Sensor mit der Schaltfläche + in der Hardwareliste an.</value>
+    <value>Öffne in der Hardwareliste das Aktionsmenü eines Sensors und wähle "Diesen Sensor in der Bildschirmanzeige anzeigen".</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Immer im Vordergrund</value>

@@ -35,7 +35,7 @@
     <value>Söker efter uppdateringar...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Tillåt ej betrott certifikat</value>
+    <value>Tillåt certifikatfel</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Token</value>
@@ -596,10 +596,10 @@
     <value>TLS med certifikatvalidering</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS utan validering av betrott certifikat</value>
+    <value>TLS (tillåt certifikatfel)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Servercertifikatet kommer inte att valideras. Använd bara detta alternativ för en server du litar på.</value>
+    <value>TLS krypterar fortfarande anslutningen, men alternativet accepterar ogiltiga eller ej betrodda servercertifikat. Använd det bara om du litar på servern.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Avancerat</value>
@@ -650,7 +650,7 @@
     <value>Tillåt fjärranslutningar</value>
   </data>
   <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
-    <value>Låt tjänsten fortsätta köras efter att ägarprogrammet avslutas</value>
+    <value>Låt tjänsten fortsätta köras när programmet som startade den stängs</value>
   </data>
   <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
     <value>Gäller tjänster som startats av det lokala programmet. Tjänsten måste startas om efter att inställningen ändrats.</value>
@@ -707,52 +707,52 @@
     <value>Överför hela maskinvaru- och sensortillståndet vid varje uppdatering. Detta använder mer nätverksbandbredd men är inte beroende av tidigare uppdateringar.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Uppdatera maskinvarudata även när inga klienter prenumererar</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Sensorvärden läses även när inga övervakningsklienter är anslutna. Inställningen är på som standard.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Uppdatering av fjärrtjänster</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Välj vilka tjänster som ska uppdateras. Du måste vara ansluten som administratör.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Markera alla</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Uppdatera valda</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Stäng fönstret</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Tjänstbehörigheter</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Tillåt klienter att ändra tjänstens uppdateringsintervall</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Tillåt klienter att ändra vilken maskinvara som övervakas</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Tillåt klienter att ändra tjänstens inställningar</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Tillåt administratörer att ändra inloggningsuppgifter</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Tillåt klienter att starta om tjänsten</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Tillåt klienter att stoppa tjänsten</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Tillåt administratörer att uppdatera programpaketet</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Väck lagringsenheter vid uppdatering av sensorvärden</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Fortsätt</value>
@@ -1190,7 +1190,7 @@
     <value>Fullständig återställning</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Alla lokalt sparade inställningar, anslutningsprofiler, tjänsteinställningar och loggar raderas permanent. MOSAIC startas om direkt. Vill du fortsätta?</value>
+    <value>Alla lokalt sparade inställningar, anslutningsprofiler, tjänsteinställningar och loggar raderas permanent. Lokalt sparad sensorhistorik raderas också om den finns i standardmappen för data. MOSAIC startas om direkt. Vill du fortsätta?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Den fullständiga återställningen kunde inte slutföras.</value>
@@ -1430,7 +1430,7 @@
     <value>Skalar OSD-texten. Vid 1,00 är texten 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Fäst en sensor med +-knappen i maskinvarulistan.</value>
+    <value>Öppna åtgärdsmenyn för en sensor i maskinvarulistan och välj att visa sensorn i skärmvisningen.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Alltid överst</value>

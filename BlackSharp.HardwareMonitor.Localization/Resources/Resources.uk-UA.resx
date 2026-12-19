@@ -35,7 +35,7 @@
     <value>Перевірка оновлень...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Дозволити ненадійний сертифікат</value>
+    <value>Дозволити помилки сертифікатів</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Токен</value>
@@ -302,10 +302,10 @@
     <value>Ємність</value>
   </data>
   <data name="SensorGroupClocks" xml:space="preserve">
-    <value>Годинники</value>
+    <value>Тактові частоти</value>
   </data>
   <data name="SensorGroupCurrents" xml:space="preserve">
-    <value>Течії</value>
+    <value>Сила струму</value>
   </data>
   <data name="SensorGroupData" xml:space="preserve">
     <value>дані</value>
@@ -326,7 +326,7 @@
     <value>Рівні</value>
   </data>
   <data name="SensorGroupLoad" xml:space="preserve">
-    <value>навантаження</value>
+    <value>Навантаження</value>
   </data>
   <data name="SensorGroupNoise" xml:space="preserve">
     <value>Шум</value>
@@ -335,7 +335,7 @@
     <value>Інші датчики</value>
   </data>
   <data name="SensorGroupPower" xml:space="preserve">
-    <value>потужність</value>
+    <value>Потужність</value>
   </data>
   <data name="SensorGroupPressure" xml:space="preserve">
     <value>Тиск</value>
@@ -476,13 +476,13 @@
     <value>Значення / контроль</value>
   </data>
   <data name="SmartUpdateCycleIntervalHeader" xml:space="preserve">
-    <value>SMART update interval (cycles)</value>
+    <value>Інтервал оновлення SMART (у циклах)</value>
   </data>
   <data name="SmartUpdateCycleIntervalInvalid" xml:space="preserve">
     <value>Інтервал оновлення SMART має становити принаймні один цикл.</value>
   </data>
   <data name="SmartUpdateCycleIntervalToolTip" xml:space="preserve">
-    <value>Оновіть дані SMART після багатьох оновлень апаратного забезпечення. Значення 1 оновлює його під час кожного оновлення.</value>
+    <value>Оновлює дані SMART після вказаної кількості оновлень обладнання. Значення 1 оновлює дані SMART під час кожного оновлення.</value>
   </data>
   <data name="HardwareStateGroupName" xml:space="preserve">
     <value>Держава</value>
@@ -596,10 +596,10 @@
     <value>TLS із перевіркою сертифіката</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS без перевірки довіреного сертифіката</value>
+    <value>TLS (дозволити помилки сертифікатів)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Сертифікат сервера не перевірятиметься. Використовуй цей варіант лише для надійного сервера.</value>
+    <value>TLS і далі шифрує з’єднання, але цей параметр дозволяє приймати недійсні сертифікати сервера або сертифікати, яким немає довіри. Використовуй його, лише якщо довіряєш серверу.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Додатково</value>
@@ -707,52 +707,52 @@
     <value>Під час кожного оновлення передає повний стан обладнання та датчиків. Використовує більше пропускної здатності мережі, але не залежить від попередніх оновлень.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Оновлювати дані обладнання навіть без підписаних клієнтів</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Датчики продовжують опитуватися, навіть якщо жоден клієнт моніторингу не підключений. Увімкнено за замовчуванням.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Оновлення віддалених служб</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Вибери підключені віддалені служби, які хочеш оновити з правами адміністратора.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Вибрати всі</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Оновити вибрані</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Закрити вікно</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Дозволи служби</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Дозволити користувачам змінювати інтервал оновлення служби</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Дозволити користувачам змінювати, яке обладнання відстежувати</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Дозволити користувачам змінювати конфігурацію служби</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Дозволити адміністраторам змінювати облікові дані</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Дозволити користувачам перезапускати службу</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Дозволити користувачам зупиняти службу</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Дозволити адміністраторам оновлювати пакунок застосунку</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Виводити накопичувачі з режиму сну, щоб оновлювати показники датчиків</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Продовжити</value>
@@ -881,7 +881,7 @@
     <value>Надійний моніторинг обладнання потребує врахування незліченних особливостей пристроїв, деталей протоколів і тривалого тестування. Підтримання точності MOSAIC для нового обладнання та оновлень операційної системи — це постійна робота.</value>
   </data>
   <data name="DonationReminderOptionalMessage" xml:space="preserve">
-    <value>Якщо MOSAIC заощаджує ваш час або допомагає краще зрозуміти систему, ви можете підтримати цю роботу через GitHub Sponsors або PayPal. Будь-яка підтримка цінується й завжди залишається добровільною.</value>
+    <value>Якщо MOSAIC заощаджує твій час або допомагає краще зрозуміти, як працює твоя система, можеш підтримати проєкт через GitHub Sponsors або PayPal. Будь-яка підтримка цінна й завжди добровільна.</value>
   </data>
   <data name="DonationGitHubSponsorsHeader" xml:space="preserve">
     <value>GitHub Sponsors</value>
@@ -1190,7 +1190,7 @@
     <value>Повне скидання</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Усі локально збережені налаштування, профілі підключення, налаштування служби та журнали буде остаточно видалено. MOSAIC негайно перезапуститься. Продовжити?</value>
+    <value>Усі локальні налаштування, профілі підключення, налаштування служби та журнали буде остаточно видалено. Записану локально історію показників датчиків також буде видалено, якщо її збережено в типовій папці даних. MOSAIC негайно перезапуститься. Хочеш продовжити?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Не вдалося завершити повне скидання.</value>
@@ -1430,7 +1430,7 @@
     <value>Налаштовує розмір тексту OSD. За значення 1,00 розмір тексту становить 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Закріпи датчик кнопкою + у списку обладнання.</value>
+    <value>Відкрий меню дій датчика в списку обладнання й вибери пункт, щоб показати датчик на екрані.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Завжди поверх інших вікон</value>

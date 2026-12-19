@@ -131,7 +131,7 @@
     <value>將等於或低於閾值的值視為警告，而不是將高於閾值的值視為警告。</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>變更此屬性檢查器的語言。</value>
+    <value>變更此設定面板的顯示語言。</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>更改 Stream Deck 按鈕上值和圖表的排列方式。</value>
@@ -168,5 +168,8 @@
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>達到此閾值時，在 Stream Deck 按鈕上使用警告顏色。</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>硬體感測器</value>
   </data>
 </root>

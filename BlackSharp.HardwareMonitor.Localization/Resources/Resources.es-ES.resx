@@ -35,7 +35,7 @@
     <value>Buscando actualizaciones...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Permitir certificado que no es de confianza</value>
+    <value>Aceptar errores de certificado</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Token</value>
@@ -596,10 +596,10 @@
     <value>TLS con validación de certificado</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS sin validación de certificado de confianza</value>
+    <value>TLS (aceptar errores de certificado)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>El certificado del servidor no se validará. Use esta opción solo con un servidor de confianza.</value>
+    <value>TLS sigue cifrando la conexión, pero esta opción acepta certificados del servidor no válidos o no fiables. Úsala solo si confías en el servidor.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Avanzado</value>
@@ -707,52 +707,52 @@
     <value>Transfiere el estado completo del hardware y los sensores con cada actualización. Utiliza más ancho de banda de red, pero no depende de actualizaciones anteriores.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Actualizar el hardware aunque no haya clientes suscritos</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Mantiene activa la lectura de sensores aunque no haya clientes de monitorización conectados. Está activado de forma predeterminada.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Actualizaciones de servicios remotos</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Selecciona los servicios remotos conectados con permisos de administrador que quieres actualizar.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Seleccionar todo</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Actualizar seleccionados</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Cerrar ventana</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Permisos del servicio</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Permitir que los usuarios cambien el intervalo de actualización del servicio</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Permitir que los usuarios cambien el hardware supervisado</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Permitir que los usuarios cambien la configuración del servicio</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Permitir que los administradores cambien las credenciales</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Permitir que los usuarios reinicien el servicio</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Permitir que los usuarios detengan el servicio</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Permitir que los administradores actualicen el paquete de la aplicación</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Reactivar las unidades de almacenamiento para actualizar los sensores</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Continuar</value>
@@ -989,7 +989,7 @@
     <value>Cambia el tamaño del texto en toda la aplicación.</value>
   </data>
   <data name="ForceStorageWakeupToolTip" xml:space="preserve">
-    <value>activa las unidades de sueño para leer los datos del sensor y puede interrumpir el ahorro de energía.</value>
+    <value>Reactiva las unidades en reposo para leer los datos de los sensores. Puede interrumpir el ahorro de energía.</value>
   </data>
   <data name="HardwareCategoryEnabledToolTip" xml:space="preserve">
     <value>Incluye esta categoría de hardware en la supervisión.</value>
@@ -1190,7 +1190,7 @@
     <value>Restablecimiento completo</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Se eliminarán permanentemente todos los ajustes, perfiles de conexión, ajustes del servicio y registros guardados localmente. MOSAIC se reiniciará de inmediato. ¿Quieres continuar?</value>
+    <value>Se eliminarán de forma permanente todos los ajustes locales, incluidos los ajustes del servicio, los perfiles de conexión y los registros. También se eliminará el historial de sensores grabado localmente si está en la carpeta de datos predeterminada. MOSAIC se reiniciará de inmediato. ¿Quieres continuar?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>No se pudo completar el restablecimiento completo.</value>
@@ -1430,7 +1430,7 @@
     <value>Ajusta el tamaño del texto del OSD. Con 1,00, el texto mide 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Fija un sensor con el botón + de la lista de hardware.</value>
+    <value>Abre el menú de acciones de un sensor en la lista de hardware y elige la opción para mostrarlo en pantalla.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Siempre visible</value>

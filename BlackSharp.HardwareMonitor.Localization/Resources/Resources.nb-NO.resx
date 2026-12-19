@@ -35,7 +35,7 @@
     <value>Ser etter oppdateringer...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>Tillat uklarert sertifikat</value>
+    <value>Tillat sertifikatfeil</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>Token</value>
@@ -596,10 +596,10 @@
     <value>TLS med sertifikatvalidering</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>TLS uten validering av klarert sertifikat</value>
+    <value>TLS (tillat sertifikatfeil)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>Serversertifikatet blir ikke validert. Bruk bare dette alternativet for en server du stoler på.</value>
+    <value>TLS krypterer fortsatt tilkoblingen, men dette alternativet godtar ugyldige eller uklarerte serversertifikater. Bruk det bare hvis du stoler på serveren.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>Avansert</value>
@@ -650,7 +650,7 @@
     <value>Tillat eksterne tilkoblinger</value>
   </data>
   <data name="KeepServiceRunningOnExitHeader" xml:space="preserve">
-    <value>La tjenesten fortsette å kjøre etter at eierprogrammet avsluttes</value>
+    <value>La tjenesten fortsette å kjøre etter at programmet som startet den, avsluttes</value>
   </data>
   <data name="KeepServiceRunningOnExitToolTip" xml:space="preserve">
     <value>Gjelder tjenester som startes av det lokale programmet. Tjenesten må startes på nytt etter at denne innstillingen endres.</value>
@@ -707,52 +707,52 @@
     <value>Overfører hele maskinvare- og sensortilstanden ved hver oppdatering. Dette bruker mer nettverksbåndbredde, men er ikke avhengig av tidligere oppdateringer.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>Oppdater maskinvaredata selv om ingen klienter abonnerer</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>Sensorverdier leses også når ingen overvåkingsklienter er tilkoblet. Innstillingen er aktivert som standard.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>Oppdatering av eksterne tjenester</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>Velg hvilke tjenester du vil oppdatere. Du må være koblet til som administrator.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>Velg alle</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>Oppdater valgte</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>Lukk vinduet</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>Tjenestetillatelser</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>Tillat klienter å endre tjenestens oppdateringsintervall</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>Tillat klienter å endre hvilken maskinvare som overvåkes</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>Tillat klienter å endre tjenesteinnstillingene</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>Tillat administratorer å endre påloggingsopplysninger</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>Tillat klienter å starte tjenesten på nytt</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>Tillat klienter å stoppe tjenesten</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>Tillat administratorer å oppdatere programpakken</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>Vekk lagringsenheter når sensorverdiene oppdateres</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>Fortsett</value>
@@ -1190,7 +1190,7 @@
     <value>Full tilbakestilling</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>Alle lokalt lagrede innstillinger, tilkoblingsprofiler, tjenesteinnstillinger og logger slettes permanent. MOSAIC starter umiddelbart på nytt. Vil du fortsette?</value>
+    <value>Alle lokalt lagrede innstillinger, tilkoblingsprofiler, tjenesteinnstillinger og logger slettes permanent. Lokalt registrert sensorhistorikk slettes også hvis den er lagret i standardmappen for data. MOSAIC starter på nytt med én gang. Vil du fortsette?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>Den fullstendige tilbakestillingen kunne ikke fullføres.</value>
@@ -1430,7 +1430,7 @@
     <value>Skalerer OSD-teksten. Ved 1,00 er teksten 12 px.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>Fest en sensor med +-knappen i maskinvarelisten.</value>
+    <value>Åpne handlingsmenyen til en sensor i maskinvarelisten og velg å vise sensoren i skjermvisningen.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>Alltid øverst</value>
@@ -1631,7 +1631,7 @@
     <value>Maskinvareoversikt</value>
   </data>
   <data name="HotKeysNavigateTree" xml:space="preserve">
-    <value>Utvid, slå sammen eller velg overordnet rad</value>
+    <value>Utvid, skjul underordnede rader eller velg overordnet rad</value>
   </data>
   <data name="HotKeysSelectRow" xml:space="preserve">
     <value>Velg en rad</value>

@@ -76,6 +76,9 @@
   <data name="InspectorThresholds" xml:space="preserve">
     <value>Praguri</value>
   </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>Senzori hardware</value>
+  </data>
   <data name="InspectorTokenHint" xml:space="preserve">
     <value>Lăsați gol pentru a păstra tokenul salvat</value>
   </data>
@@ -131,7 +134,7 @@
     <value>tratează valorile la sau sub un prag ca avertismente în loc de valorile peste acesta.</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>Schimbă limba acestui inspector de proprietate.</value>
+    <value>Schimbă limba acestui panou de setări.</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>Modifică modul în care valoarea și graficul sunt aranjate pe butonul Stream Deck.</value>

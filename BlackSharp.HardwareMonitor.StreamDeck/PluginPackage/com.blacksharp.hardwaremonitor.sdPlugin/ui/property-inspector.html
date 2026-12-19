@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hardware Sensors</title>
+  <title data-i18n="title">Hardware sensors</title>
   <link rel="stylesheet" href="property-inspector.css">
 </head>
 <body>
   <header class="brand">
     <img src="../imgs/plugin/icon.png" alt="">
     <div>
-        <strong>Hardware Sensors</strong>
+        <strong data-i18n="title">Hardware sensors</strong>
     </div>
     <i id="connection-dot" class="status-dot"></i>
   </header>
@@ -97,7 +97,7 @@
             <label data-i18n-title="connectionPortTip"><span data-i18n="port">Port</span><input id="remote-port" type="number" required min="1" max="65535" value="48731"></label>
           </div>
           <label class="check" data-i18n-title="useTLSTip"><input id="remote-tls" type="checkbox"><span data-i18n="useTLS">Use TLS</span></label>
-          <label class="check" data-i18n-title="allowUntrustedTip"><input id="remote-untrusted" type="checkbox"><span data-i18n="allowUntrusted">Allow untrusted certificate</span></label>
+          <label class="check" data-i18n-title="allowUntrustedTip"><input id="remote-untrusted" type="checkbox"><span data-i18n="allowUntrusted">Allow certificate errors</span></label>
           <label data-i18n-title="connectionTokenTip"><span data-i18n="token">Token</span><input id="remote-token" type="password" autocomplete="new-password"></label>
           <small data-i18n="tokenHint">Leave empty to keep the saved token</small>
           <div class="button-row">

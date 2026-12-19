@@ -131,7 +131,7 @@
     <value>ถือว่าค่าที่หรือต่ำกว่าเกณฑ์เป็นคำเตือน แทนที่จะเป็นค่าที่อยู่เหนือเกณฑ์</value>
   </data>
   <data name="InspectorLanguageToolTip" xml:space="preserve">
-    <value>เปลี่ยนภาษาของตัวตรวจสอบคุณสมบัตินี้</value>
+    <value>เปลี่ยนภาษาของแผงการตั้งค่านี้</value>
   </data>
   <data name="InspectorLayoutToolTip" xml:space="preserve">
     <value>เปลี่ยนวิธีการจัดเรียงค่าและกราฟบนปุ่ม Stream Deck</value>
@@ -168,5 +168,8 @@
   </data>
   <data name="InspectorWarningThresholdToolTip" xml:space="preserve">
     <value>ใช้สีคำเตือนบนปุ่ม Stream Deck เมื่อถึงเกณฑ์นี้</value>
+  </data>
+  <data name="InspectorTitle" xml:space="preserve">
+    <value>เซนเซอร์ฮาร์ดแวร์</value>
   </data>
 </root>

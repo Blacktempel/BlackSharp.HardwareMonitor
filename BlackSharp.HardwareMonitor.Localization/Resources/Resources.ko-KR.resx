@@ -35,7 +35,7 @@
     <value>업데이트 확인 중...</value>
   </data>
   <data name="ConnectionAllowUntrustedCertificateHeader" xml:space="preserve">
-    <value>신뢰할 수 없는 인증서 허용</value>
+    <value>인증서 오류 허용</value>
   </data>
   <data name="ConnectionAuthenticationTokenHeader" xml:space="preserve">
     <value>토큰</value>
@@ -524,7 +524,7 @@
     <value>'{0}'에 대한 연결을 닫고 해당 탭을 제거하시겠습니까?</value>
   </data>
   <data name="StatusPingFormat" xml:space="preserve">
-    <value> - Ping: {0} ms</value>
+    <value> - 지연 시간: {0} ms</value>
   </data>
   <data name="CredentialsHeader" xml:space="preserve">
     <value>자격 증명</value>
@@ -596,10 +596,10 @@
     <value>인증서 검증을 사용하는 TLS</value>
   </data>
   <data name="ConnectionSecurityTLSUntrusted" xml:space="preserve">
-    <value>신뢰할 수 있는 인증서 검증이 없는 TLS</value>
+    <value>TLS(인증서 오류 허용)</value>
   </data>
   <data name="ConnectionSecurityUntrustedWarning" xml:space="preserve">
-    <value>서버 인증서를 검증하지 않습니다. 신뢰하는 서버에만 이 옵션을 사용하세요.</value>
+    <value>TLS로 연결을 암호화하지만, 이 옵션을 사용하면 유효하지 않거나 신뢰할 수 없는 서버 인증서도 허용됩니다. 신뢰할 수 있는 서버에만 사용합니다.</value>
   </data>
   <data name="ConnectionAdvancedHeader" xml:space="preserve">
     <value>고급</value>
@@ -707,52 +707,52 @@
     <value>업데이트할 때마다 전체 하드웨어 및 센서 상태를 전송합니다. 네트워크 대역폭을 더 많이 사용하지만 이전 업데이트에 의존하지 않습니다.</value>
   </data>
   <data name="UpdateWithoutSubscribersHeader" xml:space="preserve">
-    <value>Update hardware even when no clients are subscribed</value>
+    <value>구독 중인 클라이언트가 없어도 하드웨어 정보 업데이트</value>
   </data>
   <data name="UpdateWithoutSubscribersToolTip" xml:space="preserve">
-    <value>Keeps sensor polling active without connected monitoring clients. Enabled by default.</value>
+    <value>모니터링 클라이언트가 연결되지 않아도 센서 값을 계속 읽습니다. 기본적으로 켜져 있습니다.</value>
   </data>
   <data name="RemoteUpdateWindowTitle" xml:space="preserve">
-    <value>Remote service updates</value>
+    <value>원격 서비스 업데이트</value>
   </data>
   <data name="RemoteUpdateDescription" xml:space="preserve">
-    <value>Select the connected administrator services that should update themselves.</value>
+    <value>연결된 서비스 중 관리 권한이 있고 업데이트할 서비스를 선택합니다.</value>
   </data>
   <data name="SelectAllHeader" xml:space="preserve">
-    <value>Select all</value>
+    <value>모두 선택</value>
   </data>
   <data name="UpdateSelectedServicesHeader" xml:space="preserve">
-    <value>Update selected services</value>
+    <value>선택한 서비스 업데이트</value>
   </data>
   <data name="CloseHeader" xml:space="preserve">
-    <value>Close window</value>
+    <value>창 닫기</value>
   </data>
   <data name="SettingsServicePermissionsCategoryHeader" xml:space="preserve">
     <value>서비스 권한</value>
   </data>
   <data name="AllowServiceUpdateIntervalChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change the service update interval</value>
+    <value>클라이언트가 서비스 업데이트 간격을 변경하도록 허용</value>
   </data>
   <data name="AllowHardwareMonitoringChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change monitored hardware</value>
+    <value>클라이언트가 모니터링할 하드웨어를 변경하도록 허용</value>
   </data>
   <data name="AllowServiceConfigurationChangesHeader" xml:space="preserve">
-    <value>Allow consumers to change service configuration</value>
+    <value>클라이언트가 서비스 설정을 변경하도록 허용</value>
   </data>
   <data name="AllowCredentialChangesHeader" xml:space="preserve">
-    <value>Allow administrators to change credentials</value>
+    <value>관리자의 인증 정보 변경 허용</value>
   </data>
   <data name="AllowServiceRestartHeader" xml:space="preserve">
-    <value>Allow consumers to restart the service</value>
+    <value>클라이언트가 서비스를 다시 시작하도록 허용</value>
   </data>
   <data name="AllowServiceShutdownHeader" xml:space="preserve">
-    <value>Allow consumers to stop the service</value>
+    <value>클라이언트가 서비스를 중지하도록 허용</value>
   </data>
   <data name="AllowApplicationUpdatesHeader" xml:space="preserve">
-    <value>Allow administrators to update the application package</value>
+    <value>관리자의 애플리케이션 패키지 업데이트 허용</value>
   </data>
   <data name="ForceStorageWakeupHeader" xml:space="preserve">
-    <value>Wake storage devices for sensor updates</value>
+    <value>센서 업데이트 시 저장 장치 깨우기</value>
   </data>
   <data name="ContinueHeader" xml:space="preserve">
     <value>계속</value>
@@ -1004,7 +1004,7 @@
     <value>적용 전 수동 팬 속도를 백분율로 설정합니다.</value>
   </data>
   <data name="MaximumConnectionAttemptsToolTip" xml:space="preserve">
-    <value>연결 시도가 여러 번 실패하면 다시 연결을 중지합니다.</value>
+    <value>실패한 연결 시도 횟수가 이 값에 도달하면 재연결 시도를 중단합니다.</value>
   </data>
   <data name="ServerCertificatePasswordToolTip" xml:space="preserve">
     <value>서비스의 TLS 인증서 파일에 대한 비밀번호입니다.</value>
@@ -1190,7 +1190,7 @@
     <value>전체 초기화</value>
   </data>
   <data name="FullResetConfirmation" xml:space="preserve">
-    <value>로컬에 저장된 모든 설정, 연결 프로필, 서비스 설정 및 로그가 영구적으로 삭제됩니다. MOSAIC이 즉시 다시 시작됩니다. 계속하시겠습니까?</value>
+    <value>모든 로컬 설정, 연결 프로필, 서비스 설정 및 로그가 영구적으로 삭제됩니다. 로컬에 기록한 센서 이력도 기본 데이터 폴더에 저장되어 있으면 삭제됩니다. MOSAIC가 즉시 다시 시작됩니다. 계속할까요?</value>
   </data>
   <data name="FullResetFailed" xml:space="preserve">
     <value>전체 초기화를 완료하지 못했습니다.</value>
@@ -1430,7 +1430,7 @@
     <value>OSD 텍스트 크기를 조정합니다. 1.00일 때 텍스트 크기는 12 px입니다.</value>
   </data>
   <data name="OnScreenDisplayEmpty" xml:space="preserve">
-    <value>하드웨어 목록의 + 버튼으로 센서를 고정하세요.</value>
+    <value>하드웨어 목록에서 센서의 작업 메뉴를 열고 화면에 표시하는 옵션을 선택합니다.</value>
   </data>
   <data name="OnScreenDisplayAlwaysOnTop" xml:space="preserve">
     <value>항상 위에 표시</value>
