@@ -1,5 +1,6 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
+using BlackSharp.Core.Interop.Windows.Native;
 using Microsoft.Win32.SafeHandles;
 using System.ComponentModel;
 using System.IO.Pipes;
@@ -47,37 +48,6 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
 
         #endregion
 
-        #region Imports
-
-        /// <summary>
-        /// Opens a process with the specified access rights.
-        /// </summary>
-        [DllImport(LibraryName, SetLastError = true)]
-        private static extern SafeProcessHandle OpenProcess(uint desiredAccess, [MarshalAs(UnmanagedType.Bool)] bool inheritHandle, int processID);
-
-        /// <summary>
-        /// Reads the termination status of a process.
-        /// </summary>
-        [DllImport(LibraryName, SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool GetExitCodeProcess(SafeProcessHandle process, out uint exitCode);
-
-        /// <summary>
-        /// Reads the Win32 path of a process image.
-        /// </summary>
-        [DllImport(LibraryName, CharSet = CharSet.Unicode, SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool QueryFullProcessImageName(SafeProcessHandle process, uint flags, StringBuilder imagePath, ref uint length);
-
-        /// <summary>
-        /// Reads the server process identifier from a connected named pipe.
-        /// </summary>
-        [DllImport(LibraryName, SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool GetNamedPipeServerProcessId(SafePipeHandle pipe, out int processID);
-
-        #endregion
-
         #region Internal
 
         /// <summary>
@@ -88,7 +58,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         /// <exception cref="Win32Exception">The process could not be opened.</exception>
         internal static SafeProcessHandle TryOpenProcess(int processID)
         {
-            var handle = OpenProcess(QueryLimitedInformation, false, processID);
+            var handle = Kernel32.OpenProcess(QueryLimitedInformation, false, processID);
 
             if (!handle.IsInvalid)
             {
@@ -117,7 +87,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
             var path   = new StringBuilder(ImagePathCapacity);
             var length = (uint)path.Capacity;
 
-            if (!QueryFullProcessImageName(handle, 0, path, ref length))
+            if (!Kernel32.QueryFullProcessImageName(handle, 0, path, ref length))
             {
                 throw new Win32Exception(Marshal.GetLastPInvokeError(), "The monitoring service executable path could not be read.");
             }
@@ -133,7 +103,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         /// <exception cref="Win32Exception">The termination status could not be queried.</exception>
         internal static bool HasExited(SafeProcessHandle handle)
         {
-            if (!GetExitCodeProcess(handle, out var exitCode))
+            if (!Kernel32.GetExitCodeProcess(handle, out var exitCode))
             {
                 throw new Win32Exception(Marshal.GetLastPInvokeError(), "The monitoring service exit status could not be read.");
             }
@@ -164,7 +134,7 @@ namespace BlackSharp.HardwareMonitor.Updater.Services
         /// <exception cref="Win32Exception">The server process identifier could not be read.</exception>
         internal static int GetServerProcessID(NamedPipeClientStream pipe)
         {
-            return GetNamedPipeServerProcessId(pipe.SafePipeHandle, out var processID)
+            return Kernel32.GetNamedPipeServerProcessId(pipe.SafePipeHandle, out var processID)
                  ? processID
                  : throw new Win32Exception(Marshal.GetLastPInvokeError(), "The local monitoring service pipe could not be identified.");
         }
