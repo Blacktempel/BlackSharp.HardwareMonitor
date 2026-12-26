@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Laitteistotiedot</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Tyhjennä valinta</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Henkilötiedot</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Lisäsisältö</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Tiedot</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Ohjaimet</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Laajenna kaikki</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Tiivistä kaikki</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Koko raportti</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Raportin teksti</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Hae laitteita, antureita, tunnuksia tai diagnostiikkatietoja</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Vastaavia osioita ei löytynyt</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Sisällytä käyttäjänimi</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Sisällytä tietokoneen nimi</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Valitse tähän vientiin sisällytettävät laiteluokat.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Vie</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Vientiasetukset</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Luettava laitteistoraportti sisältyy aina vientiin.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Laitteistoraportti (pakollinen)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Tallenna kuva nykyisestä anturipuusta.</value>

@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Donanım verileri</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Seçimi temizle</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Kişisel bilgiler</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Ek içerik</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Ayrıntılar</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Denetimler</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Tümünü genişlet</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Tümünü daralt</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Tam rapor</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Rapor metni</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Cihaz, sensör, kimlik veya tanılama verisi ara</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Eşleşen bölüm bulunamadı</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Kullanıcı adını dahil et</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Bilgisayar adını dahil et</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Dışa aktarılacak donanım kategorilerini seç.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Dışa aktar</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Dışa aktarma seçenekleri</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Okunabilir donanım raporu her zaman dahil edilir.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Donanım raporu (gerekli)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Geçerli sensör ağacının görüntüsünü kaydet.</value>

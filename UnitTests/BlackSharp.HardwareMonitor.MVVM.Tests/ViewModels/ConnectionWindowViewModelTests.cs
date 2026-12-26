@@ -1551,9 +1551,17 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
                 HardwareMonitorReportKind reportKind,
                 CancellationToken cancellationToken)
             {
+                return GetHardwareReportAsync(new HardwareMonitorReportOptions { ReportKind = reportKind }, cancellationToken);
+            }
+
+            /// <inheritdoc/>
+            public Task<HardwareMonitorReportResult> GetHardwareReportAsync(
+                HardwareMonitorReportOptions options,
+                CancellationToken cancellationToken)
+            {
                 return Task.FromResult(new HardwareMonitorReportResult
                 {
-                    ReportKind = reportKind,
+                    ReportKind = options.ReportKind,
                     Snapshot   = CurrentSnapshot,
                 });
             }

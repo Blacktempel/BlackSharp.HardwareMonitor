@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Data hardwaru</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Zrušit výběr</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Osobní údaje</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Další obsah</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Podrobnosti</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Ovládání</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Rozbalit vše</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Sbalit vše</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Celá zpráva</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Text zprávy</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Hledat zařízení, senzory, ID nebo diagnostiku</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Nebyly nalezeny odpovídající oddíly</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Zahrnout uživatelské jméno</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Zahrnout název počítače</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Vyberte kategorie hardwaru pro tento export.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Exportovat</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Možnosti exportu</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Čitelná zpráva o hardwaru je vždy součástí exportu.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Zpráva o hardwaru (povinné)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Uloží obrázek aktuálního stromu senzorů.</value>

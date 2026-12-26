@@ -139,6 +139,14 @@ namespace BlackSharp.HardwareMonitor.MVVM.Services
             HardwareMonitorReportKind reportKind,
             CancellationToken cancellationToken)
         {
+            return GetHardwareReportAsync(new HardwareMonitorReportOptions { ReportKind = reportKind }, cancellationToken);
+        }
+
+        /// <inheritdoc/>
+        public Task<HardwareMonitorReportResult> GetHardwareReportAsync(
+            HardwareMonitorReportOptions options,
+            CancellationToken cancellationToken)
+        {
             cancellationToken.ThrowIfCancellationRequested();
 
             throw new NotSupportedException("The original report is not embedded in imported hardware data.");

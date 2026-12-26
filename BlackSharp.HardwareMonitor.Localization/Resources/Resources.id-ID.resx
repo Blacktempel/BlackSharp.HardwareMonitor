@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Data perangkat keras</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Hapus pilihan</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Informasi pribadi</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Konten tambahan</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Kontrol</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Perluas semua</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Ciutkan semua</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Laporan lengkap</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Teks laporan</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Cari perangkat, sensor, ID, atau diagnostik</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Tidak ada bagian yang cocok</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Sertakan nama pengguna</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Sertakan nama komputer</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Pilih kategori perangkat keras untuk ekspor ini.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Ekspor</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Opsi ekspor</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Laporan perangkat keras yang dapat dibaca selalu disertakan.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Laporan perangkat keras (wajib)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Simpan gambar pohon sensor saat ini.</value>

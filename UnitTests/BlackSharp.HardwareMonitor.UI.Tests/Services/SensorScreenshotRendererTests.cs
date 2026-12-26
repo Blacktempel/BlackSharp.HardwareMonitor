@@ -63,8 +63,14 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
             // Arrange
             var client  = new MockHardwareMonitorClient(null, "Test", string.Empty, HardwareMonitorAccessRole.User);
             var devices = Enumerable.Range(0, 50)
-                .Select(index => new HardwareModel { HardwareID = $"test-{index}", Name = $"Test {index}" })
+                .Select(index => new HardwareModel
+                {
+                    HardwareID   = $"test-{index}",
+                    HardwareKind = index < 2 ? HardwareKind.CPU : HardwareKind.GPU,
+                    Name         = $"Test {index}",
+                })
                 .ToArray();
+
             HardwareTreeNodeViewModel[] nodes =
             [
                 HardwareTreeNodeViewModel.CreateHardwareNode(
@@ -79,17 +85,23 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
 
             var lightOptions = new SensorScreenshotRenderOptions(799, 2.0, string.Empty, false, false);
             var darkOptions  = new SensorScreenshotRenderOptions(0, double.NaN, "Inter", true);
+            var cpuOptions   = new SensorScreenshotRenderOptions(799, 2.0, string.Empty, false, false, [HardwareKind.CPU]);
 
             using var lightOutput = new MemoryStream();
             using var darkOutput  = new MemoryStream();
+            using var cpuOutput   = new MemoryStream();
 
             // Act
             SensorScreenshotRenderer.Render(nodes, lightOutput, lightOptions);
             SensorScreenshotRenderer.Render(Array.Empty<HardwareTreeNodeViewModel>(), darkOutput, darkOptions);
+            SensorScreenshotRenderer.Render(nodes, cpuOutput, cpuOptions);
 
             // Assert
             using var lightImage = SKBitmap.Decode(lightOutput.ToArray());
             using var darkImage  = SKBitmap.Decode(darkOutput.ToArray());
+            using var cpuImage   = SKBitmap.Decode(cpuOutput.ToArray());
+
+            Assert.AreEqual(136 + 2 * 22, cpuImage.Height);
 
             Assert.IsNotNull(lightImage);
             Assert.AreEqual(1000, lightImage.Width);

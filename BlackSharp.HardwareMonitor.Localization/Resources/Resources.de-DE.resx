@@ -228,6 +228,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Hardwaredaten</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Auswahl aufheben</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Persönliche Angaben</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Zusätzliche Inhalte</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Steuerungen</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Alle aufklappen</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Alle zuklappen</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Gesamter Bericht</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Berichtstext</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Geräte, Sensoren, IDs oder Diagnosen suchen</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Keine passenden Abschnitte gefunden</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Benutzernamen einbeziehen</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Computernamen einbeziehen</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Wähle die Hardwarekategorien für diesen Export aus.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Exportieren</value>
   </data>
@@ -236,12 +278,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Exportoptionen</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Der lesbare Hardwarebericht ist immer enthalten.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Hardwarebericht (erforderlich)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Speichere ein Bild der aktuellen Sensorliste.</value>

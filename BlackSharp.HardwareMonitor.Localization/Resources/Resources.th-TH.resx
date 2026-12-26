@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>ข้อมูลฮาร์ดแวร์</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>ล้างการเลือก</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>ข้อมูลส่วนบุคคล</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>เนื้อหาเพิ่มเติม</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>รายละเอียด</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>การควบคุม</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>ขยายทั้งหมด</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>ย่อทั้งหมด</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>รายงานฉบับเต็ม</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>ข้อความรายงาน</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>ค้นหาอุปกรณ์ เซ็นเซอร์ ID หรือข้อมูลการวินิจฉัย</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>ไม่พบส่วนที่ตรงกัน</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>รวมชื่อผู้ใช้</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>รวมชื่อคอมพิวเตอร์</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>เลือกหมวดหมู่ฮาร์ดแวร์ที่จะส่งออก</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>ส่งออก</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>ตัวเลือกการส่งออก</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>รายงานฮาร์ดแวร์ที่อ่านได้จะรวมอยู่เสมอ</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>รายงานฮาร์ดแวร์ (จำเป็น)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>บันทึกภาพแผนผังเซนเซอร์ปัจจุบัน</value>

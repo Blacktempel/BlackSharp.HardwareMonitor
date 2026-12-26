@@ -117,7 +117,7 @@ namespace BlackSharp.HardwareMonitor.UI.Services
             CancellationToken cancellationToken)
         {
             // Generate the selected hardware report.
-            var report = await source.CreateReportAsync(options.ReportKind, options.IncludeSensorHistory, cancellationToken);
+            var report = await source.CreateReportAsync(options, cancellationToken);
 
             if (report?.Report?.ReportKind != options.ReportKind)
             {
@@ -140,6 +140,12 @@ namespace BlackSharp.HardwareMonitor.UI.Services
             var reportPath = Path.Combine(outputFolderPath, CreateHardwareReportFileName(timestamp));
 
             await SaveHardwareReportAsync(reportPath, report.Report.ReportText, cancellationToken);
+
+            await File.WriteAllTextAsync(
+                Path.ChangeExtension(reportPath, ".html"),
+                HardwareHTMLReport.Build(report.Report.ReportText),
+                new UTF8Encoding(true),
+                cancellationToken);
 
             if (options.IncludeHardwareData)
             {
@@ -175,7 +181,7 @@ namespace BlackSharp.HardwareMonitor.UI.Services
             {
                 var screenshotPath = Path.Combine(outputFolderPath, CreateSensorScreenshotFileName(timestamp));
 
-                await SaveSensorScreenshotAsync(screenshotPath, screenshotRequest, cancellationToken);
+                await SaveSensorScreenshotAsync(screenshotPath, screenshotRequest, options, cancellationToken);
             }
         }
 
@@ -459,12 +465,14 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         /// </summary>
         /// <param name="filePath">The screenshot output path.</param>
         /// <param name="request">The hardware and screenshot settings to render.</param>
+        /// <param name="options">The selected export contents.</param>
         /// <param name="cancellationToken">A token that signals when the operation should be canceled.</param>
         /// <returns>A task that completes when the screenshot file has been written.</returns>
         /// <exception cref="SensorScreenshotExportException">The screenshot failed to render or save.</exception>
         private async Task SaveSensorScreenshotAsync(
             string filePath,
             SensorScreenshotExportRequest request,
+            HardwareExportOptions options,
             CancellationToken cancellationToken)
         {
             var temporaryPath = filePath + ".tmp";
@@ -476,7 +484,7 @@ namespace BlackSharp.HardwareMonitor.UI.Services
                 {
                     temporaryFileCreated = true;
 
-                    RenderSensorScreenshot(stream, request, cancellationToken);
+                    RenderSensorScreenshot(stream, request, options, cancellationToken);
 
                     await stream.FlushAsync(cancellationToken);
                 }
@@ -510,8 +518,13 @@ namespace BlackSharp.HardwareMonitor.UI.Services
         /// </summary>
         /// <param name="stream">The screenshot output stream.</param>
         /// <param name="request">The hardware and screenshot settings to render.</param>
+        /// <param name="options">The selected export contents.</param>
         /// <param name="cancellationToken">A token used to cancel rendering.</param>
-        private void RenderSensorScreenshot(Stream stream, SensorScreenshotExportRequest request, CancellationToken cancellationToken)
+        private void RenderSensorScreenshot(
+            Stream stream,
+            SensorScreenshotExportRequest request,
+            HardwareExportOptions options,
+            CancellationToken cancellationToken)
         {
             SensorScreenshotRenderer.Render(
                 request.Hardware,
@@ -521,7 +534,8 @@ namespace BlackSharp.HardwareMonitor.UI.Services
                     request.FontSize,
                     request.FontFamily,
                     IsDarkThemeForScreenshot(request),
-                    ShouldIncludeSMBIOS(request.ReportKind)),
+                    ShouldIncludeSMBIOS(request.ReportKind),
+                    options.Categories),
                 cancellationToken);
         }
 

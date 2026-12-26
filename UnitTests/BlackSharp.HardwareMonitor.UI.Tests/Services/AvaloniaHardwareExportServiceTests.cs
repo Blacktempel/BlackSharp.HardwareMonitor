@@ -30,7 +30,7 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
         #region Public
 
         /// <summary>
-        /// Checks that the selected directory receives the report, snapshot, history, ACPI files, and screenshot for one export.
+        /// Verifies the contents of the default export.
         /// </summary>
         [TestMethod]
         public async Task ExportWritesMatchingArtifactsToTheSelectedDirectory()
@@ -65,15 +65,18 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
                 }, CancellationToken.None);
 
                 // Assert
-                Assert.HasCount(5, exportDirectory.GetFileSystemInfos());
+                Assert.HasCount(6, exportDirectory.GetFileSystemInfos());
+                Assert.HasCount(1, exportDirectory.GetFiles("MOSAIC-Report-*.html"));
 
                 var reportBytes = await File.ReadAllBytesAsync(exportDirectory.GetFiles("MOSAIC-Report-*.txt").Single().FullName);
                 var reportText  = Encoding.UTF8.GetString(reportBytes.AsSpan(3));
+
                 CollectionAssert.AreEqual(Encoding.UTF8.GetPreamble(), reportBytes[..3]);
                 Assert.AreEqual(ExportSource.ReportText, reportText);
 
                 var dataBytes = await File.ReadAllBytesAsync(exportDirectory.GetFiles("MOSAIC-HardwareData-*.json").Single().FullName);
                 var data      = HardwareMonitorDataFileSerializer.Deserialize(dataBytes);
+
                 Assert.AreEqual(HardwareMonitorReportKind.Extended, data.ReportKind);
                 Assert.AreEqual(ExportSource.TimestampUtc, data.CapturedUtc);
                 Assert.AreEqual("Sample system", data.SourceDisplayName);
@@ -83,21 +86,25 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
                 var history = SensorHistoryDatabase.Open(exportDirectory.GetFiles("MOSAIC-SensorHistory-*.db").Single().FullName);
                 var samples = await history.ReadAsync("device", "value", ExportSource.TimestampUtc.AddSeconds(-1),
                     ExportSource.TimestampUtc.AddSeconds(1), 16, CancellationToken.None);
+
                 Assert.AreEqual(ExportSource.TimestampUtc, samples.Single().TimestampUtc);
                 Assert.AreEqual(37.5, samples.Single().Value);
 
                 var firmwareDirectory = exportDirectory.GetDirectories("ACPI").Single();
                 var table             = await File.ReadAllBytesAsync(Path.Combine(firmwareDirectory.FullName, "Table-0001.bin"));
+
                 CollectionAssert.AreEqual(new byte[] { 0x41, 0x42 }, table);
 
                 using var manifest = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(firmwareDirectory.FullName, "manifest.json")));
                 var entry = manifest.RootElement.GetProperty("Tables")[0];
+
                 Assert.IsFalse(manifest.RootElement.GetProperty("IsComplete").GetBoolean());
                 Assert.AreEqual("fixture-table", entry.GetProperty("Name").GetString());
                 Assert.AreEqual("Table-0001.bin", entry.GetProperty("FileName").GetString());
                 Assert.AreEqual("Unavailable", manifest.RootElement.GetProperty("Issues")[0].GetProperty("Reason").GetString());
 
                 var png = await File.ReadAllBytesAsync(exportDirectory.GetFiles("MOSAIC-Sensors-*.png").Single().FullName);
+
                 CollectionAssert.AreEqual(new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }, png[..8]);
                 Assert.IsEmpty(exportDirectory.GetFiles("*.tmp"));
             }
@@ -108,7 +115,73 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
         }
 
         /// <summary>
-        /// Checks that a report with the wrong detail level aborts the export before any files are written or ACPI data is requested.
+        /// Verifies that the HTML report uses the same text as the TXT export.
+        /// </summary>
+        [TestMethod]
+        public async Task HTMLExportUsesTheSelectedReport()
+        {
+            // Arrange
+            var root = Directory.CreateTempSubdirectory();
+
+            try
+            {
+                var source  = new ExportSource();
+
+                var options = new HardwareExportOptions
+                {
+                    Categories           = [HardwareKind.Memory],
+                    IncludeUserName      = true,
+                    IncludeHardwareData  = false,
+                    IncludeSensorHistory = false,
+                    IncludeScreenshot    = false,
+                };
+
+                await using var session = HeadlessUnitTestSession.StartNew(typeof(ScreenshotTestApplication));
+
+                // Act
+                await session.Dispatch(async () =>
+                {
+                    var owner   = new Window();
+                    var service = new AvaloniaHardwareExportService(owner);
+
+                    try
+                    {
+                        await service.WriteExportAsync(root.FullName, options, null, source, CancellationToken.None);
+                    }
+                    finally
+                    {
+                        owner.Close();
+                    }
+                }, CancellationToken.None);
+
+                // Assert
+                Assert.AreEqual(1, source.ReportRequests);
+                Assert.AreEqual(0, source.FirmwareRequests);
+
+                Assert.IsNotNull(source.RequestedOptions);
+                CollectionAssert.AreEqual(options.Categories, source.RequestedOptions.Categories);
+
+                Assert.IsTrue(source.RequestedOptions.IncludeUserName);
+                Assert.IsFalse(source.RequestedOptions.IncludeComputerName);
+
+                var exportDirectory = root.GetDirectories("MOSAIC-Export-*").Single();
+                var report          = exportDirectory.GetFiles("MOSAIC-Report-*.txt").Single();
+                var html            = exportDirectory.GetFiles("MOSAIC-Report-*.html").Single();
+
+                Assert.HasCount(2, exportDirectory.GetFileSystemInfos());
+
+                Assert.AreEqual(Path.GetFileNameWithoutExtension(report.Name), Path.GetFileNameWithoutExtension(html.Name));
+                Assert.AreEqual(ExportSource.ReportText, await File.ReadAllTextAsync(report.FullName));
+                Assert.AreEqual(HardwareHTMLReport.Build(ExportSource.ReportText), await File.ReadAllTextAsync(html.FullName));
+            }
+            finally
+            {
+                root.Delete(true);
+            }
+        }
+
+        /// <summary>
+        /// Verifies that a mismatched report cancels the export.
         /// </summary>
         [TestMethod]
         public async Task MismatchedReportAbortsBeforeWritingExportFiles()
@@ -184,16 +257,16 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
                     Dispatcher.UIThread.RunJobs();
 
                     var dialog = owner.OwnedWindows.OfType<ExportWindow>().Single();
-                    var smbios = dialog.FindControl<CheckBox>("IncludeAllSMBIOSTablesCheckBox");
-                    Assert.IsNotNull(smbios);
-                    Assert.IsTrue(smbios.IsFocused);
+                    var categories = dialog.FindControl<Button>("SelectAllCategoriesButton");
+
+                    Assert.IsNotNull(categories);
+                    Assert.IsTrue(categories.IsFocused);
+
+                    var smbios = dialog.GetVisualDescendants().OfType<CheckBox>()
+                        .Single(box => Equals(box.Content, LanguageResources.ExportAllSMBIOSTablesOption));
 
                     var screenshot = dialog.GetVisualDescendants().OfType<CheckBox>()
                         .Single(box => Equals(box.Content, LanguageResources.ExportScreenshotOption));
-                    var report = dialog.GetVisualDescendants().OfType<CheckBox>()
-                        .Single(box => Equals(box.Content, LanguageResources.ExportReportOption));
-                    Assert.AreEqual(true, report.IsChecked);
-                    Assert.IsFalse(report.IsEnabled);
 
                     // Act
                     smbios.IsChecked     = false;
@@ -248,6 +321,11 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
             public int ReportRequests { get; private set; }
 
             /// <summary>
+            /// Gets the options supplied for the most recent report request.
+            /// </summary>
+            public HardwareExportOptions RequestedOptions { get; private set; }
+
+            /// <summary>
             /// Gets the number of requests for the firmware fixture.
             /// </summary>
             public int FirmwareRequests { get; private set; }
@@ -259,12 +337,12 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
 
             /// <inheritdoc/>
             public Task<HardwareReportExportRequest> CreateReportAsync(
-                HardwareMonitorReportKind reportKind,
-                bool includeHistory,
+                HardwareExportOptions options,
                 CancellationToken cancellationToken)
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 ++ReportRequests;
+                RequestedOptions = options;
 
                 var hardware = new HardwareModel
                 {
@@ -274,12 +352,12 @@ namespace BlackSharp.HardwareMonitor.UI.Tests.Services
                 };
                 var report = new HardwareMonitorReportResult
                 {
-                    ReportKind = ReportKindOverride ?? reportKind,
+                    ReportKind = ReportKindOverride ?? options.ReportKind,
                     ReportText = ReportText,
                     Snapshot   = new HardwareMonitorSnapshot { TimestampUtc = TimestampUtc, Hardware = [hardware] },
                 };
 
-                SensorHistorySeries[] history = includeHistory
+                SensorHistorySeries[] history = options.IncludeSensorHistory
                     ?
                     [
                         new SensorHistorySeries

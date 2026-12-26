@@ -1,15 +1,38 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using BlackSharp.HardwareMonitoring.Contracts.Protocol;
+using BlackSharp.HardwareMonitoring.Contracts.Telemetry;
 
 namespace BlackSharp.HardwareMonitor.MVVM.Services
 {
     /// <summary>
-    /// Selects the optional parts of an export; the text report is always included.
+    /// Selects parts of an export.
     /// </summary>
     public sealed class HardwareExportOptions
     {
+        #region Fields
+
+        private readonly bool _includeACPITables      = true;
+        private readonly bool _includeAllSMBIOSTables = true;
+
+        #endregion
+
         #region Properties
+
+        /// <summary>
+        /// Gets or sets the hardware categories selected for the export.
+        /// </summary>
+        public HardwareKind[] Categories { get; init; } = new HardwareMonitorReportOptions().Categories;
+
+        /// <summary>
+        /// Gets or sets whether to include the name of the monitored computer.
+        /// </summary>
+        public bool IncludeComputerName { get; init; } = false;
+
+        /// <summary>
+        /// Gets or sets whether to include the account name in the report.
+        /// </summary>
+        public bool IncludeUserName { get; init; } = false;
 
         /// <summary>
         /// Gets or sets whether the machine-readable hardware snapshot is written.
@@ -29,12 +52,20 @@ namespace BlackSharp.HardwareMonitor.MVVM.Services
         /// <summary>
         /// Gets or sets whether raw ACPI tables are read from the selected service and written.
         /// </summary>
-        public bool IncludeACPITables { get; init; } = true;
+        public bool IncludeACPITables
+        {
+            get => _includeACPITables && Categories.Contains(HardwareKind.ACPI);
+            init => _includeACPITables = value;
+        }
 
         /// <summary>
         /// Gets or sets whether the report includes every SMBIOS table.
         /// </summary>
-        public bool IncludeAllSMBIOSTables { get; init; } = true;
+        public bool IncludeAllSMBIOSTables
+        {
+            get => _includeAllSMBIOSTables && Categories.Contains(HardwareKind.Firmware);
+            init => _includeAllSMBIOSTables = value;
+        }
 
         /// <summary>
         /// Gets the report detail level corresponding to the SMBIOS selection.
@@ -42,6 +73,17 @@ namespace BlackSharp.HardwareMonitor.MVVM.Services
         public HardwareMonitorReportKind ReportKind => IncludeAllSMBIOSTables
             ? HardwareMonitorReportKind.Extended
             : HardwareMonitorReportKind.Standard;
+
+        /// <summary>
+        /// Gets the report request for the selected hardware categories and identity settings.
+        /// </summary>
+        public HardwareMonitorReportOptions ReportOptions => new()
+        {
+            Categories          = Categories,
+            IncludeComputerName = IncludeComputerName,
+            IncludeUserName     = IncludeUserName,
+            ReportKind          = ReportKind,
+        };
 
         #endregion
     }

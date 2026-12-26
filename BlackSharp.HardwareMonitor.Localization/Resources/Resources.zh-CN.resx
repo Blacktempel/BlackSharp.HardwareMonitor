@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>硬件数据</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>清除选择</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>个人信息</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>附加内容</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>详细信息</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>控制</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>全部展开</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>全部折叠</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>完整报告</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>报告文本</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>搜索设备、传感器、ID 或诊断信息</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>没有匹配的章节</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>包含用户名</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>包含计算机名</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>选择要导出的硬件类别。</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>导出</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>导出选项</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>始终包含可读的硬件报告。</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>硬件报告（必选）</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>保存当前传感器树的图像。</value>

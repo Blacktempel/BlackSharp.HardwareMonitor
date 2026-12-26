@@ -1513,17 +1513,41 @@ namespace BlackSharp.HardwareMonitor.MVVM.ViewModels
 
         /// <inheritdoc/>
         async Task<HardwareReportExportRequest> IHardwareExportSource.CreateReportAsync(
-            HardwareMonitorReportKind reportKind,
-            bool includeHistory,
+            HardwareExportOptions options,
             CancellationToken cancellationToken)
         {
-            var report = await GetHardwareReportAsync(reportKind, cancellationToken).ConfigureAwait(true);
+            var selection = options.ReportOptions;
+
+            var report = await Client.GetHardwareReportAsync(selection, cancellationToken).ConfigureAwait(true);
+
+            HashSet<string> hardwareIDs = null;
+
+            if (options.IncludeSensorHistory && !selection.IncludesAllCategories)
+            {
+                hardwareIDs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                CollectHardwareIDs(report.Snapshot.Hardware, hardwareIDs);
+            }
 
             return new HardwareReportExportRequest(
                 report,
-                DisplayName,
+                options.IncludeComputerName ? DisplayName : string.Empty,
                 OperatingSystemDescription,
-                includeHistory ? SensorHistory?.Capture() : null);
+                options.IncludeSensorHistory ? SensorHistory?.Capture(hardwareIDs) : null);
+        }
+
+        /// <summary>
+        /// Collects the devices eligible for sensor history export.
+        /// </summary>
+        /// <param name="devices">The devices at the current level of the report.</param>
+        /// <param name="hardwareIDs">The selected device IDs.</param>
+        private static void CollectHardwareIDs(IReadOnlyList<HardwareModel> devices, HashSet<string> hardwareIDs)
+        {
+            // Include the owners of sensor series at each level.
+            foreach (var device in devices)
+            {
+                hardwareIDs.Add(device.HardwareID);
+                CollectHardwareIDs(device.SubHardware, hardwareIDs);
+            }
         }
 
         /// <summary>

@@ -205,6 +205,12 @@ namespace BlackSharp.HardwareMonitor.UI.Services
                     continue;
                 }
 
+                if (node.HardwareKind is { } kind && options.Categories != null && !options.Categories.Contains(kind))
+                {
+                    AddRows(node.Children.Where(child => child.HardwareKind.HasValue), depth, rows, options);
+                    continue;
+                }
+
                 rows.Add(new SensorScreenshotRow(node, depth));
 
                 if (node.Children.Count > 0)
@@ -537,7 +543,8 @@ namespace BlackSharp.HardwareMonitor.UI.Services
                     ? "Inter"
                     : options.FontFamily,
                 options.IsDarkTheme,
-                options.IncludeSMBIOS);
+                options.IncludeSMBIOS,
+                options.Categories);
         }
 
         #endregion

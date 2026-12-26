@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Données matérielles</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Effacer la sélection</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Informations personnelles</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Contenu supplémentaire</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Commandes</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Tout développer</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Tout réduire</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Rapport complet</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Texte du rapport</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Rechercher des appareils, capteurs, identifiants ou diagnostics</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Aucune section correspondante</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Inclure le nom d’utilisateur</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Inclure le nom de l’ordinateur</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Sélectionnez les catégories de matériel à inclure dans cet export.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Exporter</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Options d'exportation</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Le rapport matériel lisible est toujours inclus.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Rapport matériel (obligatoire)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Enregistre une image de l'arborescence actuelle des capteurs.</value>

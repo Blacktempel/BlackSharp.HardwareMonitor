@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Datos de hardware</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Borrar selección</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Información personal</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Contenido adicional</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Controles</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Expandir todo</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Contraer todo</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Informe completo</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Texto del informe</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Buscar dispositivos, sensores, ID o diagnósticos</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>No se encontraron secciones coincidentes</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Incluir nombre de usuario</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Incluir nombre del equipo</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Selecciona las categorías de hardware que se incluirán en esta exportación.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Exportar</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Opciones de exportación</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>El informe de hardware legible siempre se incluye.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Informe de hardware (obligatorio)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Guarda una imagen del árbol de sensores actual.</value>

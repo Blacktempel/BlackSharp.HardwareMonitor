@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Hardwaredata</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Ryd valg</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Personlige oplysninger</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Yderligere indhold</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Detaljer</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Styring</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Udvid alle</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Skjul alle</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Hele rapporten</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Rapporttekst</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Søg efter enheder, sensorer, id'er eller diagnostik</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Ingen matchende afsnit fundet</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Medtag brugernavn</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Medtag computernavn</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Vælg de hardwarekategorier, der skal med i denne eksport.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Eksportér</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Eksportindstillinger</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Den læsbare hardwarerapport er altid med.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Hardwarerapport (påkrævet)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Gem et billede af det aktuelle sensortræ.</value>

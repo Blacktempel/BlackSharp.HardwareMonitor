@@ -8,67 +8,130 @@
                           xmlns:vm="using:BlackSharp.HardwareMonitor.MVVM.ViewModels"
                           x:DataType="vm:ExportWindowViewModel"
                           Title="{DynamicResource ExportOptionsHeader}"
-                          Width="590"
-                          MaxHeight="760"
-                          SizeToContent="Height"
-                          CanResize="False"
+                          Width="680"
+                          Height="900"
+                          MinWidth="460"
+                          MinHeight="385"
+                          CanResize="True"
                           ShowInTaskbar="False"
                           WindowStartupLocation="CenterOwner">
+    <ui:HardwareMonitorWindow.Resources>
+        <ControlTheme x:Key="ExportSectionTheme" TargetType="Border">
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="18,16"/>
+        </ControlTheme>
 
-    <Grid Margin="24"
-          RowDefinitions="Auto,*,Auto">
-        <StackPanel Spacing="6">
-            <TextBlock FontSize="{data:ScaledControlSize 22}"
+        <ControlTheme x:Key="ExportSectionHeadingTheme" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{data:ScaledControlSize 16}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </ControlTheme>
+    </ui:HardwareMonitorWindow.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Margin="24,22,24,16" Spacing="6">
+            <TextBlock FontSize="{data:ScaledControlSize 26}"
                        FontWeight="SemiBold"
                        Text="{DynamicResource ExportOptionsHeader}"/>
-            <TextBlock Opacity="0.7"
+            <TextBlock Opacity="0.72"
                        Text="{DynamicResource ExportOptionsDescription}"
                        TextWrapping="Wrap"/>
         </StackPanel>
 
         <ScrollViewer Grid.Row="1"
-                      Margin="0,12,0,0"
+                      HorizontalScrollBarVisibility="Disabled"
                       VerticalScrollBarVisibility="Auto">
-            <Border Padding="16,12"
-                    Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
-                    CornerRadius="6">
-                <StackPanel Spacing="6">
-                    <CheckBox IsChecked="{Binding IncludeReport}"
-                              IsEnabled="False"
-                              Content="{DynamicResource ExportReportOption}"
-                              ToolTip.Tip="{DynamicResource ExportReportDescription}"/>
+            <StackPanel Margin="24,0" Spacing="14">
 
-                    <CheckBox x:Name="IncludeAllSMBIOSTablesCheckBox"
-                              Margin="24,0,0,0"
-                              IsChecked="{Binding IncludeAllSMBIOSTables, Mode=TwoWay}"
-                              Content="{DynamicResource ExportAllSMBIOSTablesOption}"
-                              ToolTip.Tip="{DynamicResource ExportAllSMBIOSTablesDescription}"/>
+                <!-- Hardware categories -->
+                <Border Theme="{StaticResource ExportSectionTheme}">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="{DynamicResource SettingsHardwareCategoriesHeader}"
+                                           Theme="{StaticResource ExportSectionHeadingTheme}"/>
+                                <TextBlock Text="{Binding SelectionSummary}"
+                                           Opacity="0.72"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="6">
+                                <Button x:Name="SelectAllCategoriesButton"
+                                        Content="{DynamicResource SelectAllHeader}"
+                                        Command="{Binding SelectAllCommand}"
+                                        ToolTip.Tip="{DynamicResource ExportCategoryDescription}"/>
+                                <Button Content="{DynamicResource ClearAllHeader}"
+                                        Command="{Binding ClearAllCommand}"
+                                        ToolTip.Tip="{DynamicResource ExportCategoryDescription}"/>
+                            </StackPanel>
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding Categories}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel ItemWidth="{data:ScaledControlSize 185}"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ExportCategoryViewModel">
+                                    <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                              ToolTip.Tip="{Binding DisplayName}">
+                                        <TextBlock Text="{Binding DisplayName}"
+                                                   TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
 
-                    <CheckBox IsChecked="{Binding IncludeHardwareData, Mode=TwoWay}"
-                              Content="{DynamicResource ExportHardwareDataOption}"
-                              ToolTip.Tip="{DynamicResource ExportHardwareDataDescription}"/>
+                <!-- Personal information -->
+                <Border Theme="{StaticResource ExportSectionTheme}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{DynamicResource ExportPersonalInformationHeader}"
+                                   Theme="{StaticResource ExportSectionHeadingTheme}"/>
+                        <CheckBox IsChecked="{Binding IncludeComputerName, Mode=TwoWay}"
+                                  Content="{DynamicResource ExportComputerNameOption}"/>
+                        <CheckBox IsChecked="{Binding IncludeUserName, Mode=TwoWay}"
+                                  Content="{DynamicResource ExportUserNameOption}"/>
+                    </StackPanel>
+                </Border>
 
-                    <CheckBox Margin="24,0,0,0"
-                              IsChecked="{Binding IncludeSensorHistory, Mode=TwoWay}"
-                              Content="{DynamicResource ExportSensorHistoryOption}"
-                              ToolTip.Tip="{DynamicResource ExportSensorHistoryDescription}"/>
-
-                    <CheckBox IsChecked="{Binding IncludeScreenshot, Mode=TwoWay}"
-                              Content="{DynamicResource ExportScreenshotOption}"
-                              ToolTip.Tip="{DynamicResource ExportScreenshotDescription}"/>
-
-                    <CheckBox IsChecked="{Binding IncludeACPITables, Mode=TwoWay}"
-                              Content="{DynamicResource ExportACPITablesOption}"
-                              ToolTip.Tip="{DynamicResource ExportACPITablesDescription}"/>
-                </StackPanel>
-            </Border>
+                <!-- Additional content -->
+                <Border Theme="{StaticResource ExportSectionTheme}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{DynamicResource ExportAdditionalContentHeader}"
+                                   Theme="{StaticResource ExportSectionHeadingTheme}"/>
+                        <CheckBox IsEnabled="{Binding IsFirmwareSelected}"
+                                  IsChecked="{Binding IncludeAllSMBIOSTables, Mode=TwoWay}"
+                                  Content="{DynamicResource ExportAllSMBIOSTablesOption}"
+                                  ToolTip.Tip="{DynamicResource ExportAllSMBIOSTablesDescription}"/>
+                        <CheckBox IsEnabled="{Binding IsACPISelected}"
+                                  IsChecked="{Binding IncludeACPITables, Mode=TwoWay}"
+                                  Content="{DynamicResource ExportACPITablesOption}"
+                                  ToolTip.Tip="{DynamicResource ExportACPITablesDescription}"/>
+                        <CheckBox IsChecked="{Binding IncludeHardwareData, Mode=TwoWay}"
+                                  Content="{DynamicResource ExportHardwareDataOption}"
+                                  ToolTip.Tip="{DynamicResource ExportHardwareDataDescription}"/>
+                        <CheckBox IsChecked="{Binding IncludeSensorHistory, Mode=TwoWay}"
+                                  Content="{DynamicResource ExportSensorHistoryOption}"
+                                  ToolTip.Tip="{DynamicResource ExportSensorHistoryDescription}"/>
+                        <CheckBox IsChecked="{Binding IncludeScreenshot, Mode=TwoWay}"
+                                  Content="{DynamicResource ExportScreenshotOption}"
+                                  ToolTip.Tip="{DynamicResource ExportScreenshotDescription}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
         </ScrollViewer>
 
+        <!-- Buttons -->
         <StackPanel Grid.Row="2"
-                    Margin="0,14,0,0"
+                    Margin="24,14,24,20"
                     HorizontalAlignment="Right"
                     Orientation="Horizontal"
-                    Spacing="10">
+                    Spacing="8">
             <Button MinWidth="110"
                     Command="{Binding ExportCommand}"
                     Content="{DynamicResource ExportNowHeader}"

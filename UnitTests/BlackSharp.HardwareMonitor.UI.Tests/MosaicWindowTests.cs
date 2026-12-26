@@ -185,7 +185,7 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
         }
 
         /// <summary>
-        /// Verifies that the report is mandatory. Optional firmware data can be deselected.
+        /// Verifies that the export window returns the selected report contents to its caller.
         /// </summary>
         [TestMethod]
         public async Task ExportWindowReturnsTheSelectedReportContents()
@@ -206,17 +206,51 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                     Dispatcher.UIThread.RunJobs();
 
                     var checkBoxes = view.GetVisualDescendants().OfType<CheckBox>().ToArray();
-                    var report     = checkBoxes.Single(checkBox => Equals(checkBox.Content, LanguageResources.ExportReportOption));
+
+                    var categories = checkBoxes.Where(checkBox => checkBox.DataContext is ExportCategoryViewModel).ToArray();
+
+                    var user       = checkBoxes.Single(checkBox => Equals(checkBox.Content, LanguageResources.ExportUserNameOption));
+                    var computer   = checkBoxes.Single(checkBox => Equals(checkBox.Content, LanguageResources.ExportComputerNameOption));
                     var smbios     = checkBoxes.Single(checkBox => Equals(checkBox.Content, LanguageResources.ExportAllSMBIOSTablesOption));
                     var acpi       = checkBoxes.Single(checkBox => Equals(checkBox.Content, LanguageResources.ExportACPITablesOption));
-                    var export     = view.GetVisualDescendants().OfType<Button>().Single(button => Equals(button.Content, LanguageResources.ExportNowHeader));
 
-                    Assert.IsTrue(report.IsChecked == true);
-                    Assert.IsFalse(report.IsEffectivelyEnabled);
+                    var buttons    = view.GetVisualDescendants().OfType<Button>().ToArray();
+
+                    var selectAll  = buttons.Single(button => Equals(button.Content, LanguageResources.SelectAllHeader));
+                    var clearAll   = buttons.Single(button => Equals(button.Content, LanguageResources.ClearAllHeader));
+                    var export     = buttons.Single(button => Equals(button.Content, LanguageResources.ExportNowHeader));
+
+                    // Assert the initial selection.
+                    Assert.HasCount(18, categories);
+
+                    Assert.IsTrue(categories.All(category => category.IsChecked == true));
+                    Assert.IsTrue(user.IsChecked == false);
+                    Assert.IsTrue(computer.IsChecked == false);
                     Assert.IsTrue(smbios.IsChecked == true);
                     Assert.IsTrue(acpi.IsChecked == true);
 
                     // Act
+                    clearAll.Command.Execute(clearAll.CommandParameter);
+                    Dispatcher.UIThread.RunJobs();
+
+                    // Assert
+                    Assert.IsTrue(categories.All(category => category.IsChecked == false));
+                    Assert.IsFalse(export.IsEffectivelyEnabled);
+                    Assert.IsFalse(smbios.IsEffectivelyEnabled);
+                    Assert.IsFalse(acpi.IsEffectivelyEnabled);
+
+                    // Act
+                    selectAll.Command.Execute(selectAll.CommandParameter);
+                    Dispatcher.UIThread.RunJobs();
+
+                    // Assert
+                    Assert.IsTrue(categories.All(category => category.IsChecked == true));
+                    Assert.IsTrue(export.IsEffectivelyEnabled);
+                    Assert.IsTrue(smbios.IsEffectivelyEnabled);
+                    Assert.IsTrue(acpi.IsEffectivelyEnabled);
+
+                    // Act
+                    user.IsChecked   = true;
                     smbios.IsChecked = false;
                     acpi.IsChecked   = false;
                     Dispatcher.UIThread.RunJobs();
@@ -226,8 +260,13 @@ namespace BlackSharp.HardwareMonitor.UI.Tests
                     // Assert
                     Assert.IsTrue(result.IsCompletedSuccessfully);
                     var options = result.Result;
+
                     Assert.IsNotNull(options);
                     Assert.AreEqual(HardwareMonitorReportKind.Standard, options.ReportKind);
+                    Assert.HasCount(18, options.Categories);
+
+                    Assert.IsTrue(options.IncludeUserName);
+                    Assert.IsFalse(options.IncludeComputerName);
                     Assert.IsFalse(options.IncludeACPITables);
                     Assert.IsTrue(options.IncludeHardwareData);
                     Assert.IsTrue(options.IncludeSensorHistory);

@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Dane sprzętowe</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Wyczyść wybór</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Dane osobowe</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Dodatkowa zawartość</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Szczegóły</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Sterowanie</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Rozwiń wszystko</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Zwiń wszystko</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Pełny raport</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Tekst raportu</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Szukaj urządzeń, czujników, identyfikatorów lub diagnostyki</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Nie znaleziono pasujących sekcji</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Dołącz nazwę użytkownika</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Dołącz nazwę komputera</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Wybierz kategorie sprzętu do wyeksportowania.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Eksportuj</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Opcje eksportu</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Czytelny raport sprzętowy jest zawsze dołączany.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Raport sprzętowy (wymagany)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Zapisz obraz bieżącego drzewa czujników.</value>

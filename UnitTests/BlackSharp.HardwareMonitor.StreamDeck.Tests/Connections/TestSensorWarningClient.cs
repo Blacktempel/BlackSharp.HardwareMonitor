@@ -92,6 +92,14 @@ namespace BlackSharp.HardwareMonitor.StreamDeck.Tests.Connections
             HardwareMonitorReportKind reportKind,
             CancellationToken cancellationToken)
         {
+            return GetHardwareReportAsync(new HardwareMonitorReportOptions { ReportKind = reportKind }, cancellationToken);
+        }
+
+        /// <inheritdoc/>
+        public Task<HardwareMonitorReportResult> GetHardwareReportAsync(
+            HardwareMonitorReportOptions options,
+            CancellationToken cancellationToken)
+        {
             throw new NotSupportedException();
         }
 

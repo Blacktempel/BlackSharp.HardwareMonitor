@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Hardwaregegevens</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Selectie wissen</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Persoonlijke gegevens</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Aanvullende inhoud</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Bediening</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Alles uitklappen</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Alles inklappen</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Volledig rapport</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Rapporttekst</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Zoek naar apparaten, sensoren, ID's of diagnostiek</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Geen overeenkomende secties gevonden</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Gebruikersnaam opnemen</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Computernaam opnemen</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Selecteer de hardwarecategorieën voor deze export.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Exporteren</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Exportopties</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Het leesbare hardwarerapport wordt altijd toegevoegd.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Hardwarerapport (verplicht)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Sla een afbeelding van de huidige sensorstructuur op.</value>

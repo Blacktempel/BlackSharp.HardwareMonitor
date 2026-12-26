@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>ハードウェアデータ</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>選択を解除</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>個人情報</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>追加内容</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>制御</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>すべて展開</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>すべて折りたたむ</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>レポート全体</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>レポートの本文</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>デバイス、センサー、ID、診断情報を検索</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>一致するセクションがありません</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>ユーザー名を含める</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>コンピューター名を含める</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>エクスポートするハードウェアカテゴリを選択します。</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>エクスポート</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>エクスポート設定</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>読みやすいハードウェアレポートは必ず含まれます。</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>ハードウェアレポート (必須)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>現在のセンサーツリーの画像を保存します。</value>

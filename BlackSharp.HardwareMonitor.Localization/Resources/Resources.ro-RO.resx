@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Date hardware</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Anulează selecția</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Informații personale</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Conținut suplimentar</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Detalii</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Comenzi</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Extinde tot</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Restrânge tot</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Raport complet</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Textul raportului</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Caută dispozitive, senzori, ID-uri sau date de diagnosticare</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Nu s-au găsit secțiuni corespunzătoare</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Include numele de utilizator</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Include numele computerului</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Selectează categoriile de hardware pentru acest export.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Exportă</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Opțiuni de export</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Raportul hardware lizibil este inclus întotdeauna.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Raport hardware (obligatoriu)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Salvează o imagine a arborelui curent de senzori.</value>

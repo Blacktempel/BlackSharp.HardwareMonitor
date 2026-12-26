@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Дані обладнання</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Скасувати вибір</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Особисті дані</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Додаткові дані</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Подробиці</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Керування</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Розгорнути все</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Згорнути все</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Повний звіт</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Текст звіту</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Пошук пристроїв, датчиків, ідентифікаторів або даних діагностики</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Відповідних розділів не знайдено</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Додати ім’я користувача</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Додати ім’я комп’ютера</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Виберіть категорії обладнання для експорту.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Експортувати</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Параметри експорту</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Читабельний звіт про обладнання включається завжди.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Звіт про обладнання (обов’язково)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Збережи зображення поточного дерева датчиків.</value>

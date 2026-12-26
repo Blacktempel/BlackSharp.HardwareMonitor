@@ -1,0 +1,373 @@
+﻿<!doctype html>
+<html lang="{{LANG}}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <title>MOSAIC · {{REPORTTITLE}}</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --page: #000;
+            --panel: #181818;
+            --foreground: #f5f5f5;
+            --secondary: #b0b0b0;
+            --border: #434343;
+            --blue: #70baff;
+            --selected: #06365c;
+            font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+            color: var(--foreground);
+            background: var(--page);
+        }
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; overflow-wrap: anywhere; }
+        h1, h2, p { margin: 0; }
+        h1, h2 { font-size: 1.3rem; font-weight: 650; }
+        header, .search, .heading, summary, nav button { display: flex; align-items: center; gap: 12px; }
+        header, .search { padding: 16px 24px; border-bottom: 1px solid var(--border); }
+        small, output { color: var(--secondary); font-size: .85rem; }
+        button, input, summary { font: inherit; color: inherit; }
+        button, summary { cursor: pointer; }
+        button { background: none; border: 0; }
+        .search label {
+            flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+            padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel);
+        }
+        .search svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--secondary); }
+        input { width: 100%; min-width: 0; height: 40px; border: none; background: transparent; }
+        input::placeholder { color: var(--secondary); }
+        .layout { display: grid; grid-template-columns: minmax(230px, 20%) minmax(0, 1fr); }
+        nav { background: var(--panel); border-right: 1px solid var(--border); padding: 18px 12px; }
+        nav > div { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+        nav hr { margin: 10px 0; border: 0; border-top: 1px solid var(--border); }
+        nav h2 { color: var(--secondary); font-size: .8rem; letter-spacing: 1px; margin: 0 11px 8px; }
+        nav button {
+            width: 100%; padding: 10px 12px; border-radius: 8px; text-align: left;
+            font-size: .93rem; font-weight: 500;
+        }
+        summary:hover { background: var(--panel); }
+        nav button:hover { background: var(--page); }
+        nav button[aria-pressed="true"] { color: var(--blue); background: var(--selected); font-weight: 650; }
+        nav button span { margin-left: auto; font-size: .86rem; font-variant-numeric: tabular-nums; }
+        main { padding: 20px 24px; min-width: 0; }
+        nav[hidden] + main { grid-column: 1/-1; }
+        .heading { justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; }
+        .heading button { color: var(--blue); font-size: .9rem; font-weight: 550; padding: 6px 0; }
+        details { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; }
+        summary { padding: 12px 16px; list-style: none; border-radius: 8px; }
+        summary::-webkit-details-marker { display: none; }
+        summary::before {
+            content: ""; flex-shrink: 0; width: 7px; height: 7px; margin-right: 3px;
+            border: solid var(--secondary); border-width: 0 2px 2px 0; transform: rotate(-45deg);
+        }
+        details[open] > summary { background: var(--panel); }
+        details[open] > summary::before { transform: rotate(45deg); }
+        summary strong, summary small { display: block; }
+        summary strong { font-weight: 620; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; margin: 0; font: .9rem/1.5 Consolas, monospace; }
+        dl { margin: 0; padding: 0 16px; }
+        dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .7fr); gap: 12px; padding: 10px 0; }
+        dl > div + div { border-top: 1px solid var(--border); }
+        dl > .group > dt { grid-column: 1/-1; color: var(--foreground); font-weight: 600; }
+        dt { color: var(--secondary); }
+        dd { margin: 0; text-align: right; font-weight: 550; font-variant-numeric: tabular-nums; }
+        .block, .raw { margin: 0; border: none; border-top: 1px solid var(--border); }
+        .block > summary, .raw > summary { color: var(--blue); font-size: .95rem; font-weight: 550; }
+        .block > summary > small { margin-left: auto; font-variant-numeric: tabular-nums; }
+        .block[open] > summary, .raw[open] > summary { background: #101010; }
+        .hit, .hit dt { color: var(--blue); background: var(--selected); }
+        @media (max-width: 700px) {
+            .layout { display: block; }
+            nav { border: 0; border-bottom: 1px solid var(--border); }
+            nav > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; max-height: none; }
+            nav h2, nav hr { grid-column: 1/-1; }
+            header, .search, main { padding: 14px; }
+        }
+        @media (max-width: 420px) {
+            nav > div, dl > div { grid-template-columns: 1fr; }
+            dd { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div><h1>MOSAIC · {{REPORTTITLE}}</h1><small id="timestamp"></small></div>
+    </header>
+    <div class="search" hidden>
+        <label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+            </svg>
+            <input id="query" type="search" placeholder="{{SEARCH}}" aria-label="{{SEARCH}}" autocomplete="off">
+        </label>
+        <output id="count" aria-live="polite"></output>
+    </div>
+    <div class="layout">
+        <nav aria-label="{{CATEGORIES}}" hidden><div id="navigation"><h2>{{CATEGORIES}}</h2></div></nav>
+        <main>
+            <div class="heading" hidden>
+                <h2 id="heading" aria-live="polite">{{REPORTTITLE}}</h2>
+                <button id="expand" type="button" data-expand="{{EXPAND}}" data-collapse="{{COLLAPSE}}">{{EXPAND}}</button>
+            </div>
+            <p id="empty" hidden>{{EMPTY}}</p>
+            <div id="sections">{{REPORT}}</div>
+        </main>
+    </div>
+    <template id="raw" data-information="{{INFORMATION}}" data-sensors="{{SENSORS}}" data-state="{{STATE}}"
+              data-controls="{{CONTROLS}}" data-details="{{DETAILS}}">
+        <details class="raw"><summary>{{TEXT}}</summary></details>
+    </template>
+    <script>
+        (function () {
+            "use strict";
+            const query      = document.getElementById("query");
+            const navigation = document.getElementById("navigation");
+            const heading    = document.getElementById("heading");
+            const count      = document.getElementById("count");
+            const expand     = document.getElementById("expand");
+            const empty      = document.getElementById("empty");
+            const sections   = Array.from(document.querySelectorAll("#sections > details"));
+            const labels     = new Map([[null, heading.textContent]]);
+            const buttons    = new Map();
+            const locale     = document.documentElement.lang;
+            const normalize  = value => value.toLocaleLowerCase(locale).replaceAll("ß", "ss");
+            let selected     = null;
+            let visible      = [];
+
+            const rawTemplate = document.getElementById("raw");
+            const groupLabels = new Map([
+                ["Information", rawTemplate.dataset.information],
+                ["Sensors", rawTemplate.dataset.sensors],
+                ["State", rawTemplate.dataset.state],
+                ["Controls", rawTemplate.dataset.controls],
+                ["HardwareSpecificReport", rawTemplate.dataset.details]
+            ]);
+
+            function buildOverview(text, category) {
+                const overview = document.createDocumentFragment();
+                let heading    = category;
+                let list       = null;
+                let record     = null;
+                let details    = false;
+
+                function addRow(name, value, depth) {
+                    if (!list) {
+                        const block = document.createElement("details");
+                        const title = document.createElement("summary");
+                        block.className = "block";
+                        title.textContent = heading;
+                        list = document.createElement("dl");
+                        block.append(title, list);
+                        overview.append(block);
+                    }
+
+                    const row = document.createElement("div");
+                    const key = document.createElement("dt");
+                    key.textContent = name;
+                    key.style.paddingInlineStart = Math.min(depth, 8) * 1.25 + "rem";
+                    row.append(key);
+
+                    if (value) {
+                        const entry = document.createElement("dd");
+                        entry.textContent = value;
+                        row.append(entry);
+                    } else {
+                        row.className = "group";
+                    }
+
+                    list.append(row);
+                }
+
+                function flushRecord() {
+                    if (!record) {
+                        return;
+                    }
+
+                    const fields = record.fields;
+                    const name   = fields.get("Name") || fields.get("ID");
+                    let value    = fields.get("Value") || "";
+
+                    if (record.type === "Control") {
+                        const duty = fields.get("CurrentDutyPercent");
+                        const mode = fields.get("CurrentMode") || fields.get("ControlType");
+                        value = duty && duty !== "(null)" ? mode + " · " + duty + " %" : mode;
+                    } else if (record.type === "Sensor") {
+                        const unit = fields.get("Unit");
+                        if (value && value !== "(null)" && unit && unit !== "(empty)" && unit !== "(null)") {
+                            value += " " + unit;
+                        }
+                    } else if (!value || value === "(empty)" || value === "(null)") {
+                        value = fields.get("RawValue");
+                        if (value === "(empty)" || value === "(null)") {
+                            value = "";
+                        }
+                    }
+
+                    if (name) {
+                        addRow(name, value, record.depth);
+                    }
+                    record = null;
+                }
+
+                // Read the hardware fields and nested records in the order used by the text report.
+                for (const source of text.split(/\r\n|\n|\r/)) {
+                    const line  = source.trim();
+                    const level = Math.floor((source.length - source.trimStart().length) / 2);
+                    if (!line || line.startsWith("===")) {
+                        continue;
+                    }
+
+                    if (level <= 1 && groupLabels.has(line)) {
+                        flushRecord();
+                        heading = groupLabels.get(line);
+                        list    = null;
+                        details = line === "HardwareSpecificReport";
+                        continue;
+                    }
+
+                    const item = line.match(/^- (Information|State|Sensor|Control)$/);
+                    if (item && !details) {
+                        flushRecord();
+                        record = { type: item[1], fields: new Map(), depth: Math.max(0, level - 2) };
+                        continue;
+                    }
+
+                    const separator = line.indexOf(":");
+                    if (record) {
+                        if (separator > 0) {
+                            record.fields.set(line.slice(0, separator), line.slice(separator + 1).trim());
+                        }
+                        continue;
+                    }
+
+                    // Keep binary dumps in the raw text. Show their decoded fields in the overview.
+                    if (/^[\da-f]{4,}:\s[\da-f]{2}\s/i.test(line)) {
+                        continue;
+                    }
+
+                    if (separator > 0) {
+                        const name  = line.slice(0, separator);
+                        const value = line.slice(separator + 1).trim();
+                        if (name === "Hardware" || (!details && /^(RuntimeType|ID|Name|HardwareType|TreeDepth)$/.test(name))) {
+                            continue;
+                        }
+                        if (value || details) {
+                            addRow(name, value, Math.max(0, level - (details ? 2 : 1)));
+                        }
+                    } else if (line.startsWith("- ") || /^(PrimaryBaseboard|Baseboards|UnstructuredSMBIOSData|Strings)$/.test(line)) {
+                        addRow(line.replace(/^- /, ""), "", Math.max(0, level - 1));
+                    }
+                }
+
+                flushRecord();
+                // Add the entry count to each group heading.
+                for (const block of overview.children) {
+                    const count = document.createElement("small");
+                    const rows  = block.lastElementChild.childElementCount;
+                    count.textContent = String(rows);
+                    block.firstElementChild.append(count);
+                }
+                return overview;
+            }
+
+            // Index the reported hardware categories. Retain the original text for every device.
+            for (const section of sections) {
+                const kind = section.dataset.kind;
+                const pre  = section.querySelector("pre");
+                labels.set(kind, section.dataset.label);
+                const generated = pre.textContent.match(/^GeneratedUtc: ([^\r\n]+)/m);
+                if (generated) {
+                    document.getElementById("timestamp").textContent = generated[1];
+                }
+                if (!kind) {
+                    continue;
+                }
+                const overview = buildOverview(pre.textContent, section.dataset.label);
+                const raw      = rawTemplate.content.firstElementChild.cloneNode(true);
+                raw.append(pre);
+                section.append(overview, raw);
+            }
+
+            function syncExpand() {
+                expand.hidden = !visible.length;
+                expand.textContent = visible.every(section => section.open) ? expand.dataset.collapse : expand.dataset.expand;
+            }
+
+            function render() {
+                const term = normalize(query.value.trim());
+                const matches = sections.filter(section =>
+                    !term || normalize(section.dataset.kind + " " + section.textContent).includes(term));
+                visible = matches.filter(section => selected === null || section.dataset.kind === selected);
+                heading.textContent = labels.get(selected);
+                count.value = String(visible.length);
+                empty.hidden = visible.length !== 0;
+
+                // Update each navigation item's match count and selection.
+                for (const [kind, button] of buttons) {
+                    button.setAttribute("aria-pressed", String(selected === kind));
+                    button.lastElementChild.textContent = String(matches.filter(section => kind === null || section.dataset.kind === kind).length);
+                }
+
+                // Show the matching sections. Expand their readings and highlight matching rows.
+                for (const section of sections) {
+                    section.hidden = !visible.includes(section);
+                    section.open = !section.hidden && (term !== "" || section === visible[0]);
+                    let overviewMatch = false;
+                    // Expand matching groups and mark the corresponding values.
+                    for (const block of section.querySelectorAll(".block")) {
+                        let match = term !== "" && normalize(block.firstElementChild.firstChild.textContent).includes(term);
+                        // Check the entries in this group against the search term.
+                        for (const row of block.lastElementChild.children) {
+                            const hit = term !== "" && normalize(row.textContent).includes(term);
+                            row.classList.toggle("hit", hit);
+                            match = match || hit;
+                        }
+                        block.open = match;
+                        overviewMatch = overviewMatch || match;
+                    }
+                    const raw = section.querySelector(".raw");
+                    if (raw) {
+                        raw.open = term !== "" && !overviewMatch && !normalize(section.firstElementChild.textContent).includes(term);
+                    }
+                }
+                syncExpand();
+            }
+
+            // Create one filter for each reported hardware kind. Place diagnostics last.
+            for (const kind of [...labels.keys()].filter(kind => kind !== "").concat(labels.has("") ? [""] : [])) {
+                if (kind === "") {
+                    navigation.append(document.createElement("hr"));
+                }
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = labels.get(kind);
+                button.append(document.createElement("span"));
+                button.addEventListener("click", () => {
+                    selected = kind;
+                    render();
+                });
+                buttons.set(kind, button);
+                navigation.append(button);
+            }
+            query.addEventListener("input", () => {
+                selected = null;
+                render();
+            });
+            expand.addEventListener("click", () => {
+                const open = visible.some(section => !section.open);
+                // Apply the requested disclosure state to all visible sections.
+                for (const section of visible) {
+                    section.open = open;
+                }
+                syncExpand();
+            });
+            document.getElementById("sections").addEventListener("toggle", syncExpand, true);
+            document.querySelector(".search").hidden = false;
+            document.querySelector(".heading").hidden = false;
+            navigation.parentElement.hidden = false;
+            render();
+        })();
+    </script>
+</body>
+</html>

@@ -1,6 +1,5 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
-using Avalonia.Input;
 using Avalonia.Interactivity;
 using BlackSharp.HardwareMonitor.MVVM.Services;
 using BlackSharp.HardwareMonitor.MVVM.ViewModels;
@@ -41,7 +40,7 @@ namespace BlackSharp.HardwareMonitor.UI.Views
         {
             base.OnLoaded(e);
 
-            IncludeAllSMBIOSTablesCheckBox.Focus(NavigationMethod.Tab);
+            SelectAllCategoriesButton.Focus();
         }
 
         #endregion

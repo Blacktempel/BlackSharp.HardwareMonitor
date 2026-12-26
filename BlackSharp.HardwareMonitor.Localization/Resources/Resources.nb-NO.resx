@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Maskinvaredata</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Fjern valget</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Personopplysninger</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Tilleggsinnhold</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Detaljer</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Kontroller</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Utvid alle</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Skjul alle</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Hele rapporten</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Rapporttekst</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Søk etter enheter, sensorer, ID-er eller diagnostikk</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Ingen samsvarende deler funnet</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Ta med brukernavn</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Ta med datamaskinnavn</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Velg maskinvarekategoriene som skal eksporteres.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Eksporter</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Eksportalternativer</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Den lesbare maskinvarerapporten er alltid inkludert.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Maskinvarerapport (påkrevd)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Lagre et bilde av det gjeldende sensortreet.</value>

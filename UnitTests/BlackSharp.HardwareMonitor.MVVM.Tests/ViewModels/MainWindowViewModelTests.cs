@@ -811,7 +811,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
 
             await viewModel.ExportCommand.ExecuteAsync(session);
 
-            services.SelectedExportOptions = new HardwareExportOptions();
+            services.SelectedExportOptions = new HardwareExportOptions { IncludeComputerName = true };
 
             await viewModel.ExportCommand.ExecuteAsync(session);
 
@@ -889,8 +889,8 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
             // Assert
             Assert.IsTrue(canExport);
 
-            Assert.AreEqual("Remote"   , services.LastReportRequest.SourceDisplayName    );
-            Assert.AreEqual("Remote OS", services.LastReportRequest.SourceOperatingSystem);
+            Assert.AreEqual(string.Empty, services.LastReportRequest.SourceDisplayName    );
+            Assert.AreEqual("Remote OS" , services.LastReportRequest.SourceOperatingSystem);
 
             Assert.AreSame(remote       .Hardware.Single(), services.LastReportRequest.Report.Snapshot.Hardware.Single());
             Assert.AreSame(remoteSession.Hardware.Single(), services.LastScreenshotRequest.Hardware.Single());
@@ -2703,9 +2703,17 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
                 HardwareMonitorReportKind reportKind,
                 CancellationToken cancellationToken)
             {
+                return GetHardwareReportAsync(new HardwareMonitorReportOptions { ReportKind = reportKind }, cancellationToken);
+            }
+
+            /// <inheritdoc/>
+            public Task<HardwareMonitorReportResult> GetHardwareReportAsync(
+                HardwareMonitorReportOptions options,
+                CancellationToken cancellationToken)
+            {
                 return Task.FromResult(new HardwareMonitorReportResult
                 {
-                    ReportKind = reportKind,
+                    ReportKind = options.ReportKind,
                     Snapshot   = CurrentSnapshot,
                 });
             }
@@ -3132,7 +3140,7 @@ namespace BlackSharp.HardwareMonitor.MVVM.Tests.ViewModels
                 IHardwareExportSource source,
                 CancellationToken cancellationToken)
             {
-                var report = await source.CreateReportAsync(options.ReportKind, options.IncludeSensorHistory, cancellationToken);
+                var report = await source.CreateReportAsync(options, cancellationToken);
 
                 ++ExportSaveCount;
                 ++CreatedReportCount;

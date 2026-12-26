@@ -14,13 +14,11 @@ namespace BlackSharp.HardwareMonitor.MVVM.Services
         /// <summary>
         /// Reads the selected hardware report and its export metadata.
         /// </summary>
-        /// <param name="reportKind">The requested report detail level.</param>
-        /// <param name="includeHistory">Whether to capture the retained sensor history.</param>
+        /// <param name="options">The selected export contents.</param>
         /// <param name="cancellationToken">Cancels report collection.</param>
         /// <returns>The report with its source metadata and optional sensor history.</returns>
         Task<HardwareReportExportRequest> CreateReportAsync(
-            HardwareMonitorReportKind reportKind,
-            bool includeHistory,
+            HardwareExportOptions options,
             CancellationToken cancellationToken);
 
         /// <summary>

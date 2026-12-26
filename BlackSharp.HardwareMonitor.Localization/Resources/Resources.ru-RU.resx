@@ -112,6 +112,48 @@
   <data name="ExportHardwareDataOption" xml:space="preserve">
     <value>Данные оборудования</value>
   </data>
+  <data name="ClearAllHeader" xml:space="preserve">
+    <value>Снять выделение</value>
+  </data>
+  <data name="ExportPersonalInformationHeader" xml:space="preserve">
+    <value>Личные данные</value>
+  </data>
+  <data name="ExportAdditionalContentHeader" xml:space="preserve">
+    <value>Дополнительные данные</value>
+  </data>
+  <data name="ExportHTMLDetails" xml:space="preserve">
+    <value>Подробности</value>
+  </data>
+  <data name="ExportHTMLControls" xml:space="preserve">
+    <value>Управление</value>
+  </data>
+  <data name="ExportHTMLExpandAll" xml:space="preserve">
+    <value>Развернуть всё</value>
+  </data>
+  <data name="ExportHTMLCollapseAll" xml:space="preserve">
+    <value>Свернуть всё</value>
+  </data>
+  <data name="ExportHTMLFullReport" xml:space="preserve">
+    <value>Полный отчёт</value>
+  </data>
+  <data name="ExportHTMLRawText" xml:space="preserve">
+    <value>Текст отчёта</value>
+  </data>
+  <data name="ExportHTMLSearchPlaceholder" xml:space="preserve">
+    <value>Поиск устройств, датчиков, идентификаторов или данных диагностики</value>
+  </data>
+  <data name="ExportHTMLNoResults" xml:space="preserve">
+    <value>Подходящие разделы не найдены</value>
+  </data>
+  <data name="ExportUserNameOption" xml:space="preserve">
+    <value>Включить имя пользователя</value>
+  </data>
+  <data name="ExportComputerNameOption" xml:space="preserve">
+    <value>Включить имя компьютера</value>
+  </data>
+  <data name="ExportCategoryDescription" xml:space="preserve">
+    <value>Выберите категории оборудования для экспорта.</value>
+  </data>
   <data name="ExportNowHeader" xml:space="preserve">
     <value>Экспортировать</value>
   </data>
@@ -120,12 +162,6 @@
   </data>
   <data name="ExportOptionsHeader" xml:space="preserve">
     <value>Параметры экспорта</value>
-  </data>
-  <data name="ExportReportDescription" xml:space="preserve">
-    <value>Читаемый отчёт об оборудовании включается всегда.</value>
-  </data>
-  <data name="ExportReportOption" xml:space="preserve">
-    <value>Отчёт об оборудовании (обязательно)</value>
   </data>
   <data name="ExportScreenshotDescription" xml:space="preserve">
     <value>Сохранить изображение текущего дерева датчиков.</value>
